@@ -46,32 +46,41 @@ Leshy combines three kinds of detection:
 The language model is [`knowledgator/gliner-x-small`](https://huggingface.co/knowledgator/gliner-x-small),
 a GLiNER zero-shot named-entity recognition model with an mT5-small encoder. Its quantized
 ONNX weights are 172.7 MB, and the complete model download is about 189 MB including the
-tokenizer. One model pass handles all semantic labels. It loads once in a Web Worker, uses
-WebGPU when available, and falls back to WebAssembly. This keeps the interface responsive
-and provides context-aware detection without a server or Python runtime.
+tokenizer. One model pass handles all semantic labels. It loads once in a Web Worker.
+Windows uses threaded WebAssembly for reliable detection. Other platforms use WebGPU
+when available and fall back to WebAssembly.
 
 The current model and validation corpus cover Polish and English. New structural detectors
 or GLiNER labels can be added through `leshy.config.ts`.
 
 ## Run locally
 
-### Web and PWA
+Install Git and Node.js (the project uses 24.18.0). Run these commands once from the
+repository root for both the web and desktop apps. In Windows PowerShell, use
+`npm.cmd` in place of `npm` to avoid script execution policy issues.
 
 ```
-npm install
+npm ci
 npm run models:fetch   # one-time model download, about 189 MB
-npm run dev
 ```
+
+Run `npm run dev` for the web app. For the installable PWA, run `npm run build` and
+then `npm run preview`.
+
+**Windows** · [Setup, installer, tests and troubleshooting](docs/windows.md)
 
 ### Desktop app
 
 ```
 npm run desktop          # build the shell and launch it
-npm run desktop:pack     # macOS: release/mac-arm64/Leshy.app, drag it to /Applications
+npm run desktop:pack     # unpacked application under release/
 npm run desktop:install  # Linux: install for the current user, with a launcher entry
-npm run desktop:dist     # .dmg on macOS, .AppImage on Linux
+npm run desktop:dist     # Windows .exe installer, macOS .dmg or Linux .AppImage
 ```
 
+On Windows x64, launch `release\win-unpacked\Leshy.exe` directly or run
+`release\Leshy Setup <version>.exe` to install for the current user.
+On Apple silicon, drag `release/mac-arm64/Leshy.app` to `/Applications`.
 `node scripts/linux-install.ts --remove` uninstalls the Linux copy. Linux builds also
 cross-compile from macOS: `npx electron-builder --linux AppImage --x64`.
 See [docs/adr/0007](docs/adr/0007-desktop-shell.md).
@@ -81,5 +90,5 @@ See [docs/adr/0007](docs/adr/0007-desktop-shell.md).
 - `npm run check` / `npm run test` – quality checks
 - `npm run spike` – full detection-pipeline validation against golden samples
 
-Docs: [CLAUDE.md](CLAUDE.md) (operating manual) · [docs/architecture.md](docs/architecture.md) ·
+[AGENTS.md](AGENTS.md) (operating manual) · [docs/architecture.md](docs/architecture.md) ·
 [docs/adr/](docs/adr/) (decisions) · [docs/implementation-plan.md](docs/implementation-plan.md).

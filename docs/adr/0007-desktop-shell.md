@@ -70,9 +70,9 @@ the real GPU would take `--disable-gpu-sandbox`.
 
 ## Gotchas
 
-1. **`allowScripts` needs `"electron": true`** or npm blocks the postinstall that
-   downloads the binary and `electron/dist` never appears. On an already-installed tree
-   npm will not re-run it: `node node_modules/electron/install.js`.
+1. **First launch.** Electron 43.4.1 can download its binary on first use, so
+   `electron/dist` may still be absent after `npm ci`. To fetch it ahead of time,
+   run `node node_modules/electron/install.js`.
 2. **ESM main.** package.json is `"type": "module"`, so `electron/out/main.js` is ESM.
    `protocol.registerSchemesAsPrivileged` runs at module top level, which is still
    before `app.whenReady()`.
