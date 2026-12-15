@@ -101,8 +101,7 @@ const createWindow = (): BrowserWindow => {
     minHeight: 420,
     icon,
     backgroundColor: background(),
-    // Linux draws the default menu inside the window; macOS keeps it in the
-    // global bar. Hiding it keeps the accelerators, and Alt still shows it.
+    // On Windows and Linux, Alt reveals the menu and accelerators stay active.
     autoHideMenuBar: true,
     show: false,
     webPreferences: {
@@ -146,6 +145,8 @@ if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.setName("Leshy");
+  // Match the installer shortcut so Windows groups the window with its pinned icon.
+  if (process.platform === "win32") app.setAppUserModelId("dev.leshy.desktop");
 
   app.on("second-instance", () => {
     const [window] = BrowserWindow.getAllWindows();

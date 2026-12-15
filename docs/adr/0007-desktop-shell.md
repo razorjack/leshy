@@ -30,8 +30,8 @@ once. A packaged desktop app removes the dev server without changing the app.
   plugin list: precaching local files buys nothing and the update path cannot apply.
 - **`asar: false`.** 180 MB of ONNX weights do not belong in an archive, and a local
   build gains nothing from one.
-- **electron-builder** produces a macOS `.dmg` and a Linux `AppImage`; `--dir` gives the
-  plain `.app` / app tree, which is what a local install actually needs. On Linux,
+- **electron-builder** produces a Windows NSIS installer, a macOS `.dmg` and a Linux
+  `AppImage`. The `--dir` build gives the unpacked application. On Linux,
   `npm run desktop:install` copies that tree under `$XDG_DATA_HOME` and registers a
   launcher entry, the counterpart of dragging `Leshy.app` into `/Applications`.
 - The main process is TypeScript compiled by `tsc` (`tsconfig.electron.json`) into
@@ -79,7 +79,7 @@ the real GPU would take `--disable-gpu-sandbox`.
 3. **`npmRebuild: false`** and an explicit `!node_modules/**/*` in `files`. Nothing in
    `dependencies` is needed at runtime (Vite bundles it all into `dist/`), and
    `onnxruntime-node` must never be rebuilt against the Electron ABI.
-4. **The bundle is only ad-hoc signed** (Electron's own linker signature; resources are
+4. **The macOS bundle is only ad-hoc signed** (Electron's own linker signature, resources are
    not sealed). Fine for a locally built copy. Distribution needs a Developer ID plus a
    separate notarization step.
 5. **Linux builds cross-compile from macOS.** `--linux dir` and `--linux AppImage --x64`
@@ -105,6 +105,11 @@ the real GPU would take `--disable-gpu-sandbox`.
 10. **`ELECTRON_RUN_AS_NODE`.** A terminal hosted inside an Electron app can export it.
     `electron .` then runs `main.js` as plain Node and fails with "does not provide an
     export named 'BrowserWindow'". Unset it before launching.
+11. **Windows shell integration.** The per-user NSIS installer sets the shortcut's
+    application ID from `appId`. Keep `app.setAppUserModelId` in sync for taskbar
+    grouping. The builder derives the executable icon from the same PNG as Linux.
+    Local Windows builds are unsigned. The unused Squirrel installer helper
+    (`electron-winstaller`) has its install script disabled explicitly.
 
 ## Alternatives rejected
 

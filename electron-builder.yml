@@ -20,6 +20,11 @@ mac:
     - from: assets/macos/compiled/Assets.car
       to: Assets.car
   target: [dmg]
+win:
+  icon: assets/brand/leshy-app-icon-dark-1024.png
+  target: [nsis]
+nsis:
+  perMachine: false
 linux:
   category: Development
   icon: assets/brand/leshy-app-icon-dark-1024.png
