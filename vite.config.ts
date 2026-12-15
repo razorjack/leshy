@@ -69,6 +69,11 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: { $lib: path.resolve("./src/lib") },
   },
+  // Discovering the lazy worker's dependencies on first paste would trigger
+  // a dev-server reload and discard the input.
+  optimizeDeps: {
+    include: ["@huggingface/tokenizers", "onnxruntime-web"],
+  },
   worker: {
     format: "es",
   },
