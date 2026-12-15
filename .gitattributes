@@ -1,0 +1,2 @@
+# Keep Vite's shell hooks executable and oxfmt clean with core.autocrlf=true.
+* text=auto eol=lf
