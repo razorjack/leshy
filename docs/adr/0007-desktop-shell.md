@@ -26,7 +26,7 @@ once. A packaged desktop app removes the dev server without changing the app.
   were wrong. Permissions are denied except `clipboard-read` and
   `clipboard-sanitized-write`, window opening is denied, and navigation off `app://leshy`
   is blocked.
-- **No service worker in the desktop build.** `LESHY_DESKTOP=1` drops `VitePWA` from the
+- **No service worker in the desktop build.** `vp build --mode desktop` drops `VitePWA` from the
   plugin list: precaching local files buys nothing and the update path cannot apply.
 - **`asar: false`.** 180 MB of ONNX weights do not belong in an archive, and a local
   build gains nothing from one.
