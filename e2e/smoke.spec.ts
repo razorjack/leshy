@@ -1,17 +1,54 @@
-import { expect, test } from "@playwright/test";
+import path from "node:path";
+import { _electron, expect, test, type Page } from "@playwright/test";
 
-// Brief sample 1 (tests/fixtures/samples.ts › json-nested).
-const SAMPLE =
-  '{"user":{"id":42,"email":"jan.kowalski@gmail.com","full_name":"Jan Kowalski","phone":"+48 601 234 567","address":"ul. Piękna 12/4, 00-001 Warszawa","pesel":"44051401359"}}';
+const executable = process.env["LESHY_EXECUTABLE"];
 
-test("scrubs a pasted sample: db id preserved, email faked to .example", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("textarea").fill(SAMPLE);
+const checkScrub = async (page: Page): Promise<void> => {
+  await page
+    .locator("textarea")
+    .fill(
+      '{"user":{"id":42,"email":"jan.kowalski@gmail.com","full_name":"Jan Kowalski","phone":"+48 601 234 567","address":"ul. Piękna 12/4, 00-001 Warszawa","pesel":"44051401359"}}',
+    );
 
-  // The scrubbed pane fills in once the worker (and model) return.
-  const output = page.locator("section:has-text('Scrubbed')");
+  const output = page.locator("section:has-text('Scrubbed') .whitespace-pre-wrap");
   await expect(output).toContainText('"id":42', { timeout: 45_000 });
   await expect(output).toContainText(/@[a-z0-9-]+\.example/);
   await expect(output).not.toContainText("jan.kowalski@gmail.com");
   await expect(output).not.toContainText("44051401359");
-});
+
+  // Only the model can find these names. An initialized GPU session can still
+  // return no detections, which the keyed sample above cannot catch.
+  const log =
+    '{"assignee":"Bob Smith","note":"escalate to Carol Johnson if unpaid","status":"open"}\r\n';
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "zgłoszenie 1.log",
+    mimeType: "text/plain",
+    buffer: Buffer.from(log),
+  });
+  await expect(output).toContainText("escalate to");
+  await expect(output).not.toContainText(/Bob Smith|Carol Johnson/);
+  expect(await output.textContent()).toMatch(/"status":"open"}\r\n$/);
+};
+
+if (executable) {
+  test("packaged Electron scrubs pasted text and a CRLF log", async ({}, testInfo) => {
+    const profile = testInfo.outputPath("profile");
+    const app = await _electron.launch({
+      executablePath: path.resolve(executable),
+      args: [`--user-data-dir=${profile}`],
+    });
+    try {
+      const page = await app.firstWindow();
+      await expect(page).toHaveURL("app://leshy/");
+      expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
+      await checkScrub(page);
+    } finally {
+      await app.close();
+    }
+  });
+} else {
+  test("PWA scrubs pasted text and a CRLF log", async ({ page }) => {
+    await page.goto("/");
+    await checkScrub(page);
+  });
+}

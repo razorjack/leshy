@@ -93,7 +93,8 @@ never block the UI thread. Two rules make the boundary sound:
    with a 60-line wrapper (`client.ts`).
 
 Model bootstrap in the worker (`detect.worker.ts`): onnxruntime-web with
-`wasmPaths` resolved via Vite `?url` imports (same-origin), EPs `['webgpu','wasm']`,
+`wasmPaths` resolved via Vite `?url` imports (same-origin), WASM on Windows and
+WebGPU with WASM fallback elsewhere (ADR-0006),
 weights fetched from `/models/<id>/…` (SW-cached), tokenizer via `@huggingface/tokenizers`,
 engine = vendored `Gliner` class with injected session — identical wiring to
 `scripts/spike/gliner-node.ts`, which is the working reference.

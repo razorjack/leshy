@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import * as ort from "onnxruntime-node";
@@ -9,8 +10,8 @@ import { models } from "../../src/core/detect/semantic/models.ts";
 
 /**
  * Node twin of the worker's model bootstrap: same vendored engine, same
- * tokenizer wiring, onnxruntime-node instead of onnxruntime-web. Model quality
- * is runtime-independent, so this validates the browser path's detection.
+ * tokenizer wiring, onnxruntime-node instead of onnxruntime-web. The e2e
+ * smoke test separately checks inference on the renderer's backend.
  */
 export const loadGlinerNode = async (modelId: string): Promise<Gliner> => {
   const model = models[modelId];

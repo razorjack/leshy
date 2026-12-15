@@ -35,9 +35,11 @@ const loadGliner = async (): Promise<Gliner> => {
     json<ConstructorParameters<typeof Tokenizer>[1]>(model.files.tokenizerConfig),
     fetch(`${modelDirectory}/${model.files.weights}`).then((response) => response.arrayBuffer()),
   ]);
-  const session = await ort.InferenceSession.create(weights, {
-    executionProviders: ["webgpu", "wasm"],
-  });
+  // On Windows a WebGPU session can succeed yet miss every model-only name
+  // in the gold fixtures. No error triggers ORT's fallback (ADR-0006).
+  const windows = navigator.userAgent.includes("Windows");
+  const executionProviders = windows ? ["wasm"] : ["webgpu", "wasm"];
+  const session = await ort.InferenceSession.create(weights, { executionProviders });
   const makeTensor: MakeTensor = (kind, data, dims) =>
     new ort.Tensor(kind, data as unknown as bigint[], dims);
   return new Gliner(

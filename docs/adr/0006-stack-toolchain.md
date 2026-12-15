@@ -21,7 +21,7 @@ Status: accepted
 - **@huggingface/tokenizers** (standalone, pure JS) for tokenization — NOT full
   transformers.js, which would drag onnxruntime-node + sharp into the app graph. Token
   parity with transformers.js was verified in the spike (identical ids incl. `<<ENT>>`).
-- **onnxruntime-web 1.27** for inference (WASM baseline, `['webgpu','wasm']` EP list).
+- **onnxruntime-web 1.27** for inference (WASM on Windows, `['webgpu','wasm']` elsewhere).
   COOP/COEP headers are set in dev/preview and **required on the production host**;
   the CSP needs `wasm-unsafe-eval` (already in index.html).
 - **PWA**: vite-plugin-pwa 1.3 generateSW. App shell + ort wasm precached
@@ -54,7 +54,15 @@ Status: accepted
 8. **The e2e smoke test (`e2e/`, `playwright.config.ts`) is authored but Playwright is
    NOT installed** — the no-new-deps rule. Those paths are in `lint.ignorePatterns` and
    outside both tsconfig includes so the build stays green. To run `npm run test:e2e`:
-   `npm i -D @playwright/test && npx playwright install` first.
+   install `@playwright/test` with `npm install --no-save`. Run `npx playwright install chromium`
+   for the PWA or set `LESHY_EXECUTABLE` to a packaged app for Electron.
+9. **Windows inference.** On Windows 11 x64 with NVIDIA graphics, Electron 43
+   reported a WebGPU adapter and loaded the model, yet left all four model-only
+   names and one organization in the gold samples untouched. This reproduced with
+   onnxruntime-web 1.27.0 and 1.31.1. Threaded WASM caught them. The worker therefore
+   selects WASM on Windows, including in browsers, without disabling GPU rendering.
+   Before re-enabling WebGPU, verify the hard fixtures in the actual renderer.
+   The Node spike runs a different backend and passed even when Electron failed.
 
 ## Alternatives rejected
 
