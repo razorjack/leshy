@@ -5,6 +5,7 @@
   import { session } from '../../state/session.svelte.ts'
   import { numberLines, splitInput } from '../segments.ts'
   import { markClass } from '../marks.ts'
+  import { openFile, registerFileInput } from '../commands.svelte.ts'
 
   // A paste scrubs immediately; typing is debounced. `onpaste` fires before the
   // value updates, so flag it and let the following `oninput` run immediately.
@@ -29,6 +30,8 @@
 
   const numbered = $derived(segments[0]?.kind === 'line')
   const lines = $derived(session.input ? 1 + (session.input.match(/\r\n?|\n/g)?.length ?? 0) : 0)
+
+  $effect(() => registerFileInput(picker))
 
   const sync = (): void => {
     if (!mirror || !area) return
@@ -70,7 +73,7 @@
         </button>
         <span class="h-4 w-px bg-border"></span>
       {/if}
-      <button type="button" class="tool -mr-2" onclick={() => picker?.click()}>
+      <button type="button" class="tool -mr-2" onclick={openFile}>
         <FolderOpen class="size-4" /> Open file
       </button>
     </div>

@@ -118,6 +118,19 @@ the real GPU would take `--disable-gpu-sandbox`.
     On Linux, [Electron 44](https://releases.electronjs.org/pr/52461) draws the
     buttons using the system icon theme, with spacing and colors tuned for Breeze
     on KDE Plasma. It falls back to Chromium icons if the theme is unavailable.
+13. **Application menu without IPC** (`electron/menu.ts`). The renderer implements
+    Open (Mod+O), Save Scrubbed (Mod+S), Settings (Mod+,), Copy Scrubbed and Copy and
+    Clear in `src/lib/shortcuts.ts`. A menu item displays the accelerator and, when
+    clicked, sends that keystroke to the page with `webContents.sendInputEvent`.
+    The resulting input is trusted, so the file picker and the Clipboard API accept
+    it. `registerAccelerator: false` lets the keystroke reach the page on Windows and
+    Linux. macOS offers key equivalents to the page first and passes unhandled ones
+    back to the menu, so the page consumes every matched shortcut, even a no-op, to
+    avoid a loop. Bare Mod+O, Mod+S and Mod+, are bound only in the desktop build.
+    Reload and DevTools appear only when `app.isPackaged` is false, because a reload
+    discards the pasted text.
+14. **Context menu.** Electron shows none by default. The shell builds Cut, Copy,
+    Paste and Select All for editable fields, and Copy for selected text elsewhere.
 
 ## Alternatives rejected
 

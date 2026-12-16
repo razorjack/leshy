@@ -3,6 +3,7 @@
   import { SlidersHorizontal } from '@lucide/svelte'
   import userConfig from '../../../leshy.config.ts'
   import { session } from '../../state/session.svelte.ts'
+  import { settingsDialog } from '../commands.svelte.ts'
   import { resolveConfig, fakeTypes } from '../../core/config.ts'
   import type { ConfigOverrides, CustomRule, FakeType, KeepRule } from '../../core/config.ts'
   import { packs } from '../../core/packs/index.ts'
@@ -243,7 +244,7 @@
   }
 </script>
 
-<Dialog.Root>
+<Dialog.Root bind:open={settingsDialog.open}>
   <Dialog.Trigger
     class="tool settings"
     aria-label="Settings"

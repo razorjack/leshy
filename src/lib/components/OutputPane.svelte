@@ -8,7 +8,7 @@
   import TokenMark from './TokenMark.svelte'
   import ReplacementsTable from './ReplacementsTable.svelte'
   import { markGroup, type MarkGroup } from '../marks.ts'
-  import { download, scrubbedName } from '../files.ts'
+  import { copyScrubbed, saveScrubbed } from '../commands.svelte.ts'
   import { Button } from './ui/button/index.ts'
   import * as Tooltip from './ui/tooltip/index.ts'
 
@@ -49,7 +49,6 @@
 
   const scanning = $derived(session.stage === 'working' || session.stage === 'loading-model')
   const modifierLabel = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl+'
-  const copy = (): void => void clipboard.copy(session.output)
   const copyLabel = $derived.by(() => {
     if (clipboard.state === 'copied') return 'Copied'
     if (clipboard.state === 'failed') return 'Copy failed'
@@ -72,11 +71,11 @@
     </div>
     <div class="flex items-center gap-1">
       <button type="button" class="tool disabled:opacity-50" aria-label="Save" title="Save" disabled={!hasOutput}
-        onclick={() => download(session.output, scrubbedName(session.fileName))}>
+        onclick={saveScrubbed}>
         <Download class="size-4" /><span class="action-label">Save</span>
       </button>
       <Button class="h-9 gap-2 rounded-lg px-4 text-[13px] font-semibold hover:bg-primary/90" aria-label={copyLabel} disabled={!hasOutput}
-        title="{modifierLabel}⇧C copies · {modifierLabel}⇧X copies and clears" onclick={copy}>
+        title="{modifierLabel}⇧C copies · {modifierLabel}⇧X copies and clears" onclick={copyScrubbed}>
         {#if clipboard.state === 'copied'}<Check />{:else}<Copy />{/if}
         <span class="copy-label">{copyLabel}</span>
       </Button>

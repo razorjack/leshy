@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { app, BrowserWindow, nativeTheme, net, protocol, session } from "electron";
+import { app, BrowserWindow, Menu, nativeTheme, net, protocol, session } from "electron";
+import { applicationMenu, attachContextMenu } from "./menu.js";
 
 // Leshy's desktop shell does one thing: serve the built SPA from a stable
 // custom origin with the headers the engine needs, and refuse everything else.
@@ -129,6 +130,7 @@ const createWindow = (): BrowserWindow => {
     },
   });
   syncWindowControls(window);
+  attachContextMenu(window.webContents);
   window.once("ready-to-show", () => window.show());
   void window.loadURL(`${ORIGIN}/`);
   return window;
@@ -188,6 +190,7 @@ if (!app.requestSingleInstanceLock()) {
   void app.whenReady().then(() => {
     protocol.handle("app", serve);
     lockDown();
+    Menu.setApplicationMenu(applicationMenu());
     if (process.platform === "darwin" && !app.isPackaged) app.dock?.setIcon(icon);
     const window = createWindow();
     app.on("activate", () => {
