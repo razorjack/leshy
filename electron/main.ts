@@ -90,17 +90,34 @@ const lockDown = (): void => {
   defaultSession.setPermissionCheckHandler((_contents, permission) => allowed.has(permission));
 };
 
-// Matches --background in src/app.css so the window does not flash before paint.
-const background = (): string => (nativeTheme.shouldUseDarkColors ? "#07110c" : "#f7f6f0");
+// Match the workspace and muted text in app.css before the renderer sets its theme.
+const darkControls = { color: "#0c1112", symbolColor: "#9fafaf" };
+const lightControls = { color: "#f3f6f5", symbolColor: "#546661" };
+const titleBarHeight = 64;
+
+// Electron reports the page's theme-color in uppercase. The page updates it for
+// both manual theme selection and changes to the system preference.
+const syncWindowControls = (window: BrowserWindow): void => {
+  if (process.platform === "darwin") return;
+  window.webContents.on("did-change-theme-color", (_event, color) => {
+    const background = color?.toLowerCase();
+    if (background === darkControls.color) window.setTitleBarOverlay(darkControls);
+    if (background === lightControls.color) window.setTitleBarOverlay(lightControls);
+  });
+};
 
 const createWindow = (): BrowserWindow => {
+  const controls = nativeTheme.shouldUseDarkColors ? darkControls : lightControls;
   const window = new BrowserWindow({
     width: 1100,
     height: 820,
     minWidth: 560,
     minHeight: 420,
     icon,
-    backgroundColor: background(),
+    backgroundColor: controls.color,
+    titleBarStyle: "hidden",
+    titleBarOverlay: { ...controls, height: titleBarHeight },
+    trafficLightPosition: { x: 18, y: titleBarHeight / 2 - 7 },
     // On Windows and Linux, Alt reveals the menu and accelerators stay active.
     autoHideMenuBar: true,
     show: false,
@@ -111,6 +128,7 @@ const createWindow = (): BrowserWindow => {
       spellcheck: false,
     },
   });
+  syncWindowControls(window);
   window.once("ready-to-show", () => window.show());
   void window.loadURL(`${ORIGIN}/`);
   return window;

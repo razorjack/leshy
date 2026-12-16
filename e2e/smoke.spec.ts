@@ -3,6 +3,19 @@ import { _electron, expect, test, type Page } from "@playwright/test";
 
 const executable = process.env["LESHY_EXECUTABLE"];
 
+const checkTitleBar = async (page: Page): Promise<void> => {
+  const header = page.getByRole("banner", { includeHidden: true });
+  await expect(header).toHaveCSS("app-region", "drag");
+  const settings = header.getByRole("button", { name: "Settings" });
+  await expect(settings).toHaveCSS("app-region", "no-drag");
+  await expect(header.getByRole("group", { name: "Theme" })).toHaveCSS("app-region", "no-drag");
+  await settings.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(header).toHaveCSS("app-region", "no-drag");
+  await page.keyboard.press("Escape");
+  await expect(header).toHaveCSS("app-region", "drag");
+};
+
 const checkScrub = async (page: Page): Promise<void> => {
   await page
     .locator("textarea")
@@ -41,6 +54,7 @@ if (executable) {
       const page = await app.firstWindow();
       await expect(page).toHaveURL("app://leshy/");
       expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
+      await checkTitleBar(page);
       await checkScrub(page);
     } finally {
       await app.close();
@@ -49,6 +63,7 @@ if (executable) {
 } else {
   test("PWA scrubs pasted text and a CRLF log", async ({ page }) => {
     await page.goto("/");
+    await expect(page.getByRole("banner")).not.toHaveCSS("app-region", "drag");
     await checkScrub(page);
   });
 }

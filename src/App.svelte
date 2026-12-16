@@ -15,7 +15,7 @@
 <svelte:window onkeydown={onShortcut} />
 
 <div class="workspace">
-  <header class="flex items-center justify-between gap-2">
+  <header class="flex items-center justify-between gap-2" class:desktop={import.meta.env.MODE === 'desktop'}>
     <Wordmark {scanning} />
     <div class="flex items-center gap-2 sm:gap-4">
       <span class="hidden items-center gap-2.5 text-[13px] font-medium text-primary sm:flex">
@@ -69,6 +69,27 @@
 
   header {
     height: clamp(4.25rem, 9.5vh, 5.25rem);
+  }
+
+  header.desktop {
+    /* The available rectangle excludes window buttons on either edge. */
+    --left: env(titlebar-area-x, 0px);
+    padding-left: var(--left);
+    padding-right: calc(100vw - var(--left) - env(titlebar-area-width, 100vw));
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--background);
+    height: max(3.5rem, env(titlebar-area-height, 64px));
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-app-region: drag;
+  }
+
+  header.desktop :global(button),
+  header.desktop :global(.switcher),
+  :global(body:has([data-slot="dialog-overlay"])) header.desktop {
+    -webkit-app-region: no-drag;
   }
 
   footer {

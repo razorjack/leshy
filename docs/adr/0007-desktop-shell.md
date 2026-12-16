@@ -110,6 +110,11 @@ the real GPU would take `--disable-gpu-sandbox`.
     grouping. The builder derives the executable icon from the same PNG as Linux.
     Local Windows builds are unsigned. The unused Squirrel installer helper
     (`electron-winstaller`) has its install script disabled explicitly.
+12. **Integrated title bar.** Electron draws the window controls over the desktop
+    header. CSS uses the `titlebar-area-*` environment variables to reserve their
+    space and keeps the header draggable except over buttons and open dialogs.
+    On Windows and Linux, the shell follows the page's `theme-color` to match the
+    controls to the selected theme without a preload script or IPC.
 
 ## Alternatives rejected
 
