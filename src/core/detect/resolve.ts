@@ -218,7 +218,7 @@ const dropSemanticNoise = (
       !/["']/.test(input[span.start - 1] ?? "")
     )
       return false;
-    if (/["[\]{}]/.test(span.text)) return false;
+    if (/["[\]{}<>]/.test(span.text)) return false;
     if (
       /^[,\s+-]*\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)?$/.test(span.text) &&
       /[:,[]\s*$/.test(input.slice(Math.max(0, span.start - 10), span.start))
@@ -254,9 +254,13 @@ const protectedRegions = (
       .filter((span) => span.type === "person" && span.source === "key-context")
       .map((span) => span.text.toLowerCase()),
   );
+  // A model prediction for the domain cannot protect a fragment of a mailbox.
+  const mailboxes = sortMerged(
+    spans.filter((span) => span.type === "email" && span.source === "structural"),
+  );
   const isFake = (span: Span): boolean => {
     if (!preserveRules.some((rule) => rule.isFake?.(span.text))) return false;
-    if (span.type !== "email") return true;
+    if (span.type !== "email") return !intersects(mailboxes, span);
     const local = span.text.split("@")[0]!;
     if (/@[a-z0-9]+-[a-z0-9-]+\.example$/i.test(span.text)) return true;
     const linkedName = nameTokens(local)?.join(" ");

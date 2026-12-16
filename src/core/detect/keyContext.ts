@@ -59,7 +59,25 @@ const keyPath = (key: string): string =>
     .replace(/([a-z])([A-Z])/g, "$1_$2")
     .replace(/[- ]/g, "_");
 
+const mailboxFields = (pair: KeyValue): KeyValue[] | undefined => {
+  if (!pair.quoted || !pair.value.includes("<")) return;
+  if (
+    !/(?:^|_)(?:name|full_name|display_name|email|from|to|sender|recipient|contact)$/i.test(
+      keyPath(pair.key),
+    )
+  )
+    return;
+  const mailbox = pair.value.match(/^([^\s<>](?:[^<>]*[^\s<>])?)\s*<([^\s<>@]+@[^\s<>@]+)>\s*$/d);
+  if (!mailbox) return;
+  return [
+    field("full_name", mailbox[1]!, pair.valueStart + mailbox.indices![1]![0]),
+    field("email", mailbox[2]!, pair.valueStart + mailbox.indices![2]![0]),
+  ];
+};
+
 const expandValue = (input: string, pair: KeyValue): KeyValue[] => {
+  const mailbox = mailboxFields(pair);
+  if (mailbox) return mailbox;
   const { key, value, valueStart, quoted } = pair;
   if (!quoted && /^\$\d+$/.test(value)) return [];
   if (!quoted && value === "{") return [];

@@ -62,6 +62,28 @@ it("protects only the synthetic member of mixed fields", async () => {
     "anna.kowalska",
   );
 });
+it("separates a display name from its linked mailbox", async () => {
+  for (const key of ["name", "email", "recipient"]) {
+    const input = JSON.stringify({ [key]: "Elena Cho <elena.cho@corp.example>" });
+    const output = await clean(input);
+    expect(output).not.toMatch(/elena|cho|corp/i);
+    const start = input.indexOf("corp.example");
+    const semantic = async () => [
+      {
+        start,
+        end: start + 12,
+        text: "corp.example",
+        type: "org",
+        detector: "org",
+        source: "semantic" as const,
+        score: 0.6,
+      },
+    ];
+    expect((await scrub(input, { config, semantic })).output).toBe(output);
+    expect(JSON.parse(output)[key]).toMatch(/^\S+ \S+ <\S+@\S+\.example>$/);
+  }
+});
+
 it("keeps database keys without protecting contact details or real local MACs", async () => {
   const output = await clean(
     "id=42 user_id=a@b.test external_id=202-555-0183 mac=02:42:ac:11:00:02",
