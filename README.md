@@ -21,7 +21,8 @@ clean result, and copy it out.
 Names, email addresses, phone numbers, street addresses, organizations, PESEL and SSN
 numbers, payment cards, IBANs, IP addresses, API keys, and other sensitive values are
 replaced with realistic fakes. Formatting stays intact, and repeated values receive the
-same replacement, so the result remains useful for debugging.
+same replacement, so the result remains useful for debugging. The mapping depends on a
+random salt created on first run, so other people cannot test guesses against your output.
 
 ## Nothing leaves the woods
 

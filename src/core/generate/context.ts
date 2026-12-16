@@ -1,12 +1,11 @@
 import type { EntityType, GenerateContext, LocaleSetting } from "../types.ts";
-import { deriveSeed, normalise } from "./derive.ts";
+import { deriveSeed, nameTokens, normalise } from "./derive.ts";
 import { localeFor } from "./faker.ts";
 
 /**
- * Synchronous mixer for sub-scope seeds. The primary seed is SHA-256-derived
- * (adr/0002, deriveSeed), but `seedFor` and `personSeed` must be synchronous per
- * the GenerateContext contract, so they use this fast deterministic hash. It is
- * not a security primitive — it only decorrelates independent random draws.
+ * Synchronous mixer for sub-scope draws such as an email's domain. It takes the
+ * SHA-256-derived seed, never a source value or the salt: 32 bits of state are
+ * few enough to enumerate, so a salt mixed in here could be bypassed (adr/0002).
  */
 const hash32 = (str: string): number => {
   let h = 2166136261;
@@ -24,10 +23,16 @@ const hash32 = (str: string): number => {
 /** Seeds already derived in this run, keyed by scope + identity. */
 export type SeedCache = Map<string, number>;
 
+/** The part of a value that can name a person: a mailbox without its domain. */
+const identityOf = (original: string): string => {
+  const at = original.lastIndexOf("@");
+  return at > 0 ? original.slice(0, at) : original;
+};
+
 /**
  * Builds the per-span derivation context. `personSeed` is span-independent
- * (keyed only on salt + token sequence) so a person name and an email local
- * part sharing tokens derive one identity (adr/0002 linked identities).
+ * (keyed only on salt + name tokens) so a person name and an email local part
+ * sharing tokens derive one identity (adr/0002 linked identities).
  *
  * `retry` reseeds every derivation on a collision or charset violation
  * (adr/0002): the engine bumps it until the fake is free. It changes personSeed
@@ -56,19 +61,27 @@ export const makeContext = async ({
 }: MakeContextOptions): Promise<GenerateContext> => {
   const normalized = normalise(original, type);
   const tag = retry > 0 ? `:retry:${retry}` : "";
-  const scope = `${type}${tag}`;
-  const key = `${scope}\0${normalized}`;
-  let seed = cache?.get(key);
-  if (seed === undefined) {
-    seed = await deriveSeed(salt, scope, normalized);
-    cache?.set(key, seed);
-  }
+  const personTokens = nameTokens(identityOf(original));
+  const personKey = personTokens?.join(" ") ?? normalized;
+
+  const cachedSeed = async (scope: string, key: string): Promise<number> => {
+    const cacheKey = `${scope}\0${key}`;
+    const cached = cache?.get(cacheKey);
+    if (cached !== undefined) return cached;
+    const derived = await deriveSeed(salt, scope, key);
+    cache?.set(cacheKey, derived);
+    return derived;
+  };
+  const seed = await cachedSeed(`${type}${tag}`, normalized);
+  const personSeed = await cachedSeed(`linked-person${tag}`, personKey);
+
   return {
     original,
     normalized,
     seed,
+    personTokens,
+    personSeed,
     seedFor: (scope) => hash32(`${seed}:${scope}`),
-    personSeed: (tokens) => hash32(`${salt}:person:${tokens.join(" ")}${tag}`),
     localeFor: (hint) => (locale === "auto" ? localeFor(hint ?? original) : locale),
   };
 };

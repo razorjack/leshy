@@ -9,21 +9,21 @@ const config = resolveConfig();
 // Default-salt golden outputs, structural + key-context only (no model).
 const golden: Record<string, string> = {
   "json-nested":
-    '{"user":{"id":42,"email":"shelley.stiedemann@frivolous-safe.example","full_name":"Shelley Stiedemann","phone":"+48 222 070 920","address":"rondo Kozłowski 50c, 67-893 Giżycko","pesel":"29410462712"}}',
+    '{"user":{"id":42,"email":"chester.mclaughlin@frivolous-safe.example","full_name":"Chester McLaughlin","phone":"+48 222 070 920","address":"rondo Kozłowski 50c, 67-893 Giżycko","pesel":"29410462712"}}',
   "ruby-inspect":
-    '#<User id: 42, email: "shelley.stiedemann@frivolous-safe.example", first_name: "Logan", last_name: "Joany", created_at: "2024-01-02 10:00:00 +0100">',
+    '#<User id: 42, email: "chester.mclaughlin@frivolous-safe.example", first_name: "Sonja", last_name: "Arnold", created_at: "2024-01-02 10:00:00 +0100">',
   "ruby-hash":
-    '{ :email => "norma.morissette@stale-cardboard.example", "name" => "Norma Morissette", :ip => "10.128.231.48" }',
+    '{ :email => "jamey.haley@stale-cardboard.example", "name" => "Jamey Haley", :ip => "10.128.231.48" }',
   "js-objects":
-    "[ { name: 'Faith Casper', email: 'trevor@jagged-partridge.example', ssn: '812-00-0293' } ]",
+    "[ { name: 'Fredy Botsford', email: 'mara@jagged-partridge.example', ssn: '812-00-0293' } ]",
   logfmt:
-    '2024-01-02T10:00:00Z level=info user_email=elsa@torn-vibration.example user_id=98123 msg="login ok"',
+    '2024-01-02T10:00:00Z level=info user_email=mozell@torn-vibration.example user_id=98123 msg="login ok"',
   "http-secrets":
     'POST /login upstream=postgres://sduoxkp:gy6cf9aaa@db.internal:5432/app authorization="Bearer 6h9r8t4f6t7i" cookie="sessionid=5d6n9e2p3b; theme=idwy" password="gyweoa4" user_id=98123',
   "repeated-name":
-    '{"requester":{"name":"Junior Schinner","email":"junior.schinner@limited-heroine.example"},"messages":["Junior Schinner: my card failed","Agent: retried, thanks Junior Schinner"]}',
+    '{"requester":{"name":"Delia Wisoky","email":"delia.wisoky@limited-heroine.example"},"messages":["Delia Wisoky: my card failed","Agent: retried, thanks Delia Wisoky"]}',
   "de-json":
-    '{"kunde":{"name":"Alessa Golomski","adresse":"Stüttekofener Str. 67a, 36781 Ost Jolina","steuer_id":"05197834327","email":"amya.corkery@nocturnal-digestive.example"}}',
+    '{"kunde":{"name":"Selina Kühn","adresse":"Stüttekofener Str. 67a, 36781 Ost Jolina","steuer_id":"05197834327","email":"jewel.swift@nocturnal-digestive.example"}}',
 };
 
 /** Bytes outside replaced spans must equal the input, byte for byte (adr/0003). */

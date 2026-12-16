@@ -21,7 +21,7 @@ relevant ADR Consequences sections — do not re-decide.
    same-origin. Nothing sensitive is ever persisted.
 2. **Recall first**: a false negative leaks PII; a false positive merely over-scrubs.
    When a rule must choose, it redacts (e.g. a checksummed PESEL under an `id:` key).
-3. **Determinism**: same input ⇒ same fake, across sessions, by derivation (ADR-0002) —
+3. **Determinism**: same input and salt ⇒ same fake, across sessions, by derivation (ADR-0002) —
    never by storage. Reversibility is unwanted.
 4. **Byte fidelity**: output equals input except inside replaced spans (ADR-0003).
 5. **Web-platform-first**: prefer `crypto.subtle`, Clipboard API, Workers, `Intl`,

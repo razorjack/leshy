@@ -3,6 +3,7 @@
   import { SlidersHorizontal } from '@lucide/svelte'
   import userConfig from '../../../leshy.config.ts'
   import { session } from '../../state/session.svelte.ts'
+  import { randomSalt } from '../salt.ts'
   import { settingsDialog } from '../commands.svelte.ts'
   import { resolveConfig, fakeTypes } from '../../core/config.ts'
   import type { ConfigOverrides, CustomRule, FakeType, KeepRule } from '../../core/config.ts'
@@ -55,7 +56,7 @@
   let countries = $state<string[]>([...baseConfig.countries])
   let locale = $state<LocaleSetting>(baseConfig.locale)
   let semantic = $state(baseConfig.semantic.enabled)
-  let salt = $state('')
+  let salt = $state(userConfig.salt ?? randomSalt())
   let rules = $state<CustomRule[]>([])
   let keepRules = $state<KeepRule[]>([])
 
@@ -80,8 +81,8 @@
       semanticEnabled: semantic,
       rules,
       keepRules,
+      salt,
     }
-    if (salt) overrides.salt = salt
     return overrides
   }
 
@@ -97,7 +98,7 @@
 
   onMount(() => {
     const saved = loadSettings()
-    salt = saved.salt ?? ''
+    if (saved.salt) salt = saved.salt
     semantic = saved.semanticEnabled ?? baseConfig.semantic.enabled
     if (saved.countries) {
       countries = saved.countries.filter((id) => packs.some((pack) => pack.id === id))
@@ -117,7 +118,10 @@
   })
 
   // Typing a salt would otherwise re-scrub (model pass included) per keystroke.
+  // An empty field would fall back to the public salt, so it changes nothing
+  // until a new value is typed.
   const setSalt = (newSalt: string): void => {
+    if (!newSalt) return
     salt = newSalt
     apply(true)
   }
@@ -258,17 +262,29 @@
     </Dialog.Header>
 
     <div class="space-y-5 py-2">
-      <label class="flex flex-col gap-1">
-        <span class="text-sm font-medium">Salt</span>
-        <input
-          type="text"
-          value={salt}
-          placeholder="leshy-v1 (default)"
-          class="rounded-lg border border-input bg-card px-3 py-2 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          oninput={(event) => setSalt(event.currentTarget.value)}
-        />
-        <span class="text-xs text-muted-foreground">Changes every fake deterministically.</span>
-      </label>
+      <div class="flex flex-col gap-1">
+        <label for="salt" class="text-sm font-medium">Salt</label>
+        <span class="flex gap-2">
+          <input
+            id="salt"
+            type="text"
+            value={salt}
+            spellcheck="false"
+            autocomplete="off"
+            class="min-w-0 flex-1 rounded-lg border border-input bg-card px-3 py-2 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            oninput={(event) => setSalt(event.currentTarget.value)}
+            onblur={(event) => (event.currentTarget.value = salt)}
+          />
+          <button type="button" class={addButton} onclick={() => setSalt(randomSalt())}>
+            New salt
+          </button>
+        </span>
+        <span class="text-xs text-muted-foreground">
+          Random for each install and stored only here. Anyone who has it can test guesses
+          against your scrubbed text, so treat it like a password. Enter the same salt on
+          another device to get the same fakes there.
+        </span>
+      </div>
 
       <label class="flex flex-col gap-1">
         <span class="text-sm font-medium">Locale</span>

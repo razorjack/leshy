@@ -2,7 +2,6 @@ import type { Faker } from "@faker-js/faker";
 import type { Generate } from "../types.ts";
 import { fakerFor } from "./faker.ts";
 import { LOCALES, type Locale, locales } from "./locales.ts";
-import { nameTokens } from "./derive.ts";
 import { digit, mapDigitRuns, pad } from "./shape.ts";
 
 /**
@@ -27,18 +26,13 @@ export const personParts = (seed: number, locale: Locale): PersonParts => {
 };
 
 const email: Generate = (context) => {
-  const at = context.original.lastIndexOf("@");
-  const sourceLocalPart = at > 0 ? context.original.slice(0, at) : context.original;
-  const tokens = nameTokens(sourceLocalPart);
+  const tokens = context.personTokens;
   let local: string;
   if (tokens) {
     // Locale from the same token sequence the person seed is: a value-derived
     // locale would hand one shared seed to two faker locales and split the
     // person from their email into two people (adr/0002 linked identities).
-    const { first, last } = personParts(
-      context.personSeed(tokens),
-      context.localeFor(tokens.join(" ")),
-    );
+    const { first, last } = personParts(context.personSeed, context.localeFor(tokens.join(" ")));
     local = tokens.length > 1 ? `${first}.${last}` : first;
   } else {
     local = fakerFor(context.seed, "en").internet.username();
@@ -356,9 +350,9 @@ const matchCase = (fake: string, source: string): string => {
 };
 
 const person: Generate = (context) => {
-  const tokens = nameTokens(context.original) ?? [context.normalized];
+  const tokens = context.personTokens ?? [context.normalized];
   const locale = context.localeFor(tokens.join(" ")); // see email: linkage, not value
-  const { first, last } = personParts(context.personSeed(tokens), locale); // links to email
+  const { first, last } = personParts(context.personSeed, locale); // links to email
   const words = context.original.split(/\s+/).filter(Boolean);
   let names: string[];
   if (words.length <= 1) {
@@ -379,13 +373,10 @@ const person: Generate = (context) => {
 // within the charset logins are made of.
 const username: Generate = (context) => {
   const faker = fakerFor(context.seed, "en");
-  const tokens = nameTokens(context.original);
+  const tokens = context.personTokens;
   let name: string;
   if (tokens) {
-    const { first, last } = personParts(
-      context.personSeed(tokens),
-      context.localeFor(tokens.join(" ")),
-    );
+    const { first, last } = personParts(context.personSeed, context.localeFor(tokens.join(" ")));
     const separator = context.original.match(/[._-]/)?.[0] ?? "";
     name = tokens.length > 1 ? `${first}${separator}${last}` : first;
   } else {

@@ -16,10 +16,11 @@ new Faker({ locale }) + faker.seed(seed)   → fake value for that entity type
 
 - `scope` is the entity type (or a named sub-scope like `email:domain`) so different types
   derive independent randomness from the same source value.
-- `salt` defaults to the fixed string `leshy-v1` — out of the box, everyone gets the same
-  reproducible mapping (goldens, docs, debugging all benefit). A user-set salt (config or
-  settings UI, kept in localStorage) makes the mapping private without changing semantics.
-  The salt is not a secret input to any security property; it only decorrelates mappings.
+- `salt` is random per install: the UI draws 128 bits on first run and keeps them in
+  localStorage. The same install always produces the same fakes, and a user can enter the
+  salt on another device to share a mapping. `resolveConfig()` without a salt still uses
+  the fixed `leshy-v1`, which is for goldens, the spike and the benchmark only.
+  The salt is a security input. See "Why the salt is private" below.
 - `@faker-js/faker` is pinned **exactly** (10.5.0): fake outputs are a function of seed AND
   faker's data files, so a version bump silently reshuffles every mapping. Bumping it is
   allowed but must be called out as a mapping-breaking change.
@@ -70,24 +71,39 @@ n values in a paste; the alternative is a persistent registry, rejected below).
 - **Fake-pool membership preserve for names** — a real person whose name collides with a
   pool entry would be _preserved_, i.e. leaked. Recall-first forbids trading a real leak
   for cosmetic idempotence.
-- **Per-install random salt as default** — breaks reproducibility of docs/tests/support
-  ("why do we get different fakes?"). Opt-in instead.
+- **A fixed public salt as default** — the original decision, kept for reproducible docs
+  and support. It was reversed before the first release for the reason below.
+
+## Why the salt is private
+
+Derivation is a keyed hash of the source value, and the source code is public. With a
+public key, anyone holding a scrubbed document can hash guesses and compare fakes.
+Against `leshy-v1`, trying every birth date from 1940 to 2009 took 2.4 seconds and left two
+candidates, one of them correct. Searching 60,000 phone numbers under one known prefix
+returned exactly the original. A guessed name is confirmed by scrubbing it once.
+
+A random salt removes that test for anyone who does not have it. Two details follow:
+
+- Every value derived from a source goes through SHA-256 with the full salt. `personSeed`
+  used a 32-bit FNV mix before. An attacker who knows one original and its fake could have
+  enumerated that 32-bit state and then tested names without the salt. Only `seedFor`
+  still uses the mixer, and its input is the already derived seed.
+- The salt field never applies an empty value, because that would select `leshy-v1`.
 
 ## Consequences
 
 - No storage of user data anywhere, ever — consistency survives restarts by construction.
 - Generators must be pure functions of (seed, source shape); anything time- or
   locale-environment-dependent is a bug.
+- The change of `personSeed` reshuffled every person, username and linked email fake.
 - Golden-file tests can assert exact output bytes for the default salt.
 
 ### Implementation notes (plan steps 1–6 — deviations from the scaffold)
 
-- **Sub-scope seeds are a synchronous mixer, not SHA-256.** The primary `ctx.seed` is the
-  SHA-256 derivation above (async, `crypto.subtle`), but the `GenerateContext` contract
-  makes `seedFor(scope)` and `personSeed(tokens)` **synchronous**, so they use a fast
-  deterministic FNV-1a mix (`generate/context.ts`) instead. It is not a security input —
-  it only decorrelates independent draws — and every required property (determinism,
-  salt-decorrelation, no storage, person↔email linkage) still holds.
+- **Sub-scope draws use a synchronous mixer, not SHA-256.** `GenerateContext` makes
+  `seedFor(scope)` synchronous, so it uses an FNV-1a mix (`generate/context.ts`) of the
+  SHA-256-derived seed. `makeContext` is async and precomputes `personSeed` and
+  `personTokens` with SHA-256, so generators read them as plain values.
 - **Collision retry perturbs `personSeed` too.** Reseeding via `:retry:n` (on a charset
   violation or a within-run fake collision) changes `personSeed`, so a colliding person
   and their linked email may lose linkage for that one value. This is the collision

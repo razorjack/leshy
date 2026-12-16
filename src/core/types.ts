@@ -94,11 +94,15 @@ export interface GenerateContext {
    */
   seedFor: (scope: string) => number;
   /**
-   * Linked identities: person tokens found inside compound values (an email
-   * local part, a username) resolve to the same person seed as the standalone
-   * name, so "jan.kowalski@…" and "Jan Kowalski" map to one fake person.
+   * Name parts of the value, taken from the local part of a mailbox, or null
+   * when it does not read like a name.
    */
-  personSeed: (nameTokens: string[]) => number;
+  personTokens: string[] | null;
+  /**
+   * Linked identities: derived from personTokens instead of the whole value, so
+   * "jan.kowalski@…", "jan_kowalski" and "Jan Kowalski" map to one fake person.
+   */
+  personSeed: number;
   /**
    * The locale to generate in. Under `locale: 'auto'` it is sniffed from `hint`
    * (the matched value when omitted); under an explicit locale the hint is

@@ -83,7 +83,7 @@ describe("structured generators — namespace membership & idempotence", () => {
 
 describe("structured generators — determinism (fixed salt ⇒ exact strings)", () => {
   const golden: Array<[GenKey, string, EntityType, string]> = [
-    ["email", "jan.kowalski@gmail.com", "email", "shelley.stiedemann@frivolous-safe.example"],
+    ["email", "jan.kowalski@gmail.com", "email", "chester.mclaughlin@frivolous-safe.example"],
     ["ipv4", "8.8.8.8", "ip", "203.0.113.185"],
     ["ipv4", "10.0.0.5", "ip", "10.128.231.48"],
     ["ipv6", "2001:0db8:85a3::8a2e:0370:7334", "ip", "2001:db8:c0eb:ef6b:0ed7:a6db:d4af:da13"],
@@ -318,7 +318,10 @@ describe("semantic generators", () => {
     // same personSeed, so the locale must resolve the same on both sides
     const person = await fakeOf("person", "\u0141ukasz Nowak", "person");
     const emailLocal = (await fakeOf("email", "\u0142ukasz.nowak@x.com", "email")).split("@")[0]!;
-    const [first, last] = person.toLowerCase().split(" ");
+    const [first, last] = person
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, "")
+      .split(" ");
     expect(emailLocal).toBe(`${first}.${last}`);
   });
 
@@ -352,7 +355,7 @@ describe("semantic generators", () => {
   });
 
   it("is deterministic (fixed salt ⇒ exact strings)", async () => {
-    expect(await fakeOf("person", "Jan Kowalski", "person")).toBe("Shelley Stiedemann");
+    expect(await fakeOf("person", "Jan Kowalski", "person")).toBe("Chester McLaughlin");
     expect(await fakeOf("org", "Acme Sp. z o.o.", "org")).toBe(
       "Simonis, Skiles and Gusikowski Sp. z o.o.",
     );
