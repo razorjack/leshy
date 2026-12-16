@@ -105,6 +105,14 @@ export const samples: Sample[] = [
  * (except pl-address, which the structural Polish-address net also covers). */
 export const hardSamples: Sample[] = [
   {
+    name: "standalone-speaker",
+    input: "10:24 Jan Kowalski: I still cannot log in.",
+    gold: [
+      { text: "Jan Kowalski", type: "person", expect: "catch" },
+      { text: "10:24", type: "clock", expect: "preserve" },
+    ],
+  },
+  {
     name: "log-freeform",
     input:
       "2024-03-07 ERROR payment failed for Jan Kowalski, redirecting parcel to ul. Marszałkowska 1, 00-624 Warszawa",

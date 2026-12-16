@@ -314,3 +314,56 @@ describe("repeated values", () => {
     expect(performance.now() - startedAt).toBeLessThan(5000);
   });
 });
+
+describe("speaker names", () => {
+  const marked = async (input: string, text: string, score: number) => {
+    const start = input.indexOf(text);
+    const span: Span = {
+      text,
+      start,
+      end: start + text.length,
+      type: "person",
+      detector: "person",
+      source: "semantic",
+      score,
+    };
+    return detect(input, { config, semantic: () => Promise.resolve([span]) });
+  };
+
+  it("accepts confident speakers in prose and weaker ones after a clock", async () => {
+    expect(await marked('{"note":"Łukasz Król: hej"}', "Łukasz Król", 0.85)).toHaveLength(1);
+    expect(await marked("[9:32] Anne O'Neil: hi", "Anne O'Neil", 0.6)).toHaveLength(1);
+  });
+
+  it("still filters labels and keys", async () => {
+    expect(await marked("Bad Request: retry", "Bad Request", 0.7)).toEqual([]);
+    expect(await marked("Status: open", "Status", 0.99)).toEqual([]);
+    for (const suffix of ['": 42', " => 42", " = 42"]) {
+      expect(await marked("Job Queue" + suffix, "Job Queue", 0.99)).toEqual([]);
+    }
+  });
+});
+
+describe("normalized name repeats", () => {
+  it("matches case, spacing and NFC variants with original boundaries and linked fakes", async () => {
+    const name = "Łukasz Król";
+    const variant = "ŁUKASZ\t  KRÓL";
+    const input = 'name="' + name + '" note="😀 ' + variant + ': hi"';
+    const { output, replacements } = await scrub(input, { config });
+    expect(replacements).toHaveLength(2);
+    expect(replacements[1]!.fake.toLowerCase()).toBe(replacements[0]!.fake.toLowerCase());
+    expect(output).toContain("😀 " + replacements[1]!.fake + ": hi");
+  });
+
+  it("does not cross lines, punctuation, word boundaries or preserved ranges", async () => {
+    const input =
+      'name="Will May" note="will\nmay WILL, MAY _WILL MAY will may_id" user_id="WILL MAY"';
+    expect(await detect(input, { config })).toHaveLength(1);
+    expect(await detect('name="May" note="may"', { config })).toHaveLength(1);
+    expect(
+      await detect('name="Will May" note="will may"', {
+        config: { ...config, keep: ["will may"] },
+      }),
+    ).toHaveLength(1);
+  });
+});

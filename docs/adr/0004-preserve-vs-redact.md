@@ -113,3 +113,13 @@ The ordering encodes the policy questions:
   match by shape everywhere, and a bare number is too generic to follow out of its field.
   Accepted over-scrub cost: a generic word under a person key (`"name": "production"`)
   now replaces that word wherever it appears.
+- **Speaker names can precede a colon.** A multi-word person prediction before a colon
+  and whitespace survives the key filter at confidence 0.85 or higher. Immediately after
+  a chat clock, the ordinary person threshold suffices. Quoted keys, equals signs and
+  Ruby hash arrows still trigger the filter. A confident misclassification of a field
+  label can cause extra redaction.
+- **Multi-word person repeats also match by normalized identity.** The repeat pass
+  compares NFC, lowercased parts separated by spaces or tabs, retaining original
+  offsets and accents. This catches changes of case and spacing without joining lines.
+  Single words and other entity types still require exact matches. The existing
+  generator preserves casing, so variants can have differently cased fakes.

@@ -1,0 +1,69 @@
+import type { Span } from "../types.ts";
+import { normalise } from "../generate/derive.ts";
+
+const FULL_NAME = /^\p{L}[\p{L}\p{M}'\u2019-]*(?:[ \t]+\p{L}[\p{L}\p{M}'\u2019-]*)+$/u;
+const PART = /[\p{L}\p{M}\p{N}_]+(?:['\u2019-][\p{L}\p{M}\p{N}_]+)*/gu;
+const CLOCK = /(?:^|\s)\[?\d\d?:\d\d(?::\d\d)?\]?[ \t]+$/;
+
+export const isSpeaker = (span: Span, input: string): boolean => {
+  if (span.type !== "person" || !FULL_NAME.test(span.text)) return false;
+  if (!/^:\s/.test(input.slice(span.end, span.end + 2))) return false;
+
+  // Multi-word log labels also look like names. A chat timestamp supplies
+  // context for predictions below the standalone speaker threshold.
+  const prefix = input.slice(Math.max(0, span.start - 16), span.start);
+  return span.score >= 0.85 || CLOCK.test(prefix);
+};
+
+interface NamePart {
+  start: number;
+  end: number;
+  normalized: string;
+}
+
+const indexParts = (input: string) => {
+  const parts: NamePart[] = [];
+  const starts = new Map<string, number[]>();
+  for (const match of input.matchAll(PART)) {
+    const normalized = normalise(match[0], "person");
+    const indices = starts.get(normalized) ?? [];
+    indices.push(parts.length);
+    starts.set(normalized, indices);
+    parts.push({ start: match.index, end: match.index + match[0].length, normalized });
+  }
+  return { parts, starts };
+};
+
+const matchesName = (input: string, parts: NamePart[], index: number, name: string[]): boolean => {
+  for (let offset = 1; offset < name.length; offset++) {
+    const part = parts[index + offset];
+    if (!part || part.normalized !== name[offset]) return false;
+    const previous = parts[index + offset - 1]!;
+    if (!/^[ \t]+$/.test(input.slice(previous.end, part.start))) return false;
+  }
+  return true;
+};
+
+// A single word like May or Will is too ambiguous for case-insensitive
+// matching. Keep original offsets even when NFC changes the string length.
+export const nameVariants = (input: string, seeds: Span[]): Span[] => {
+  const names = new Map<string, Span>();
+  for (const seed of seeds) {
+    if (seed.type !== "person" || !FULL_NAME.test(seed.text)) continue;
+    names.set(normalise(seed.text, "person"), seed);
+  }
+  if (!names.size) return [];
+  const { parts, starts } = indexParts(input);
+  const variants: Span[] = [];
+  for (const [normalized, seed] of names) {
+    const name = normalized.split(" ");
+    for (const index of starts.get(name[0]!) ?? []) {
+      if (!matchesName(input, parts, index, name)) continue;
+      const start = parts[index]!.start;
+      const end = parts[index + name.length - 1]!.end;
+      const text = input.slice(start, end);
+      if (text !== seed.text) variants.push({ ...seed, start, end, text });
+    }
+  }
+  return variants;
+};

@@ -1,6 +1,7 @@
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
+import { isSpeaker, nameVariants } from "./names.ts";
 import { TIMESTAMP } from "../preserve.ts";
 
 const SOURCE_TIER = {
@@ -178,6 +179,7 @@ const dropSemanticNoise = (
   const structuralRegions = sortMerged(structural);
   return semantic.filter((span) => {
     if (TIMESTAMP.test(span.text) || /^\d+$/.test(span.text)) return false;
+    if (isSpeaker(span, input)) return true;
     if (/^["']?\s*(?::|=>|=)/.test(input.slice(span.end, span.end + 5))) return false;
     if (corroboratedTypes.has(span.type)) return intersects(structuralRegions, span);
     return true;
@@ -335,7 +337,7 @@ const findRepeats = (spans: Span[], input: string, keep: string[]): Span[] => {
   const repeats = seeds.flatMap((seed) =>
     occurrencesOf(seed.text, input, wordStarts).map((range) => ({ ...seed, ...range })),
   );
-  return outside(keptRanges, repeats);
+  return outside(keptRanges, [...repeats, ...nameVariants(input, seeds)]);
 };
 
 /**
