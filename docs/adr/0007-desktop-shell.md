@@ -11,7 +11,7 @@ once. A packaged desktop app removes the dev server without changing the app.
 
 ## Decision
 
-- **Electron 43** (devDependency) wraps the unchanged SPA. The renderer is the same web
+- **Electron 44** (devDependency) wraps the unchanged SPA. The renderer is the same web
   app: no preload, no IPC, no Node, `contextIsolation` + `sandbox` on.
 - **Custom `app://leshy` origin**, registered privileged (`standard`, `secure`,
   `supportFetchAPI`, `corsEnabled`, `stream`) and served by `protocol.handle` from
@@ -70,7 +70,7 @@ the real GPU would take `--disable-gpu-sandbox`.
 
 ## Gotchas
 
-1. **First launch.** Electron 43.4.1 can download its binary on first use, so
+1. **First launch.** Electron can download its binary on first use, so
    `electron/dist` may still be absent after `npm ci`. To fetch it ahead of time,
    run `node node_modules/electron/install.js`.
 2. **ESM main.** package.json is `"type": "module"`, so `electron/out/main.js` is ESM.
@@ -115,6 +115,9 @@ the real GPU would take `--disable-gpu-sandbox`.
     space and keeps the header draggable except over buttons and open dialogs.
     On Windows and Linux, the shell follows the page's `theme-color` to match the
     controls to the selected theme without a preload script or IPC.
+    On Linux, [Electron 44](https://releases.electronjs.org/pr/52461) draws the
+    buttons using the system icon theme, with spacing and colors tuned for Breeze
+    on KDE Plasma. It falls back to Chromium icons if the theme is unavailable.
 
 ## Alternatives rejected
 
