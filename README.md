@@ -32,6 +32,12 @@ download, while the desktop app includes the model in its bundle.
 Always review the result before sharing it. Automated detection reduces risk, but cannot
 guarantee that every possible secret or piece of personal information will be found.
 
+If you spot a miss, select it in **Original** and choose **Redact all matches**.
+This replaces every exact occurrence, including text inside a larger value. Click a
+highlighted replacement to keep its original instead. Clear the input, open a new
+file or paste over the whole document to reset these choices. Save uses a neutral
+filename such as `scrubbed.log` so the original filename stays private.
+
 ## How Leshy finds PII
 
 Leshy combines three kinds of detection:
@@ -39,7 +45,9 @@ Leshy combines three kinds of detection:
 1. **Structural checks** recognize formats such as email, phone, IBAN, PESEL, payment card,
    IP, JWT, API key, and UUID. Checksums validate formats where possible.
 2. **Key context** recognizes sensitive values under keys such as `full_name`, `email`, or
-   `address`, even when the surrounding text is not valid JSON.
+   `address`, even when the surrounding text is not valid JSON. Leshy also uses
+   field names in arrays, common CSV and SQL layouts, and embedded log messages
+   to find values such as patient IDs, bank account numbers and device identifiers.
 3. **Local language model** finds names, organizations, and free-form addresses that do not
    have a reliable fixed pattern.
 
@@ -93,6 +101,7 @@ See [docs/adr/0007](docs/adr/0007-desktop-shell.md).
 
 - `npm run check` / `npm run test` – quality checks
 - `npm run spike` – full detection-pipeline validation against golden samples
+- `node scripts/benchmark/release-probes.ts` – [release regressions](docs/evaluation/release-audit.md) with rules alone and with the local model
 - `npm run benchmark` – evaluate the default pipeline on 1,920 synthetic documents
 
 [AGENTS.md](AGENTS.md) (operating manual) · [docs/architecture.md](docs/architecture.md) ·

@@ -46,8 +46,9 @@ The ordering encodes the policy questions:
 
 ### Defaults
 
-- Preserve keys: `/(^|_)(id|uuid|guid)$/i`; timestamps under `*_at`/`timestamp` keys and
-  ISO-shaped values.
+- Database preservation requires both an ID key and an ID-shaped value. Grouped
+  numeric IDs are limited to `trace_id` and `order_id`. Personal and device identifier
+  fields have dedicated detection rules. Operational timestamps retain their own rule.
 - The `uuid` detector ships **disabled** — bare UUIDs in debug output are database ids.
   Enabling it for token-heavy domains is one line: `enable: ['uuid']`.
 - Everything above is data, not code: `PreserveRule { keys?, match?, isFake? }` in
@@ -64,21 +65,22 @@ The ordering encodes the policy questions:
 
 ## Consequences
 
-- Adding a detector or preserve rule cannot reduce existing coverage (trim-not-drop, and
-  corroboration keys off detector declarations, not hardcoded type lists).
-- The spike (`npm run spike`) locks all of this behaviour: 26/26 catches, 0 preserve
-  violations, both with and without key hints.
+- Overlap resolution keeps the parts of a detection outside protected ranges.
+  A new preserve rule can reduce coverage, so test it alongside a neighboring value
+  that must still be redacted.
+- The model spike checks 33 catches and verifies that protected examples survive.
+- Explicit selections apply after automatic detection. They override preservation
+  for each literal occurrence in the document. The worker receives the selections
+  with each job and never persists them.
 
 ### Implementation notes (plan steps 3, 7 — deviations from the scaffold)
 
-- **Fake values define preserve _regions_, not self-drops.** `resolve.ts` originally
-  filtered out only the spans whose own text matched an `isFake` rule. That left a gap:
-  the semantic model, on a second scrub, tags a fragment _inside_ a fake (a fake email's
-  local part reads as a person/org). Since the email span is dropped as fake, that model
-  span survived and got re-scrubbed — breaking idempotence and corrupting the fake. Now
-  any span overlapping a fake-namespace span is dropped, so a fake's whole extent is
-  inert on re-scrub. This is what makes `scrub(scrub(x)) === scrub(x)` hold with the
-  model on (asserted in the spike's scrub pass).
+- **Protect only the matching range.** The model may tag the local part of a fake
+  email as a name on a second pass. Protect the whole mailbox but trim only that
+  interval from wider detections, so adjacent names still change. Treat a display
+  name and mailbox as separate fields. A reserved domain can still contain a real
+  local part. When it matches a known name, redact the mailbox unless its domain
+  follows the generated two-part convention.
 - **Overlapping same-type spans merge instead of trimming.** Trim-not-drop re-typed the
   leftover when the shorter span was the higher-tier one: the remainder was emitted as
   another span of the _loser's_ type and generated as that entity, so
@@ -92,27 +94,17 @@ The ordering encodes the policy questions:
   resolve. The preserve, fake-namespace, corroboration and already-chosen sets are now
   sorted, merged once and queried by binary search — same result, 29 ms on that input.
   Tier semantics are unchanged; only the lookup is.
-- **`fake-mac` and `fake-ipv6` preserve rules added** to complete the idempotence
-  namespaces ADR-0002 already names. Accepted recall cost, per ADR-0002's namespace
-  choice: a _real_ locally-administered MAC (second nibble 2/6/A/E) under a MAC key is
-  preserved rather than scrubbed. Universally-administered MACs (the common case) are
-  unaffected; the `2001:db8::/32` IPv6 range is documentation-only, so no real value is
-  ever preserved by `fake-ipv6`.
-- **Repeats of context-found values are replaced too.** Person, username, org, address,
-  street and city values are found through context: a key that names the field, or the
-  model reading the sentence. A repeat without that context leaked, so in
-  `{"name": "Maya Bennett", "note": "Maya Bennett called"}` only the keyed value was
-  scrubbed. Chat lines such as `"Maya Bennett: thanks"` were worse, because the model
-  span sits in key position and the noise filter drops it. After settling overlaps,
-  `resolve()` now adds every whole-word, case-sensitive repeat of a resolved value of those
-  types, key positions included. A repeat derives the same fake, because derivation keys
-  off the value. Repeats only fill text that no resolved span covers, and they pass the
-  same fake-namespace and preserve filters. They also skip every occurrence of a kept
-  value. Values shorter than three characters, values without a letter, and structural
-  or numeric types (postcodes, ids, phones) are not followed: structural types already
-  match by shape everywhere, and a bare number is too generic to follow out of its field.
-  Accepted over-scrub cost: a generic word under a person key (`"name": "production"`)
-  now replaces that word wherever it appears.
+- **MAC addresses use a narrow prefix.** Real devices also use locally
+  administered addresses. Only the generated `02:4C:53` prefix in the expected
+  format qualifies for preservation (ADR-0002). A real address in that range can
+  still be mistaken for a fake. The IPv6 rule keeps `2001:db8::/32`.
+- **Repeats of context-found values are replaced too.** After settling overlaps,
+  `resolve()` follows names, usernames, organizations, addresses, streets and
+  cities into unlabelled text. It also follows long phone, bank, national ID
+  and birth date values, plus personal and device identifiers containing digits.
+  Repeat matches respect kept values and operational timestamps. Most field names
+  are excluded, with exceptions for speakers and identifying map keys.
+  Common words in name fields can cause excess redaction elsewhere.
 - **Speaker names can precede a colon.** A multi-word person prediction before a colon
   and whitespace survives the key filter at confidence 0.85 or higher. Immediately after
   a chat clock, the ordinary person threshold suffices. Quoted keys, equals signs and

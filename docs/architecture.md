@@ -14,10 +14,11 @@ ScrubWorker.scrub(input, overrides)          src/worker/client.ts   — typed po
   │
   ▼  Web Worker                              src/worker/detect.worker.ts
 config = resolveConfig(leshy.config.ts) + overrides   (built-ins + country packs)
-raw spans = structural(input) ∪ keyContext(input) ∪ semantic(input)
+fields = scanKeyValues(input) + scanRecords(input).fields
+raw spans = structural(input) ∪ keyContext(fields) ∪ embedded(input, fields) ∪ semantic(input)
   │            src/core/detect/{structural,keyContext}.ts, semantic/detect.ts (GLiNER)
   ▼
-resolve: noise filters → merge fragments → preserve rules → tier overlap resolution → repeats
+resolve: noise filters → merge fragments → preserve rules → tier overlap resolution → repeats → manual selections
   │            src/core/detect/resolve.ts          (ADR-0004; spans now non-overlapping)
   ▼
 scrub: per span — normalise → seed → detector.generate → collision/charset check
@@ -43,6 +44,8 @@ src/core/
   detect/
     structural.ts           runs StructuralDetector/CustomDetector regexes + validators
     keyContext.ts           one-pass KV scanner (JSON/Ruby/JS/logfmt) + key-hint spans
+    records.ts              positional fields and syntax ranges in records and traces
+    embedded.ts             decoded views and offsets back into the original input
     resolve.ts              noise filters, merging, tiers, trim-not-drop (ADR-0004)
     detectors/              one file per built-in; index.ts fixes tie-break order
     semantic/
@@ -86,18 +89,23 @@ never block the UI thread. Two rules make the boundary sound:
 1. **Config is code and stays in the worker bundle.** `leshy.config.ts` may contain
    functions (validators, generators, custom matchers) — it is statically imported by
    `detect.worker.ts`, never serialised. The UI sends only `ScrubOverrides` (detector id
-   toggles, salt, model on/off, values to keep, and rules written in the settings dialog
+   toggles, salt, model on/off, values to keep or redact, and rules written in the settings dialog
    whose regexes travel as source text and are compiled by `resolveConfig`) — plain data.
 2. **The protocol is tiny and typed** (`protocol.ts`): `warmup`, `scrub` in; `ready`,
    `progress`, `result`, `error` out, correlated by numeric id. No library — postMessage
    with a 60-line wrapper (`client.ts`).
 
 Model bootstrap in the worker (`detect.worker.ts`): onnxruntime-web with
-`wasmPaths` resolved via Vite `?url` imports (same-origin), WASM on Windows and
-WebGPU with WASM fallback elsewhere (ADR-0006),
+`wasmPaths` resolved via Vite `?url` imports (same-origin), WASM in Electron and Windows
+browsers, WebGPU with WASM fallback in other browsers (ADR-0006),
 weights fetched from `/models/<id>/…` (SW-cached), tokenizer via `@huggingface/tokenizers`,
 engine = vendored `Gliner` class with injected session — identical wiring to
 `scripts/spike/gliner-node.ts`, which is the working reference.
+
+The worker checks each new model session against synthetic names before use.
+The UI invalidates the displayed result whenever input, settings or exceptions change.
+Only the latest revision may publish its result or clear the input after a copy. Copy
+and Save both check `session.canExport`, including review after unexpected fallback.
 
 ## Country packs
 

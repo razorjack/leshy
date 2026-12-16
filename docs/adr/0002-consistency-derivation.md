@@ -51,7 +51,7 @@ n values in a paste; the alternative is a persistent registry, rejected below).
 
 - **Structured types are fixed by namespace**: fakes are generated inside reserved ranges
   no real value occupies — emails under the RFC 2606 `.example` TLD, public IPv4 in
-  RFC 5737 TEST-NET, IPv6 in `2001:db8::/32`, MAC locally-administered, SSN group `00`,
+  RFC 5737 TEST-NET, IPv6 in `2001:db8::/32`, MAC prefix `02:4C:53`, SSN group `00`,
   PESEL birth months 41–52 (the 2100s century band: checksum-valid, structurally real,
   humanly impossible). Preserve rules recognise these namespaces at the highest tier
   (TIER.PRESERVE_FAKE), so re-scrubbing output is a no-op for these types.

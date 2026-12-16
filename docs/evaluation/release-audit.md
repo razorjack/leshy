@@ -1,16 +1,35 @@
 # PII review for the first release
 
-I would hold the release until the export and replacement failures below are fixed. Leshy can count unchanged PII as replaced, leave a second copy of a known value intact, and export an earlier result after the user asks to scrub it again. These failures have deterministic fixes. Changing the model threshold alone cannot resolve them.
+## Retest after the fixes
 
-## Evidence and scope
+All 61 [regression cases](../../tests/fixtures/release.ts) pass with rules alone and with the local GLiNER X-Small model. The [runner](../../scripts/benchmark/release-probes.ts) removes the markers before detection and fails if a marked fragment remains anywhere in the output, a replacement equals its source, or a JSON fixture becomes invalid. Run `node scripts/benchmark/release-probes.ts` after fetching the model. The [unit suite](../../tests/release.test.ts) also checks neighboring values, delimiters, identity consistency and preserve rules.
+
+The same 1,920 synthetic documents gave these results with default settings and all three country packs.
+
+| Measure                                  | Original (`2c2cc99`) | Retest (`c2ce5ac`) |
+| ---------------------------------------- | -------------------: | -----------------: |
+| Fully covered occurrences out of 2,760   |                2,532 |              2,674 |
+| Partially covered occurrences            |                  220 |                 86 |
+| Completely missed occurrences            |                    8 |                  0 |
+| Characters left inside marked spans      |                1,547 |                436 |
+| Characters replaced outside marked spans |                4,864 |              2,019 |
+| Negative documents changed out of 360    |                  202 |                  0 |
+
+I inspected the remaining uncovered text. In 84 occurrences the only words left were `and` or `und`, sometimes with punctuation and spaces. One organization retained `Gruppe` and one name retained whitespace. These results measure the templates used during development. They cannot establish recall on unseen logs. Review free text, ambiguous identifiers, partially masked email addresses and unusual record layouts before sharing. The record scanners recognize common layouts and the embedded scanner decodes up to two layers.
+
+Copy and Save now require the current scan to finish. A model startup failure also requires review. The [session tests](../../tests/session.test.ts) cover late reads, failed jobs and clipboard completion. The [end-to-end tests](../../e2e/smoke.spec.ts) passed in Chromium and a local macOS Electron build, including manual corrections and shortcuts during a delayed and failed file switch. Clipboard writes and downloads were intercepted for those checks. Chromium also exercised first use without model access. The desktop test uses a local build, so it does not verify signed installers or other operating systems.
+
+During desktop testing, WebGPU initialized successfully but missed both model-only names. Electron now uses WebAssembly. A synthetic inference check runs before accepting a model session. The desktop test verifies both names disappear from the actual output.
+
+## Original findings at `2c2cc99`
+
+The rest of this review records the failures and proposed corrections before implementation. At that revision, stale exports and unchanged replacements were release blockers.
 
 I tested revision `2c2cc99` with Node 24.18.0, all three country packs, default settings and the local GLiNER X-Small model via the Node adapter. All inputs were synthetic. The UI findings below distinguish simulated I/O from code review. I did not test the installed desktop app or browser inference.
 
 - `npm run spike` passed all 33 catch expectations and the preserve, output, idempotence and chunk checks.
 - I reran the [benchmark corpus](../../scripts/benchmark/corpus.ts) through `scrub()` and reproduced the [published evaluation](README.md). Of 1,560 documents containing PII, 228 had incomplete source coverage. Of 360 negative documents, 202 had replacements. Both rates depend on the templates.
 - I selected **61 small reproductions** from exploratory testing. Every case retained at least one marked fragment with the model on and with rules alone. These are known failures, including proposed coverage extensions. They are neither independent bugs nor a sample for estimating real-world recall.
-
-Run `node scripts/benchmark/release-probes.ts` from the repository root with the model installed. The [probe file](../../scripts/benchmark/release-probes.ts) contains the exact inputs. It strips `<<` and `>>` before scanning. Each row lists fragments still present anywhere in the rules-only and full output, unchanged replacements, and the full output. The script reports observations without failing CI. A disappearing fragment is only a first check. Inspect nearby text for smaller leaks, incorrect replacements and broken syntax.
 
 ## Fix before release
 
