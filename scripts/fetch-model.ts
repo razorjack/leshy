@@ -1,5 +1,13 @@
 /// <reference types="node" />
-import { createWriteStream, mkdirSync, renameSync, rmSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  createReadStream,
+  createWriteStream,
+  mkdirSync,
+  renameSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import path from "node:path";
@@ -26,37 +34,48 @@ if (!model) {
 const destinationDirectory = path.join("public", "models", model.id);
 if (!checkOnly) mkdirSync(destinationDirectory, { recursive: true });
 
-const download = async (url: string, destination: string): Promise<void> => {
+const sha256 = async (file: string): Promise<string> => {
+  const hash = createHash("sha256");
+  await pipeline(createReadStream(file), hash);
+  return hash.digest("hex");
+};
+
+const download = async (url: string, destination: string, expected: string): Promise<void> => {
   const response = await fetch(url);
   if (!response.ok || !response.body) {
     throw new Error(`Failed to download ${url}: ${response.status} ${response.statusText}`);
   }
-  // An interrupted download must never pass the next build's presence check.
+  // An interrupted or altered download must never pass the next build's check.
   const partial = `${destination}.part`;
   try {
     const body = Readable.fromWeb(response.body as import("node:stream/web").ReadableStream);
     await pipeline(body, createWriteStream(partial));
+    const actual = await sha256(partial);
+    if (actual !== expected) {
+      throw new Error(`Checksum mismatch for ${url}: expected ${expected}, got ${actual}`);
+    }
     renameSync(partial, destination);
   } finally {
     rmSync(partial, { force: true });
   }
 };
 
-for (const remotePath of model.source.paths) {
+for (const { path: remotePath, sha256: expected } of model.source.files) {
   const destination = path.join(destinationDirectory, path.basename(remotePath));
-  const existing = statSync(destination, { throwIfNoEntry: false });
-  if (existing?.isFile() && existing.size > 0) {
+  const present = statSync(destination, { throwIfNoEntry: false })?.isFile() ?? false;
+  if (present && (await sha256(destination)) === expected) {
     console.log(`have  ${destination}`);
     continue;
   }
   if (checkOnly) {
+    const problem = present ? "does not match its pinned checksum" : "is missing";
     console.error(
-      `Missing ${destination}. Run npm run models:fetch before building the desktop app.`,
+      `${destination} ${problem}. Run npm run models:fetch before building the desktop app.`,
     );
     process.exit(1);
   }
   const url = `https://huggingface.co/${model.source.repo}/resolve/${model.source.revision}/${remotePath}`;
   console.log(`fetch ${url}`);
-  await download(url, destination);
+  await download(url, destination, expected);
   console.log(`wrote ${destination} (${(statSync(destination).size / 1e6).toFixed(1)} MB)`);
 }

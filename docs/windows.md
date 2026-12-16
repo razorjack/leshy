@@ -29,8 +29,8 @@ needed for the tested x64 build.
 The first setup needs network access for npm and the roughly 189 MB model from
 Hugging Face. Electron and the packaging tools also download binaries on first
 use. Keep `public\models` in place. If a download stops, rerun
-`npm.cmd run models:fetch`. Completed files are reused. The desktop build checks
-for the configured model and tokenizer files before packaging.
+`npm.cmd run models:fetch`. Files that match their pinned checksums are reused. The desktop build checks
+the same checksums before packaging.
 
 ## Run and package
 
