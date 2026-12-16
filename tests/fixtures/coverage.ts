@@ -62,6 +62,36 @@ export const coverage: Record<string, string[]> = {
     "SELECT * FROM users WHERE last_name LIKE '<<Wrzesn>>%' AND dob BETWEEN '<<1986-08-03>>' AND '<<1986-08-09>>'",
     "INSERT INTO users VALUES (42, '<<601234567>>', '<<1986-08-03>>');",
   ],
+  pairs: [
+    '{"name":"phone","value":"<<601234567>>"}',
+    '{"name":"dob","value":"<<1986-08-03>>"}',
+    '{"name":"lastName","value":"<<Wrzesniewska>>"}',
+    '{"headers":[{"name":"X-Forwarded-For","value":"<<83.12.44.9>>"},{"name":"X-Api-Key","value":"<<k9s8d7f6g5h4j3k2>>"}]}',
+    '{"name":[{"family":"<<Wrzesniewska>>","given":["<<Anna>>","<<Zofia>>"]}],"telecom":[{"system":"phone","value":"<<601234567>>"}]}',
+    '{"phone":{"type":"mobile","number":"<<601234567>>"},"name":{"first":"<<Anna>>","last":"<<Wrzesniewska>>"}}',
+    'phone { number: "<<601234567>>" type: MOBILE }',
+    '{:name "<<Anna Wrzesniewska>>" :phone "<<601234567>>" :dob "<<1986-08-03>>"}',
+    '{"name":"<<Anna>>","value":42}',
+  ],
+  markup: [
+    '<phone type="home"><<601234567>></phone><dob format="iso"><<1986-08-03>></dob>',
+    '<user name="<<Anna Wrzesniewska>>" phone="<<601234567>>" dob="<<1986-08-03>>"/>',
+    "<ns1:Phone><<601234567>></ns1:Phone><ns1:DateOfBirth><<1986-08-03>></ns1:DateOfBirth>",
+    "<Phone><![CDATA[<<601234567>>]]></Phone>",
+    "<dt>Phone</dt><dd><<601234567>></dd><dt>Date of birth</dt><dd><<1986-08-03>></dd>",
+    "<tr><th>Phone</th><td><<601234567>></td></tr>",
+    "<tr><th>Id</th><th>Phone</th></tr>\n<tr><td>42</td><td><<601234567>></td></tr>",
+    "<key>phone</key>\n<string><<601234567>></string>",
+    '<input type="text" name="phone" value="<<601234567>>">',
+    'Content-Disposition: form-data; name="phone"\r\n\r\n<<601234567>>\r\n--x',
+    "address: |\n  <<Długa 12>>\n  <<33-300 Nowy Sącz>>\nstatus: open",
+  ],
+  contacts: [
+    "BEGIN:VCARD\nN:<<Wrzesniewska>>;<<Anna>>;;;\nFN:<<Anna Wrzesniewska>>\nBDAY:<<19860803>>\nTEL;TYPE=CELL:<<601234567>>\nADR;TYPE=HOME:;;<<Długa 12>>;<<Nowy Sącz>>;;<<33-300>>;Poland\nEND:VCARD",
+    "ATTENDEE;CN=<<Anna Wrzesniewska>>;PARTSTAT=ACCEPTED:mailto:x@y.pl",
+    "CN=<<Anna Wrzesniewska>>,OU=Sales,DC=corp,DC=pl",
+    "PID|1||<<539104>>^^^HOSP^MR||<<WRZESNIEWSKA>>^<<ANNA>>||<<19860803>>|F|||<<DLUGA 12>>^^<<NOWY SACZ>>^^33-300||<<601234567>>",
+  ],
 };
 
 export const clean: Record<string, string[]> = {
@@ -76,5 +106,12 @@ export const clean: Record<string, string[]> = {
     "INSERT INTO jobs VALUES (42, 'done', '2026-03-07', 1532);",
     'DETAIL:  Key (order_id)=(42) is not present in table "orders".',
     "SELECT * FROM orders WHERE state IN ('paid', 'open') AND total > 5",
+  ],
+  markup: [
+    '<meta name="viewport" content="width=device-width"><input type="text" name="phone">',
+    '<div class="card"><span>Phone</span></div>',
+    '{"name":"Content-Type","value":"application/json"}',
+    '{"key":"theme","value":"dark"}',
+    "CN=*.shop.test, O=Let's Encrypt",
   ],
 };

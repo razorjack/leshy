@@ -1,9 +1,11 @@
 import type { CustomDetector, Detector, Replacement, ScrubResult, Span } from "./types.ts";
 import type { ResolvedConfig } from "./config.ts";
-import { detectByKey, scanKeyValues } from "./detect/keyContext.ts";
+import { detectByKey, scanKeyValues, type KeyValue } from "./detect/keyContext.ts";
 import { detectEmbedded, encodeFake, decodedValue } from "./detect/embedded.ts";
 import { detectStructural } from "./detect/structural.ts";
 import { scanRecords } from "./detect/records/index.ts";
+import type { Records } from "./detect/records/types.ts";
+import { intersects, sortMerged } from "./detect/ranges.ts";
 import { resolve, applySelections } from "./detect/resolve.ts";
 import { makeContext, type SeedCache } from "./generate/context.ts";
 
@@ -13,6 +15,15 @@ export interface EngineContext {
   semantic?: (input: string) => Promise<Span[]>;
 }
 
+/** Key-value pairs and record fields, minus the values that are field names. */
+const scanFields = (input: string, records: Records): KeyValue[] => {
+  const labels = sortMerged(records.labels);
+  const pairs = scanKeyValues(input).filter(
+    (pair) => !intersects(labels, { start: pair.valueStart, end: pair.valueEnd }),
+  );
+  return [...pairs, ...records.fields];
+};
+
 /**
  * Detection pipeline: structural + key-context + semantic, resolved by
  * precedence into non-overlapping spans. Fully implemented and validated by
@@ -21,7 +32,7 @@ export interface EngineContext {
 export const detect = async (input: string, context: EngineContext): Promise<Span[]> => {
   const detectors = context.config.detectors;
   const records = scanRecords(input, detectors);
-  const keyValues = [...scanKeyValues(input), ...records.fields];
+  const keyValues = scanFields(input, records);
 
   const structuralSpans = detectStructural(input, detectors);
   const keySpans = detectByKey(input, detectors, keyValues);
@@ -36,7 +47,7 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
     context.config.preserve,
     keyValues,
     context.config.keep,
-    records.syntax,
+    [...records.syntax, ...records.labels],
   );
   return applySelections(input, spans, context.config.redact);
 };
