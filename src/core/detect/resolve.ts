@@ -181,7 +181,7 @@ const dropSemanticNoise = (
   const syntax = sortMerged(
     Array.from(
       input.matchAll(
-        /["'][\p{L}\d_.[\]-]+["']\s*[:=]|(?:^|[?&\s])[\w.%[\]-]+(?==)|<\/?[\w:-]+>|\$\d+\b/gu,
+        /https?:\/\/[^\s/?"']+|["'][\p{L}\d_.[\]-]+["']\s*[:=]|(?:^|[?&\s])[\w.%[\]-]+(?==)|<\/?[\w:-]+>|\$\d+\b/gu,
       ),
       (match) => ({ start: match.index, end: match.index + match[0].length }),
     ),

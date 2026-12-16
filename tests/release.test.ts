@@ -106,3 +106,16 @@ it("carries key context to scalars, paths and labels", async () => {
   expect(await clean("DOB: 15 March 1986")).not.toContain("March");
   expect(await clean('{"ssn":"123456789, 219-09-9999"}')).not.toMatch(/123456789|219-09/);
 });
+it("remaps encoded mail and embedded fields to the source offsets", async () => {
+  for (const encoded of ["%40", "\\u0040", "&#64;"]) {
+    const output = await clean('😀 {"query":"xx471' + encoded + 'mail.test"}');
+    expect(output).not.toContain("xx471");
+    expect(output).toContain(encoded);
+    expect(output).toMatch(/^😀 \{"query":"/);
+  }
+  const inner = JSON.stringify({ dob: "1986-08-03", phone: "2025550183" });
+  const output = await clean(JSON.stringify({ body: inner }));
+  expect(output).not.toMatch(/1986-08-03|2025550183/);
+  expect(JSON.parse(JSON.parse(output).body)).toHaveProperty("dob");
+  expect(await clean("GET /?user%5Bdob%5D=1986-08-03")).not.toContain("1986-08-03");
+});

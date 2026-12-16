@@ -1,6 +1,7 @@
 import type { Detector, Replacement, ScrubResult, Span } from "./types.ts";
 import type { ResolvedConfig } from "./config.ts";
 import { detectByKey, scanKeyValues } from "./detect/keyContext.ts";
+import { detectEmbedded, encodeFake, decodedValue } from "./detect/embedded.ts";
 import { detectStructural } from "./detect/structural.ts";
 import { resolve } from "./detect/resolve.ts";
 import { makeContext, type SeedCache } from "./generate/context.ts";
@@ -23,7 +24,8 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
   const structuralSpans = detectStructural(input, detectors);
   const keySpans = detectByKey(input, detectors, keyValues);
   const semanticSpans = context.semantic ? await context.semantic(input) : [];
-  const detectedSpans = [...structuralSpans, ...keySpans, ...semanticSpans];
+  const embeddedSpans = detectEmbedded(input, detectors, keyValues);
+  const detectedSpans = [...structuralSpans, ...embeddedSpans, ...keySpans, ...semanticSpans];
 
   return resolve(
     detectedSpans,
@@ -61,12 +63,13 @@ const generateFake = async ({
   fakeOwners,
   seedCache,
 }: GenerateFakeOptions): Promise<string> => {
+  const original = decodedValue(span.text);
   const numeric =
     NUMBER.test(span.text) &&
     /[:[,]\s*$/.test(input.slice(Math.max(0, span.start - 64), span.start));
   for (let retry = 0; retry <= MAX_RETRIES + 1; retry++) {
     const generateContext = await makeContext({
-      original: span.text,
+      original,
       type: span.type,
       salt: context.config.salt,
       locale: context.config.locale,
@@ -84,11 +87,11 @@ const generateFake = async ({
     if (numeric && !NUMBER.test(fake)) {
       fake = fake.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
     }
-    if (!fake || originals.has(fake) || FORBIDDEN.test(fake)) continue;
+    if (!fake || fake === original || originals.has(fake) || FORBIDDEN.test(fake)) continue;
     const owner = fakeOwners.get(fake);
     if (owner !== undefined && owner !== generateContext.normalized) continue;
     fakeOwners.set(fake, generateContext.normalized);
-    return fake;
+    return encodeFake(span.text, fake);
   }
   throw new Error("Could not generate a safe replacement");
 };
