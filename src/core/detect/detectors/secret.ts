@@ -148,7 +148,7 @@ export const awsSecret: StructuralDetector = {
 
 // RFC 3986 userinfo: `scheme://user:pass@host`. Only `user:pass` is spanned, so
 // the host stays readable (and stays available to the IP and email detectors).
-const URL_USERINFO = /\b[a-z][a-z0-9+.-]*:\/\/([^\s/@:"']*:[^\s/@"']+)(?=@)/gi;
+const URL_USERINFO = /\b[a-z][a-z0-9+.-]{0,30}:\/\/([^\s/@:"']*:[^\s/@"']+)(?=@)/gi;
 
 export const urlCredentials: CustomDetector = {
   id: "url-credentials",

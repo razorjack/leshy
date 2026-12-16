@@ -107,7 +107,8 @@ const indexedColumn = (index: string, isField: IsField): string | undefined => {
   return undefined;
 };
 
-const PG_KEY = /\bKey \((.+?)\)=\((.*?)\)(?= (?:already|is|conflicts|violates)|\.?\s*$)/dgm;
+const PG_KEY =
+  /\bKey \((.{1,200}?)\)=\((.{0,400}?)\)(?= (?:already|is|conflicts|violates)|\.?\s*$)/dgm;
 const MYSQL_DUPLICATE = /\bDuplicate entry '((?:''|[^'])*)' for key '([^']+)'/dg;
 const FAILING_ROW = /\bFailing row contains \(([^\r\n]*)\)/dg;
 

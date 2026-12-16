@@ -220,6 +220,14 @@ describe("resolve stage", () => {
     for (const span of spans) expect(input.slice(span.start, span.end)).toBe(span.text);
   });
 
+  it("stays linear on one long token (was 10 minutes for a 600 KB blob)", async () => {
+    for (const blob of ["QUJD".repeat(100_000), "a-".repeat(100_000), "Key (".repeat(40_000)]) {
+      const startedAt = performance.now();
+      await detect(`body=${blob}`, { config });
+      expect(performance.now() - startedAt).toBeLessThan(3000);
+    }
+  });
+
   it("keeps timestamps out of results even when tagged by the model", async () => {
     const input = "seen 2024-01-02T10:00:00Z at gate";
     const semantic = (text: string) =>

@@ -25,7 +25,7 @@ export interface KeyValue {
 // that value would swallow the first parameter.
 // Backticks and asterisks around a key are Markdown, `["key"]=>` is PHP.
 const KV =
-  /(?<![\p{L}\d_])(?::?["'`*]{0,3})([\p{L}_][\p{L}\d_.[\]-]*)["'`*]{0,3}\]?\s*(?:=>|:|=)(?:[*`]{1,3}(?=\s))?\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(\[|\{|[^\s,;&?}\]"']+))/giu;
+  /(?<![\p{L}\d_])(?::?["'`*]{0,3})([\p{L}_][\p{L}\d_.[\]-]{0,120})["'`*]{0,3}\]?\s*(?:=>|:|=)(?:[*`]{1,3}(?=\s))?\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(\[|\{|[^\s,;&?}\]"']+))/giu;
 
 const BARE_LITERAL = /^(?:null|nil|none|nan|true|false|undefined)$/i;
 export const isBareLiteral = (value: string): boolean => BARE_LITERAL.test(value);
