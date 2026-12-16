@@ -10,6 +10,14 @@
   // A paste scrubs immediately; typing is debounced. `onpaste` fires before the
   // value updates, so flag it and let the following `oninput` run immediately.
   let pasted = false
+  let replace = false
+  let selected = $state("")
+
+  const redact = () => {
+    session.redact(selected)
+    selected = ""
+    if (area) area.setSelectionRange(area.selectionEnd, area.selectionEnd)
+  }
 
   let area = $state<HTMLTextAreaElement>()
   let mirror = $state<HTMLDivElement>()
@@ -32,6 +40,9 @@
   const lines = $derived(session.input ? 1 + (session.input.match(/\r\n?|\n/g)?.length ?? 0) : 0)
 
   $effect(() => registerFileInput(picker))
+  $effect(() => {
+    if (!session.input) selected = ""
+  })
 
   const sync = (): void => {
     if (!mirror || !area) return
@@ -126,10 +137,19 @@
       data-gramm_editor="false"
       data-enable-grammarly="false"
       value={session.input}
+      onselect={(event) => {
+        const { value, selectionStart, selectionEnd } = event.currentTarget
+        selected = value.slice(selectionStart, selectionEnd)
+      }}
       onscroll={sync}
-      onpaste={() => (pasted = true)}
+      onpaste={({ currentTarget }) => {
+        pasted = true
+        replace = currentTarget.selectionStart === 0 && currentTarget.selectionEnd === currentTarget.value.length
+      }}
       oninput={(event) => {
-        session.setInput(event.currentTarget.value, pasted)
+        selected = ""
+        session.setInput(event.currentTarget.value, pasted, replace)
+        replace = false
         pasted = false
       }}
     ></textarea>
@@ -150,7 +170,9 @@
   </div>
   <div class="pane-bottom">
     <span class="shrink-0">{lines.toLocaleString()} {lines === 1 ? 'line' : 'lines'} <span class="mx-1.5">·</span> {session.input.length.toLocaleString()} chars</span>
-    {#if session.fileName}
+    {#if selected.trim() && session.input.includes(selected)}
+      <button type="button" class="tool text-primary" title="Replace every exact match in this document" onclick={redact}>Redact all matches</button>
+    {:else if session.fileName}
       <span class="truncate" title={session.fileName}>{session.fileName}</span>
     {:else}
       <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-primary"></span> Auto-scrub</span>

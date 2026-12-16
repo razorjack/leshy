@@ -45,6 +45,7 @@ export interface ResolvedConfig {
   semantic: SemanticConfig;
   /** Values the user chose to leave verbatim, whatever detected them. */
   keep: string[];
+  redact: string[];
 }
 
 /** The fakes a rule written in the UI can pick from: every built-in generator. */
@@ -125,6 +126,7 @@ export interface ConfigOverrides {
   semanticEnabled?: boolean;
   /** Exact values to leave verbatim: a click on a mark says "not this one". */
   keep?: string[];
+  redact?: string[];
   /** Rules written in the UI, appended after the code-defined ones. */
   rules?: CustomRule[];
   keepRules?: KeepRule[];
@@ -211,6 +213,7 @@ export const resolveConfig = (
     salt: config.salt ?? DEFAULT_SALT,
     locale: config.locale ?? "auto",
     keep: overrides?.keep ?? [],
+    redact: overrides?.redact ?? [],
     semantic: {
       model: DEFAULT_MODEL,
       threshold: DEFAULT_THRESHOLD,

@@ -28,6 +28,7 @@ class Session {
   warning = $state<string | undefined>(undefined);
   /** Values the user clicked to leave verbatim. Session-only, never stored. */
   kept = $state<string[]>([]);
+  private selections: string[] = [];
   /** Name of the file the input came from, when it was opened rather than pasted. */
   fileName = $state<string | undefined>(undefined);
 
@@ -76,10 +77,11 @@ class Session {
   }
 
   /** Called from the input surface. Typing debounces; a paste runs immediately. */
-  setInput(input: string, immediate = false): void {
+  setInput(input: string, immediate = false, replace = immediate): void {
     this.invalidate();
-    if (immediate || !input.trim()) {
+    if (replace || !input.trim()) {
       this.kept = [];
+      this.selections = [];
       this.fileName = undefined;
     }
     this.input = input;
@@ -118,7 +120,16 @@ class Session {
     if (this.input.trim() !== "") void this.run(this.input);
   }
 
+  redact(selection: string): void {
+    if (!selection.trim() || !this.input.includes(selection)) return;
+    if (this.selections.includes(selection)) return;
+    this.kept = this.kept.filter((text) => !text.includes(selection));
+    this.selections.push(selection);
+    void this.run(this.input);
+  }
+
   keep(original: string): void {
+    this.selections = this.selections.filter((selection) => !original.includes(selection));
     if (this.kept.includes(original)) return;
     this.kept = [...this.kept, original];
     void this.run(this.input);
@@ -134,7 +145,11 @@ class Session {
     const revision = this.revision;
     this.stage = "working";
     try {
-      const overrides = { ...this.overrides, keep: $state.snapshot(this.kept) };
+      const overrides = {
+        ...this.overrides,
+        keep: $state.snapshot(this.kept),
+        redact: [...this.selections],
+      };
       const outcome = await this.ensureWorker().scrub(input, overrides);
       if (revision !== this.revision) return; // superseded by a newer request
       this.output = outcome.output;

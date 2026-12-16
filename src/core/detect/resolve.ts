@@ -451,3 +451,34 @@ export const resolve = (
 
   return fillGaps(settledSpans, repeatSpans, input);
 };
+
+// A selection is an explicit correction even if a preserve rule matched.
+// Keep every part of an automatic match outside the selection covered too.
+export const applySelections = (input: string, spans: Span[], selections: string[]): Span[] => {
+  if (!selections.length) return spans;
+  const matches: Range[] = [];
+  for (const selection of selections) {
+    if (!selection.trim()) continue;
+    let start = input.indexOf(selection);
+    while (start >= 0) {
+      matches.push({ start, end: start + selection.length });
+      start = input.indexOf(selection, start + 1);
+    }
+  }
+  const ranges = sortMerged(matches);
+  const manual = ranges.map(
+    ({ start, end }): Span => ({
+      start,
+      end,
+      text: input.slice(start, end),
+      type: "manual",
+      detector: "manual",
+      source: "structural",
+      score: 1,
+    }),
+  );
+  const remaining = trimProtected(ranges, spans, input).filter((span) =>
+    /[\p{L}\p{N}]/u.test(span.text),
+  );
+  return [...manual, ...remaining].sort((left, right) => left.start - right.start);
+};

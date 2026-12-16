@@ -152,3 +152,11 @@ it("covers postal components and chat speakers without generic labels", async ()
   );
   expect(await clean('{"messages":["Bad Request: retry"]}')).toContain("Bad Request");
 });
+it("manual selections override preservation for this document only", async () => {
+  const input = "id=11421 another 11421 and a@b.test";
+  const manual = resolveConfig({}, { redact: ["11421", "a@b"] });
+  const { output } = await scrub(input, { config: manual });
+  expect(output).not.toMatch(/11421|a@b|test/);
+  expect(output.split(" ")[0]?.slice(3)).toBe(output.split(" ")[2]);
+  expect(await clean(input)).toContain("11421");
+});

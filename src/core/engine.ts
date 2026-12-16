@@ -1,10 +1,10 @@
-import type { Detector, Replacement, ScrubResult, Span } from "./types.ts";
+import type { CustomDetector, Detector, Replacement, ScrubResult, Span } from "./types.ts";
 import type { ResolvedConfig } from "./config.ts";
 import { detectByKey, scanKeyValues } from "./detect/keyContext.ts";
 import { detectEmbedded, encodeFake, decodedValue } from "./detect/embedded.ts";
 import { detectStructural } from "./detect/structural.ts";
 import { scanRecords } from "./detect/records.ts";
-import { resolve } from "./detect/resolve.ts";
+import { resolve, applySelections } from "./detect/resolve.ts";
 import { makeContext, type SeedCache } from "./generate/context.ts";
 
 export interface EngineContext {
@@ -29,7 +29,7 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
   const embeddedSpans = detectEmbedded(input, detectors, keyValues);
   const detectedSpans = [...structuralSpans, ...embeddedSpans, ...keySpans, ...semanticSpans];
 
-  return resolve(
+  const spans = resolve(
     detectedSpans,
     input,
     detectors,
@@ -38,12 +38,22 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
     context.config.keep,
     records.syntax,
   );
+  return applySelections(input, spans, context.config.redact);
 };
 
 // Generator output may never contain these — they would corrupt the surrounding
 // JSON/Ruby/log structure the user copies out (adr/0002). Violations reseed.
 const FORBIDDEN = /["'\\\n\r]/;
 const MAX_RETRIES = 8;
+const manual: CustomDetector = {
+  id: "manual",
+  label: "Manual redaction",
+  type: "manual",
+  kind: "custom",
+  enabled: true,
+  match: () => [],
+  generate: (context) => "redacted_" + context.seed.toString(36),
+};
 
 const NUMBER = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[Ee][+-]?\d+)?$/;
 
@@ -112,6 +122,7 @@ export const scrub = async (input: string, context: EngineContext): Promise<Scru
   const detectorsById = new Map(
     context.config.detectors.map((detector) => [detector.id, detector]),
   );
+  if (context.config.redact.length) detectorsById.set(manual.id, manual);
   const originals = new Set(spans.map((span) => span.text));
   const fakeOwners = new Map<string, string>();
   const seedCache: SeedCache = new Map();
