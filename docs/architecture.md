@@ -17,7 +17,7 @@ config = resolveConfig(leshy.config.ts) + overrides   (built-ins + country packs
 raw spans = structural(input) ∪ keyContext(input) ∪ semantic(input)
   │            src/core/detect/{structural,keyContext}.ts, semantic/detect.ts (GLiNER)
   ▼
-resolve: noise filters → merge fragments → preserve rules → tier overlap resolution
+resolve: noise filters → merge fragments → preserve rules → tier overlap resolution → repeats
   │            src/core/detect/resolve.ts          (ADR-0004; spans now non-overlapping)
   ▼
 scrub: per span — normalise → seed → detector.generate → collision/charset check
@@ -152,6 +152,8 @@ global stores beyond `session`.
   detection over the gold fixtures, and committed golden outputs for scrub (no model,
   CI-safe).
 - `npm run spike` — the full pipeline including the real model, PASS/FAIL gated
-  (30/30 catches, 0 preserve violations). Run after any change to detection or the model.
+  (33/33 catches, 0 preserve violations). Run after any change to detection or the model.
+- `npm run benchmark` measures full and partial coverage, exposure and over-redaction.
+  See the [local model evaluation](evaluation/README.md) for scores and reproduction.
 - Extension points are covered by construction: a new detector is data; its tests are
   new fixture lines.

@@ -50,8 +50,10 @@ tokenizer. One model pass handles all semantic labels. It loads once in a Web Wo
 Windows uses threaded WebAssembly for reliable detection. Other platforms use WebGPU
 when available and fall back to WebAssembly.
 
-The current model and validation corpus cover Polish and English. New structural detectors
-or GLiNER labels can be added through `leshy.config.ts`.
+The [model evaluation](docs/evaluation/README.md) compares four local models on English,
+Polish and German debugging examples. It includes coverage, false positives and
+remaining misses. Add structural detectors, GLiNER labels or per-detector thresholds
+through `leshy.config.ts`.
 
 ## Run locally
 
@@ -89,6 +91,7 @@ See [docs/adr/0007](docs/adr/0007-desktop-shell.md).
 
 - `npm run check` / `npm run test` – quality checks
 - `npm run spike` – full detection-pipeline validation against golden samples
+- `npm run benchmark` – evaluate the default pipeline on 1,920 synthetic documents
 
 [AGENTS.md](AGENTS.md) (operating manual) · [docs/architecture.md](docs/architecture.md) ·
 [docs/adr/](docs/adr/) (decisions) · [docs/implementation-plan.md](docs/implementation-plan.md).

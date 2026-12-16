@@ -1,11 +1,13 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolveConfig } from "../../src/core/config.ts";
-import { scrub } from "../../src/core/engine.ts";
+import { detect, scrub } from "../../src/core/engine.ts";
 import { detectSemantic } from "../../src/core/detect/semantic/detect.ts";
 import { DEFAULT_MODEL } from "../../src/core/detect/semantic/models.ts";
 import type { Span } from "../../src/core/types.ts";
 import { loadGlinerNode } from "../spike/gliner-node.ts";
+import { samples, hardSamples } from "../../tests/fixtures/samples.ts";
+import { addScores, evaluateSample } from "../spike/evaluate.ts";
 import { corpus } from "./corpus.ts";
 import { report, record } from "./score.ts";
 
@@ -50,11 +52,18 @@ const runtime = {
   p95Ms: percentile(0.95),
   totalMs: timings.reduce((sum, time) => sum + time, 0),
 };
-const result = { backend, digest, runtime, ...summary };
+let fixtures = { full: 0, partial: 0, miss: 0, preserveViolations: 0 };
+for (const sample of [...samples, ...hardSamples]) {
+  const spans = await detect(sample.input, { config, semantic });
+  const score = evaluateSample(sample, spans, false);
+  fixtures = addScores(fixtures, score);
+  if (score.partial || score.miss || score.preserveViolations) console.log(sample.name, score);
+}
+const result = { backend, digest, runtime, fixtures, ...summary };
 mkdirSync(".benchmark", { recursive: true });
 writeFileSync(".benchmark/" + backend + ".json", JSON.stringify(result, null, 2) + "\n");
 writeFileSync(
   ".benchmark/" + backend + ".jsonl",
   details.map((detail) => JSON.stringify(detail)).join("\n") + "\n",
 );
-console.log({ backend, digest, runtime, overall: summary.overall });
+console.log({ backend, digest, runtime, fixtures, overall: summary.overall });

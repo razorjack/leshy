@@ -17,8 +17,8 @@ Detection is a three-layer pipeline, resolved by precedence (ADR-0004):
 3. **Semantic model** — **`knowledgator/gliner-x-small`**, quantized ONNX (**172.7 MB**,
    Apache-2.0, mT5-small encoder, GLiNER span-mode `markerV0`), run via **onnxruntime-web**
    (WASM, WebGPU optional) in a Web Worker, with **zero-shot labels** owned by semantic
-   detectors (`person`, `organization`, `address`, `location`…). Default threshold **0.35**
-   (recall-first; the resolve stage absorbs the noise this admits).
+   detectors (`person`, `organization`, `address`, `location`…). Default thresholds are
+   **0.35** for people and organizations and **0.25** for addresses and locations.
 
 The inference engine is **vendored** (~450 lines TS in `src/core/detect/semantic/gliner/`),
 adapted from `@lmoe/gliner-onnx` 0.1.0 (MIT), itself a refactor of Knowledgator/GLiNER.js
@@ -91,8 +91,8 @@ with no key hints (7 catches, 1 preserve), incl. Polish freeform log/exception t
 
 ## Known false-negative risks (document in UI copy)
 
-- Names/addresses in freeform text scoring below 0.35 — mitigated by the threshold dial
-  and over-scrub-friendly resolve; never claim complete coverage: the user reviews output.
+- Names and addresses in freeform text can score below the detector cutoff. Lowering
+  the threshold can recover some misses. Users still need to review the output.
 - Obfuscated structured values (`jan(at)gmail`) — structural regex misses; semantic `email`
   claims without structural corroboration are dropped by design (they were 90% noise).
 - Non-Polish/English languages: untested; mT5 transfer may help but is unverified.
@@ -112,3 +112,13 @@ with no key hints (7 catches, 1 preserve), incl. Polish freeform log/exception t
   `address` so the keyed lookup prefers the narrower match. Postal codes are generated
   shape-preserving — digit for digit, letter for letter — which keeps every country's
   format without needing a country table.
+
+### Calibration and model comparison (2026-12-16)
+
+The [local evaluation](../evaluation/README.md) measured GLiNER X-Small, both
+Newmean variants and BalticML with the same resolver. GLiNER retained the most
+complete coverage overall, while Newmean Large replaced less unrelated text.
+We kept GLiNER and lowered the address cutoff to 0.25 based on the separate
+calibration split. The `semantic.thresholds` map configures cutoffs by detector
+id. Explicit `semantic.threshold` settings continue to override model defaults.
+The other models remain benchmark-only and are never fetched by the application.
