@@ -62,3 +62,23 @@ it("replaces isolated numeric repeats but leaves timestamps intact", async () =>
   expect(output.split(" created_at")[0]).not.toMatch(/1986-08-03|2025550183/);
   expect(output).toContain("created_at=1986-08-03T00:00:00Z");
 });
+it("handles terminal punctuation, Unicode mailboxes and international formats", async () => {
+  for (const literal of [
+    "4111111111111111",
+    "123.45.67.89",
+    "2001:4860:4860::8888",
+    "zoë@corp.test",
+    "jane.o'brien@mail.test",
+    "de89370400440532013000",
+    "PL61 1090 1014 0000 0712 1981 2874",
+  ]) {
+    const output = await clean(literal + ".");
+    expect(output).not.toContain(literal);
+    expect(output).toMatch(/\.$/);
+    expect(output).not.toMatch(/jane|NaN/);
+  }
+  expect(await clean("phone=+49 30 12345678")).not.toContain("12345678");
+  expect(await clean("call 2025550183")).not.toContain("2025550183");
+  const flags = "is_cancelled=1 cell_count=500 zip_compression=2 addressable=23";
+  expect(await clean(flags)).toBe(flags);
+});

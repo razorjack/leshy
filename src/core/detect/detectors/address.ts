@@ -8,7 +8,7 @@ export const address: SemanticDetector = {
   kind: "semantic",
   enabled: true,
   labels: ["address", "location"],
-  keys: /address/i,
+  keys: /address(?:es|_?\d+)?$/i,
   generate: generators.address,
 };
 
@@ -42,6 +42,6 @@ export const postcode: KeyDetector = {
   type: "postcode",
   kind: "key",
   enabled: true,
-  keys: /zip|post_?code|postal/i,
+  keys: /(?:zip(?:_?code)?|post_?code|postal(?:_?code)?)$/i,
   generate: generators.postcode,
 };

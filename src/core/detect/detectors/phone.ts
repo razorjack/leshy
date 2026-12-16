@@ -11,8 +11,8 @@ export const phone: StructuralDetector = {
   kind: "structural",
   enabled: true,
   match:
-    /(?<![\d/.-])(?:\+\d{1,3}[ .-]?)?(?:\(\d{1,4}\)[ .-]?)?\d{2,4}(?:[ .-]\d{2,4}){1,4}(?![\d/.-])|(?<![\d/.:-])\+\d{7,15}(?![\d/.:-])/g,
-  keys: /phone|mobile|cell|(?:^|_)tel(?:$|_)/i,
+    /(?<![\d/.-])(?:\+\d{1,3}[ .\u00a0-]?)?(?:\(\d{1,4}\)[ .\u00a0-]?)?\d{2,4}(?:[ .\u00a0-]\d{2,8}){1,4}(?!\d|[./-]\d)|(?<![\d/.-])\+\d{7,15}(?!\d|[./-]\d)|(?<=\b(?:call|text|sms|fax|contact|tel|phone|mobile|callback)[:= ]{1,3})\d{7,15}(?!\d)/gi,
+  keys: /phone|mobile|(?:^|_)(?:cell|tel(?:_?no)?|fax|msisdn|callback)(?:_?(?:number|no))?$/i,
   // Digit counts and date/time shapes only make a candidate plausible, so a
   // match does not outrank preserve rules — a grouped `trace_id` stays put.
   heuristic: true,

@@ -10,7 +10,7 @@ export const email: StructuralDetector = {
   kind: "structural",
   enabled: true,
   match:
-    /[A-Za-z0-9._%+-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}/g,
+    /[\p{L}\p{N}._%+-][\p{L}\p{M}\p{N}._%+'’-]*@(?:[\p{L}\p{N}][\p{L}\p{M}\p{N}-]*\.)+[\p{L}]{2,}/gu,
   keys: /^e?[-_]?mail(?:[-_]?address)?$|_e?mail$/i,
   // `scheme://user:pass@host` reads as the email `pass@host`. That span belongs
   // to url-credentials, which keeps the host readable; a plausibility check

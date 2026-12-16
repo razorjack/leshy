@@ -170,11 +170,15 @@ const ibanCheckDigits = (country: string, bban: string): string => {
 
 const iban: Generate = (context) => {
   const faker = fakerFor(context.seed, "en");
-  const country = context.original.slice(0, 2);
-  const bban = Array.from(context.original.slice(4), (character) =>
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(context.normalized))
+    return reshape(faker, context.original);
+  const country = context.normalized.slice(0, 2);
+  const bban = Array.from(context.normalized.slice(4), (character) =>
     /\d/.test(character) ? digit(faker) : faker.string.alpha({ length: 1, casing: "upper" }),
   ).join("");
-  return `${country}${ibanCheckDigits(country, bban)}${bban}`;
+  const compact = country + ibanCheckDigits(country, bban) + bban;
+  let index = 0;
+  return context.original.replace(/[a-z0-9]/gi, () => compact[index++]!);
 };
 
 const B64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";

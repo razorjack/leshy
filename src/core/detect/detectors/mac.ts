@@ -7,7 +7,8 @@ export const mac: StructuralDetector = {
   type: "mac",
   kind: "structural",
   enabled: true,
-  match: /(?<![\w:.-])(?:[0-9A-Fa-f]{2}([:-]))(?:[0-9A-Fa-f]{2}\1){4}[0-9A-Fa-f]{2}(?![\w:.-])/g,
+  match:
+    /(?<![\w:.-])(?:[0-9A-Fa-f]{2}([:-]))(?:[0-9A-Fa-f]{2}\1){4}[0-9A-Fa-f]{2}(?![\w:-]|\.\w)/g,
   keys: /^mac$|mac_?addr/i,
   generate: generators.mac,
 };

@@ -8,7 +8,7 @@ export const ipv4: StructuralDetector = {
   kind: "structural",
   enabled: true,
   match:
-    /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\d.])/g,
+    /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?!\d|\.\d)/g,
   keys: /^ip$|ip_?addr/i,
   generate: generators.ipv4,
 };
@@ -21,7 +21,7 @@ export const ipv6: StructuralDetector = {
   type: "ip",
   kind: "structural",
   enabled: true,
-  match: /(?<![:.\w])[0-9A-Fa-f:]{2,45}(?![:.\w])/g,
+  match: /(?:(?<![:.\w])|(?<=[g-zG-Z_]:))[0-9A-Fa-f:]{2,45}(?![:\w]|\.\w)/g,
   validate: (text) => {
     if (!text.includes(":") || text === "::1") return false; // loopback is not a peer
     const parts = text.split("::");

@@ -22,7 +22,7 @@ export const creditCard: StructuralDetector = {
   type: "credit-card",
   kind: "structural",
   enabled: true,
-  match: /(?<![\d.-])\d(?:[ -]?\d){12,18}(?![\d.-])/g,
+  match: /(?<![\d.-])\d(?:[ -]?\d){12,18}(?!\d|[.-]\d)/g,
   keys: /card_?(?:number|num|no)|^pan$/i,
   validate: (text) => {
     const digits = text.replace(/\D/g, "");
