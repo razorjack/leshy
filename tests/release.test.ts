@@ -119,3 +119,21 @@ it("remaps encoded mail and embedded fields to the source offsets", async () => 
   expect(JSON.parse(JSON.parse(output).body)).toHaveProperty("dob");
   expect(await clean("GET /?user%5Bdob%5D=1986-08-03")).not.toContain("1986-08-03");
 });
+it("uses positional metadata without changing record structure", async () => {
+  const csv = 'name,phone,dob\r\n"Cho, Elena",2025550183,1986-08-03';
+  const output = await clean(csv);
+  expect(output).toMatch(/^name,phone,dob\r\n"[^"]+",\d+,\d{4}-\d{2}-\d{2}$/);
+  expect(output).not.toMatch(/Cho|2025550183|1986-08-03/);
+  expect(await clean("dob\tphone\n1986-08-03\t2025550183")).not.toContain("1986-08-03");
+  const sql = "INSERT INTO users (dob, id) VALUES ('1986-08-03', 42), ('1989-12-01', 51)";
+  expect(await clean(sql)).toMatch(
+    /^INSERT INTO users \(dob, id\) VALUES \('[^']+', 42\), \('[^']+', 51\)$/,
+  );
+  expect(await clean(sql)).not.toMatch(/1986-08-03|1989-12-01/);
+  expect(await clean("INSERT INTO users (dob,id) VALUES ('1986-08-03')")).toContain("1986-08-03");
+});
+it("changes home accounts without modifying the rest of the trace", async () => {
+  expect(await clean("/home/echo42/src/tasks.rb:33")).toMatch(
+    /^\/home\/(?!echo42)[^/]+\/src\/tasks.rb:33$/,
+  );
+});

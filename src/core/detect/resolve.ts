@@ -162,7 +162,7 @@ const dropSemanticNoise = (
   semantic: Span[],
   structural: Span[],
   detectors: Detector[],
-  input: string,
+  { input, recordSyntax }: { input: string; recordSyntax: Range[] },
 ): Span[] => {
   const semanticTypes = new Set(
     detectors
@@ -178,14 +178,15 @@ const dropSemanticNoise = (
       .map((detector) => detector.type),
   );
   const structuralRegions = sortMerged(structural);
-  const syntax = sortMerged(
-    Array.from(
+  const syntax = sortMerged([
+    ...recordSyntax,
+    ...Array.from(
       input.matchAll(
         /https?:\/\/[^\s/?"']+|["'][\p{L}\d_.[\]-]+["']\s*[:=]|(?:^|[?&\s])[\w.%[\]-]+(?==)|<\/?[\w:-]+>|\$\d+\b/gu,
       ),
       (match) => ({ start: match.index, end: match.index + match[0].length }),
     ),
-  );
+  ]);
   return semantic.filter((span) => {
     if (intersects(syntax, span)) return false;
     if (
@@ -412,6 +413,7 @@ export const resolve = (
   preserve: PreserveRule[],
   scannedKeyValues?: KeyValue[],
   keep: string[] = [],
+  recordSyntax: Range[] = [],
 ): Span[] => {
   const keyValues = scannedKeyValues ?? scanKeyValues(input);
   const preserveRules = preserve.filter((rule) => rule.enabled);
@@ -420,7 +422,10 @@ export const resolve = (
 
   const structuralSpans = spansFrom("structural");
   const keySpans = spansFrom("key-context");
-  const semanticSpans = dropSemanticNoise(spansFrom("semantic"), structuralSpans, detectors, input);
+  const semanticSpans = dropSemanticNoise(spansFrom("semantic"), structuralSpans, detectors, {
+    input,
+    recordSyntax,
+  });
 
   const candidates = [...structuralSpans, ...keySpans, ...semanticSpans];
   const protectedRanges = protectedRegions(candidates, preserveRules, keep);
