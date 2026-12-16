@@ -12,7 +12,7 @@
 
 <p align="center">Clean sensitive data out of debugging output without sending it anywhere.</p>
 
-![Leshy replacing repeated personal information with stable synthetic values](assets/screenshots/leshy-scrubbing-demo.png)
+![The Leshy desktop app replacing a name, address and phone number that repeat across an order event, including inside a note, with the same fake each time, split diagonally between the light and dark themes](assets/screenshots/leshy-scrubbing-demo.png)
 
 Leshy is a local privacy tool for developers who want to share logs, JSON, Ruby inspects,
 stack traces, or other production output with an LLM. Paste the original text, review the
