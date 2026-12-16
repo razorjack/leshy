@@ -68,7 +68,7 @@ export const probes = {
   "health-identity":
     '{"patient_id":"<<P-539104>>","mrn":"<<HX048125>>","insurance_number":"<<PL541986>>","passport_number":"<<AB3954123>>","drivers_license":"D1234567","national_id":"<<AR927856>>"}',
   school:
-    '{"student_id":"<<ST-884721>>","student_number":"<<9381762>>","school":"Oak Hill Elementary","guardian":"tgr321","grade":"6"}',
+    '{"student_id":"<<ST-884721>>","student_number":"<<9381762>>","school":"<<Oak Hill Elementary>>","guardian":"<<tgr321>>","grade":"6"}',
   "bank-account":
     '{"routing_number":"021000021","bank_account":"<<0173382476>>","account_number":"041295873","card_last4":"2317"}',
   device:

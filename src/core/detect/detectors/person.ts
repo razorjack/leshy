@@ -8,6 +8,6 @@ export const person: SemanticDetector = {
   kind: "semantic",
   enabled: true,
   labels: ["person"],
-  keys: /(?:^|_)(?:first|last|full|middle|given|family|maiden|display|preferred|customer|contact)_?name$|^(?:name|surname)$/i,
+  keys: /(?:^|_)(?:first|last|full|middle|given|family|maiden|display|preferred|customer|contact|student|patient|employee|guardian|parent|teacher)_?name$|^(?:name|surname|guardian|teacher)$/i,
   generate: generators.person,
 };

@@ -35,7 +35,7 @@ export const defaultPreserve: PreserveRule[] = [
     // A session or CSRF id is a credential, not a database key: the negative
     // lookahead keeps `session_id` scrubbable while `user_id` stays readable.
     id: "db-ids",
-    keys: /^(?!.*(?:session|csrf|xsrf|auth|token|secret|device|advertising|patient|employee|student|national|tax|insurance))(?:.*_)?(?:id|uuid|guid)$/i,
+    keys: /^(?!.*(?:session|csrf|xsrf|auth|token|secret|device|advertising|patient|employee|student|member|passport|medical_record|national|tax|insurance))(?:.*_)?(?:id|uuid|guid)$/i,
     match: /^(?:[\w]+|[a-z][\w-]*|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})$/i,
     enabled: true,
   },

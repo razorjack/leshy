@@ -388,6 +388,10 @@ const repeatSeeds = (spans: Span[]): Span[] => {
   const seedsByText = new Map<string, Span>();
   for (const span of spans) {
     if (span.text.length < MIN_REPEAT_LENGTH || seedsByText.has(span.text)) continue;
+    if (span.type === "identifier" && span.text.length >= 6 && /\d/.test(span.text)) {
+      seedsByText.set(span.text, span);
+      continue;
+    }
     const numeric = /^(phone|ssn|dob|iban|credit-card|pesel|steuer-id|account)$/.test(span.type);
     if (numeric && span.text.replace(/\D/g, "").length >= 7) {
       seedsByText.set(span.text, span);

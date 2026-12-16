@@ -139,6 +139,16 @@ it("scrubs identity fields without changing database joins", async () => {
   expect(output).toContain("id=456");
   expect(output).not.toMatch(/ST-12345|HX048125|987654321|90739a43/);
 });
+it("tracks member and device identifiers in unlabelled notes", async () => {
+  const input =
+    '{"member_id":"MC-52210","serial_number":"SN58293J7","note":"MC-52210 SN58293J7","guardian_name":"Elena Cho","school_id":42}';
+  const record = JSON.parse(await clean(input));
+  expect(record.note).toBe(record.member_id + " " + record.serial_number);
+  expect(record.note).not.toMatch(/MC-52210|SN58293J7/);
+  expect(record.guardian_name).not.toContain("Elena");
+  expect(record.school_id).toBe(42);
+});
+
 it("carries key context to scalars, paths and labels", async () => {
   const input =
     '{"phone":["2025550183","2025550184"],"dob":["1982-03-01","1987-04-04"],"coordinates":[[-122.4194,37.7749],[12.345,67.890]],"last_name":"Null","child":null}';

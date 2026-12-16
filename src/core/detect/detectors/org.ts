@@ -8,6 +8,6 @@ export const org: SemanticDetector = {
   kind: "semantic",
   enabled: true,
   labels: ["organization"],
-  keys: /company|organi[sz]ation|employer/i,
+  keys: /company|organi[sz]ation|employer|^(?:school|university)(?:_name)?$/i,
   generate: generators.org,
 };
