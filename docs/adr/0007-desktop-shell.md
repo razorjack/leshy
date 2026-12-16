@@ -131,6 +131,10 @@ the real GPU would take `--disable-gpu-sandbox`.
     discards the pasted text.
 14. **Context menu.** Electron shows none by default. The shell builds Cut, Copy,
     Paste and Select All for editable fields, and Copy for selected text elsewhere.
+15. **Window placement** (`electron/window-state.ts`) stores the normal bounds and the
+    maximized flag in `userData/window-state.json` when the window closes. Only
+    geometry is stored. A position that no longer overlaps a display keeps its size
+    and is centered instead.
 
 ## Alternatives rejected
 

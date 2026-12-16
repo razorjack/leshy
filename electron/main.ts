@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { app, BrowserWindow, Menu, nativeTheme, net, protocol, session } from "electron";
 import { applicationMenu, attachContextMenu } from "./menu.js";
+import { loadPlacement, rememberPlacement } from "./window-state.js";
 
 // Leshy's desktop shell does one thing: serve the built SPA from a stable
 // custom origin with the headers the engine needs, and refuse everything else.
@@ -109,9 +110,9 @@ const syncWindowControls = (window: BrowserWindow): void => {
 
 const createWindow = (): BrowserWindow => {
   const controls = nativeTheme.shouldUseDarkColors ? darkControls : lightControls;
+  const placement = loadPlacement({ width: 1100, height: 820 });
   const window = new BrowserWindow({
-    width: 1100,
-    height: 820,
+    ...placement.bounds,
     minWidth: 560,
     minHeight: 420,
     icon,
@@ -129,9 +130,14 @@ const createWindow = (): BrowserWindow => {
       spellcheck: false,
     },
   });
+  rememberPlacement(window);
   syncWindowControls(window);
   attachContextMenu(window.webContents);
-  window.once("ready-to-show", () => window.show());
+  // maximize() would show the window before its first paint.
+  window.once("ready-to-show", () => {
+    if (placement.maximized) window.maximize();
+    window.show();
+  });
   void window.loadURL(`${ORIGIN}/`);
   return window;
 };

@@ -67,7 +67,7 @@ src/core/       pure engine — types.ts is the contract surface, start reading 
 src/worker/     protocol + RPC client · detect.worker.ts (config, model bootstrap, loop)
 src/state/      session.svelte.ts runes store
 src/lib/        components (App shell; ui/ = generated shadcn, lint-exempt)
-electron/       desktop shell: main.ts only, serves dist/ from app://leshy (adr/0007)
+electron/       desktop shell: main.ts serves dist/ from app://leshy, plus menu and window state (adr/0007)
 leshy.config.ts user detector config — code, statically imported by the worker
 scripts/        fetch-model, icons, linux-install, spike/ (the validation harness — keep PASSing)
 tests/          vitest + gold fixtures (tests/fixtures/samples.ts)
