@@ -1,9 +1,10 @@
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
-import { isSpeaker, nameVariants } from "./names.ts";
+import { nameVariants } from "./names.ts";
+import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
+import { filterSemantic } from "./semanticNoise.ts";
 import { nameTokens } from "../generate/derive.ts";
-import { TIMESTAMP } from "../preserve.ts";
 
 const SOURCE_TIER = {
   structural: TIER.STRUCTURAL,
@@ -13,68 +14,6 @@ const SOURCE_TIER = {
 
 export const spanTier = (span: Span): number =>
   span.validated ? TIER.VALIDATED : SOURCE_TIER[span.source];
-
-interface Range {
-  start: number;
-  end: number;
-}
-
-/**
- * Sorted non-overlapping ranges, queried by binary search. Every stage below
- * asks "does this span hit that set of ranges?" once per span; scanning the set
- * makes resolve() quadratic, and a large paste produces tens of thousands of
- * spans (a 460 KB log took ~30 s before this).
- */
-const sortMerged = (ranges: Range[]): Range[] => {
-  const mergedRanges: Range[] = [];
-  const sortedRanges = [...ranges].sort((left, right) => left.start - right.start);
-
-  for (const range of sortedRanges) {
-    const lastRange = mergedRanges[mergedRanges.length - 1];
-    if (lastRange !== undefined && range.start <= lastRange.end) {
-      lastRange.end = Math.max(lastRange.end, range.end);
-    } else {
-      mergedRanges.push({ start: range.start, end: range.end });
-    }
-  }
-  return mergedRanges;
-};
-
-/** Index of the first range ending after `pos` — the only one that can hit it. */
-const seek = (ranges: Range[], position: number): number => {
-  let lower = 0;
-  let upper = ranges.length;
-  while (lower < upper) {
-    const middle = (lower + upper) >> 1;
-    if (ranges[middle]!.end <= position) lower = middle + 1;
-    else upper = middle;
-  }
-  return lower;
-};
-
-const intersects = (ranges: Range[], span: Range): boolean => {
-  const candidate = ranges[seek(ranges, span.start)];
-  return candidate !== undefined && candidate.start < span.end;
-};
-
-/** `span` minus every range in `taken`, left to right. */
-const subtract = (taken: Range[], span: Range): Range[] => {
-  const uncovered: Range[] = [];
-  let cursor = span.start;
-  for (let i = seek(taken, span.start); i < taken.length && taken[i]!.start < span.end; i++) {
-    const takenRange = taken[i]!;
-    if (takenRange.start > cursor) uncovered.push({ start: cursor, end: takenRange.start });
-    cursor = Math.max(cursor, takenRange.end);
-    if (cursor >= span.end) return uncovered;
-  }
-  if (cursor < span.end) uncovered.push({ start: cursor, end: span.end });
-  return uncovered;
-};
-
-/** Insert a range known not to overlap anything already in `taken`. */
-const take = (taken: Range[], range: Range): void => {
-  taken.splice(seek(taken, range.start), 0, range);
-};
 
 /**
  * Merge same-type spans that describe one entity, in two shapes:
@@ -93,7 +32,7 @@ const take = (taken: Range[], range: Range): void => {
  * constituent, unless that constituent is validated: a checksum proves the
  * extent, so `"pesel": "44051401359 (old)"` keeps `(old)` outside the span.
  */
-const GLUE = /^[\s\d,/.·-]{0,6}$/;
+const GLUE = /^[ \t\u00a0\d,/.·-]{0,6}$/;
 const FRAGMENTED = new Set(["address", "person", "org"]);
 
 const merge = (previous: Span, current: Span, input: string): Span => {
@@ -174,72 +113,6 @@ const preservedRanges = (
     }
   }
   return sortMerged(ranges);
-};
-
-/**
- * Model output the rules know better than to trust: pure timestamps and bare
- * numbers, spans in key position (right before `:`, `=>` or `=`), and — for
- * types the model does not own (email, phone, ip…) — a lone guess with no
- * structural match under it. Types with a semantic owner (person, address,
- * org) trust the model outright.
- */
-const dropSemanticNoise = (
-  semantic: Span[],
-  structural: Span[],
-  detectors: Detector[],
-  { input, recordSyntax }: { input: string; recordSyntax: Range[] },
-): Span[] => {
-  const semanticTypes = new Set(
-    detectors
-      .filter((detector) => detector.enabled && detector.kind === "semantic")
-      .map((detector) => detector.type),
-  );
-  const corroboratedTypes = new Set(
-    detectors
-      .filter(
-        (detector) =>
-          detector.enabled && detector.kind !== "semantic" && !semanticTypes.has(detector.type),
-      )
-      .map((detector) => detector.type),
-  );
-  const structuralRegions = sortMerged(structural);
-  const syntax = sortMerged([
-    ...recordSyntax,
-    ...Array.from(
-      input.matchAll(
-        /https?:\/\/[^\s/?"']+|["'][\p{L}\d_.[\]-]+["']\s*[:=]|(?:^|[?&\s])[\w.%[\]-]+(?==)|<\/?[\w:-]+>|\$\d+\b/gu,
-      ),
-      (match) => ({ start: match.index, end: match.index + match[0].length }),
-    ),
-  ]);
-  return semantic.filter((span) => {
-    if (intersects(syntax, span)) return false;
-    if (
-      /^(?:cache (?:hit|miss)|bad request|access denied|server error|agent: ok)$/i.test(span.text)
-    )
-      return false;
-    if (
-      /^(?:retry|attempt|backoff)(?: #?\d+)?$/i.test(span.text) &&
-      /^: *$/.test(input.slice(Math.max(0, span.start - 2), span.start))
-    )
-      return false;
-    if (
-      /^(null|true|false|nil|undefined)$/i.test(span.text) &&
-      !/["']/.test(input[span.start - 1] ?? "")
-    )
-      return false;
-    if (/["[\]{}<>]/.test(span.text)) return false;
-    if (
-      /^[,\s+-]*\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)?$/.test(span.text) &&
-      /[:,[]\s*$/.test(input.slice(Math.max(0, span.start - 10), span.start))
-    )
-      return false;
-    if (TIMESTAMP.test(span.text) || /^\d+$/.test(span.text)) return false;
-    if (isSpeaker(span, input)) return true;
-    if (/^["']?\s*(?::|=>|=)/.test(input.slice(span.end, span.end + 5))) return false;
-    if (corroboratedTypes.has(span.type)) return intersects(structuralRegions, span);
-    return true;
-  });
 };
 
 /**
@@ -476,7 +349,7 @@ export const resolve = (
 
   const structuralSpans = spansFrom("structural");
   const keySpans = spansFrom("key-context");
-  const semanticSpans = dropSemanticNoise(spansFrom("semantic"), structuralSpans, detectors, {
+  const semanticSpans = filterSemantic(spansFrom("semantic"), structuralSpans, detectors, {
     input,
     recordSyntax,
   });
