@@ -166,3 +166,30 @@ it("finds the end of grouped IBANs and includes phone extensions", async () => {
   expect(payment.endsWith(" paid")).toBe(true);
   expect(await clean("Call 202-555-0183 ext. 4921")).not.toMatch(/202-555|4921/);
 });
+it("preserves separators next to protected regions and avoids changing field names", async () => {
+  const output = await clean('{"name":"Elena Cho (192.0.2.1)","city":"city"}');
+  expect(output).toContain(' (192.0.2.1)"');
+  expect(output).toContain('"city":');
+  expect(await clean('{"ssn":"123456789 219-09-9999"}')).not.toContain("123456789");
+  expect(await clean("Current User: retry 7105")).toBe("Current User: retry 7105");
+});
+it("prefers known identities when the model assigns the same text a different type", async () => {
+  const input = 'name="Elena Cho" note="Elena Cho"';
+  const start = input.lastIndexOf("Elena");
+  const { replacements } = await scrub(input, {
+    config,
+    semantic: async () => [
+      {
+        text: "Elena Cho",
+        start,
+        end: start + 9,
+        type: "org",
+        detector: "org",
+        score: 0.87,
+        source: "semantic",
+      },
+    ],
+  });
+  expect(replacements).toHaveLength(2);
+  expect(replacements[0]?.fake).toBe(replacements[1]?.fake);
+});

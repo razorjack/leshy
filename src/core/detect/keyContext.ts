@@ -123,6 +123,14 @@ export const detectByKey = (
     if (!keyValue.quoted && BARE_LITERAL.test(keyValue.value)) continue;
     const detector = detectorFor(keyValue.key, keyedDetectors);
     if (!detector) continue;
+    if (
+      detector.id === "username" &&
+      /^user$/i.test(keyValue.key) &&
+      !keyValue.quoted &&
+      /^(?:retry|attempt|backoff)$/i.test(keyValue.value) &&
+      /^ #?\d/.test(input.slice(keyValue.valueEnd, keyValue.valueEnd + 3))
+    )
+      continue;
     spans.push({
       start: keyValue.valueStart,
       end: keyValue.valueEnd,

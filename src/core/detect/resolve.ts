@@ -126,6 +126,21 @@ const mergeAdjacent = (spans: Span[], input: string): Span[] => {
       span.start >= previous.end &&
       GLUE.test(input.slice(previous.end, span.start));
 
+    if (
+      previous &&
+      overlapping &&
+      previous.type === span.type &&
+      (previous.validated || span.validated)
+    ) {
+      const validated = previous.validated ? previous : span;
+      const envelope = previous.validated ? span : previous;
+      const before = input.slice(envelope.start, validated.start);
+      const after = input.slice(validated.end, envelope.end);
+      if (/\d{4}/.test(before + after)) {
+        mergedSpans.push(span);
+        continue;
+      }
+    }
     if (previous !== undefined && previous.type === span.type && (overlapping || glued)) {
       mergedSpans[mergedSpans.length - 1] = merge(previous, span, input);
     } else {
@@ -243,21 +258,31 @@ const protectedRegions = (
     if (!preserveRules.some((rule) => rule.isFake?.(span.text))) return false;
     if (span.type !== "email") return true;
     const local = span.text.split("@")[0]!;
+    if (/@[a-z0-9]+-[a-z0-9-]+\.example$/i.test(span.text)) return true;
     const linkedName = nameTokens(local)?.join(" ");
     return !linkedName || !people.has(linkedName);
   };
   return sortMerged(spans.filter((span) => isFake(span) || keptValues.has(span.text)));
 };
 
-const trimProtected = (regions: Range[], spans: Span[], input: string): Span[] =>
-  spans.flatMap((span) => {
-    if (!intersects(regions, span)) return [span];
-    return subtract(regions, span).map((range) => ({
-      ...span,
-      ...range,
-      text: input.slice(range.start, range.end),
-    }));
-  });
+const trimProtected = (regions: Range[], spans: Span[], input: string): Span[] => {
+  const visible: Span[] = [];
+  for (const span of spans) {
+    if (!intersects(regions, span)) {
+      visible.push(span);
+      continue;
+    }
+    for (const range of subtract(regions, span)) {
+      let { start, end } = range;
+      if (span.type === "person" || span.type === "org" || span.type === "address") {
+        while (start < end && /[\s,;()]/.test(input[start]!)) start++;
+        while (start < end && /[\s,;()]/.test(input[end - 1]!)) end--;
+      }
+      if (start < end) visible.push({ ...span, start, end, text: input.slice(start, end) });
+    }
+  }
+  return visible;
+};
 
 const outside = (regions: Range[], spans: Span[]): Span[] =>
   spans.filter((span) => !intersects(regions, span));
@@ -267,15 +292,17 @@ const applyPreserve = (
   spans: Span[],
   preserveRules: PreserveRule[],
   keyValues: KeyValue[],
+  input: string,
 ): Span[] => {
   const keyRegions = preservedRanges(preserveRules, keyValues);
   const shapeRules = preserveRules.filter((rule) => !rule.keys && rule.match);
 
-  return spans.filter((span) => {
-    if (spanTier(span) >= TIER.VALIDATED) return true;
-    const matchesShape = shapeRules.some((rule) => rule.match?.test(span.text));
-    return !intersects(keyRegions, span) && !matchesShape;
-  });
+  const validated = spans.filter((span) => spanTier(span) >= TIER.VALIDATED);
+  const candidates = spans.filter(
+    (span) =>
+      spanTier(span) < TIER.VALIDATED && !shapeRules.some((rule) => rule.match?.test(span.text)),
+  );
+  return [...validated, ...trimProtected(keyRegions, candidates, input)];
 };
 
 /**
@@ -436,16 +463,25 @@ export const resolve = (
     recordSyntax,
   });
 
-  const candidates = [...structuralSpans, ...keySpans, ...semanticSpans];
+  const keyed = new Map(keySpans.map((span) => [span.text, span]));
+  const consistent = semanticSpans.map((span) => {
+    const seed = keyed.get(span.text);
+    if (!seed) return span;
+    return { ...span, type: seed.type, detector: seed.detector };
+  });
+  const candidates = [...structuralSpans, ...keySpans, ...consistent];
   const protectedRanges = protectedRegions(candidates, preserveRules, keep);
   const mergedSpans = mergeAdjacent(trimProtected(protectedRanges, candidates, input), input);
   const allowed = (spans: Span[]): Span[] =>
-    applyPreserve(trimProtected(protectedRanges, spans, input), preserveRules, keyValues);
+    applyPreserve(trimProtected(protectedRanges, spans, input), preserveRules, keyValues, input);
 
   const settledSpans = settleOverlaps(allowed(mergedSpans), detectors, input);
   const repeats = findRepeats(settledSpans, input, keep).filter((span) => {
     if (span.type === "dob" && /^[T ]\d\d:/.test(input.slice(span.end, span.end + 4))) return false;
-    return !/^["']\s*[:=]/.test(input.slice(span.end, span.end + 10)) || span.type === "city";
+    const next = input.slice(span.end, span.end + 10);
+    if (/^\s*(?:=>|=)/.test(next)) return false;
+    if (!/^["']\s*[:=]/.test(next)) return true;
+    return /:\s*\d/.test(next) && !/^(?:name|user|city|username|company|address)$/i.test(span.text);
   });
   const repeatSpans = allowed(repeats);
 
