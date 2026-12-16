@@ -132,6 +132,11 @@ export interface DetectorBase {
    * becomes a span of this detector at TIER.KEY_CONTEXT.
    */
   keys?: RegExp;
+  /**
+   * Narrows `keys` to values of a plausible shape. A rejected value is offered
+   * to the next detector that claims the key.
+   */
+  accepts?: (value: string, key: string) => boolean;
   generate: Generate;
 }
 

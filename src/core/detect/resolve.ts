@@ -99,7 +99,7 @@ const preservedRanges = (
   for (const rule of preserveRules) {
     if (!rule.keys) continue;
     for (const keyValue of keyValues) {
-      const keyMatches = rule.keys.test(keyValue.key);
+      const keyMatches = rule.keys.test(keyValue.label ?? keyValue.key);
       const valueMatches = !rule.match || rule.match.test(keyValue.value);
       if (!keyMatches || !valueMatches) continue;
       // The unquoted scanner ends at the first space in user_id=202 555 0183.

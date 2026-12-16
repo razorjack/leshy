@@ -1,7 +1,10 @@
 import type { Detector, Span } from "../types.ts";
+import { extendValue, unwrapValue } from "./fieldValue.ts";
 
 export interface KeyValue {
   key: string;
+  /** The whole label when the key is its last word: `Patient ID` for `ID`. */
+  label?: string;
   value: string;
   valueStart: number;
   valueEnd: number;
@@ -20,10 +23,11 @@ export interface KeyValue {
 // `&` and `;` are in the set so a query string yields one pair per parameter:
 // `scheme://host/path` reads as the pair `scheme=//host/path`, and without `?`
 // that value would swallow the first parameter.
+// Backticks and asterisks around a key are Markdown, `["key"]=>` is PHP.
 const KV =
-  /(?<![\p{L}\d_])(?::?["']?)((?:date of birth|social security number|data urodzenia)|[\p{L}_][\p{L}\d_.[\]-]*)["']?\s*(?:=>|:|=)\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(\[|\{|[^\s,;&?}\]"']+))/giu;
+  /(?<![\p{L}\d_])(?::?["'`*]{0,3})([\p{L}_][\p{L}\d_.[\]-]*)["'`*]{0,3}\]?\s*(?:=>|:|=)(?:[*`]{1,3}(?=\s))?\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(\[|\{|[^\s,;&?}\]"']+))/giu;
 
-const BARE_LITERAL = /^(?:null|nil|true|false|undefined)$/i;
+const BARE_LITERAL = /^(?:null|nil|none|nan|true|false|undefined)$/i;
 const LIST_MEMBER = /\s*(?:([[\]])|,|"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^\s,{}[\]"']+))/y;
 
 export const field = (key: string, value: string, valueStart: number, quoted = true): KeyValue => ({
@@ -55,9 +59,10 @@ const listMembers = (input: string, start: number, key: string): KeyValue[] => {
 const keyPath = (key: string): string =>
   key
     .replace(/\[([^\]]*)\]/g, ".$1")
-    .replace(/\.$/, "")
+    .replace(/[.\]]+$/, "")
+    .replace(/['’]/g, "")
     .replace(/([a-z])([A-Z])/g, "$1_$2")
-    .replace(/[- ]/g, "_");
+    .replace(/[- ]+/g, "_");
 
 const mailboxFields = (pair: KeyValue): KeyValue[] | undefined => {
   if (!pair.quoted || !pair.value.includes("<")) return;
@@ -83,15 +88,6 @@ const expandValue = (input: string, pair: KeyValue): KeyValue[] => {
   if (!quoted && value === "{") return [];
   if (!quoted && value === "[") return listMembers(input, valueStart, key);
   if (
-    !quoted &&
-    /^(dob|birth_date|date_of_birth|data_urodzenia|geburtsdatum|birthday)$/i.test(key)
-  ) {
-    const date = input
-      .slice(valueStart, valueStart + 50)
-      .match(/^(?:\d{1,2}\s+\p{L}+|\p{L}+\s+\d{1,2}),?\s+\d{4}/u);
-    if (date) return [field(key, date[0], valueStart, false)];
-  }
-  if (
     quoted &&
     /(?:ssn|social_security|pesel|iban|email|card_number|phone)/i.test(key) &&
     /[,;]/.test(value)
@@ -103,6 +99,20 @@ const expandValue = (input: string, pair: KeyValue): KeyValue[] => {
   return [pair];
 };
 
+// The last word of a label is often generic ("Phone number", "Nr konta"), so
+// the words before it decide what the value is.
+const GENERIC_WORD =
+  /^(?:number|numer|no|nr|num|id|code|name|holder|address|date|birth|key|licen[cs]e|plate|security|phone|digits|konta|telefonu|dowodu|paszportu|urodzenia|ur\.?|pocztowy|nummer)$/i;
+const LABEL_WORDS = /(?:[\p{L}][\p{L}'’.]*[ \t]+){1,3}$/u;
+const LABEL_REACH = 60;
+
+const fullLabel = (input: string, keyStart: number, key: string): string | undefined => {
+  if (!GENERIC_WORD.test(key)) return undefined;
+  const before = input.slice(Math.max(0, keyStart - LABEL_REACH), keyStart);
+  const words = before.match(LABEL_WORDS)?.[0];
+  return words === undefined ? undefined : keyPath(words + key);
+};
+
 export const scanKeyValues = (input: string): KeyValue[] => {
   const keyValues: KeyValue[] = [];
   for (const match of input.matchAll(KV)) {
@@ -111,18 +121,44 @@ export const scanKeyValues = (input: string): KeyValue[] => {
     if (!value) continue;
     const quoted = match[4] === undefined;
     const valueStart = match.index + match[0].length - value.length - Number(quoted);
-    const label = key.includes(" ") ? keyPath(key) : key;
-    for (const member of expandValue(input, field(label, value, valueStart, quoted)))
-      keyValues.push(member);
+    const label = fullLabel(input, match.index + match[0].indexOf(key), key);
+    for (const member of expandValue(input, field(key, value, valueStart, quoted))) {
+      const unwrapped = unwrapValue(input, member);
+      if (unwrapped) keyValues.push(label === undefined ? unwrapped : { ...unwrapped, label });
+    }
   }
   return keyValues;
 };
 
-const detectorFor = (key: string, detectors: Detector[]): Detector | undefined => {
-  const canonical = keyPath(key);
-  const leaf = canonical.split(".").at(-1)!;
-  for (const candidate of new Set([key, canonical, leaf])) {
-    const detector = detectors.find((detector) => detector.keys?.test(candidate));
+// `phone_type` and `password_changed_at` describe a value, they do not hold it.
+const DESCRIPTOR =
+  /_(?:type|kind|status|verified|confirmed|count|size|length|format|enabled|disabled|required|valid|present|label|placeholder|pattern|regex|field|column|index|policy|provider|version|limit|at)$/i;
+
+/** Names a key may go by, from the most to the least specific. */
+const keyNames = (keyValue: KeyValue): Set<string> => {
+  const names = new Set<string>();
+  const words = keyValue.label?.split("_") ?? [];
+  for (let start = 0; start < words.length - 1; start++) names.add(words.slice(start).join("_"));
+  const canonical = keyPath(keyValue.key);
+  names.add(keyValue.key);
+  names.add(canonical);
+  names.add(canonical.split(".").at(-1)!);
+  return names;
+};
+
+/** The first enabled detector that claims this key and accepts its value. */
+export const detectorForField = (
+  keyValue: KeyValue,
+  detectors: Detector[],
+): Detector | undefined => {
+  for (const name of keyNames(keyValue)) {
+    if (DESCRIPTOR.test(keyPath(name))) continue;
+    const detector = detectors.find(
+      (detector) =>
+        detector.enabled &&
+        detector.keys?.test(name) &&
+        (detector.accepts?.(keyValue.value, name) ?? true),
+    );
     if (detector) return detector;
   }
   return undefined;
@@ -135,12 +171,12 @@ export const detectByKey = (
   keyValues = scanKeyValues(input),
 ): Span[] => {
   const spans: Span[] = [];
-  const keyedDetectors = detectors.filter((detector) => detector.enabled && detector.keys);
 
-  for (const keyValue of keyValues) {
-    if (!keyValue.quoted && BARE_LITERAL.test(keyValue.value)) continue;
-    const detector = detectorFor(keyValue.key, keyedDetectors);
+  for (const scanned of keyValues) {
+    if (!scanned.quoted && BARE_LITERAL.test(scanned.value)) continue;
+    const detector = detectorForField(scanned, detectors);
     if (!detector) continue;
+    const keyValue = extendValue(input, scanned, detector.type);
     if (
       detector.id === "username" &&
       /^user$/i.test(keyValue.key) &&
