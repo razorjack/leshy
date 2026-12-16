@@ -185,28 +185,28 @@ const dropSemanticNoise = (
 };
 
 /**
- * Fake-namespace values (Leshy's own output) define preserve regions, not
- * just self-drops: the whole matched span is protected so a re-scrub is a
- * no-op even when the model tags a fragment of a fake (a fake email's local
- * part reads as a person/org). This is what makes idempotence hold (adr/0002).
+ * Regions no span may touch, whatever its tier:
+ *
+ *  - Fake-namespace values (Leshy's own output) are protected whole, so a
+ *    re-scrub is a no-op even when the model tags a fragment of a fake (a fake
+ *    email's local part reads as a person/org). This makes idempotence hold
+ *    (adr/0002).
+ *  - Values the user pointed at and said "keep" outrank every tier, checksum
+ *    included: the decision was made looking at this very output. No fragment
+ *    of a kept value is scrubbed by another detector.
  */
-const dropFakes = (spans: Span[], preserveRules: PreserveRule[]): Span[] => {
-  const fakeSpans = spans.filter((span) => preserveRules.some((rule) => rule.isFake?.(span.text)));
-  const fakeRegions = sortMerged(fakeSpans);
-  return spans.filter((span) => !intersects(fakeRegions, span));
+const protectedRegions = (
+  spans: Span[],
+  preserveRules: PreserveRule[],
+  keep: string[],
+): Range[] => {
+  const keptValues = new Set(keep);
+  const isFake = (span: Span): boolean => preserveRules.some((rule) => rule.isFake?.(span.text));
+  return sortMerged(spans.filter((span) => isFake(span) || keptValues.has(span.text)));
 };
 
-/**
- * Values the user pointed at and said "keep" outrank every tier, checksum
- * included: the decision was made looking at this very output. The whole
- * region goes, so no fragment of a kept value is scrubbed by another detector.
- */
-const applyKeep = (spans: Span[], keep: string[]): Span[] => {
-  if (keep.length === 0) return spans;
-  const keptValues = new Set(keep);
-  const keptRegions = sortMerged(spans.filter((span) => keptValues.has(span.text)));
-  return spans.filter((span) => !intersects(keptRegions, span));
-};
+const outside = (regions: Range[], spans: Span[]): Span[] =>
+  spans.filter((span) => !intersects(regions, span));
 
 /** Preserve rules beat everything below TIER.VALIDATED. */
 const applyPreserve = (
@@ -225,9 +225,23 @@ const applyPreserve = (
 };
 
 /**
+ * The parts of `span` that `taken` does not cover yet, claimed into `taken`.
+ * A remainder with no letter or digit in it is not worth a fake.
+ */
+const claimUncovered = (span: Span, taken: Range[], input: string): Span[] => {
+  const claimed: Span[] = [];
+  for (const remainder of subtract(taken, span)) {
+    const text = input.slice(remainder.start, remainder.end);
+    if (!/[\p{L}\p{N}]/u.test(text)) continue;
+    claimed.push({ ...span, start: remainder.start, end: remainder.end, text });
+    take(taken, remainder);
+  }
+  return claimed;
+};
+
+/**
  * Settle overlaps by tier, then length, then declaration order; a loser is
  * trimmed to its uncovered remainder, never dropped, so coverage never shrinks.
- * A remainder with no letter or digit in it is not worth a fake.
  */
 const settleOverlaps = (spans: Span[], detectors: Detector[], input: string): Span[] => {
   const detectorOrder = new Map(detectors.map((detector, index) => [detector.id, index]));
@@ -243,14 +257,99 @@ const settleOverlaps = (spans: Span[], detectors: Detector[], input: string): Sp
   const taken: Range[] = [];
 
   for (const span of sorted) {
-    for (const remainder of subtract(taken, span)) {
-      const text = input.slice(remainder.start, remainder.end);
-      if (!/[\p{L}\p{N}]/u.test(text)) continue;
-      chosen.push({ ...span, start: remainder.start, end: remainder.end, text });
-      take(taken, remainder);
-    }
+    chosen.push(...claimUncovered(span, taken, input));
   }
   return chosen.sort((left, right) => left.start - right.start);
+};
+
+/**
+ * These types are found through context: a key that names the field, or the
+ * model reading the sentence. A repeat without that context is missed, so
+ * `"name": "Maya Bennett"` is scrubbed while `"note": "Maya Bennett called"`
+ * may leak. Structural types match by shape everywhere already, and numeric
+ * components such as postcodes are too generic to follow out of their field.
+ */
+const REPEATABLE = new Set(["person", "username", "org", "address", "street", "city"]);
+const MIN_REPEAT_LENGTH = 3;
+const WORD = /[\p{L}\p{N}_]+/gu;
+
+// Callers pass two code units, so a letter outside the BMP still counts.
+const endsInWord = (text: string): boolean => /[\p{L}\p{N}_]$/u.test(text);
+const startsWithWord = (text: string): boolean => /^[\p{L}\p{N}_]/u.test(text);
+
+/** Start offsets of every word in `input`, keyed by the word. */
+const indexWords = (input: string): Map<string, number[]> => {
+  const wordStarts = new Map<string, number[]>();
+  for (const match of input.matchAll(WORD)) {
+    const starts = wordStarts.get(match[0]);
+    if (starts) starts.push(match.index);
+    else wordStarts.set(match[0], [match.index]);
+  }
+  return wordStarts;
+};
+
+/** One span per distinct value worth following, the first occurrence kept. */
+const repeatSeeds = (spans: Span[]): Span[] => {
+  const seedsByText = new Map<string, Span>();
+  for (const span of spans) {
+    if (!REPEATABLE.has(span.type) || span.text.length < MIN_REPEAT_LENGTH) continue;
+    if (!/\p{L}/u.test(span.text) || seedsByText.has(span.text)) continue;
+    seedsByText.set(span.text, span);
+  }
+  return [...seedsByText.values()];
+};
+
+/**
+ * Whole-word, case-sensitive occurrences of `text`, key positions included: a
+ * chat line `"Maya Bennett: thanks"` reads as a key. Candidates come from the
+ * positions of the text's first word, so each value costs the number of times
+ * that word occurs instead of a scan of the input.
+ */
+const occurrencesOf = (text: string, input: string, wordStarts: Map<string, number[]>): Range[] => {
+  const firstWord = text.match(/[\p{L}\p{N}_]+/u);
+  if (!firstWord) return [];
+
+  const occurrences: Range[] = [];
+  for (const wordStart of wordStarts.get(firstWord[0]) ?? []) {
+    const start = wordStart - firstWord.index!;
+    const end = start + text.length;
+    if (start < 0 || !input.startsWith(text, start)) continue;
+    if (endsInWord(input.slice(Math.max(0, start - 2), start))) continue;
+    if (startsWithWord(input.slice(end, end + 2))) continue;
+    occurrences.push({ start, end });
+  }
+  return occurrences;
+};
+
+/**
+ * Repeats of resolved values. A kept value is spared wherever it occurs, not
+ * only where a detector found it: a repeat of `Bennett` must not rewrite part
+ * of a "Maya Bennett" the user chose to keep.
+ */
+const findRepeats = (spans: Span[], input: string, keep: string[]): Span[] => {
+  const seeds = repeatSeeds(spans);
+  if (seeds.length === 0) return [];
+
+  const wordStarts = indexWords(input);
+  const keptRanges = sortMerged(keep.flatMap((text) => occurrencesOf(text, input, wordStarts)));
+  const repeats = seeds.flatMap((seed) =>
+    occurrencesOf(seed.text, input, wordStarts).map((range) => ({ ...seed, ...range })),
+  );
+  return outside(keptRanges, repeats);
+};
+
+/**
+ * Adds the uncovered parts of `repeats` to the settled spans. A repeat never
+ * displaces a span chosen from detector output; the longest repeat wins when
+ * two of them overlap.
+ */
+const fillGaps = (settledSpans: Span[], repeats: Span[], input: string): Span[] => {
+  const taken = sortMerged(settledSpans);
+  const longestFirst = [...repeats].sort(
+    (left, right) => right.text.length - left.text.length || left.start - right.start,
+  );
+  const added = longestFirst.flatMap((span) => claimUncovered(span, taken, input));
+  return [...settledSpans, ...added].sort((left, right) => left.start - right.start);
 };
 
 /**
@@ -274,10 +373,13 @@ export const resolve = (
   const keySpans = spansFrom("key-context");
   const semanticSpans = dropSemanticNoise(spansFrom("semantic"), structuralSpans, detectors, input);
 
-  let resolvedSpans = mergeAdjacent([...structuralSpans, ...keySpans, ...semanticSpans], input);
-  resolvedSpans = dropFakes(resolvedSpans, preserveRules);
-  resolvedSpans = applyPreserve(resolvedSpans, preserveRules, keyValues);
-  resolvedSpans = applyKeep(resolvedSpans, keep);
+  const mergedSpans = mergeAdjacent([...structuralSpans, ...keySpans, ...semanticSpans], input);
+  const protectedRanges = protectedRegions(mergedSpans, preserveRules, keep);
+  const allowed = (spans: Span[]): Span[] =>
+    applyPreserve(outside(protectedRanges, spans), preserveRules, keyValues);
 
-  return settleOverlaps(resolvedSpans, detectors, input);
+  const settledSpans = settleOverlaps(allowed(mergedSpans), detectors, input);
+  const repeatSpans = allowed(findRepeats(settledSpans, input, keep));
+
+  return fillGaps(settledSpans, repeatSpans, input);
 };

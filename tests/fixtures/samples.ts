@@ -88,6 +88,17 @@ export const samples: Sample[] = [
       { text: "user_id=98123", type: "db-id", expect: "preserve" },
     ],
   },
+  {
+    // The name is under a key once, then only in chat lines, where it reads as
+    // a key itself. Every repeat must take the fake of the keyed value.
+    name: "repeated-name",
+    input:
+      '{"requester":{"name":"Maya Bennett","email":"maya.bennett@gmail.com"},"messages":["Maya Bennett: my card failed","Agent: retried, thanks Maya Bennett"]}',
+    gold: [
+      { text: "Maya Bennett", type: "person", expect: "catch" },
+      { text: "maya.bennett@gmail.com", type: "email", expect: "catch" },
+    ],
+  },
 ];
 
 /** PII where key names give no hint — only the semantic model catches these

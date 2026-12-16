@@ -250,3 +250,67 @@ describe("key-value scanner", () => {
     expect(output.endsWith(" HTTP/1.1")).toBe(true);
   });
 });
+
+describe("repeated values", () => {
+  const replacedTexts = async (input: string, keep: string[] = []): Promise<string[]> => {
+    const { replacements } = await scrub(input, { config: { ...config, keep } });
+    return replacements.map((replacement) =>
+      input.slice(replacement.sourceStart, replacement.sourceEnd),
+    );
+  };
+
+  it("replaces a name repeated in free text with the same fake", async () => {
+    const input = '{"name":"Maya Bennett","note":"Maya Bennett: call back, Maya Bennett!"}';
+    const { output, replacements } = await scrub(input, { config });
+    expect(output).not.toContain("Maya Bennett");
+    expect(replacements).toHaveLength(3);
+    expect(new Set(replacements.map((replacement) => replacement.fake)).size).toBe(1);
+  });
+
+  it("follows a repeat only as a whole, case-sensitive word", async () => {
+    const input =
+      '{"city":"Portland","note":"Portlandia portland_id Portland_x portland Portland."}';
+    expect(await replacedTexts(input)).toEqual(["Portland", "Portland"]);
+    const { output } = await scrub(input, { config });
+    expect(output).toContain("Portlandia portland_id Portland_x portland ");
+  });
+
+  it("replaces a repeat in key position too", async () => {
+    const input = '{"city":"Portland","visits":{"Portland":3}}';
+    expect(await replacedTexts(input)).toEqual(["Portland", "Portland"]);
+  });
+
+  it("does not follow postcodes or values shorter than three characters", async () => {
+    expect(await replacedTexts('{"zip":"97205","note":"ticket 97205"}')).toEqual(["97205"]);
+    expect(await replacedTexts('{"name":"Al","note":"Al called"}')).toEqual(["Al"]);
+  });
+
+  it("keeps a repeat under a preserve key", async () => {
+    const input = '{"username":"maya_b","user_id":"maya_b"}';
+    const { output } = await scrub(input, { config });
+    expect(output).toContain('"user_id":"maya_b"');
+  });
+
+  it("does not rewrite part of a fake-namespace value", async () => {
+    const input = '{"username":"pepper","email":"pat@pepper.example"}';
+    const { output } = await scrub(input, { config });
+    expect(output).toContain('"email":"pat@pepper.example"');
+  });
+
+  it("spares every occurrence of a kept value", async () => {
+    const input = '{"name":"Maya Bennett","last_name":"Bennett","note":"Maya Bennett called"}';
+    const { output } = await scrub(input, { config: { ...config, keep: ["Maya Bennett"] } });
+    expect(output).toContain('"name":"Maya Bennett"');
+    expect(output).toContain('"note":"Maya Bennett called"');
+    expect(output).not.toContain('"last_name":"Bennett"');
+  });
+
+  it("stays fast when a name repeats on every line of a large paste", async () => {
+    const line = '{"id":42,"name":"Maya Bennett","msg":"Maya Bennett signed in"}';
+    const input = Array.from({ length: 4000 }, () => line).join("\n");
+    const startedAt = performance.now();
+    const { output } = await scrub(input, { config });
+    expect(output).not.toContain("Maya Bennett");
+    expect(performance.now() - startedAt).toBeLessThan(5000);
+  });
+});

@@ -98,3 +98,18 @@ The ordering encodes the policy questions:
   preserved rather than scrubbed. Universally-administered MACs (the common case) are
   unaffected; the `2001:db8::/32` IPv6 range is documentation-only, so no real value is
   ever preserved by `fake-ipv6`.
+- **Repeats of context-found values are replaced too.** Person, username, org, address,
+  street and city values are found through context: a key that names the field, or the
+  model reading the sentence. A repeat without that context leaked, so in
+  `{"name": "Maya Bennett", "note": "Maya Bennett called"}` only the keyed value was
+  scrubbed. Chat lines such as `"Maya Bennett: thanks"` were worse, because the model
+  span sits in key position and the noise filter drops it. After settling overlaps,
+  `resolve()` now adds every whole-word, case-sensitive repeat of a resolved value of those
+  types, key positions included. A repeat derives the same fake, because derivation keys
+  off the value. Repeats only fill text that no resolved span covers, and they pass the
+  same fake-namespace and preserve filters. They also skip every occurrence of a kept
+  value. Values shorter than three characters, values without a letter, and structural
+  or numeric types (postcodes, ids, phones) are not followed: structural types already
+  match by shape everywhere, and a bare number is too generic to follow out of its field.
+  Accepted over-scrub cost: a generic word under a person key (`"name": "production"`)
+  now replaces that word wherever it appears.
