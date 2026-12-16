@@ -2,7 +2,21 @@ import { expect, it } from "vite-plus/test";
 import { scrub } from "../src/core/engine.ts";
 import { resolveConfig } from "../src/core/config.ts";
 
+import { probes, probeInput } from "./fixtures/release.ts";
 const config = resolveConfig();
+
+for (const [name, marked] of Object.entries(probes)) {
+  it("removes marked fragments in " + name, async () => {
+    const { input, fragments } = probeInput(marked);
+    const { output, replacements } = await scrub(input, { config });
+    for (const fragment of fragments) expect(output).not.toContain(fragment);
+    for (const span of replacements)
+      expect(span.fake).not.toBe(input.slice(span.sourceStart, span.sourceEnd));
+    if (input.startsWith("{") || input.startsWith("["))
+      expect(() => JSON.parse(output)).not.toThrow();
+  });
+}
+
 const clean = async (input: string) => (await scrub(input, { config })).output;
 
 it("never reports unchanged or forbidden generator output as a replacement", async () => {
