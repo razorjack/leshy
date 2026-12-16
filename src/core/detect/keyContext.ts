@@ -28,6 +28,8 @@ const KV =
   /(?<![\p{L}\d_])(?::?["'`*]{0,3})([\p{L}_][\p{L}\d_.[\]-]*)["'`*]{0,3}\]?\s*(?:=>|:|=)(?:[*`]{1,3}(?=\s))?\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(\[|\{|[^\s,;&?}\]"']+))/giu;
 
 const BARE_LITERAL = /^(?:null|nil|none|nan|true|false|undefined)$/i;
+export const isBareLiteral = (value: string): boolean => BARE_LITERAL.test(value);
+
 const LIST_MEMBER = /\s*(?:([[\]])|,|"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^\s,{}[\]"']+))/y;
 
 export const field = (key: string, value: string, valueStart: number, quoted = true): KeyValue => ({
@@ -146,10 +148,14 @@ const keyNames = (keyValue: KeyValue): Set<string> => {
   return names;
 };
 
-/** The first enabled detector that claims this key and accepts its value. */
+/**
+ * The first enabled detector that claims this key and accepts its value.
+ * `checkValue` is off for a lone field name, such as a column header.
+ */
 export const detectorForField = (
   keyValue: KeyValue,
   detectors: Detector[],
+  checkValue = true,
 ): Detector | undefined => {
   for (const name of keyNames(keyValue)) {
     if (DESCRIPTOR.test(keyPath(name))) continue;
@@ -157,7 +163,7 @@ export const detectorForField = (
       (detector) =>
         detector.enabled &&
         detector.keys?.test(name) &&
-        (detector.accepts?.(keyValue.value, name) ?? true),
+        (!checkValue || (detector.accepts?.(keyValue.value, name) ?? true)),
     );
     if (detector) return detector;
   }

@@ -3,7 +3,7 @@ import type { ResolvedConfig } from "./config.ts";
 import { detectByKey, scanKeyValues } from "./detect/keyContext.ts";
 import { detectEmbedded, encodeFake, decodedValue } from "./detect/embedded.ts";
 import { detectStructural } from "./detect/structural.ts";
-import { scanRecords } from "./detect/records.ts";
+import { scanRecords } from "./detect/records/index.ts";
 import { resolve, applySelections } from "./detect/resolve.ts";
 import { makeContext, type SeedCache } from "./generate/context.ts";
 
@@ -19,9 +19,9 @@ export interface EngineContext {
  * scripts/spike against docs/spike-samples (22/22 catches, 0 preserve hits).
  */
 export const detect = async (input: string, context: EngineContext): Promise<Span[]> => {
-  const records = scanRecords(input);
-  const keyValues = [...scanKeyValues(input), ...records.fields];
   const detectors = context.config.detectors;
+  const records = scanRecords(input, detectors);
+  const keyValues = [...scanKeyValues(input), ...records.fields];
 
   const structuralSpans = detectStructural(input, detectors);
   const keySpans = detectByKey(input, detectors, keyValues);

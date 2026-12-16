@@ -35,6 +35,33 @@ export const coverage: Record<string, string[]> = {
     '{"phone": Decimal("<<601234567>>"), "ssn": b\'<<219091234>>\', "zip": Integer(<<97205>>)}',
     "@{Name=<<Anna Wrzesniewska>>; Phone=<<601234567>>; City=<<Nowy Sącz>>}",
   ],
+  tables: [
+    " id |       name        |   phone   |    dob\n----+-------------------+-----------+------------\n 42 | <<Anna Wrzesniewska>> | <<601234567>> | <<1986-08-03>>\n(1 row)",
+    "+----+-------------------+-----------+\n| id | name              | phone     |\n+----+-------------------+-----------+\n| 42 | <<Anna Wrzesniewska>> | <<601234567>> |\n+----+",
+    "| id | Name | Phone |\n|---|:---|---|\n| 42 | <<Anna Wrzesniewska>> | <<601234567>> |",
+    "*************************** 1. row ***************************\n   id: 42\n name: <<Anna Wrzesniewska>>\nphone: <<601234567>>",
+    "id;name;phone\n42;<<Anna Wrzesniewska>>;<<601234567>>",
+    "id|name|dob\n42|<<Anna Wrzesniewska>>|<<1986-08-03>>",
+    "Here is the export:\n\nid,name,phone\n42,<<Anna Wrzesniewska>>,<<601234567>>",
+    "COPY public.users (id, name, dob) FROM stdin;\n42\t<<Anna Wrzesniewska>>\t<<1986-08-03>>\n\\.",
+    'id,name,phone,note\n42,<<Anna Wrzesniewska>>,<<601234567>>,"hello\nworld"\n43,<<Piotr Chrzanowski>>,<<601234568>>,x',
+    "id,address,phone\n42,Salem,<<2025550136>>\n43,12 Elm St, Salem,<<2025550183>>",
+    "        id  name                phone      dob\n        42  <<Anna Wrzesniewska>>   <<601234567>>  <<1986-08-03>>",
+    '[["id","phone","dob"],[42,"<<601234567>>","<<1986-08-03>>"]]',
+    '{"columns":["id","phone","dob"],"rows":[[42,"<<601234567>>","<<1986-08-03>>"]]}',
+    "-[ RECORD 1 ]---\nid    | 42\nname  | <<Anna Wrzesniewska>>\nphone | <<601234567>>",
+  ],
+  sql: [
+    'ERROR: duplicate key value violates unique constraint "idx_phone"\nDETAIL:  Key (phone)=(<<601234567>>) already exists.',
+    "DETAIL:  Key (lower(last_name::text), dob)=(<<wrzesniewska>>, <<1986-08-03>>) already exists.",
+    "Duplicate entry '<<601234567>>' for key 'users.phone'",
+    "Duplicate entry '<<601234567>>' for key 'index_users_on_phone'",
+    "DETAIL:  Failing row contains (42, <<601234567>>, <<1986-08-03>>, t).",
+    "DETAIL:  parameters: $1 = '<<601234567>>', $2 = '<<1986-08-03>>'",
+    "SELECT * FROM users WHERE phone IN ('<<601234567>>', '<<601234568>>')",
+    "SELECT * FROM users WHERE last_name LIKE '<<Wrzesn>>%' AND dob BETWEEN '<<1986-08-03>>' AND '<<1986-08-09>>'",
+    "INSERT INTO users VALUES (42, '<<601234567>>', '<<1986-08-03>>');",
+  ],
 };
 
 export const clean: Record<string, string[]> = {
@@ -42,5 +69,12 @@ export const clean: Record<string, string[]> = {
     "Order ID: 42",
     "phone_type=mobile password_changed_at=2026-03-07T10:00:00Z phone_verified=1",
     '{"token_type":"Bearer","phone_country_count":4}',
+  ],
+  tables: [
+    "id,status,total\n42,paid,1000",
+    '{"columns":["id","email","phone"]}',
+    "INSERT INTO jobs VALUES (42, 'done', '2026-03-07', 1532);",
+    'DETAIL:  Key (order_id)=(42) is not present in table "orders".',
+    "SELECT * FROM orders WHERE state IN ('paid', 'open') AND total > 5",
   ],
 };
