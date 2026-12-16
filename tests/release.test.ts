@@ -137,3 +137,18 @@ it("changes home accounts without modifying the rest of the trace", async () => 
     /^\/home\/(?!echo42)[^/]+\/src\/tasks.rb:33$/,
   );
 });
+it("covers postal components and chat speakers without generic labels", async () => {
+  for (const address of [
+    "Berliner Straße 45, 12345 Frankfurt am Main",
+    "ul. 3 Maja 21 m. 7, 00-001 Warszawa",
+    "74 Orchard Street, Apt 5C, Boston, MA 02114",
+    "skwer Czech 41b 77-329 Inowrocław",
+  ]) {
+    const result = await scrub(address, { config });
+    expect(result.replacements[0]?.sourceEnd).toBe(address.length);
+  }
+  expect(await clean('{"messages":["Stella Ptak: ok","Bad Request: retry"]}')).not.toContain(
+    "Stella",
+  );
+  expect(await clean('{"messages":["Bad Request: retry"]}')).toContain("Bad Request");
+});

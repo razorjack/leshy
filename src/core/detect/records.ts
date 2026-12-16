@@ -115,6 +115,18 @@ const labeledFields = (input: string, records: Records) => {
   }
 };
 
+const speakers = (input: string, records: Records) => {
+  const turns =
+    /(?:^|[",[])\s*(\p{Lu}[\p{L}\p{M}'’-]+(?:[ \t]+\p{Lu}[\p{L}\p{M}'’-]+){1,3}):[ \t]/dgmu;
+  for (const turn of input.matchAll(turns)) {
+    const start = turn.indices![1]![0];
+    const prefix = input.slice(Math.max(0, start - 200), start);
+    if (!/"(?:messages|transcript|chat)"\s*:\s*\[[^\]]*$/i.test(prefix)) continue;
+    if (/^(?:Bad Request|Server Error|Access Denied|Invalid Request)$/i.test(turn[1]!)) continue;
+    records.fields.push(field("full_name", turn[1]!, start));
+  }
+};
+
 const paths = (input: string, records: Records) => {
   for (const path of input.matchAll(
     /(?:\/(?:home|Users)\/|[a-z]:\\+Users\\+)([^\\/"'\s]+)(?:[\\/][^\s"']*)?/dgi,
@@ -131,5 +143,6 @@ export const scanRecords = (input: string): Records => {
   changes(input, records);
   labeledFields(input, records);
   paths(input, records);
+  speakers(input, records);
   return records;
 };

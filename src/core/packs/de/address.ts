@@ -12,6 +12,6 @@ export const address: StructuralDetector = {
   kind: "structural",
   enabled: true,
   match:
-    /\b\p{Lu}[\p{L}-]*(?:[Ss]tra(?:ß|ss)e|[Ss]tr\.|[Ww]eg|[Aa]llee|[Pp]latz|[Gg]asse)\s+\d{1,4}\s*[a-zA-Z]?(?:,\s*\d{5}\s+\p{Lu}[\p{L}-]+)?/gu,
+    /(?<!\p{L})(?:(?:(?:In der|An der|Auf dem|Am) )?\p{Lu}[\p{L}-]*(?: \p{Lu}[\p{L}-]*)?\.? \d{1,4}[a-zA-Z]?,?\s+\d{5} \p{Lu}[\p{L}-]*(?: (?:am |an der )?\p{Lu}[\p{L}-]*){0,3}|\p{Lu}[\p{L}-]* ?(?:[Ss]tra(?:ß|ss)e|[Ss]tr\.|[Ww]eg|[Aa]llee|[Pp]latz|[Gg]asse) \d{1,4}[a-zA-Z]?)/gu,
   generate: generators.address,
 };

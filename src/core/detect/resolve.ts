@@ -190,6 +190,15 @@ const dropSemanticNoise = (
   return semantic.filter((span) => {
     if (intersects(syntax, span)) return false;
     if (
+      /^(?:cache (?:hit|miss)|bad request|access denied|server error|agent: ok)$/i.test(span.text)
+    )
+      return false;
+    if (
+      /^(?:retry|attempt|backoff)(?: #?\d+)?$/i.test(span.text) &&
+      /^: *$/.test(input.slice(Math.max(0, span.start - 2), span.start))
+    )
+      return false;
+    if (
       /^(null|true|false|nil|undefined)$/i.test(span.text) &&
       !/["']/.test(input[span.start - 1] ?? "")
     )
