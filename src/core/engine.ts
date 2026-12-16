@@ -40,7 +40,11 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
 const FORBIDDEN = /["'\\\n\r]/;
 const MAX_RETRIES = 8;
 
+const NUMBER = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[Ee][+-]?\d+)?$/;
+
 interface GenerateFakeOptions {
+  input: string;
+  originals: Set<string>;
   span: Span;
   detector: Detector;
   context: EngineContext;
@@ -50,15 +54,17 @@ interface GenerateFakeOptions {
 
 const generateFake = async ({
   span,
+  input,
+  originals,
   detector,
   context,
   fakeOwners,
   seedCache,
 }: GenerateFakeOptions): Promise<string> => {
-  let fake = "";
-  let normalized = "";
-
-  for (let retry = 0; retry <= MAX_RETRIES; retry++) {
+  const numeric =
+    NUMBER.test(span.text) &&
+    /[:[,]\s*$/.test(input.slice(Math.max(0, span.start - 64), span.start));
+  for (let retry = 0; retry <= MAX_RETRIES + 1; retry++) {
     const generateContext = await makeContext({
       original: span.text,
       type: span.type,
@@ -67,17 +73,24 @@ const generateFake = async ({
       retry,
       cache: seedCache,
     });
-    fake = detector.generate(generateContext);
-    normalized = generateContext.normalized;
-
+    let fake: string;
+    if (retry > MAX_RETRIES) {
+      fake = numeric
+        ? String(generateContext.seed)
+        : "redacted_" + generateContext.seed.toString(36);
+    } else {
+      fake = detector.generate(generateContext);
+    }
+    if (numeric && !NUMBER.test(fake)) {
+      fake = fake.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+    }
+    if (!fake || originals.has(fake) || FORBIDDEN.test(fake)) continue;
     const owner = fakeOwners.get(fake);
-    const available = owner === undefined || owner === normalized;
-    const valid = fake !== span.text && !FORBIDDEN.test(fake);
-    if (available && valid) break;
+    if (owner !== undefined && owner !== generateContext.normalized) continue;
+    fakeOwners.set(fake, generateContext.normalized);
+    return fake;
   }
-
-  fakeOwners.set(fake, normalized);
-  return fake;
+  throw new Error("Could not generate a safe replacement");
 };
 
 /**
@@ -93,6 +106,7 @@ export const scrub = async (input: string, context: EngineContext): Promise<Scru
   const detectorsById = new Map(
     context.config.detectors.map((detector) => [detector.id, detector]),
   );
+  const originals = new Set(spans.map((span) => span.text));
   const fakeOwners = new Map<string, string>();
   const seedCache: SeedCache = new Map();
 
@@ -104,7 +118,15 @@ export const scrub = async (input: string, context: EngineContext): Promise<Scru
     const detector = detectorsById.get(span.detector);
     if (!detector) continue;
 
-    const fake = await generateFake({ span, detector, context, fakeOwners, seedCache });
+    const fake = await generateFake({
+      input,
+      originals,
+      span,
+      detector,
+      context,
+      fakeOwners,
+      seedCache,
+    });
     output += input.slice(sourceCursor, span.start);
     const start = output.length;
     output += fake;

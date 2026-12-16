@@ -111,7 +111,9 @@ const countryCodeLength = (digits: string): number => {
 // and "48 601 234 567" are one identity and must read as one fake.
 const phone: Generate = (context) => {
   const faker = fakerFor(context.seed, "en");
-  const digits = context.normalized.replace(/\D/g, "");
+  const source = context.original.normalize("NFKC");
+  if (/[^+0-9().\s-]/.test(source)) return reshape(faker, source);
+  const digits = source.replace(/\D/g, "");
   const keptDigits = context.original.trimStart().startsWith("+") ? countryCodeLength(digits) : 0;
   // One draw per position, kept or not, so the stream stays aligned across layouts.
   const fakeDigits = Array.from(digits, (sourceDigit, index) => {
@@ -119,7 +121,7 @@ const phone: Generate = (context) => {
     return index < keptDigits ? sourceDigit : drawnDigit;
   });
   let digitIndex = 0;
-  return Array.from(context.original, (character) => {
+  return Array.from(source, (character) => {
     if (!/\d/.test(character)) return character;
     return fakeDigits[digitIndex++] ?? character;
   }).join("");
@@ -248,14 +250,43 @@ const secret: Generate = (context) => reshape(fakerFor(context.seed, "en"), cont
 // Any later short run (a two-digit year, a time) gets a value of its own width.
 const dob: Generate = (context) => {
   const faker = fakerFor(context.seed, "en");
-  let shortRunCount = 0;
-  return mapDigitRuns(context.original, (run) => {
-    if (run.length === 4) return String(faker.number.int({ min: 1940, max: 2005 }));
-    if (run.length === 2 && shortRunCount++ < 2) {
-      return pad(faker.number.int({ min: 1, max: 12 }), 2);
-    }
-    return Array.from(run, () => digit(faker)).join("");
+  const [date = "", time = ""] = context.original.split(/(?=[T ]\d\d:\d\d)/);
+  if (/^\d{8}$/.test(date))
+    return faker.date
+      .birthdate({ refDate: "2020-01-01" })
+      .toISOString()
+      .slice(0, 10)
+      .replaceAll("-", "");
+  const calendar = date.replace(/\p{L}+/gu, (word) => {
+    const months = [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+    return faker.helpers.arrayElement(
+      months.filter((month) => month.toLowerCase() !== word.toLowerCase()),
+    );
   });
+  let shortRunCount = 0;
+  return (
+    mapDigitRuns(calendar, (run) => {
+      if (run.length === 4) return String(faker.number.int({ min: 1940, max: 2005 }));
+      if (run.length === 1) return String(faker.number.int({ min: 1, max: 9 }));
+      if (run.length === 2 && shortRunCount++ < 2) {
+        return pad(faker.number.int({ min: 1, max: 12 }), 2);
+      }
+      return Array.from(run, () => digit(faker)).join("");
+    }) + time
+  );
 };
 
 // Each decimal keeps its sign and digit counts; the integer part stays in a
