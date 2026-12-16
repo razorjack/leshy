@@ -160,3 +160,9 @@ it("manual selections override preservation for this document only", async () =>
   expect(output.split(" ")[0]?.slice(3)).toBe(output.split(" ")[2]);
   expect(await clean(input)).toContain("11421");
 });
+it("finds the end of grouped IBANs and includes phone extensions", async () => {
+  const payment = await clean("IBAN PL61 1090 1014 0000 0712 1981 2874 paid");
+  expect(payment).not.toContain("1090 1014");
+  expect(payment.endsWith(" paid")).toBe(true);
+  expect(await clean("Call 202-555-0183 ext. 4921")).not.toMatch(/202-555|4921/);
+});

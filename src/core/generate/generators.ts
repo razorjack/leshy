@@ -109,7 +109,8 @@ const countryCodeLength = (digits: string): number => {
 const phone: Generate = (context) => {
   const faker = fakerFor(context.seed, "en");
   const source = context.original.normalize("NFKC");
-  if (/[^+0-9().\s-]/.test(source)) return reshape(faker, source);
+  if (/[^+0-9().\s-]/.test(source.replace(/(?:extension|ext|x)(?=[. :]*\d+$)/i, "")))
+    return identifier(context);
   const digits = source.replace(/\D/g, "");
   const keptDigits = context.original.trimStart().startsWith("+") ? countryCodeLength(digits) : 0;
   // One draw per position, kept or not, so the stream stays aligned across layouts.
@@ -462,7 +463,7 @@ const org: Generate = (context) => {
 
 const identifier: Generate = (context) => {
   const faker = fakerFor(context.seed, "en");
-  return reshape(faker, context.original.normalize("NFKC")).replace(/[^\x00-\x7f]/gu, () =>
+  return reshape(faker, context.original.normalize("NFKC")).replace(/\P{ASCII}/gu, () =>
     faker.string.alpha(1),
   );
 };
