@@ -25,7 +25,8 @@
     "icons:macos": "node scripts/macos-icon.ts",
     "prepare": "vp config",
     "benchmark": "node scripts/benchmark/run.ts",
-    "benchmark:fetch": "node scripts/benchmark/fetch.ts"
+    "benchmark:fetch": "node scripts/benchmark/fetch.ts",
+    "benchmark:calibrate": "node scripts/benchmark/calibrate.ts"
   },
   "dependencies": {
     "@faker-js/faker": "10.5.0",

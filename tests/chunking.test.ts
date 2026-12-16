@@ -82,3 +82,34 @@ describe("semantic chunking", () => {
     expect(input.slice(spans[0]!.start, spans[0]!.end)).toBe("Zorluk");
   });
 });
+
+describe("semantic cutoffs", () => {
+  const uncertain = {
+    extractEntities: () =>
+      Promise.resolve([
+        { text: "Alice", label: "person", score: 0.3, start: 0, end: 5 },
+        { text: "Paris", label: "location", score: 0.3, start: 6, end: 11 },
+        { text: "Acme", label: "organization", score: 0.3, start: 12, end: 16 },
+      ]),
+  } as unknown as Gliner;
+
+  const types = async (config: ReturnType<typeof resolveConfig>) => {
+    const spans = await detectSemantic(
+      "Alice Paris Acme",
+      config.detectors,
+      uncertain,
+      config.semantic.threshold,
+    );
+    return spans.map((span) => span.type);
+  };
+
+  it("uses the calibrated address threshold for location predictions too", async () => {
+    expect(await types(resolveConfig())).toEqual(["address"]);
+    expect(await types(resolveConfig({ semantic: { model: "gliner-multi-pii" } }))).toEqual([]);
+  });
+  it("respects global and detector-specific configuration", async () => {
+    expect(await types(resolveConfig({ semantic: { threshold: 0.35 } }))).toEqual([]);
+    const semantic = { threshold: 0.5, thresholds: { person: 0.25, org: 0.3 } };
+    expect(await types(resolveConfig({ semantic }))).toEqual(["person", "org"]);
+  });
+});

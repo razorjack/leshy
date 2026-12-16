@@ -19,6 +19,20 @@ export const DEFAULT_SALT = "leshy-v1";
 /** Recall/precision dial validated in the spike (adr/0001). */
 export const DEFAULT_THRESHOLD = 0.35;
 
+const glinerThresholds: Record<string, number> = { person: 0.35, org: 0.35, address: 0.25 };
+
+const applyThresholds = (detectors: Detector[], semantic?: Partial<SemanticConfig>): Detector[] => {
+  const model = semantic?.model ?? DEFAULT_MODEL;
+  const useDefaults = model === DEFAULT_MODEL && semantic?.threshold === undefined;
+  return detectors.map((detector) => {
+    if (detector.kind !== "semantic") return detector;
+    let threshold = semantic?.thresholds?.[detector.id] ?? detector.threshold;
+    if (threshold === undefined && useDefaults) threshold = glinerThresholds[detector.id];
+    if (threshold === undefined) return detector;
+    return { ...detector, threshold };
+  });
+};
+
 export const defineConfig = (config: LeshyConfig): LeshyConfig => config;
 
 export interface ResolvedConfig {
@@ -171,7 +185,8 @@ export const resolveConfig = (
     ...(config.detectors ?? []),
     ...(overrides?.rules ?? []).map(toDetector),
   ];
-  const detectors = applyDetectorToggles(configuredDetectors, disabledIds, enabledIds);
+  const toggled = applyDetectorToggles(configuredDetectors, disabledIds, enabledIds);
+  const detectors = applyThresholds(toggled, config.semantic);
   const preserve = [
     ...defaultPreserve,
     ...selectedPacks.flatMap((pack) => pack.preserve ?? []),

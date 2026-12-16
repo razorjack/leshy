@@ -232,8 +232,10 @@ export type LocaleSetting = Locale | "auto";
 export interface SemanticConfig {
   /** Model id under /models/. See docs/adr/0001-pii-detection.md. */
   model: string;
-  /** Recall/precision dial. Validated default: 0.35. */
+  /** An explicit global cutoff replaces the model defaults. */
   threshold: number;
+  /** Overrides by detector id, applied after the global cutoff. */
+  thresholds?: Record<string, number>;
   /** Run the model at all; off means rule-based detection only. */
   enabled: boolean;
 }
