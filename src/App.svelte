@@ -9,15 +9,21 @@
   import { onShortcut } from '$lib/shortcuts.ts'
 
   const modifier = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl'
+  // The desktop window and its menu already name the app, so the header drops the wordmark.
+  const desktop = import.meta.env.MODE === 'desktop'
   const scanning = $derived(session.stage === 'working' || session.stage === 'loading-model')
 </script>
 
 <svelte:window onkeydown={onShortcut} />
 
 <div class="workspace">
-  <header class="flex items-center justify-between gap-2" class:desktop={import.meta.env.MODE === 'desktop'}>
-    <Wordmark {scanning} />
-    <div class="flex items-center gap-2 sm:gap-4">
+  <header class="flex items-center justify-between gap-2" class:desktop>
+    {#if desktop}
+      <h1 class="sr-only">Leshy</h1>
+    {:else}
+      <Wordmark {scanning} />
+    {/if}
+    <div class="ms-auto flex items-center gap-2 sm:gap-4">
       <span class="hidden items-center gap-2.5 text-[13px] font-medium text-primary sm:flex">
         <span class="size-2 rounded-full bg-primary ring-4 ring-primary/10"></span>
         Runs locally
@@ -85,7 +91,6 @@
     background: var(--background);
     height: max(3.5rem, env(titlebar-area-height, 64px));
     flex-shrink: 0;
-    user-select: none;
     -webkit-app-region: drag;
   }
 

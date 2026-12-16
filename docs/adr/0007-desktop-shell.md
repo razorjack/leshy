@@ -118,6 +118,8 @@ the real GPU would take `--disable-gpu-sandbox`.
     On Linux, [Electron 44](https://releases.electronjs.org/pr/52461) draws the
     buttons using the system icon theme, with spacing and colors tuned for Breeze
     on KDE Plasma. It falls back to Chromium icons if the theme is unavailable.
+    The desktop header omits the wordmark, because the window and the menu already
+    name the app. A visually hidden `h1` keeps the document heading.
 13. **Application menu without IPC** (`electron/menu.ts`). The renderer implements
     Open (Mod+O), Save Scrubbed (Mod+S), Settings (Mod+,), Copy Scrubbed and Copy and
     Clear in `src/lib/shortcuts.ts`. A menu item displays the accelerator and, when
@@ -135,6 +137,9 @@ the real GPU would take `--disable-gpu-sandbox`.
     maximized flag in `userData/window-state.json` when the window closes. Only
     geometry is stored. A position that no longer overlaps a display keeps its size
     and is centered instead.
+16. **Native-app styles.** `src/main.ts` adds a `desktop` class to the root element.
+    Under it, only the editors and form fields select text and buttons keep the arrow
+    cursor. Electron disables pinch-zoom by default; View menu zoom still works.
 
 ## Alternatives rejected
 

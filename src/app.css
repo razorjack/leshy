@@ -223,6 +223,21 @@ button:enabled {
   cursor: pointer;
 }
 
+/* The desktop shell follows native conventions: controls keep the arrow cursor,
+   and only text content can be selected. An inline fake acts as a link, so it
+   keeps the pointer. */
+.desktop body {
+  user-select: none;
+}
+
+.desktop :is(.editor, textarea, input) {
+  user-select: text;
+}
+
+.desktop button:enabled:not(.fake) {
+  cursor: default;
+}
+
 button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
