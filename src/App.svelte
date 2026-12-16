@@ -62,7 +62,8 @@
   .workspace {
     display: flex;
     flex-direction: column;
-    padding: 0 clamp(1rem, 2.25vw, 3rem);
+    --gutter: clamp(1rem, 2.25vw, 3rem);
+    padding: 0 var(--gutter);
     height: 100dvh;
     min-height: 28rem;
   }
@@ -72,9 +73,11 @@
   }
 
   header.desktop {
-    /* The available rectangle excludes window buttons on either edge. */
+    /* The available rectangle excludes window buttons on either edge. On macOS,
+       titlebar-area-x already includes spacing after the traffic lights and is
+       measured from the window edge, so the workspace gutter must not add to it. */
     --left: env(titlebar-area-x, 0px);
-    padding-left: var(--left);
+    padding-left: max(0px, var(--left) - var(--gutter));
     padding-right: calc(100vw - var(--left) - env(titlebar-area-width, 100vw));
     position: sticky;
     top: 0;
