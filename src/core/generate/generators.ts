@@ -83,13 +83,10 @@ const ipv6: Generate = (context) => {
 const mac: Generate = (context) => {
   const separator = context.original.includes("-") ? "-" : ":";
   const faker = fakerFor(context.seed, "en");
-  const highNibble = faker.string.hexadecimal({ length: 1, casing: "upper", prefix: "" });
-  // Second nibble ∈ {2,6,A,E}: locally-administered (bit 1) unicast (bit 0 clear).
-  const first = `${highNibble}${faker.helpers.arrayElement(["2", "6", "A", "E"])}`;
-  const rest = Array.from({ length: 5 }, () =>
+  const rest = Array.from({ length: 3 }, () =>
     faker.string.hexadecimal({ length: 2, casing: "upper", prefix: "" }),
   );
-  return [first, ...rest].join(separator);
+  return ["02", "4C", "53", ...rest].join(separator);
 };
 
 // E.164 country codes are prefix-free: zones 1 and 7 are one digit, and among

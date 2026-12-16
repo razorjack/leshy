@@ -36,3 +36,29 @@ it("keeps numbers and ISO birthdays valid", async () => {
   expect(output).toContain("T00:00:00.000Z");
   expect(output).not.toContain("1980-12-03");
 });
+
+it("protects only the synthetic member of mixed fields", async () => {
+  const output = await clean(
+    '{"email":"elena.cho@mail.test, support@corp.example","full_name":"Elena Cho (192.0.2.1)"}',
+  );
+  expect(output).not.toMatch(/elena/i);
+  expect(output).toContain("support@corp.example");
+  expect(output).toContain("192.0.2.1");
+  expect(await clean('name="Anna Kowalska" email=anna.kowalska@corp.example')).not.toContain(
+    "anna.kowalska",
+  );
+});
+it("keeps database keys without protecting contact details or real local MACs", async () => {
+  const output = await clean(
+    "id=42 user_id=a@b.test external_id=202-555-0183 mac=02:42:ac:11:00:02",
+  );
+  expect(output).toContain("id=42");
+  expect(output).not.toMatch(/a@b|202-555|02:42/);
+});
+it("replaces isolated numeric repeats but leaves timestamps intact", async () => {
+  const output = await clean(
+    'dob=1986-08-03 phone=2025550183 note="born 1986-08-03 call 2025550183" created_at=1986-08-03T00:00:00Z',
+  );
+  expect(output.split(" created_at")[0]).not.toMatch(/1986-08-03|2025550183/);
+  expect(output).toContain("created_at=1986-08-03T00:00:00Z");
+});

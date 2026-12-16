@@ -131,3 +131,12 @@ n values in a paste; the alternative is a persistent registry, rejected below).
   handed one shared `personSeed` to two different faker locales, so `Łukasz Nowak` and
   `łukasz.nowak@…` — same seed — became two different people. Linkage, not Polishness, is
   the invariant the fixtures assert.
+
+### First release audit
+
+Local administration alone also identifies real network interfaces. MAC fakes now use
+the narrower local prefix `02:4C:53` and three derived bytes. This changes previous MAC
+mappings. The prefix is a convention, so a real interface with that prefix can still
+be mistaken for a fake. The engine rejects candidates equal to any detected original.
+After normal retries it tries a deterministic placeholder and fails the scan if that
+candidate is unsafe too.

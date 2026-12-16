@@ -13,14 +13,14 @@ const LOOPBACK = /^(?:127\.\d{1,3}\.\d{1,3}\.\d{1,3}|0\.0\.0\.0|localhost(?::\d+
 const TEST_NET = /^(?:192\.0\.2|198\.51\.100|203\.0\.113)\.\d{1,3}$/;
 
 // RFC 2606 reserved TLD — Leshy's fake namespace for emails and hostnames.
-const EXAMPLE_TLD = /\.example$/i;
+const EXAMPLE_EMAIL = /^[a-z0-9._+-]+@[a-z0-9-]+\.example$/i;
 const EXAMPLE_HOST = /^[a-z0-9.-]+\.example(?::\d+)?$/i;
 
 // RFC 3849 documentation prefix — Leshy's fake namespace for IPv6.
 const DOC_IPV6 = /^2001:0*db8:/i;
 
-// Locally-administered unicast (second nibble 2/6/A/E) — Leshy's fake MAC band.
-const FAKE_MAC = /^[0-9A-Fa-f][26AEae]([:-])(?:[0-9A-Fa-f]{2}\1){4}[0-9A-Fa-f]{2}$/;
+// Local administration alone is common on real devices. Reserve a narrow prefix.
+const FAKE_MAC = /^02([:-])4C\1(?:53\1)(?:[0-9A-F]{2}\1){2}[0-9A-F]{2}$/;
 
 /**
  * Country-neutral preserve rules; a country pack contributes its own
@@ -35,7 +35,8 @@ export const defaultPreserve: PreserveRule[] = [
     // A session or CSRF id is a credential, not a database key: the negative
     // lookahead keeps `session_id` scrubbable while `user_id` stays readable.
     id: "db-ids",
-    keys: /^(?!.*(?:session|csrf|xsrf|auth|token|secret))(?:.*_)?(?:id|uuid|guid)$/i,
+    keys: /^(?!.*(?:session|csrf|xsrf|auth|token|secret|device|advertising|patient|employee|student|national|tax|insurance))(?:.*_)?(?:id|uuid|guid)$/i,
+    match: /^(?:[\w]+|[a-z][\w-]*|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}|\d+(?: +\d+)+)$/i,
     enabled: true,
   },
   {
@@ -51,7 +52,7 @@ export const defaultPreserve: PreserveRule[] = [
   },
   {
     id: "fake-email",
-    isFake: (text) => text.includes("@") && EXAMPLE_TLD.test(text),
+    isFake: (text) => EXAMPLE_EMAIL.test(text),
     enabled: true,
   },
   {

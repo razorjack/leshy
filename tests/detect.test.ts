@@ -358,7 +358,10 @@ describe("normalized name repeats", () => {
   it("does not cross lines, punctuation, word boundaries or preserved ranges", async () => {
     const input =
       'name="Will May" note="will\nmay WILL, MAY _WILL MAY will may_id" user_id="WILL MAY"';
-    expect(await detect(input, { config })).toHaveLength(1);
+    expect((await detect(input, { config })).map((span) => span.text)).toEqual([
+      "Will May",
+      "WILL MAY",
+    ]);
     expect(await detect('name="May" note="may"', { config })).toHaveLength(1);
     expect(
       await detect('name="Will May" note="will may"', {

@@ -2,6 +2,7 @@ import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
 import { isSpeaker, nameVariants } from "./names.ts";
+import { nameTokens } from "../generate/derive.ts";
 import { TIMESTAMP } from "../preserve.ts";
 
 const SOURCE_TIER = {
@@ -203,9 +204,30 @@ const protectedRegions = (
   keep: string[],
 ): Range[] => {
   const keptValues = new Set(keep);
-  const isFake = (span: Span): boolean => preserveRules.some((rule) => rule.isFake?.(span.text));
+  const people = new Set(
+    spans
+      .filter((span) => span.type === "person" && span.source === "key-context")
+      .map((span) => span.text.toLowerCase()),
+  );
+  const isFake = (span: Span): boolean => {
+    if (!preserveRules.some((rule) => rule.isFake?.(span.text))) return false;
+    if (span.type !== "email") return true;
+    const local = span.text.split("@")[0]!;
+    const linkedName = nameTokens(local)?.join(" ");
+    return !linkedName || !people.has(linkedName);
+  };
   return sortMerged(spans.filter((span) => isFake(span) || keptValues.has(span.text)));
 };
+
+const trimProtected = (regions: Range[], spans: Span[], input: string): Span[] =>
+  spans.flatMap((span) => {
+    if (!intersects(regions, span)) return [span];
+    return subtract(regions, span).map((range) => ({
+      ...span,
+      ...range,
+      text: input.slice(range.start, range.end),
+    }));
+  });
 
 const outside = (regions: Range[], spans: Span[]): Span[] =>
   spans.filter((span) => !intersects(regions, span));
@@ -294,8 +316,13 @@ const indexWords = (input: string): Map<string, number[]> => {
 const repeatSeeds = (spans: Span[]): Span[] => {
   const seedsByText = new Map<string, Span>();
   for (const span of spans) {
-    if (!REPEATABLE.has(span.type) || span.text.length < MIN_REPEAT_LENGTH) continue;
-    if (!/\p{L}/u.test(span.text) || seedsByText.has(span.text)) continue;
+    if (span.text.length < MIN_REPEAT_LENGTH || seedsByText.has(span.text)) continue;
+    const numeric = /^(phone|ssn|dob|iban|credit-card|pesel|steuer-id|account)$/.test(span.type);
+    if (numeric && span.text.replace(/\D/g, "").length >= 7) {
+      seedsByText.set(span.text, span);
+      continue;
+    }
+    if (!REPEATABLE.has(span.type) || !/\p{L}/u.test(span.text)) continue;
     seedsByText.set(span.text, span);
   }
   return [...seedsByText.values()];
@@ -375,13 +402,18 @@ export const resolve = (
   const keySpans = spansFrom("key-context");
   const semanticSpans = dropSemanticNoise(spansFrom("semantic"), structuralSpans, detectors, input);
 
-  const mergedSpans = mergeAdjacent([...structuralSpans, ...keySpans, ...semanticSpans], input);
-  const protectedRanges = protectedRegions(mergedSpans, preserveRules, keep);
+  const candidates = [...structuralSpans, ...keySpans, ...semanticSpans];
+  const protectedRanges = protectedRegions(candidates, preserveRules, keep);
+  const mergedSpans = mergeAdjacent(trimProtected(protectedRanges, candidates, input), input);
   const allowed = (spans: Span[]): Span[] =>
-    applyPreserve(outside(protectedRanges, spans), preserveRules, keyValues);
+    applyPreserve(trimProtected(protectedRanges, spans, input), preserveRules, keyValues);
 
   const settledSpans = settleOverlaps(allowed(mergedSpans), detectors, input);
-  const repeatSpans = allowed(findRepeats(settledSpans, input, keep));
+  const repeats = findRepeats(settledSpans, input, keep).filter((span) => {
+    if (span.type === "dob" && /^[T ]\d\d:/.test(input.slice(span.end, span.end + 4))) return false;
+    return !/^["']\s*[:=]/.test(input.slice(span.end, span.end + 10)) || span.type === "city";
+  });
+  const repeatSpans = allowed(repeats);
 
   return fillGaps(settledSpans, repeatSpans, input);
 };

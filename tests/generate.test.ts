@@ -87,7 +87,7 @@ describe("structured generators — determinism (fixed salt ⇒ exact strings)",
     ["ipv4", "8.8.8.8", "ip", "203.0.113.185"],
     ["ipv4", "10.0.0.5", "ip", "10.128.231.48"],
     ["ipv6", "2001:0db8:85a3::8a2e:0370:7334", "ip", "2001:db8:c0eb:ef6b:0ed7:a6db:d4af:da13"],
-    ["mac", "00:1B:44:11:3A:B7", "mac", "B6:BD:6F:F4:17:2E"],
+    ["mac", "00:1B:44:11:3A:B7", "mac", "02:4C:53:B8:BD:6F"],
     ["ssn", "123-45-6789", "ssn", "812-00-0293"],
     ["pesel", "44051401359", "pesel", "29410462712"],
   ];
