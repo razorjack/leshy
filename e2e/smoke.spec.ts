@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import path from "node:path";
 import { _electron, expect, test, type Page } from "@playwright/test";
 
@@ -25,6 +26,7 @@ const checkScrub = async (page: Page): Promise<void> => {
 
   const output = page.locator("section:has-text('Scrubbed') .whitespace-pre-wrap");
   await expect(output).toContainText('"id":42', { timeout: 45_000 });
+  await expect(page.getByRole("alert")).toHaveCount(0);
   await expect(output).toContainText(/@[a-z0-9-]+\.example/);
   await expect(output).not.toContainText("jan.kowalski@gmail.com");
   await expect(output).not.toContainText("44051401359");
@@ -44,11 +46,17 @@ const checkScrub = async (page: Page): Promise<void> => {
 };
 
 if (executable) {
-  test("packaged Electron scrubs pasted text and a CRLF log", async ({}, testInfo) => {
+  test("Electron scrubs pasted text and a CRLF log", async ({}, testInfo) => {
     const profile = testInfo.outputPath("profile");
     const app = await _electron.launch({
-      executablePath: path.resolve(executable),
-      args: [`--user-data-dir=${profile}`],
+      executablePath:
+        executable === "local"
+          ? createRequire(import.meta.url)("electron")
+          : path.resolve(executable),
+      args:
+        executable === "local"
+          ? [".", `--user-data-dir=${profile}`]
+          : [`--user-data-dir=${profile}`],
     });
     try {
       const page = await app.firstWindow();
@@ -56,6 +64,7 @@ if (executable) {
       expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
       await checkTitleBar(page);
       await checkScrub(page);
+      await reviewSelection(page);
     } finally {
       await app.close();
     }
@@ -65,5 +74,44 @@ if (executable) {
     await page.goto("/");
     await expect(page.getByRole("banner")).not.toHaveCSS("app-region", "drag");
     await checkScrub(page);
+  });
+}
+
+const reviewSelection = async (page: Page) => {
+  const input = page.locator("textarea");
+  await input.fill("id=47126 id=47126");
+  const output = page.locator("section:has-text('Scrubbed') .whitespace-pre-wrap");
+  await expect(output).toContainText("47126", { timeout: 45_000 });
+  await input.evaluate((area: HTMLTextAreaElement) => area.setSelectionRange(3, 8));
+  await page.getByRole("button", { name: "Redact all matches" }).click();
+  await expect(output).toContainText(/^id=\d+ id=\d+|^id=redacted_/);
+  await expect(output).not.toContainText("47126");
+  await page.getByRole("button", { name: "Clear text" }).click();
+  await expect(page.getByRole("button", { name: "Copy", exact: true })).toBeDisabled();
+};
+
+if (!executable) {
+  test("manual redaction overrides database preservation", async ({ page }) => {
+    await page.goto("/");
+    await reviewSelection(page);
+  });
+
+  test.describe("offline first use", () => {
+    test.use({ serviceWorkers: "block" });
+    test("model failure requires review before copying or saving", async ({ page }) => {
+      await page.context().route("**/models/**", (route) => route.abort());
+      await page.goto("/");
+      await page.locator("textarea").fill("name=Elena");
+      const reviewed = page.getByRole("checkbox", { name: "Reviewed" });
+      await expect(reviewed).toBeVisible();
+      const copy = page.getByRole("button", { name: "Copy", exact: true });
+      await expect(copy).toBeDisabled();
+      await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
+      await reviewed.check();
+      await expect(copy).toBeEnabled();
+      await page.locator("textarea").fill("name=Sam");
+      await expect(copy).toBeDisabled();
+      await expect(reviewed).not.toBeChecked();
+    });
   });
 }

@@ -24,6 +24,20 @@ const baseConfig = resolveConfig(userConfig);
 let glinerPromise: Promise<Gliner> | undefined;
 let glinerReady = false;
 
+const verifyInference = async (gliner: Gliner): Promise<void> => {
+  const sample =
+    '{"assignee":"Bob Smith","note":"escalate to Carol Johnson if unpaid","status":"open"}\r\n';
+  const names = await gliner.extractEntities(
+    sample,
+    ["person", "address", "location", "organization"],
+    { threshold: 0.35 },
+  );
+  for (const name of ["Bob Smith", "Carol Johnson"]) {
+    if (!names.some((entity) => entity.text.includes(name)))
+      throw new Error("Model failed its startup check");
+  }
+};
+
 const loadGliner = async (): Promise<Gliner> => {
   const model = models[baseConfig.semantic.model];
   if (!model) throw new Error(`unknown model '${baseConfig.semantic.model}'`);
@@ -35,19 +49,37 @@ const loadGliner = async (): Promise<Gliner> => {
     json<ConstructorParameters<typeof Tokenizer>[1]>(model.files.tokenizerConfig),
     fetch(`${modelDirectory}/${model.files.weights}`).then((response) => response.arrayBuffer()),
   ]);
-  // On Windows a WebGPU session can succeed yet miss every model-only name
-  // in the gold fixtures. No error triggers ORT's fallback (ADR-0006).
-  const windows = navigator.userAgent.includes("Windows");
-  const executionProviders = windows ? ["wasm"] : ["webgpu", "wasm"];
-  const session = await ort.InferenceSession.create(weights, { executionProviders });
+  const tokenizer = glinerTokenizer(
+    new Tokenizer(tokenizerData, tokenizerConfig),
+    model.tokenizerStyle,
+  );
   const makeTensor: MakeTensor = (kind, data, dims) =>
     new ort.Tensor(kind, data as unknown as bigint[], dims);
-  return new Gliner(
-    session as unknown as OrtSession,
-    makeTensor,
-    glinerTokenizer(new Tokenizer(tokenizerData, tokenizerConfig), model.tokenizerStyle),
-    { maxWidth: model.maxWidth, clsTokenId: model.clsTokenId },
-  );
+
+  const start = async (executionProviders: string[]): Promise<Gliner> => {
+    const session = await ort.InferenceSession.create(weights, { executionProviders });
+    const gliner = new Gliner(session as unknown as OrtSession, makeTensor, tokenizer, {
+      maxWidth: model.maxWidth,
+      clsTokenId: model.clsTokenId,
+    });
+    try {
+      await verifyInference(gliner);
+      return gliner;
+    } catch (error) {
+      await session.release();
+      throw error;
+    }
+  };
+
+  // Electron on macOS and Windows WebGPU can return empty predictions
+  // without throwing. See ADR-0006 for the renderer regression case.
+  if (import.meta.env.MODE === "desktop" || navigator.userAgent.includes("Windows"))
+    return start(["wasm"]);
+  try {
+    return await start(["webgpu", "wasm"]);
+  } catch {
+    return start(["wasm"]);
+  }
 };
 
 const getGliner = (): Promise<Gliner> =>

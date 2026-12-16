@@ -47,8 +47,10 @@ The language model is [`knowledgator/gliner-x-small`](https://huggingface.co/kno
 a GLiNER zero-shot named-entity recognition model with an mT5-small encoder. Its quantized
 ONNX weights are 172.7 MB, and the complete model download is about 189 MB including the
 tokenizer. One model pass handles all semantic labels. It loads once in a Web Worker.
-Windows uses threaded WebAssembly for reliable detection. Other platforms use WebGPU
-when available and fall back to WebAssembly.
+Desktop builds and Windows browsers use WebAssembly. Other browsers try WebGPU
+and fall back to WebAssembly. Leshy checks inference with synthetic names before
+using a model session. If the model fails to load or pass the check, review the
+rules-only result before enabling Copy or Save.
 
 The [model evaluation](docs/evaluation/README.md) compares four local models on English,
 Polish and German debugging examples. It includes coverage, false positives and

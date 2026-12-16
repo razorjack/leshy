@@ -21,7 +21,7 @@ Status: accepted
 - **@huggingface/tokenizers** (standalone, pure JS) for tokenization — NOT full
   transformers.js, which would drag onnxruntime-node + sharp into the app graph. Token
   parity with transformers.js was verified in the spike (identical ids incl. `<<ENT>>`).
-- **onnxruntime-web 1.27** for inference (WASM on Windows, `['webgpu','wasm']` elsewhere).
+- **onnxruntime-web 1.27** for inference (WASM on desktop and Windows, `['webgpu','wasm']` elsewhere).
   COOP/COEP headers are set in dev/preview and **required on the production host**;
   the CSP needs `wasm-unsafe-eval` (already in index.html).
 - **PWA**: vite-plugin-pwa 1.3 generateSW. App shell + ort wasm precached
@@ -60,9 +60,17 @@ Status: accepted
    reported a WebGPU adapter and loaded the model, yet left all four model-only
    names and one organization in the gold samples untouched. This reproduced with
    onnxruntime-web 1.27.0 and 1.31.1. Threaded WASM caught them. The worker therefore
-   selects WASM on Windows, including in browsers, without disabling GPU rendering.
+   selects WASM on desktop and Windows, including in browsers, without disabling GPU rendering.
    Before re-enabling WebGPU, verify the hard fixtures in the actual renderer.
    The Node spike runs a different backend and passed even when Electron failed.
+
+10. **Desktop inference and startup check.** The macOS Electron 44 smoke test also
+    left both model-only names intact after WebGPU initialization. WebAssembly
+    covered both. All desktop builds now use WebAssembly. A synthetic inference
+    checks both names once per model session. Other browsers retry a failed GPU
+    check with WebAssembly. A failed final check requires review of rules-only
+    output before export. Run `npm run desktop:build` and set
+    `LESHY_EXECUTABLE=local` for the unpackaged Electron test.
 
 ## Alternatives rejected
 
