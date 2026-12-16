@@ -45,6 +45,62 @@ const checkScrub = async (page: Page): Promise<void> => {
   expect(await output.textContent()).toMatch(/"status":"open"}\r\n$/);
 };
 
+// Hold the next worker reply to test shortcuts during and after a failed scan.
+// Capture writes in the page so this test never changes the system clipboard.
+const checkFileSwitch = async (page: Page) => {
+  const modifier = await page.evaluate(() => {
+    const root = document.documentElement;
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          root.dataset.copied = text;
+        },
+      },
+    });
+    HTMLAnchorElement.prototype.click = function () {
+      root.dataset.saved = this.download;
+    };
+    Worker.prototype.postMessage = function (request: { id: number }) {
+      root.dataset.waiting = "true";
+      window.addEventListener(
+        "fail-scan",
+        () => {
+          const data = { kind: "error", id: request.id, message: "Test scan failed" };
+          this.dispatchEvent(new MessageEvent("message", { data }));
+        },
+        { once: true },
+      );
+    };
+    return navigator.platform.startsWith("Mac") ? "Meta" : "Control";
+  });
+  const root = page.locator("html");
+  const save = page.getByRole("button", { name: "Save" });
+  await save.click();
+  await expect(root).toHaveAttribute("data-saved", "scrubbed.log");
+  await page.keyboard.press(modifier + "+Shift+c");
+  await expect(root).toHaveAttribute("data-copied", /escalate to/);
+  await root.evaluate((element) => {
+    element.removeAttribute("data-copied");
+    element.removeAttribute("data-saved");
+  });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "Elena-Cho.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"name":"Elena Cho"}'),
+  });
+  await expect(root).toHaveAttribute("data-waiting", "true");
+  await expect(save).toBeDisabled();
+  await page.keyboard.press(modifier + "+Shift+c");
+  await page.evaluate(() => window.dispatchEvent(new Event("fail-scan")));
+  await expect(page.getByRole("main").getByText("Test scan failed")).toBeVisible();
+  await page.keyboard.press(modifier + "+Shift+x");
+  if (executable) await page.keyboard.press(modifier + "+s");
+  await expect(page.locator("textarea")).toHaveValue('{"name":"Elena Cho"}');
+  await expect(save).toBeDisabled();
+  expect(await root.getAttribute("data-copied")).toBeNull();
+  expect(await root.getAttribute("data-saved")).toBeNull();
+};
+
 if (executable) {
   test("Electron scrubs pasted text and a CRLF log", async ({}, testInfo) => {
     const profile = testInfo.outputPath("profile");
@@ -63,8 +119,9 @@ if (executable) {
       await expect(page).toHaveURL("app://leshy/");
       expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
       await checkTitleBar(page);
-      await checkScrub(page);
       await reviewSelection(page);
+      await checkScrub(page);
+      await checkFileSwitch(page);
     } finally {
       await app.close();
     }
@@ -74,6 +131,7 @@ if (executable) {
     await page.goto("/");
     await expect(page.getByRole("banner")).not.toHaveCSS("app-region", "drag");
     await checkScrub(page);
+    await checkFileSwitch(page);
   });
 }
 
