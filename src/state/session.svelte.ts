@@ -34,10 +34,23 @@ class Session {
   private overrides: ScrubOverrides = {};
   private worker: ScrubWorker | undefined;
   private timer: ReturnType<typeof setTimeout> | undefined;
-  private token = 0;
+  revision = 0;
+  reviewed = $state(false);
+  rulesOnly = $state(false);
 
-  private clear(): void {
-    this.token++;
+  get canExport(): boolean {
+    return (
+      this.stage === "done" &&
+      this.output !== "" &&
+      this.input === this.scrubbedFrom &&
+      (!this.warning || this.reviewed)
+    );
+  }
+
+  private invalidate(): void {
+    this.revision++;
+    clearTimeout(this.timer);
+    this.reviewed = false;
     this.worker?.cancel();
     this.output = "";
     this.replacements = [];
@@ -45,7 +58,6 @@ class Session {
     this.stage = "idle";
     this.error = undefined;
     this.warning = undefined;
-    this.fileName = undefined;
   }
 
   private ensureWorker(): ScrubWorker {
@@ -65,32 +77,44 @@ class Session {
 
   /** Called from the input surface. Typing debounces; a paste runs immediately. */
   setInput(input: string, immediate = false): void {
+    this.invalidate();
+    if (immediate || !input.trim()) {
+      this.kept = [];
+      this.fileName = undefined;
+    }
     this.input = input;
-    if (this.timer) clearTimeout(this.timer);
-    if (input.trim() === "") {
-      this.clear();
-      return;
-    }
-    this.ensureWorker();
-    if (immediate) {
-      void this.run(input);
-    } else {
-      this.timer = setTimeout(() => void this.run(input), DEBOUNCE_MS);
-    }
+    if (!input.trim()) return;
+    this.stage = "working";
+    if (immediate) void this.run(input);
+    else this.timer = setTimeout(() => void this.run(input), DEBOUNCE_MS);
   }
 
-  /** A dropped or opened file: read in full, scrubbed immediately. */
   async openFile(file: File): Promise<void> {
-    const text = await file.text();
-    this.fileName = file.name;
-    this.setInput(text, true);
+    this.setInput("");
+    const revision = this.revision;
+    this.stage = "working";
+    try {
+      const text = await file.text();
+      if (revision !== this.revision) return;
+      this.setInput(text, true);
+      this.fileName = file.name;
+    } catch {
+      if (revision !== this.revision) return;
+      this.error = "Unable to read the selected file.";
+      this.stage = "error";
+    }
   }
 
   /** Settings changes: re-scrub the current input immediately with new overrides. */
-  setOverrides(overrides: ScrubOverrides): void {
+  setOverrides(overrides: ScrubOverrides, debounce = false): void {
     // Snapshot first: the settings dialog holds its lists in $state, and a
     // proxy fails structured cloning the moment postMessage tries to send it.
     this.overrides = $state.snapshot(overrides);
+    this.rulesOnly = overrides.semanticEnabled === false;
+    if (debounce) {
+      this.setInput(this.input);
+      return;
+    }
     if (this.input.trim() !== "") void this.run(this.input);
   }
 
@@ -106,21 +130,20 @@ class Session {
   }
 
   private async run(input: string): Promise<void> {
-    const worker = this.ensureWorker();
-    const token = ++this.token;
-    this.error = undefined;
+    this.invalidate();
+    const revision = this.revision;
     this.stage = "working";
     try {
       const overrides = { ...this.overrides, keep: $state.snapshot(this.kept) };
-      const outcome = await worker.scrub(input, overrides);
-      if (token !== this.token) return; // superseded by a newer request
+      const outcome = await this.ensureWorker().scrub(input, overrides);
+      if (revision !== this.revision) return; // superseded by a newer request
       this.output = outcome.output;
       this.replacements = outcome.replacements;
       this.scrubbedFrom = input;
       this.warning = outcome.warning;
       this.stage = "done";
     } catch (error) {
-      if (token !== this.token) return; // superseded — its rejection is expected
+      if (revision !== this.revision) return; // superseded — its rejection is expected
       this.error = error instanceof Error ? error.message : String(error);
       this.stage = "error";
     }

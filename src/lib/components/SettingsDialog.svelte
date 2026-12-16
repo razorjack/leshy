@@ -85,9 +85,9 @@
     return overrides
   }
 
-  const apply = (): void => {
+  const apply = (debounce = false): void => {
     const overrides = currentOverrides()
-    session.setOverrides(overrides)
+    session.setOverrides(overrides, debounce)
 
     const stored: StoredSettings = { v: 1, ...overrides }
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(stored))
@@ -98,7 +98,7 @@
   onMount(() => {
     const saved = loadSettings()
     salt = saved.salt ?? ''
-    if (saved.semanticEnabled === false) semantic = false
+    semantic = saved.semanticEnabled ?? baseConfig.semantic.enabled
     if (saved.countries) {
       countries = saved.countries.filter((id) => packs.some((pack) => pack.id === id))
     }
@@ -117,11 +117,9 @@
   })
 
   // Typing a salt would otherwise re-scrub (model pass included) per keystroke.
-  let saltTimer: ReturnType<typeof setTimeout> | undefined
   const setSalt = (newSalt: string): void => {
     salt = newSalt
-    clearTimeout(saltTimer)
-    saltTimer = setTimeout(apply, 300)
+    apply(true)
   }
 
   // A regex the worker cannot compile would fail every scrub, so it never

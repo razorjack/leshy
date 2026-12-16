@@ -16,20 +16,21 @@ export const registerFileInput = (input: HTMLInputElement | undefined): void => 
 export const openFile = (): void => fileInput?.click();
 
 export const saveScrubbed = (): void => {
-  if (session.output === "") return;
+  if (!session.canExport) return;
   download(session.output, scrubbedName(session.fileName));
 };
 
 export const copyScrubbed = (): void => {
-  if (session.output === "") return;
+  if (!session.canExport) return;
   void clipboard.copy(session.output);
 };
 
 /** The "done with this one" gesture: copy, then clear both panes. */
 export const copyAndClear = async (): Promise<void> => {
-  if (session.output === "") return;
+  if (!session.canExport) return;
+  const revision = session.revision;
   const copied = await clipboard.copy(session.output);
-  if (copied) session.setInput("");
+  if (copied && revision === session.revision) session.setInput("");
 };
 
 export const openSettings = (): void => {

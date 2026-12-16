@@ -98,7 +98,7 @@ const prepareSemantic = async (
     // set, so a failed download (offline first launch, dropped connection)
     // degrades detection instead of disabling it.
     return {
-      warning: `Model unavailable, names and addresses were not scanned (${message(error)})`,
+      warning: `Language model unavailable (${message(error)})`,
     };
   }
 };

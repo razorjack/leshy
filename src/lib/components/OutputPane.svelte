@@ -70,17 +70,25 @@
       </div>
     </div>
     <div class="flex items-center gap-1">
-      <button type="button" class="tool disabled:opacity-50" aria-label="Save" title="Save" disabled={!hasOutput}
+      <button type="button" class="tool disabled:opacity-50" aria-label="Save" title="Save" disabled={!session.canExport}
         onclick={saveScrubbed}>
         <Download class="size-4" /><span class="action-label">Save</span>
       </button>
-      <Button class="h-9 gap-2 rounded-lg px-4 text-[13px] font-semibold hover:bg-primary/90" aria-label={copyLabel} disabled={!hasOutput}
+      <Button class="h-9 gap-2 rounded-lg px-4 text-[13px] font-semibold hover:bg-primary/90" aria-label={copyLabel} disabled={!session.canExport}
         title="{modifierLabel}⇧C copies · {modifierLabel}⇧X copies and clears" onclick={copyScrubbed}>
         {#if clipboard.state === 'copied'}<Check />{:else}<Copy />{/if}
         <span class="copy-label">{copyLabel}</span>
       </Button>
     </div>
   </div>
+  {#if session.warning}
+    <div role="alert" class="flex flex-wrap items-center justify-between gap-2 px-6 py-2 text-sm text-destructive">
+      <span>Rules only. Review names, addresses and organizations before sharing.</span>
+      <label class="flex items-center gap-2"><input type="checkbox" bind:checked={session.reviewed} /> Reviewed</label>
+    </div>
+  {:else if session.rulesOnly}
+    <span class="px-6 py-1 text-xs text-muted-foreground">Rules only · Language model disabled</span>
+  {/if}
   {#if session.kept.length > 0}
     <ul class="flex max-h-1/4 flex-wrap items-center gap-1.5 overflow-auto px-6 pt-3 text-xs text-muted-foreground">
       <li>Kept:</li>

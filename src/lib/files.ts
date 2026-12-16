@@ -1,8 +1,8 @@
-/** `app.log` → `app.scrubbed.log`; no name → `scrubbed.txt`. */
+const SAFE_EXTENSION = /\.(?:log|txt|jsonl?|ndjson|csv|tsv|xml|ya?ml|sql|md|rb|har)$/i;
+
 export const scrubbedName = (name: string | undefined): string => {
-  if (!name) return "scrubbed.txt";
-  const dot = name.lastIndexOf(".");
-  return dot > 0 ? `${name.slice(0, dot)}.scrubbed${name.slice(dot)}` : `${name}.scrubbed.txt`;
+  const extension = name?.match(SAFE_EXTENSION)?.[0] ?? ".txt";
+  return "scrubbed" + extension.toLowerCase();
 };
 
 /** Hands the text to the browser as a download; nothing leaves the tab. */
