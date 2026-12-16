@@ -28,8 +28,8 @@ const pwa = () =>
       short_name: "Leshy",
       description:
         "Scrubs PII out of debugging data before it reaches an LLM. Nothing leaves the woods.",
-      theme_color: "#101b15",
-      background_color: "#101b15",
+      theme_color: "#0c1112",
+      background_color: "#0c1112",
       display: "standalone",
       icons: [
         { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

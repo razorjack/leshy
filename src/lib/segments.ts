@@ -34,3 +34,34 @@ export const splitOutput = (output: string, replacements: Replacement[]): Segmen
 /** Splits the pasted input the same way, around the values those fakes replaced. */
 export const splitInput = (input: string, replacements: Replacement[]): Segment[] =>
   split(input, replacements, (replacement) => [replacement.sourceStart, replacement.sourceEnd]);
+
+type DisplaySegment = Segment | { kind: "line"; number: number };
+
+// Numbers are positioned outside the text flow. Bound the number of DOM nodes
+// for large log files, and keep multi-line replacements a single click target.
+export const numberLines = (segments: Segment[]): DisplaySegment[] => {
+  if (segments.length === 0) return [];
+  let number = 1;
+  const numbered: DisplaySegment[] = [{ kind: "line", number }];
+  for (const segment of segments) {
+    if (segment.kind === "mark") {
+      numbered.push(segment);
+      number += segment.text.match(/\r\n?|\n/g)?.length ?? 0;
+      continue;
+    }
+
+    let start = 0;
+    for (const newline of segment.text.matchAll(/\r\n?|\n/g)) {
+      const end = newline.index + newline[0].length;
+      numbered.push({ kind: "text", text: segment.text.slice(start, end) });
+      start = end;
+      number++;
+      if (number > 5000) return segments;
+      numbered.push({ kind: "line", number });
+    }
+    if (start < segment.text.length) {
+      numbered.push({ kind: "text", text: segment.text.slice(start) });
+    }
+  }
+  return numbered;
+};

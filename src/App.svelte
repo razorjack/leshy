@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { LockKeyhole, MousePointerClick } from '@lucide/svelte'
   import Wordmark from '$lib/components/Wordmark.svelte'
   import InputPane from '$lib/components/InputPane.svelte'
   import OutputPane from '$lib/components/OutputPane.svelte'
@@ -6,36 +7,112 @@
   import SettingsDialog from '$lib/components/SettingsDialog.svelte'
   import { session } from './state/session.svelte.ts'
   import { onShortcut } from '$lib/shortcuts.ts'
+
+  const modifier = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl'
+  const scanning = $derived(session.stage === 'working' || session.stage === 'loading-model')
 </script>
 
 <svelte:window onkeydown={onShortcut} />
 
-<div class="flex min-h-svh flex-col">
-  <header class="flex items-center justify-between border-b border-border px-6 py-3">
-    <Wordmark scanning={session.stage === 'working' || session.stage === 'loading-model'} />
-    <div class="flex items-center gap-2">
+<div class="workspace">
+  <header class="flex items-center justify-between gap-2">
+    <Wordmark {scanning} />
+    <div class="flex items-center gap-2 sm:gap-4">
+      <span class="hidden items-center gap-2.5 text-[13px] font-medium text-primary sm:flex">
+        <span class="size-2 rounded-full bg-primary ring-4 ring-primary/10"></span>
+        Runs locally
+      </span>
+      <span class="hidden h-5 w-px bg-border sm:block"></span>
       <SettingsDialog />
       <ThemeToggle />
     </div>
   </header>
 
-  <main class="grid flex-1 gap-px bg-border md:grid-cols-2">
+  <main class="grid min-h-0 flex-1 gap-3 md:grid-cols-2 md:gap-4">
     <InputPane />
     <OutputPane />
   </main>
 
-  <footer
-    class="flex items-center justify-between border-t border-border px-6 py-2 text-xs text-muted-foreground"
-  >
-    <p>Runs entirely in this tab — nothing leaves the woods.</p>
-    {#if session.stage === 'loading-model'}
-      <span>Loading model…</span>
-    {:else if session.stage === 'working'}
-      <span>Scanning…</span>
-    {:else if session.stage === 'error'}
-      <span class="text-destructive">{session.error}</span>
-    {:else if session.warning}
-      <span class="text-destructive">{session.warning}</span>
-    {/if}
+  <footer class="flex items-center justify-between gap-4 text-xs text-muted-foreground">
+    <div class="flex items-center gap-2">
+      {#if session.replacements.length}
+        <MousePointerClick class="size-4 shrink-0" />
+        <span>Select a replacement to keep the original.</span>
+      {:else}
+        <LockKeyhole class="size-3.5 shrink-0" />
+        <span>Nothing leaves the woods.</span>
+      {/if}
+    </div>
+    <div role="status">
+      {#if session.stage === 'error'}
+        <span class="text-destructive">{session.error}</span>
+      {:else if session.warning}
+        <span class="text-destructive">{session.warning}</span>
+      {:else}
+        <div class="hidden items-center gap-6 md:flex">
+          <span>Copy <kbd>{modifier}</kbd> <kbd>Shift</kbd> <kbd>C</kbd></span>
+          <span>Copy &amp; clear <kbd>{modifier}</kbd> <kbd>Shift</kbd> <kbd>X</kbd></span>
+        </div>
+      {/if}
+    </div>
   </footer>
 </div>
+
+<style>
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    padding: 0 clamp(1rem, 2.25vw, 3rem);
+    height: 100dvh;
+    min-height: 28rem;
+  }
+
+  header {
+    height: clamp(4.25rem, 9.5vh, 5.25rem);
+  }
+
+  footer {
+    min-height: clamp(2.875rem, 6.5vh, 3.75rem);
+    padding: 0.6rem 0.25rem;
+  }
+
+  kbd {
+    display: inline-block;
+    min-width: 1.35rem;
+    padding: 0.125rem 0.3rem;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    font-family: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.32rem;
+    box-shadow: 0 1px var(--border);
+  }
+
+  kbd:first-child {
+    margin-left: 0.35rem;
+  }
+
+  @media (max-width: 47.999rem) {
+    .workspace {
+      padding: 0 0.75rem;
+      min-height: 42rem;
+    }
+
+    main {
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    header {
+      height: 4.25rem;
+    }
+
+    footer {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      min-height: 2.75rem;
+    }
+  }
+</style>

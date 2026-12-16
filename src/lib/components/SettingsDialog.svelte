@@ -245,27 +245,27 @@
 
 <Dialog.Root>
   <Dialog.Trigger
-    class="rounded-md border border-border px-2.5 py-1 text-xs text-muted-foreground hover:text-foreground"
+    class="tool settings"
     aria-label="Settings"
   >
-    <SlidersHorizontal class="size-3.5" />
+    <SlidersHorizontal class="size-4" /> <span class="hidden sm:inline">Settings</span>
   </Dialog.Trigger>
-  <Dialog.Content class="max-h-[85svh] overflow-auto sm:max-w-md">
+  <Dialog.Content class="max-h-[85svh] overflow-auto rounded-xl p-6 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] sm:max-w-lg">
     <Dialog.Header>
-      <Dialog.Title>Settings</Dialog.Title>
+      <Dialog.Title class="text-xl font-semibold tracking-tight">Settings</Dialog.Title>
       <Dialog.Description>
         Everything runs locally. Toggles, rules and salt are stored only in this browser.
       </Dialog.Description>
     </Dialog.Header>
 
-    <div class="space-y-4 py-2">
+    <div class="space-y-5 py-2">
       <label class="flex flex-col gap-1">
         <span class="text-sm font-medium">Salt</span>
         <input
           type="text"
           value={salt}
           placeholder="leshy-v1 (default)"
-          class="rounded-md border border-input bg-transparent px-3 py-1.5 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          class="rounded-lg border border-input bg-card px-3 py-2 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           oninput={(event) => setSalt(event.currentTarget.value)}
         />
         <span class="text-xs text-muted-foreground">Changes every fake deterministically.</span>
@@ -275,7 +275,7 @@
         <span class="text-sm font-medium">Locale</span>
         <select
           value={locale}
-          class="rounded-md border border-input bg-transparent px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          class="rounded-lg border border-input bg-card px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onchange={(event) => {
             locale = event.currentTarget.value as LocaleSetting
             apply()
@@ -292,6 +292,7 @@
       <div class="flex items-center justify-between gap-4">
         <span class="text-sm font-medium">Semantic model (names, addresses, orgs)</span>
         <Switch
+          aria-label="Semantic model"
           checked={semantic}
           onCheckedChange={(value) => {
             semantic = value
@@ -305,7 +306,7 @@
         <p class="text-xs text-muted-foreground">
           National ids and local address formats. Off means those rules do not run.
         </p>
-        <ul class="divide-y divide-border rounded-md border border-border">
+        <ul class="divide-y divide-border rounded-xl border border-border bg-card">
           {#each packs as pack (pack.id)}
             <li class="flex items-center justify-between gap-4 px-3 py-2">
               <span class="flex flex-col">
@@ -326,7 +327,7 @@
 
       <div class="space-y-2">
         <span class="text-sm font-medium">Detectors</span>
-        <ul class="divide-y divide-border rounded-md border border-border">
+        <ul class="divide-y divide-border rounded-xl border border-border bg-card">
           {#each detectors as detector (detector.id)}
             <li class="flex items-center justify-between gap-4 px-3 py-2">
               <span class="flex flex-col">
@@ -350,7 +351,7 @@
           replaced with a fake of the chosen kind.
         </p>
         {#if rules.length > 0}
-          <ul class="divide-y divide-border rounded-md border border-border">
+          <ul class="divide-y divide-border rounded-xl border border-border bg-card">
             {#each rules as rule, index (rule.id)}
               <li class="flex items-center justify-between gap-4 px-3 py-2">
                 <span class="flex min-w-0 flex-col">
@@ -420,7 +421,7 @@
           they are an id.
         </p>
         {#if keepRules.length > 0}
-          <ul class="divide-y divide-border rounded-md border border-border">
+          <ul class="divide-y divide-border rounded-xl border border-border bg-card">
             {#each keepRules as keepRule, index (keepRule.id)}
               <li class="flex items-center justify-between gap-4 px-3 py-2">
                 <span class="flex min-w-0 flex-col">

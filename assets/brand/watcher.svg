@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#63e6b4">
+  <defs>
+    <g id="side">
+      <path d="M4 10Q18 10 24 24V4Q34 7 34 19V35L24 42 13 32Q4 24 4 10Z"/>
+      <path d="M4 46 36 70Q45 77 45 87V96L18 76Q4 65 4 46Z"/>
+    </g>
+  </defs>
+  <use href="#side"/>
+  <use href="#side" transform="translate(100 0) scale(-1 1)"/>
+  <path fill-rule="evenodd" d="M14 48 34 33Q50 21 66 33L86 48 66 63Q50 75 34 63ZM30 48Q50 26 70 48Q50 70 30 48Z"/>
+  <circle cx="50" cy="48" r="7"/>
+</svg>

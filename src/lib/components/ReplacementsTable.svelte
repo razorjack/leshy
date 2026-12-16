@@ -37,19 +37,19 @@
   <input
     type="search"
     placeholder="Filter by original, fake or type"
-    class="rounded-md border border-input bg-transparent px-3 py-1.5 font-sans text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    class="rounded-lg border border-border bg-[var(--chrome)] px-3 py-2 font-sans text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
     value={filter}
     spellcheck="false"
     autocomplete="off"
     oninput={(event) => (filter = event.currentTarget.value)}
   />
-  <div class="min-h-0 flex-1 overflow-auto">
-    <table class="w-full border-collapse text-left text-sm">
-      <thead class="sticky top-0 bg-background font-sans text-xs text-muted-foreground">
+  <div class="min-h-0 flex-1 overflow-auto [scrollbar-width:thin]">
+    <table class="w-full min-w-[28rem] border-collapse text-left text-[13px]">
+      <thead class="sticky top-0 bg-card font-sans text-xs text-muted-foreground">
         <tr>
           {#each columns as [column, title] (column)}
-            <th class="border-b border-border py-1.5 pr-4 font-medium">
-              <button type="button" class="hover:text-foreground" onclick={() => sort(column)}>
+            <th class="border-b border-border py-2.5 pr-3 font-medium">
+              <button type="button" class="whitespace-nowrap hover:text-foreground" onclick={() => sort(column)}>
                 {title}{arrow(column)}
               </button>
             </th>
@@ -60,18 +60,18 @@
       <tbody>
         {#each rows as row (row.original + '\0' + row.fake + '\0' + row.type)}
           <tr class="align-top hover:bg-muted/40">
-            <td class="max-w-64 break-all border-b border-border py-1.5 pr-4">{row.original}</td>
-            <td class="max-w-64 break-all border-b border-border py-1.5 pr-4">
-              <span class="{markClass(row.type)} rounded-xs bg-mark px-0.5">{row.fake}</span>
+            <td class="max-w-64 break-all border-b border-border py-2.5 pr-3">{row.original}</td>
+            <td class="max-w-64 break-all border-b border-border py-2.5 pr-3">
+              <button type="button" class="{markClass(row.type)} fake rounded-sm bg-mark px-0.5" title="Keep original" onclick={() => keep(row)}>{row.fake}</button>
             </td>
-            <td class="border-b border-border py-1.5 pr-4 font-sans text-xs text-muted-foreground">
+            <td class="border-b border-border py-2.5 pr-3 font-sans text-xs text-muted-foreground">
               {row.label}
             </td>
-            <td class="border-b border-border py-1.5 pr-4 tabular-nums">{row.count}</td>
+            <td class="border-b border-border py-2.5 pr-3 tabular-nums">{row.count}</td>
             <td class="border-b border-border py-1.5 text-right">
               <button
                 type="button"
-                class="font-sans text-xs text-muted-foreground hover:text-foreground"
+                class="rounded-md bg-muted px-2 py-1 font-sans text-xs font-medium text-primary hover:bg-accent"
                 onclick={() => keep(row)}
               >
                 Keep

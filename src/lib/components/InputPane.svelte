@@ -1,6 +1,9 @@
 <script lang="ts">
+  import { Braces, FileCode2, FolderOpen, Trash2 } from '@lucide/svelte'
+  import EditorPreview from './EditorPreview.svelte'
+  import { example } from '../example.ts'
   import { session } from '../../state/session.svelte.ts'
-  import { splitInput } from '../segments.ts'
+  import { numberLines, splitInput } from '../segments.ts'
   import { markClass } from '../marks.ts'
 
   // A paste scrubs immediately; typing is debounced. `onpaste` fires before the
@@ -22,7 +25,10 @@
   // in flight the mirror shows the new text unmarked instead of smearing the
   // previous run's highlights over it.
   const marks = $derived(session.input === session.scrubbedFrom ? session.replacements : [])
-  const segments = $derived(splitInput(session.input, marks))
+  const segments = $derived(numberLines(splitInput(session.input, marks)))
+
+  const numbered = $derived(segments[0]?.kind === 'line')
+  const lines = $derived(session.input ? 1 + (session.input.match(/\r\n?|\n/g)?.length ?? 0) : 0)
 
   const sync = (): void => {
     if (!mirror || !area) return
@@ -54,18 +60,20 @@
   }}
 />
 
-<section class="flex min-h-0 flex-col bg-background">
-  <div class="flex items-center justify-between gap-3 px-6 pt-4">
-    <h2 class="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-      {session.fileName ?? 'Paste anything'}
-    </h2>
-    <button
-      type="button"
-      class="-my-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:text-foreground"
-      onclick={() => picker?.click()}
-    >
-      Open file…
-    </button>
+<section class="pane" class:dragging>
+  <div class="pane-top">
+    <h2><FileCode2 /> Original</h2>
+    <div class="flex items-center gap-1">
+      {#if session.input}
+        <button type="button" class="tool" aria-label="Clear text" title="Clear text" onclick={() => session.setInput('')}>
+          <Trash2 class="size-4" />
+        </button>
+        <span class="h-4 w-px bg-border"></span>
+      {/if}
+      <button type="button" class="tool -mr-2" onclick={() => picker?.click()}>
+        <FolderOpen class="size-4" /> Open file
+      </button>
+    </div>
     <input
       bind:this={picker}
       type="file"
@@ -76,7 +84,7 @@
       }}
     />
   </div>
-  <div class="relative flex min-h-0 flex-1 flex-col {dragging ? 'ring-2 ring-inset ring-ring' : ''}">
+  <div class="relative flex min-h-0 flex-1 flex-col">
     <!--
       The mirror: the same text in the same box one layer down, its own glyphs
       invisible, carrying the highlights a textarea cannot hold. Everything that
@@ -89,8 +97,9 @@
     <div
       bind:this={mirror}
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 overflow-x-hidden overflow-y-scroll whitespace-pre-wrap break-words p-6 font-mono text-sm text-transparent"
-      >{#each segments as segment}{#if segment.kind === 'text'}{segment.text}{:else}<mark
+      class:numbered
+      class="pointer-events-none absolute inset-0 overflow-x-hidden overflow-y-auto whitespace-pre-wrap break-words editor text-transparent"
+      >{#each segments as segment}{#if segment.kind === 'line'}<span aria-hidden="true" class="line-number" data-line={segment.number}></span>{:else if segment.kind === 'text'}{segment.text}{:else}<mark
             class="{markClass(segment.replacement.type)} box-decoration-clone rounded-xs bg-mark text-transparent underline decoration-mark-border decoration-dotted underline-offset-2"
             >{segment.text}</mark
           >{/if}{/each}{'\n'}</div>
@@ -103,8 +112,9 @@
     -->
     <textarea
       bind:this={area}
-      class="relative flex-1 resize-none overflow-y-scroll whitespace-pre-wrap break-words bg-transparent p-6 font-mono text-sm outline-none"
-      placeholder="JSON, Ruby inspect, logs — anything with secrets in it."
+      class:numbered
+      class="relative flex-1 resize-none overflow-y-auto whitespace-pre-wrap break-words bg-transparent editor outline-none"
+      aria-label="Original text"
       spellcheck="false"
       autocapitalize="off"
       autocorrect="off"
@@ -120,5 +130,48 @@
         pasted = false
       }}
     ></textarea>
+    {#if !session.input || dragging}
+      <div class="empty-state pointer-events-none absolute inset-0" class:bg-card={dragging}>
+        <EditorPreview />
+        <div>
+          <h3>{dragging ? 'Drop your file here' : 'Paste text or drop a file'}</h3>
+          <p>JSON, logs, stack traces, or plain text</p>
+        </div>
+        {#if !dragging}
+          <button type="button" class="tool pointer-events-auto mt-5 border border-border" onclick={() => session.setInput(example, true)}>
+            <Braces class="size-4" /> Try an example
+          </button>
+        {/if}
+      </div>
+    {/if}
+  </div>
+  <div class="pane-bottom">
+    <span class="shrink-0">{lines.toLocaleString()} {lines === 1 ? 'line' : 'lines'} <span class="mx-1.5">·</span> {session.input.length.toLocaleString()} chars</span>
+    {#if session.fileName}
+      <span class="truncate" title={session.fileName}>{session.fileName}</span>
+    {:else}
+      <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-primary"></span> Auto-scrub</span>
+    {/if}
   </div>
 </section>
+
+<style>
+  .pane:has(textarea:focus-visible), .dragging {
+    border-color: var(--ring);
+  }
+
+  .empty-state button {
+    align-self: start;
+    background: var(--chrome);
+    box-shadow: var(--shadow);
+    color: var(--foreground);
+  }
+
+  .empty-state button:hover {
+    background: var(--accent);
+  }
+
+  @media (max-width: 47.999rem), (max-height: 36rem) {
+    .empty-state button { align-self: center; margin-top: 0.75rem; }
+  }
+</style>

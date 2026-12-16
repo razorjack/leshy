@@ -33,9 +33,9 @@ describe("OutputPane render", () => {
     expect(visibleText()).toContain("cześć Łukasz!");
   });
 
-  it("shows the tagline when there is no output", () => {
+  it("shows where the scrubbed text will appear when there is no output", () => {
     session.output = "";
     session.replacements = [];
-    expect(visibleText()).toContain("Nothing leaves the woods.");
+    expect(visibleText()).toContain("Scrubbed text will appear here");
   });
 });

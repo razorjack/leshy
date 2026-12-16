@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { scrub } from "../src/core/engine.ts";
 import { resolveConfig } from "../src/core/config.ts";
-import { splitInput, splitOutput } from "../src/lib/segments.ts";
+import { numberLines, splitInput, splitOutput } from "../src/lib/segments.ts";
 import type { Replacement } from "../src/core/types.ts";
 
 const config = resolveConfig();
@@ -73,5 +73,44 @@ describe("splitInput", () => {
     expect(segments.filter((segment) => segment.kind === "mark")).toHaveLength(
       splitOutput(output, replacements).filter((segment) => segment.kind === "mark").length,
     );
+  });
+});
+
+describe("numberLines", () => {
+  it("preserves mixed line endings, blank lines and a trailing newline", () => {
+    const input = "first\r\n\nthird\rfourth\n";
+    const numbered = numberLines(splitInput(input, []));
+    expect(numbered.filter((part) => part.kind === "line").map((line) => line.number)).toEqual([
+      1, 2, 3, 4, 5,
+    ]);
+    const text = numbered.filter((part) => part.kind === "text").map((part) => part.text);
+    expect(text.join("")).toBe(input);
+  });
+
+  it("counts lines inside a replacement without splitting its click target", () => {
+    const fake = "one\ntwo";
+    const replacement: Replacement = {
+      start: 0,
+      end: fake.length,
+      sourceStart: 0,
+      sourceEnd: 1,
+      fake,
+      type: "secret",
+      detector: "secret",
+      label: "Secret",
+    };
+    const numbered = numberLines(splitOutput(fake + "\nthree", [replacement]));
+    expect(numbered).toEqual([
+      { kind: "line", number: 1 },
+      { kind: "mark", text: fake, replacement },
+      { kind: "text", text: "\n" },
+      { kind: "line", number: 3 },
+      { kind: "text", text: "three" },
+    ]);
+  });
+
+  it("leaves large logs unnumbered", () => {
+    const segments = splitInput("log\n".repeat(5000), []);
+    expect(numberLines(segments)).toBe(segments);
   });
 });

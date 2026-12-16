@@ -5,11 +5,8 @@
 </script>
 
 <div class="flex items-center gap-2.5">
-  <span class="block size-8 shrink-0" class:blink={scanning} aria-hidden="true">
-    <img src="/icons/mark-light-128.png" alt="" class="size-full object-contain dark:hidden" />
-    <img src="/icons/mark-dark-128.png" alt="" class="hidden size-full object-contain dark:block" />
-  </span>
-  <span class="font-display text-xl font-semibold tracking-tight">Leshy</span>
+  <span class="watcher size-8 sm:size-9" class:blink={scanning} aria-hidden="true"></span>
+  <h1 class="text-2xl font-bold tracking-[-0.045em] sm:text-[1.7rem]">Leshy</h1>
 </div>
 
 <style>

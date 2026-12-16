@@ -3,54 +3,55 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Display face for the wordmark and headings only — body text stays on the
-   system stack. Self-hosted: no runtime request leaves the origin. */
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 500 650;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("./assets/fonts/fraunces-latin.woff2") format("woff2");
+  src: url("./assets/fonts/archivo-latin.woff2") format("woff2");
   unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 500 650;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("./assets/fonts/fraunces-latin-ext.woff2") format("woff2");
+  src: url("./assets/fonts/archivo-latin-ext.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
     U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
     U+A720-A7FF;
 }
 
-/* Leshy palette — deep woods, moss, bark, bone. Dark is the reference theme.
-   Decisions and rationale: docs/adr/0005-visual-identity.md. */
+/* Theme choices are documented in docs/adr/0005-visual-identity.md. */
 :root {
-  --radius: 0.5rem;
+  color-scheme: light;
+  --radius: 0.4375rem;
+  --background: #f3f6f5;
+  --foreground: #172321;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --chrome: #fafcfb;
+  --selected: var(--card);
+  --shadow: 0 1px 3px #102e2409;
 
-  --background: oklch(0.972 0.008 95);
-  --foreground: oklch(0.24 0.02 160);
-  --card: oklch(0.988 0.005 95);
-  --card-foreground: oklch(0.24 0.02 160);
-  --popover: oklch(0.988 0.005 95);
-  --popover-foreground: oklch(0.24 0.02 160);
-  --primary: oklch(0.42 0.09 158);
-  --primary-foreground: oklch(0.97 0.01 95);
-  --secondary: oklch(0.9 0.035 125);
-  --secondary-foreground: oklch(0.3 0.04 145);
-  --muted: oklch(0.93 0.012 100);
-  --muted-foreground: oklch(0.46 0.02 150);
-  --accent: oklch(0.88 0.04 130);
-  --accent-foreground: oklch(0.28 0.05 150);
+  --primary: #087457;
+  --primary-foreground: #ffffff;
+  --secondary: #e5f4ed;
+  --secondary-foreground: #174636;
+  --muted: #eaf0ee;
+  --muted-foreground: #546661;
+  --accent: #d7eee5;
+  --accent-foreground: #0e4939;
   --destructive: oklch(0.55 0.19 25);
-  --destructive-foreground: oklch(0.97 0.01 95);
-  --border: oklch(0.87 0.015 110);
-  --input: oklch(0.87 0.015 110);
-  --ring: oklch(0.55 0.1 158);
+  --destructive-foreground: #ffffff;
+  --border: #d8e1de;
+  --input: #c9d6d1;
+  --ring: #148864;
 
   /* replaced-token highlight (moss tint); the .mark-* classes below change the
      hue per entity group. Composed in @theme inline, not here: a colour
@@ -78,27 +79,29 @@
 }
 
 .dark {
-  --background: oklch(0.165 0.018 165);
-  --foreground: oklch(0.92 0.012 95);
-  --card: oklch(0.205 0.02 163);
-  --card-foreground: oklch(0.92 0.012 95);
-  --popover: oklch(0.205 0.02 163);
-  --popover-foreground: oklch(0.92 0.012 95);
-  --primary: oklch(0.68 0.11 155);
-  --primary-foreground: oklch(0.14 0.02 163);
-  --secondary: oklch(0.3 0.035 140);
-  --secondary-foreground: oklch(0.87 0.03 120);
-  --muted: oklch(0.24 0.018 160);
-  --muted-foreground: oklch(0.63 0.02 140);
-  --accent: oklch(0.28 0.04 150);
-  --accent-foreground: oklch(0.9 0.03 125);
-  --destructive: oklch(0.62 0.17 25);
-  --destructive-foreground: oklch(0.14 0.02 163);
-  --border: oklch(0.27 0.02 160);
-  --input: oklch(0.27 0.02 160);
-  --ring: oklch(0.68 0.11 155);
+  color-scheme: dark;
+  --background: #0c1112;
+  --foreground: #e7efec;
+  --card: #131a1c;
+  --chrome: #172022;
+  --selected: #293737;
+  --shadow: 0 1px 3px #05090925;
 
-  --mark-l: 0.68;
+  --primary: #63e6b4;
+  --primary-foreground: #06271d;
+  --secondary: #19342e;
+  --secondary-foreground: #abebd3;
+  --muted: #1b2628;
+  --muted-foreground: #9fafaf;
+  --accent: #243f39;
+  --accent-foreground: #bcf2dc;
+  --destructive: oklch(0.7 0.17 25);
+  --destructive-foreground: #0c1112;
+  --border: #2a3638;
+  --input: #3a4b4c;
+  --ring: #4bc99c;
+
+  --mark-l: 0.73;
   --mark-c: 0.11;
   --mark-h: 155;
   --mark-a: 0.16;
@@ -121,10 +124,10 @@
 }
 
 @theme inline {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans:
+    "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono:
     ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -179,7 +182,7 @@
   --mark-h: 85;
 }
 .mark-network {
-  --mark-h: 195;
+  --mark-h: 296;
 }
 .mark-secret {
   --mark-h: 25;
@@ -196,10 +199,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased;
-  }
-  h1 {
-    @apply font-display;
+    @apply bg-background font-sans text-foreground antialiased;
   }
 }
 
@@ -211,4 +211,209 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.watcher {
+  display: block;
+  background: var(--primary);
+  mask: url("../assets/brand/watcher.svg") center / contain no-repeat;
+}
+
+button:enabled {
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.tool,
+.switcher button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  height: 2.125rem;
+  padding: 0 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition:
+    background 150ms,
+    color 150ms;
+}
+
+.tool:enabled:hover,
+.switcher button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.tool.settings {
+  color: var(--foreground);
+}
+
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.5625rem;
+}
+
+.switcher button {
+  height: 1.875rem;
+  min-width: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+}
+
+.switcher [aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--selected);
+  box-shadow: 0 1px 3px #0001;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.8125rem;
+  box-shadow: var(--shadow);
+  --inset: clamp(1rem, 1.45vw, 1.5rem);
+}
+
+.pane-top,
+.pane-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 0.625rem;
+  padding: 0 var(--inset);
+  background: var(--chrome);
+}
+
+.pane-top {
+  height: 3.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pane-top h2 {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.pane-top h2 svg {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+  width: 1.125rem;
+}
+
+.pane-bottom {
+  height: 2.875rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.editor {
+  padding: var(--inset);
+  font: 0.9375rem/1.68 var(--font-mono);
+  tab-size: 4;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 63.999rem), (max-height: 40rem) {
+  .pane-top {
+    height: 3.375rem;
+  }
+  .pane-bottom {
+    height: 2.5rem;
+    font-size: 0.75rem;
+  }
+  .editor {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .pane {
+    border-radius: 0.6875rem;
+    --inset: 0.875rem;
+  }
+}
+
+.empty-state {
+  @apply grid place-items-center text-center font-sans text-sm text-muted-foreground;
+  grid-template-rows: 1fr auto 1fr;
+}
+
+.empty-state h3 {
+  @apply mb-1 text-lg font-semibold tracking-tight text-foreground;
+}
+
+@media (max-width: 47.999rem), (max-height: 36rem) {
+  .empty-state {
+    @apply flex flex-col justify-center;
+  }
+}
+
+.line-number {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .editor.numbered {
+    padding-left: calc(var(--inset) + 4ch);
+  }
+
+  .line-number {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: calc(var(--inset) + 1.5ch);
+    text-align: right;
+    color: var(--muted-foreground);
+    opacity: 0.72;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .line-number::before {
+    content: attr(data-line);
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+}
+
+.fake {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+  line-height: 1.4;
+  color: oklch(var(--mark-l) var(--mark-c) var(--mark-h));
+}
+
+.dark .fake {
+  color: oklch(0.86 0.09 var(--mark-h));
+}
+
+.fake:hover {
+  box-shadow: 0 0 0 1px currentColor;
 }

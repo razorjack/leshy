@@ -11,35 +11,30 @@ tool must feel inevitable, not decorated.
 
 ### The one signature move: the antlered watcher
 
-The watcher eye sits inside a pointed forest-spirit face with leaf-tipped antlers and
-paired leaf cheeks. Its strong outer silhouette stays recognizable at application-icon
-sizes without the detail of the earlier circular sigil. Theme-specific masters live in
-`assets/brand/`; `scripts/icons.ts` derives browser, PWA, and desktop sizes from the dark
-application icon. `Wordmark.svelte` uses the transparent theme variants. The whole mark
-blinks slowly while detection runs, disabled under `prefers-reduced-motion`.
+The eye sits between two forked antlers and a pair of angular leaves. The shapes
+are simple enough to read at toolbar and favicon sizes. The SVG master lives in
+`assets/brand/watcher.svg`. The wordmark uses it as a mask so the theme controls the
+color. The mark blinks slowly during detection unless the user prefers reduced motion.
 
-### Palette (full token sheet lives in `src/app.css` — that file is the source of truth)
+### Palette
 
-Dark is the reference theme; light is a first-class sibling, not an inversion.
+The editors use flat backgrounds so the colored highlights stand out. The controls and
+borders use a subtle green tint. The full token sheet lives in `src/app.css`.
 
-| role             | dark                                      | light                            |
-| ---------------- | ----------------------------------------- | -------------------------------- |
-| background       | near-black green `oklch(0.165 0.018 165)` | bone `oklch(0.972 0.008 95)`     |
-| foreground       | bone `oklch(0.92 0.012 95)`               | ink-green `oklch(0.24 0.02 160)` |
-| primary          | lifted pine `oklch(0.68 0.11 155)`        | deep pine `oklch(0.42 0.09 158)` |
-| secondary        | moss shadow `oklch(0.30 0.035 140)`       | lichen `oklch(0.90 0.035 125)`   |
-| mark (highlight) | pine @ 16% alpha                          | pine @ 13% alpha                 |
-
-The green tint runs through _every_ neutral (backgrounds, borders, muted text sit at hue
-150–165 with chroma 0.012–0.04) — that, not any single loud element, is where the 5/10
-boldness lives. No stock slate anywhere.
+| Role              | Dark      | Light     |
+| ----------------- | --------- | --------- |
+| Background        | `#0c1112` | `#f3f6f5` |
+| Editor            | `#131a1c` | `#ffffff` |
+| Foreground        | `#e7efec` | `#172321` |
+| Primary           | `#63e6b4` | `#087457` |
+| Secondary         | `#19342e` | `#e5f4ed` |
+| Highlight opacity | 16%       | 13%       |
 
 ### Type
 
-- **Display**: Fraunces (variable, SIL OFL, self-hosted woff2, latin + latin-ext) — a
-  wonky-organic serif for the wordmark and `h1` only.
-- **UI**: system-ui stack. **Data panes**: system mono stack. The user's pasted bytes are
-  the interface; typefaces defer to them.
+The wordmark, headings, and controls use Archivo with a system sans serif fallback.
+The editors use the system monospace stack. The textarea and highlight mirror must
+use identical font metrics to keep wrapped text aligned.
 
 ### Replaced-token highlight
 
@@ -49,7 +44,7 @@ both themes over mono text; never animated.
 
 ### Voice
 
-One line, used in the footer and empty state: **"Nothing leaves the woods."**
+When there are no replacements, the footer shows the tagline **"Nothing leaves the woods."**
 
 ## Alternatives rejected
 
@@ -63,10 +58,10 @@ One line, used in the footer and empty state: **"Nothing leaves the woods."**
 
 - All theming flows through the shadcn token names (`--primary`, `--mark`, …) mapped in
   `@theme inline`; components never hardcode color.
-- Fraunces adds 127 KB (two woff2 subsets), self-hosted — no external font request, CSP
-  stays `'self'`.
-- Reviewed 1024 px PNG masters live in `assets/brand/`.
-- `npm run icons` regenerates the committed runtime sizes in `public/icons/`.
+- The app serves Archivo locally. Its Latin and Latin Extended variable WOFF2 subsets
+  total 68 KB. The SIL Open Font License ships in `public/archivo-OFL.txt`.
+- `npm run icons` renders the SVG directly at each target size. It updates the PNGs in
+  `assets/brand/`, `public/icons/`, and the Icon Composer source.
 - `assets/macos/Leshy.icon` keeps the editable Icon Composer source with effects disabled
   on the flattened mark. `npm run icons:macos` uses Xcode 26 to regenerate the committed
   `Assets.car` and fallback `Icon.icns`; normal desktop builds reuse those files.

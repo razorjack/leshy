@@ -15,10 +15,9 @@ const replacement = (sourceStart: number, sourceEnd: number): Replacement => ({
   label: "Person name",
 });
 
-/** The mirror is the only aria-hidden block, and the only source of <mark>s. */
 const mirror = (): string => {
   const body = render(InputPane).body;
-  const inner = /aria-hidden="true"[^>]*>([\s\S]*?)<\/div>/.exec(body);
+  const inner = /<div aria-hidden="true"[^>]*>([\s\S]*?)<\/div>/.exec(body);
   return inner?.[1] ?? "";
 };
 
