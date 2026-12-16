@@ -23,7 +23,9 @@
     "models:fetch": "node scripts/fetch-model.ts",
     "icons": "node scripts/icons.ts",
     "icons:macos": "node scripts/macos-icon.ts",
-    "prepare": "vp config"
+    "prepare": "vp config",
+    "benchmark": "node scripts/benchmark/run.ts",
+    "benchmark:fetch": "node scripts/benchmark/fetch.ts"
   },
   "dependencies": {
     "@faker-js/faker": "10.5.0",
