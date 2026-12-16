@@ -92,6 +92,16 @@ export const coverage: Record<string, string[]> = {
     "CN=<<Anna Wrzesniewska>>,OU=Sales,DC=corp,DC=pl",
     "PID|1||<<539104>>^^^HOSP^MR||<<WRZESNIEWSKA>>^<<ANNA>>||<<19860803>>|F|||<<DLUGA 12>>^^<<NOWY SACZ>>^^33-300||<<601234567>>",
   ],
+  encoded: [
+    '{"body":"<<eyJuYW1lIjoiQW5uYSBXcnplc25pZXdza2EiLCJkb2IiOiIxOTg2LTA4LTAzIn0>>"}',
+    "payload=<<eyJuYW1lIjoiQW5uYSBXcnplc25pZXdza2EiLCJkb2IiOiIxOTg2LTA4LTAzIn0=>> status=200",
+    "Subject: =?UTF-8?B?<<QW5uYSBXcnplc25pZXdza2E=>>?=",
+    String.raw`"{\"user\":{\"phone\":\"<<601234567>>\",\"dob\":\"<<1986-08-03>>\"}}"`,
+    String.raw`"\"{\\\"phone\\\":\\\"<<601234567>>\\\"}\""`,
+    String.raw`{"html":"<input name=\"phone\" value=\"<<601234567>>\">"}`,
+    '{"last_name":"J&oacute;<<zefowicz>>","full_name":"<<J&oacute;zef>> Wrona"}',
+    String.raw`{"body":"id,phone\n42,x","csv":"name=<<Anna+Wrzesniewska>>"}`,
+  ],
 };
 
 export const clean: Record<string, string[]> = {
@@ -106,6 +116,10 @@ export const clean: Record<string, string[]> = {
     "INSERT INTO jobs VALUES (42, 'done', '2026-03-07', 1532);",
     'DETAIL:  Key (order_id)=(42) is not present in table "orders".',
     "SELECT * FROM orders WHERE state IN ('paid', 'open') AND total > 5",
+  ],
+  encoded: [
+    "sha=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b image=iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4",
+    "processOrderPaymentConfirmation finished AbstractSingletonProxyFactoryBean",
   ],
   markup: [
     '<meta name="viewport" content="width=device-width"><input type="text" name="phone">',

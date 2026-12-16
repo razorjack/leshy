@@ -19,6 +19,7 @@ import {
   urlCredentials,
   webhook,
 } from "./secret.ts";
+import { encodedText } from "./encodedText.ts";
 import { uuid } from "./uuid.ts";
 import { hostname } from "./hostname.ts";
 import { person } from "./person.ts";
@@ -53,6 +54,7 @@ export const builtins: Detector[] = [
   webhook,
   privateKey,
   apiKey,
+  encodedText,
   email,
   mac,
   ipv6,

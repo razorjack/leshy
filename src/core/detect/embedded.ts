@@ -1,9 +1,47 @@
 import type { Detector, Span } from "../types.ts";
 import { detectByKey, scanKeyValues, type KeyValue } from "./keyContext.ts";
+import { scanRecords } from "./records/index.ts";
 import { detectStructural } from "./structural.ts";
 
 const ESCAPE =
-  /(?:%[c-f][\da-f](?:%[89ab][\da-f]){1,3}|%[\da-f]{2})|\\u[\da-f]{4}|\\["\\]|&#(?:x[\da-f]+|\d+);|&commat;/gi;
+  /(?:%[c-f][\da-f](?:%[89ab][\da-f]){1,3}|%[\da-f]{2})|\\u[\da-f]{4}|\\["\\/]|&#(?:x[\da-f]+|\d+);|&[a-z]{2,8};/gi;
+
+const ENTITIES = new Map([
+  ["amp", "&"],
+  ["lt", "<"],
+  ["gt", ">"],
+  ["quot", '"'],
+  ["apos", "'"],
+  ["nbsp", "\u00a0"],
+  ["commat", "@"],
+  ["szlig", "ß"],
+  ["oslash", "ø"],
+  ["lstrok", "ł"],
+]);
+
+// Accented letters are named after the base letter and the mark: `&oacute;`.
+const MARKS = new Map([
+  ["acute", "\u0301"],
+  ["grave", "\u0300"],
+  ["circ", "\u0302"],
+  ["tilde", "\u0303"],
+  ["uml", "\u0308"],
+  ["ring", "\u030a"],
+  ["cedil", "\u0327"],
+  ["caron", "\u030c"],
+  ["ogon", "\u0328"],
+  ["dot", "\u0307"],
+]);
+
+const decodeEntity = (name: string): string | undefined => {
+  const symbol = ENTITIES.get(name.toLowerCase());
+  if (symbol !== undefined) {
+    const isUpper = name[0] !== name[0]!.toLowerCase();
+    return isUpper ? symbol.toUpperCase() : symbol;
+  }
+  const mark = MARKS.get(name.slice(1));
+  return mark === undefined ? undefined : (name[0]! + mark).normalize("NFC");
+};
 
 const decodeEscape = (token: string): string => {
   if (token.startsWith("%")) {
@@ -15,18 +53,19 @@ const decodeEscape = (token: string): string => {
   }
   if (token.startsWith("\\u")) return String.fromCharCode(parseInt(token.slice(2), 16));
   if (token.startsWith("\\")) return token.slice(1);
-  if (token.toLowerCase() === "&commat;") return "@";
+  if (!token.startsWith("&#")) return decodeEntity(token.slice(1, -1)) ?? token;
   const hex = token[2]?.toLowerCase() === "x";
   const code = parseInt(token.slice(hex ? 3 : 2, -1), hex ? 16 : 10);
   return code <= 0x10ffff ? String.fromCodePoint(code) : token;
 };
 
 // Offsets are UTF-16 boundaries, including when a decoded code point takes
-// two code units. A second pass handles escapes inside a JSON-encoded string.
+// two code units. Further passes handle JSON encoded inside a JSON string.
+const MAX_DEPTH = 3;
 const decode = (source: string) => {
   let text = source;
   let offsets: number[] | undefined;
-  for (let depth = 0; depth < 2; depth++) {
+  for (let depth = 0; depth < MAX_DEPTH; depth++) {
     const mapped: number[] = [];
     let cursor = 0;
     let decoded = "";
@@ -71,7 +110,7 @@ export const detectEmbedded = (input: string, detectors: Detector[], pairs: KeyV
   const { text, offsets } = decode(input);
   if (!offsets) return detectByKey(input, detectors, nestedFields(pairs));
 
-  const fields = scanKeyValues(text);
+  const fields = [...scanKeyValues(text), ...scanRecords(text, detectors).fields];
   const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields)]);
   const hits = [...detectStructural(text, detectors), ...keyed];
   const spans: Span[] = [];
