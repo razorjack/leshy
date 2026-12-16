@@ -10,6 +10,6 @@ describe("mark groups", () => {
   });
 
   it("custom types fall back to the neutral mark", () => {
-    expect(markClass("nip")).toBe("mark-other");
+    expect(markClass("ticket-number")).toBe("mark-other");
   });
 });

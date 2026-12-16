@@ -82,3 +82,15 @@ it("handles terminal punctuation, Unicode mailboxes and international formats", 
   const flags = "is_cancelled=1 cell_count=500 zip_compression=2 addressable=23";
   expect(await clean(flags)).toBe(flags);
 });
+it("limits localized aliases and NIP to the selected packs", async () => {
+  const input = "telefon=600123456 geburtsdatum=1986-08-03 NIP 1234563218";
+  expect(await clean(input)).not.toMatch(/600123456|1986-08-03|1234563218/);
+  expect((await scrub(input, { config: resolveConfig({ countries: ["us"] }) })).output).toBe(input);
+});
+it("scrubs identity fields without changing database joins", async () => {
+  const output = await clean(
+    "id=456 student_id=ST-12345 mrn=HX048125 account_number=987654321 device_id=90739a43-427b-431f-87cd-12b3dc824cba",
+  );
+  expect(output).toContain("id=456");
+  expect(output).not.toMatch(/ST-12345|HX048125|987654321|90739a43/);
+});

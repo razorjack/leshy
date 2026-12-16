@@ -4,6 +4,7 @@ import { phone } from "./phone.ts";
 import { ipv4, ipv6 } from "./ip.ts";
 import { mac } from "./mac.ts";
 import { creditCard } from "./creditCard.ts";
+import { account, identityNumber, device } from "./identifiers.ts";
 import { iban } from "./iban.ts";
 import { jwt } from "./jwt.ts";
 import { apiKey } from "./apiKey.ts";
@@ -38,6 +39,9 @@ export const builtins: Detector[] = [
   cardCode,
   cardExpiry,
   iban,
+  account,
+  identityNumber,
+  device,
   jwt,
   password,
   sessionId,

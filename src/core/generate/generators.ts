@@ -460,7 +460,15 @@ const org: Generate = (context) => {
   return suffix ? `${base} ${suffix}` : base;
 };
 
+const identifier: Generate = (context) => {
+  const faker = fakerFor(context.seed, "en");
+  return reshape(faker, context.original.normalize("NFKC")).replace(/[^\x00-\x7f]/gu, () =>
+    faker.string.alpha(1),
+  );
+};
+
 export const generators = {
+  identifier,
   email,
   ipv4,
   ipv6,

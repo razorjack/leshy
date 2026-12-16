@@ -13,7 +13,19 @@ const GROUPS: Record<MarkGroup, EntityType[]> = {
   location: ["address", "street", "city", "postcode", "geo"],
   network: ["ip", "mac", "hostname"],
   secret: ["jwt", "api-key", "secret", "uuid"],
-  id: ["credit-card", "card-code", "card-expiry", "iban", "ssn", "pesel", "steuer-id", "dob"],
+  id: [
+    "nip",
+    "identifier",
+    "account",
+    "credit-card",
+    "card-code",
+    "card-expiry",
+    "iban",
+    "ssn",
+    "pesel",
+    "steuer-id",
+    "dob",
+  ],
   other: [],
 };
 

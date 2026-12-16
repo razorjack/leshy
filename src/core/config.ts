@@ -186,7 +186,17 @@ export const resolveConfig = (
     ...(overrides?.rules ?? []).map(toDetector),
   ];
   const toggled = applyDetectorToggles(configuredDetectors, disabledIds, enabledIds);
-  const detectors = applyThresholds(toggled, config.semantic);
+  const localized = toggled.map((detector) => {
+    if (!detector.keys) return detector;
+    const patterns = [detector.keys.source];
+    for (const pack of selectedPacks) {
+      const alias = pack.keyAliases?.[detector.id];
+      if (alias) patterns.push(alias.source);
+    }
+    if (patterns.length === 1) return detector;
+    return { ...detector, keys: new RegExp(patterns.join("|"), "iu") };
+  });
+  const detectors = applyThresholds(localized, config.semantic);
   const preserve = [
     ...defaultPreserve,
     ...selectedPacks.flatMap((pack) => pack.preserve ?? []),

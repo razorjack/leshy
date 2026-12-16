@@ -1,4 +1,5 @@
 import type { CountryPack } from "../../types.ts";
+import { nip } from "./nip.ts";
 import { address } from "./address.ts";
 import { isFakePesel, pesel } from "./pesel.ts";
 
@@ -6,7 +7,17 @@ export const pl: CountryPack = {
   id: "pl",
   label: "Poland",
   locale: "pl",
-  detectors: [pesel, address],
+  detectors: [pesel, nip, address],
+  keyAliases: {
+    person: /^(?:imi[eę]|nazwisko|imie_i_nazwisko)$/,
+    phone: /^(?:telefon|nr_telefonu|kom[oó]rka)$/,
+    "birth-date": /^data_urodzenia$/,
+    street: /^ulica$/,
+    city: /^(?:miasto|miejscowość)$/,
+    postcode: /^kod_pocztowy$/,
+    address: /^adres$/,
+    "identity-number": /^(?:nr_dowodu|nr_domu|nr_lokalu|regon)$/,
+  },
   preserve: [
     {
       id: "fake-pesel",
