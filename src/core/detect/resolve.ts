@@ -178,7 +178,27 @@ const dropSemanticNoise = (
       .map((detector) => detector.type),
   );
   const structuralRegions = sortMerged(structural);
+  const syntax = sortMerged(
+    Array.from(
+      input.matchAll(
+        /["'][\p{L}\d_.[\]-]+["']\s*[:=]|(?:^|[?&\s])[\w.%[\]-]+(?==)|<\/?[\w:-]+>|\$\d+\b/gu,
+      ),
+      (match) => ({ start: match.index, end: match.index + match[0].length }),
+    ),
+  );
   return semantic.filter((span) => {
+    if (intersects(syntax, span)) return false;
+    if (
+      /^(null|true|false|nil|undefined)$/i.test(span.text) &&
+      !/["']/.test(input[span.start - 1] ?? "")
+    )
+      return false;
+    if (/["[\]{}]/.test(span.text)) return false;
+    if (
+      /^[,\s+-]*\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)?$/.test(span.text) &&
+      /[:,[]\s*$/.test(input.slice(Math.max(0, span.start - 10), span.start))
+    )
+      return false;
     if (TIMESTAMP.test(span.text) || /^\d+$/.test(span.text)) return false;
     if (isSpeaker(span, input)) return true;
     if (/^["']?\s*(?::|=>|=)/.test(input.slice(span.end, span.end + 5))) return false;

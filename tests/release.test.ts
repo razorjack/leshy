@@ -94,3 +94,15 @@ it("scrubs identity fields without changing database joins", async () => {
   expect(output).toContain("id=456");
   expect(output).not.toMatch(/ST-12345|HX048125|987654321|90739a43/);
 });
+it("carries key context to scalars, paths and labels", async () => {
+  const input =
+    '{"phone":["2025550183","2025550184"],"dob":["1982-03-01","1987-04-04"],"coordinates":[[-122.4194,37.7749],[12.345,67.890]],"last_name":"Null","child":null}';
+  const output = await clean(input);
+  expect(output).not.toMatch(/202555|1982|1987|122\.4194|37\.7749|12\.345|67\.890|Null/);
+  expect(JSON.parse(output)).toMatchObject({ child: null });
+  expect(await clean("GET /?user[phone]=2025550183&user[dob]=1986-08-03")).not.toMatch(
+    /202555|1986/,
+  );
+  expect(await clean("DOB: 15 March 1986")).not.toContain("March");
+  expect(await clean('{"ssn":"123456789, 219-09-9999"}')).not.toMatch(/123456789|219-09/);
+});
