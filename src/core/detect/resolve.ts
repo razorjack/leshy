@@ -151,16 +151,26 @@ const mergeAdjacent = (spans: Span[], input: string): Span[] => {
 };
 
 /** Value ranges under keys a preserve rule names (optionally shape-checked). */
-const preservedRanges = (preserveRules: PreserveRule[], keyValues: KeyValue[]): Range[] => {
+const preservedRanges = (
+  preserveRules: PreserveRule[],
+  keyValues: KeyValue[],
+  input: string,
+): Range[] => {
   const ranges: Range[] = [];
   for (const rule of preserveRules) {
     if (!rule.keys) continue;
     for (const keyValue of keyValues) {
       const keyMatches = rule.keys.test(keyValue.key);
       const valueMatches = !rule.match || rule.match.test(keyValue.value);
-      if (keyMatches && valueMatches) {
-        ranges.push({ start: keyValue.valueStart, end: keyValue.valueEnd });
-      }
+      if (!keyMatches || !valueMatches) continue;
+      // The unquoted scanner ends at the first space in user_id=202 555 0183.
+      if (
+        rule.id === "db-ids" &&
+        !keyValue.quoted &&
+        /^[ \u00a0]+\d/.test(input.slice(keyValue.valueEnd, keyValue.valueEnd + 10))
+      )
+        continue;
+      ranges.push({ start: keyValue.valueStart, end: keyValue.valueEnd });
     }
   }
   return sortMerged(ranges);
@@ -298,7 +308,7 @@ const applyPreserve = (
   keyValues: KeyValue[],
   input: string,
 ): Span[] => {
-  const keyRegions = preservedRanges(preserveRules, keyValues);
+  const keyRegions = preservedRanges(preserveRules, keyValues, input);
   const shapeRules = preserveRules.filter((rule) => !rule.keys && rule.match);
 
   const validated = spans.filter((span) => spanTier(span) >= TIER.VALIDATED);

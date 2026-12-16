@@ -36,7 +36,13 @@ export const defaultPreserve: PreserveRule[] = [
     // lookahead keeps `session_id` scrubbable while `user_id` stays readable.
     id: "db-ids",
     keys: /^(?!.*(?:session|csrf|xsrf|auth|token|secret|device|advertising|patient|employee|student|national|tax|insurance))(?:.*_)?(?:id|uuid|guid)$/i,
-    match: /^(?:[\w]+|[a-z][\w-]*|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}|\d+(?: +\d+)+)$/i,
+    match: /^(?:[\w]+|[a-z][\w-]*|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})$/i,
+    enabled: true,
+  },
+  {
+    id: "grouped-ids",
+    keys: /^(?:trace|order)_id$/i,
+    match: /^\d+(?: +\d+)+$/,
     enabled: true,
   },
   {

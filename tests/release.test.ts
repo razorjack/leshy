@@ -91,6 +91,15 @@ it("keeps database keys without protecting contact details or real local MACs", 
   expect(output).toContain("id=42");
   expect(output).not.toMatch(/a@b|202-555|02:42/);
 });
+it("covers every digit group of phone numbers under user IDs", async () => {
+  for (const input of ['{"user_id":"202 555 0183"}', "user_id=202 555 0183"]) {
+    const { replacements } = await scrub(input, { config });
+    expect(replacements).toHaveLength(1);
+    expect(replacements[0]?.sourceStart).toBe(input.indexOf("202"));
+    expect(replacements[0]?.sourceEnd).toBe(input.indexOf("0183") + 4);
+  }
+});
+
 it("replaces isolated numeric repeats but leaves timestamps intact", async () => {
   const output = await clean(
     'dob=1986-08-03 phone=2025550183 note="born 1986-08-03 call 2025550183" created_at=1986-08-03T00:00:00Z',
