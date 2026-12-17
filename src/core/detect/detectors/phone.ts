@@ -32,7 +32,7 @@ export const phone: StructuralDetector = {
 /** `to`, `from` and `caller` hold many things; only a number makes them a phone. */
 export const phoneParty: KeyDetector = {
   id: "phone-party",
-  label: "Phone number",
+  label: "Phone number of a sender or recipient",
   type: "phone",
   kind: "key",
   enabled: true,
@@ -57,7 +57,7 @@ const isDate = (text: string): boolean =>
 /** Numbers the surrounding text marks as a phone, whatever their layout. */
 export const statedPhone: CustomDetector = {
   id: "stated-phone",
-  label: "Phone number",
+  label: "Phone number in text",
   type: "phone",
   kind: "custom",
   enabled: true,

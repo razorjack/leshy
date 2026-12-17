@@ -263,6 +263,11 @@ describe("country packs", () => {
     ]);
   });
 
+  it("give every switch in the settings its own label", () => {
+    const labels = resolveConfig().detectors.map((detector) => detector.label);
+    expect(labels.filter((label, index) => labels.indexOf(label) !== index)).toEqual([]);
+  });
+
   it("take their detectors with them when deselected", () => {
     const us = resolveConfig({ countries: ["us"] }).detectors;
     expect(us.map((d) => d.id)).not.toContain("pesel");

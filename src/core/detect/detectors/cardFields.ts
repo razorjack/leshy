@@ -31,7 +31,7 @@ export const cardExpiry: KeyDetector = {
 /** "exp 12/27 cvv 123" next to a card number. */
 export const statedCardCode: CustomDetector = {
   id: "stated-card-code",
-  label: "Card security code",
+  label: "Card security code in text",
   type: "card-code",
   kind: "custom",
   enabled: true,
@@ -42,7 +42,7 @@ export const statedCardCode: CustomDetector = {
 
 export const statedCardExpiry: CustomDetector = {
   id: "stated-card-expiry",
-  label: "Card expiry",
+  label: "Card expiry in text",
   type: "card-expiry",
   kind: "custom",
   enabled: true,

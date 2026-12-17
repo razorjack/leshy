@@ -37,7 +37,7 @@ const LOGIN_PATTERNS = [
 /** Logins that a system tool prints in a fixed place. */
 export const systemLogin: CustomDetector = {
   id: "system-login",
-  label: "Username",
+  label: "Username in system output",
   type: "username",
   kind: "custom",
   enabled: true,
@@ -71,7 +71,7 @@ const HOST_PATTERNS = [
 
 export const systemHost: CustomDetector = {
   id: "system-host",
-  label: "Hostname",
+  label: "Internal hostname",
   type: "hostname",
   kind: "custom",
   enabled: true,
@@ -116,7 +116,7 @@ const isHost = (host: string, after: string): boolean => {
  */
 export const remoteHost: CustomDetector = {
   id: "remote-host",
-  label: "Hostname",
+  label: "Remote hostname",
   type: "hostname",
   kind: "custom",
   enabled: true,
@@ -130,7 +130,7 @@ export const remoteHost: CustomDetector = {
 /** The customer's own subdomain at a hosted service. */
 export const tenant: CustomDetector = {
   id: "tenant",
-  label: "Organization",
+  label: "Organization in a service address",
   type: "org",
   kind: "custom",
   enabled: true,

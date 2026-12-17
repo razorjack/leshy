@@ -18,7 +18,7 @@ const isIssued = (digits: string): boolean =>
 /** "SSN 123456789": without dashes only the label tells it from any number. */
 export const statedSsn: CustomDetector = {
   id: "stated-ssn",
-  label: "US SSN",
+  label: "US SSN in text",
   type: "ssn",
   kind: "custom",
   enabled: true,

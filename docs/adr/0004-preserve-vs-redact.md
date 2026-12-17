@@ -74,6 +74,8 @@ The ordering encodes the policy questions:
   the matching word of the same fake. A phone number is followed across separators and with
   or without its country code. Names that are also everyday words (`May`, `Mark`) are not
   followed alone.
+  A model guess below 0.85 on a lowercase word is not followed either, because one mistake on
+  `warehouse` would spread through the whole text.
 - **The remaining doubt goes to the user.** Values that look sensitive but match no rule
   are listed beside the output with a button that redacts every occurrence. Copy and Save
   wait until the list is empty or marked as reviewed.

@@ -36,7 +36,7 @@ const PATTERNS = [
 /** Names introduced by a title, a greeting, a mail header or a commit trailer. */
 export const statedPerson: CustomDetector = {
   id: "stated-person",
-  label: "Person name",
+  label: "Person name in a greeting or mail header",
   type: "person",
   kind: "custom",
   enabled: true,

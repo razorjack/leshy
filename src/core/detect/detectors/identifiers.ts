@@ -82,7 +82,7 @@ const IDENTIFIER_VALUE = String.raw`(?=[A-Z \d-]*\d[A-Z \d-]*\d)[A-Z\d]{1,20}(?:
 /** "passport AB3954123 scanned": the label stands before the value without a separator. */
 export const labelledIdentifier: CustomDetector = {
   id: "labelled-identifier",
-  label: "Personal identifier",
+  label: "Personal identifier in text",
   type: "identifier",
   kind: "custom",
   enabled: true,

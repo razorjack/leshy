@@ -58,7 +58,7 @@ const speakersIn = (block: Turn[]): Turn[] => {
 /** A first name that opens a chat line. The model drops these as field names. */
 export const speaker: CustomDetector = {
   id: "speaker",
-  label: "Person name",
+  label: "Person name in a chat",
   type: "person",
   kind: "custom",
   enabled: true,

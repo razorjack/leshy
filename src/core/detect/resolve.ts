@@ -6,6 +6,7 @@ import { findVariants } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
 import { dropWeakGuesses, filterSemantic } from "./semanticNoise.ts";
 import { nameTokens } from "../generate/derive.ts";
+import { isGivenName } from "../generate/givenNames.ts";
 
 const SOURCE_TIER = {
   structural: TIER.STRUCTURAL,
@@ -261,11 +262,24 @@ const distinctValues = (spans: Span[]): Span[] => [
   ...new Map(spans.map((span) => [`${span.type}\0${span.text}`, span])).values(),
 ];
 
+const CERTAIN = 0.85;
+
+/**
+ * One doubtful guess on an ordinary word such as `warehouse` would otherwise
+ * spread to every place the word occurs.
+ */
+const isUncertainWord = (span: Span): boolean =>
+  span.source === "semantic" &&
+  span.score < CERTAIN &&
+  /^\p{Ll}+$/u.test(span.text) &&
+  !isGivenName(span.text);
+
 /** One span per distinct value worth following, the first occurrence kept. */
 const repeatSeeds = (spans: Span[]): Span[] => {
   const seedsByText = new Map<string, Span>();
   for (const span of spans) {
     if (span.text.length < MIN_REPEAT_LENGTH || seedsByText.has(span.text)) continue;
+    if (isUncertainWord(span)) continue;
     if (span.type === "identifier" && span.text.length >= 6 && /\d/.test(span.text)) {
       seedsByText.set(span.text, span);
       continue;
@@ -315,7 +329,10 @@ const occurrencesOf = (text: string, input: string, wordStarts: Map<string, numb
  */
 const findRepeats = (spans: Span[], input: string, keep: string[]): Span[] => {
   const seeds = repeatSeeds(spans);
-  const variants = findVariants(input, distinctValues(spans));
+  const variants = findVariants(
+    input,
+    distinctValues(spans).filter((span) => !isUncertainWord(span)),
+  );
   if (seeds.length === 0 && variants.length === 0) return [];
 
   const wordStarts = indexWords(input);

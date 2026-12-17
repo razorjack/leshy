@@ -18,7 +18,7 @@ export const birthDate: KeyDetector = {
 /** "born 3 Aug 1986", "DOB 03/08/1986". Country packs add their own words. */
 export const statedBirthDate: CustomDetector = {
   id: "stated-birth-date",
-  label: "Date of birth",
+  label: "Date of birth in text",
   type: "dob",
   kind: "custom",
   enabled: true,

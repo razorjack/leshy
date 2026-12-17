@@ -99,3 +99,28 @@ describe("weak model guesses", () => {
     expect((await scrub(input, { config: custom, semantic })).output).not.toContain("Consumer");
   });
 });
+
+describe("model spans around a speaker", () => {
+  it("leave the message readable and still cover a name in it", async () => {
+    expect(await scrubbed("Piotr: hej", "person", "Piotr: hej")).toMatch(/^\p{L}+: hej$/u);
+    expect(await scrubbed("Maria: ok\nKasia: cześć", "person", "cześć")).toMatch(/: cześć$/);
+    expect(await scrubbed("Piotr: Siobhán left", "person", "Siobhán")).not.toContain("Siobhán");
+    expect(await scrubbed("Piotr: Siobhán", "person", "Piotr: Siobhán")).not.toContain("Siobhán");
+  });
+});
+
+it("does not spread a doubtful guess on an ordinary word", async () => {
+  const input = "the warehouse called, warehouse closed";
+  const start = input.indexOf("warehouse");
+  const span: Span = {
+    start,
+    end: start + 9,
+    text: "warehouse",
+    type: "org",
+    detector: "org",
+    source: "semantic",
+    score: 0.6,
+  };
+  const { output } = await scrub(input, { config, semantic: () => Promise.resolve([span]) });
+  expect(output).toMatch(/, warehouse closed$/);
+});

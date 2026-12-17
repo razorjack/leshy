@@ -49,8 +49,10 @@ that change a WebAssembly session with four threads needed about nine seconds fo
 varied text of that size should still take about as long.
 
 Run `node scripts/benchmark/release-probes.ts` to repeat the model-backed part that is kept in
-the repository. The Playwright tests were not run for this review, and the review list and
-the progress display were checked only by unit and render tests.
+the repository. The Playwright tests were not run for this review.
+The production build was checked by hand in a Chromium browser with the model loaded: scan
+progress, the review list, Copy and Save waiting for it, redaction without a second model
+run, both themes, a 760 px window and the settings dialog with twelve countries.
 
 ## Retest after the fixes
 

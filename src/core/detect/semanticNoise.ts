@@ -2,6 +2,7 @@ import type { Detector, Span } from "../types.ts";
 import { TIMESTAMP } from "../preserve.ts";
 import { frameRanges, isCodeName } from "./codeNoise.ts";
 import { isSpeaker } from "./names.ts";
+import { isGivenName } from "../generate/givenNames.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
 
 /** Field names, markup and placeholders: text that names a value but is never one. */
@@ -64,6 +65,22 @@ const isNoise = (span: Span, input: string): boolean => {
 const isFieldName = (span: Span, input: string): boolean =>
   !isSpeaker(span, input) && /^["']?\s*(?::|=>|=)/.test(input.slice(span.end, span.end + 5));
 
+/**
+ * `Piotr: hej` is a name and a message. The model returns both as one person,
+ * or the greeting as another one.
+ */
+const cutAtSpeaker = (span: Span, speakers: Span[]): Span[] => {
+  const speaker = speakers.find(
+    (candidate) => span.start <= candidate.end + 2 && span.end > candidate.start,
+  );
+  if (!speaker) return [span];
+  const start = Math.max(span.start, speaker.end);
+  const raw = span.text.slice(start - span.start);
+  const text = raw.replace(/^[:\s]+/, "");
+  if (!/\p{Lu}/u.test(text) && !isGivenName(text)) return [];
+  return [{ ...span, start: span.end - text.length, text }];
+};
+
 /** Types only structural detectors own: the model's guess needs a match under it. */
 const corroboratedTypes = (detectors: Detector[]): Set<string> => {
   const enabled = detectors.filter((detector) => detector.enabled);
@@ -97,10 +114,12 @@ export const filterSemantic = (
   if (semantic.length === 0) return [];
   const uncertainTypes = corroboratedTypes(detectors);
   const structuralRegions = sortMerged(structural);
+  const speakers = structural.filter((span) => span.detector === "speaker");
   const syntax = syntaxRanges(input, recordSyntax);
 
   return semantic
     .flatMap((span) => splitCells(span, input))
+    .flatMap((span) => cutAtSpeaker(span, speakers))
     .flatMap((span) => trimSyntax(span, syntax, input))
     .filter((span) => {
       if (isNoise(span, input) || isCodeName(span, input)) return false;

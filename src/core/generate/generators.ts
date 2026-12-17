@@ -448,7 +448,9 @@ const org: Generate = (context) => {
     const words = withoutDiacritics(base)
       .toLowerCase()
       .match(/[a-z\d]+/g);
-    return words?.join(separator) ?? "company";
+    // As many words as the source has, so a short slug stays short.
+    const length = context.original.split(/[-_.]/).length;
+    return words?.slice(0, length).join(separator) ?? "company";
   }
   return suffix ? `${base} ${suffix}` : base;
 };

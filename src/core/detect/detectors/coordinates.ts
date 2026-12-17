@@ -23,7 +23,7 @@ const PAIR = String.raw`(-?\d{1,3}\.\d{3,}(?:%2C|[,; ]) ?-?\d{1,3}\.\d{3,})`;
 /** Coordinates in WKT, map links and after a place word. */
 export const statedCoordinates: CustomDetector = {
   id: "stated-coordinates",
-  label: "Coordinates",
+  label: "Coordinates in text",
   type: "geo",
   kind: "custom",
   enabled: true,

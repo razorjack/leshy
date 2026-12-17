@@ -74,10 +74,13 @@ export const labelledId = (rule: LabelledId): CustomDetector => ({
   generate: generators.identifier,
 });
 
+/** `de-phone` belongs to DE; the settings list every pack side by side. */
+const countryOf = (id: string): string => id.slice(0, 2).toUpperCase();
+
 /** Birth dates introduced by a country's own words. */
 export const labelledBirthDate = (id: string, words: string): CustomDetector => ({
   id,
-  label: "Date of birth",
+  label: `Date of birth (${countryOf(id)})`,
   type: "dob",
   kind: "custom",
   enabled: true,
@@ -91,7 +94,7 @@ const ANY_PHONE = String.raw`(?:\+|00)?\(?\d(?:[ ()./-]{0,2}\d){6,13}(?![\d:]|[.
 /** Phone numbers introduced by a country's own words. */
 export const labelledPhone = (id: string, words: string, value = ANY_PHONE): CustomDetector => ({
   id,
-  label: "Phone number",
+  label: `Phone number (${countryOf(id)})`,
   type: "phone",
   kind: "custom",
   enabled: true,
