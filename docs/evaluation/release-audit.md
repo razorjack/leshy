@@ -1,5 +1,49 @@
 # PII review for the first release
 
+## Second review, 2026-12-17
+
+A second search for gaps used 509 new probes: vendor keys, field names, printed objects,
+tables, SQL, markup, encoded text, names, addresses, network data and national ids. Each was
+tried alone, and the model was also tried on the same probe between ordinary log lines.
+Every number below compares `f16ac4f` with this branch.
+
+| Measure                                            | Before | After |
+| -------------------------------------------------- | -----: | ----: |
+| Probes that leaked, rules only, of 509             |    374 |    55 |
+| Probes that leaked, with the model, of 509         |    163 |    20 |
+| Same probes between log lines, with the model      |    202 |    19 |
+| Unseen cases that leaked, rules only, of 40        |     23 |    18 |
+| Unseen cases that leaked, with the model, of 40    |      3 |     0 |
+| Clean documents changed, with the model, of 60     |     47 |    10 |
+| Benchmark occurrences fully covered, of 2,760      |  2,674 | 2,674 |
+| Benchmark characters replaced outside marked spans |  2,019 | 1,869 |
+| Benchmark negative documents changed, of 360       |      0 |     0 |
+
+The rules were written against the 509 probes and tuned on the 60 clean documents, so those
+rows overstate the improvement on new text. Two of the three clean sets were first measured
+before any tuning on them: 11 of 20 and 12 of 20 documents changed, against 17 and 14 for
+`f16ac4f`. The 40 unseen cases were written after the last rule and nothing was changed
+because of them.
+
+The remaining probes fall into four groups. Nine are the traits that are off by default.
+Some hold values that cannot exist, such as a card number that fails its checksum or the
+documentation NINO `QQ123456C`, which is also the range Leshy draws fakes from. Some are
+choices: a login under `user_id` and a plain `fingerprint` stay readable for debugging, and a
+BIC identifies a bank. Two are known gaps: a single first name before a colon
+(`Piotr: hej`), and a bare public hostname such as `crm.customer.test:443`.
+
+Clean text is still changed more often than it should be. The model is responsible for nine
+of the ten documents, for example `npm ERR` and `HikariPool-1`.
+
+A repetitive 124 KB log took 0.27 s in Node instead of about 13 s, because the model now
+reads each log template once. Varied text gains nothing on the first scan. Before
+that change a WebAssembly session with four threads needed about nine seconds for 12 KB, so
+varied text of that size should still take about as long.
+
+Run `node scripts/benchmark/release-probes.ts` to repeat the model-backed part that is kept in
+the repository. The Playwright tests were not run for this review, and the review list and
+the progress display were checked only by unit and render tests.
+
 ## Retest after the fixes
 
 All 61 [regression cases](../../tests/fixtures/release.ts) pass with rules alone and with the local GLiNER X-Small model. The [runner](../../scripts/benchmark/release-probes.ts) removes the markers before detection and fails if a marked fragment remains anywhere in the output, a replacement equals its source, or a JSON fixture becomes invalid. Run `node scripts/benchmark/release-probes.ts` after fetching the model. The [unit suite](../../tests/release.test.ts) also checks neighboring values, delimiters, identity consistency and preserve rules.

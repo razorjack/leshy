@@ -24,7 +24,7 @@ resolve: noise filters → merge fragments → preserve rules → tier overlap r
 scrub: per span — normalise → seed → detector.generate → collision/charset check
   │            src/core/engine.ts + generate/      (ADR-0002)
   ▼
-{ output, replacements[] }  ── postMessage ──▶  OutputPane renders text + <TokenMark>
+{ output, replacements[], leftovers[] }  ── postMessage ──▶  OutputPane renders text + <TokenMark>
                                                 InputPane marks what each fake replaced
                                                 copy button writes raw output to clipboard
 ```
@@ -40,19 +40,28 @@ src/core/
   types.ts                  every contract: Span, Detector, PreserveRule, LeshyConfig, TIER
   config.ts                 defineConfig / resolveConfig (builtins + packs + user + overrides)
   engine.ts                 detect() and scrub()
+  leftovers.ts              suspicious values no detector claimed, for the user to review
+  vendorKeys.ts             prefixes and shapes of vendor-issued API keys
   preserve.ts               default preserve rules incl. fake namespaces
   detect/
     structural.ts           runs StructuralDetector/CustomDetector regexes + validators
     keyContext.ts           one-pass KV scanner (JSON/Ruby/JS/logfmt) + key-hint spans
-    records.ts              positional fields and syntax ranges in records and traces
+    fieldValue.ts           unwraps printed values: Some("…"), Decimal('…'), #<Date: …>
+    records/                fields named by position or by a neighbour: tables, SQL,
+                            key/value siblings, markup, contact formats, stack traces
     embedded.ts             decoded views and offsets back into the original input
-    resolve.ts              noise filters, merging, tiers, trim-not-drop (ADR-0004)
+    resolve.ts              merging, tiers, trim-not-drop, repeats (ADR-0004)
+    semanticNoise.ts        trims and drops model spans on field syntax
+    codeNoise.ts            stack frames, class names, products: never a person or company
+    variants.ts             other spellings of a found value: file names, logins, phones
     detectors/              one file per built-in; index.ts fixes tie-break order
     semantic/
       models.ts             ModelSpec registry (primary + alternative, pinned HF sources)
       tokenizer.ts          @huggingface/tokenizers → GLiNER tokenizer adapter
       detect.ts             enabled semantic detectors → one model pass → typed spans
+      repeatedLines.ts      one model pass per log line template
       gliner/               vendored inference engine (see header of types.ts)
+  packs/shared.ts           building blocks for packs: checked ids, labelled values
   packs/<iso2>/             one country: its national ids, address grammar, generators
                             and fake-namespace preserve rules (ADR-0008)
   generate/
@@ -91,7 +100,7 @@ never block the UI thread. Two rules make the boundary sound:
    `detect.worker.ts`, never serialised. The UI sends only `ScrubOverrides` (detector id
    toggles, salt, model on/off, values to keep or redact, and rules written in the settings dialog
    whose regexes travel as source text and are compiled by `resolveConfig`) — plain data.
-2. **The protocol is tiny and typed** (`protocol.ts`): `warmup`, `scrub` in; `ready`,
+2. **The protocol is tiny and typed** (`protocol.ts`): `warmup`, `scrub`, `forget` in; `ready`,
    `progress`, `result`, `error` out, correlated by numeric id. No library — postMessage
    with a 60-line wrapper (`client.ts`).
 
@@ -102,10 +111,20 @@ weights fetched from `/models/<id>/…` (SW-cached), tokenizer via `@huggingface
 engine = vendored `Gliner` class with injected session — identical wiring to
 `scripts/spike/gliner-node.ts`, which is the working reference.
 
+The model is the slow part, so the worker avoids running it twice on the same text.
+`detectSemantic` reads one line per log template, where a template is the line with its
+numbers masked, and copies the findings to the repeats. A `WindowCache` keeps the model
+output of the latest run, so keeping or redacting a value reruns only the rules. The cache
+lives in memory, holds only the windows of the current text, and `forget` empties it when
+the input is cleared. Before each window the worker reports progress and lets queued
+messages in. It abandons the scan when a newer request is waiting.
+
 The worker checks each new model session against synthetic names before use.
 The UI invalidates the displayed result whenever input, settings or exceptions change.
 Only the latest revision may publish its result or clear the input after a copy. Copy
-and Save both check `session.canExport`, including review after unexpected fallback.
+and Save both check `session.canExport`. It requires a review after an unexpected
+fallback, and also when the result lists `leftovers`: long numbers, random-looking
+tokens, written-out email addresses and dates near a birth word that no rule claimed.
 
 ## Country packs
 

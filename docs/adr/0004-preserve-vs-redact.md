@@ -58,6 +58,22 @@ The ordering encodes the policy questions:
 - Everything above is data, not code: `PreserveRule { keys?, match?, isFake? }` in
   `leshy.config.ts` extends the same machinery (worked example in CLAUDE.md).
 
+### Model noise and other spellings
+
+- **Program text is not a name.** The model reads `OrderService`, `Redis` or
+  `Europe/Warsaw` as organizations and places. `codeNoise.ts` drops model spans on stack
+  frames, class-like names, products and paths. It never touches spans from rules, so a
+  name under `full_name` is still replaced when it looks like code. A bare `name` next to
+  fields such as `version`, `runs-on` or `primary_key` is treated as the name of a thing.
+- **A found value is followed into other spellings.** `Anna Nowak` is also replaced in
+  `nowak_anna.pdf`, `AnnaNowak`, `anowak`, `Anny Nowak` and as a lone `Anna`. Each word gets
+  the matching word of the same fake. A phone number is followed across separators and with
+  or without its country code. Names that are also everyday words (`May`, `Mark`) are not
+  followed alone.
+- **The remaining doubt goes to the user.** Values that look sensitive but match no rule
+  are listed beside the output with a button that redacts every occurrence. Copy and Save
+  wait until the list is empty or marked as reviewed.
+
 ## Alternatives rejected
 
 - **Confidence-weighted scoring** (blend model score with rules): opaque, untestable,

@@ -33,13 +33,20 @@ download, while the desktop app includes the model in its bundle.
 Always review the result before sharing it. Automated detection reduces risk, but cannot
 guarantee that every possible secret or piece of personal information will be found.
 
-If you spot a miss, select it in **Original** and choose **Redact all matches**.
+When long numbers, random-looking tokens, written-out email addresses or possible birth
+dates stay in the text, Leshy lists them above the result. Click one to redact it, or mark
+the list as reviewed. Copy and Save wait until you do either.
+
+If you spot another miss, select it in **Original** and choose **Redact all matches**.
 This replaces every exact occurrence, including text inside a larger value. Click a
 highlighted replacement to keep its original instead. Clear the input, open a new
 file or paste over the whole document to reset these choices. Save uses a neutral
 filename such as `scrubbed.log` so the original filename stays private.
 
 ## How Leshy finds PII
+
+Health, gender, religion, salary and similar fields are left alone by default, because they
+are often the values being debugged. Turn their detectors on in the settings when needed.
 
 Leshy combines three kinds of detection:
 

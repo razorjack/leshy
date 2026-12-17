@@ -8,7 +8,7 @@ over everything in its woods. Tagline: **"Nothing leaves the woods."**
 
 **Status**: implemented (plan steps 1–18 complete). Detection + generation + scrub are
 built and validated: `npm run check` + `npm run test` (unit + gold fixtures) green,
-`npm run spike` PASS (32/32 detection, scrub leak/preserve/idempotence/chunking). UI, the
+`npm run spike` PASS (33/33 detection, scrub leak/preserve/idempotence/chunking). UI, the
 in-worker model, PWA/offline wiring, settings, theming are in place; a checklist of
 browser-only QA (PWA install, offline reload, visual theme) lives in the final report.
 Decisions remain fixed (`docs/adr/`); deviations from the scaffold are recorded in the
@@ -60,10 +60,11 @@ vite-plugin-pwa. Scripts run on Node's native type stripping — relative import
 
 ```
 src/core/       pure engine — types.ts is the contract surface, start reading there
-  detect/       structural + key-context + semantic layers, resolve (tiers, ADR-0004)
+  detect/       structural + key-context + records + semantic layers, resolve (ADR-0004)
   packs/        country packs: rules that only apply inside one country (ADR-0008)
   generate/     derivation + generators (locales.ts lists what Leshy generates in)
   engine.ts     detect() and scrub()
+  leftovers.ts  suspicious values no rule claimed, listed for review
 src/worker/     protocol + RPC client · detect.worker.ts (config, model bootstrap, loop)
 src/state/      session.svelte.ts runes store
 src/lib/        components (App shell; ui/ = generated shadcn, lint-exempt)
@@ -88,7 +89,7 @@ same-type overlaps and trimming the rest so coverage never shrinks. Whole-word r
 resolved person, username, org and address values are then replaced too, so a name found
 under a key does not leak from a log line. A validator that only checks plausibility
 instead of proving the match marks its detector `heuristic` and stays at 300. Validated:
-32/32 catches, 0 preserve violations (`npm run spike`).
+33/33 catches, 0 preserve violations (`npm run spike`).
 
 ## Extending detection (the PESEL-class worked example)
 

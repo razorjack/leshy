@@ -4,6 +4,8 @@ import { detectSemantic } from "../../src/core/detect/semantic/detect.ts";
 import { scrub } from "../../src/core/engine.ts";
 import { loadGlinerNode } from "../spike/gliner-node.ts";
 
+import { cleanDocuments } from "../../tests/fixtures/cleanDocuments.ts";
+import { coverage } from "../../tests/fixtures/coverage.ts";
 import { probes, probeInput } from "../../tests/fixtures/release.ts";
 
 const config = resolveConfig();
@@ -45,3 +47,38 @@ console.log("Cases retaining at least one marked fragment", {
   full: fullLeaks,
 });
 if (rulesLeaks || fullLeaks) process.exitCode = 1;
+
+// The unit tests cover these with rules alone. The model must not undo that.
+let coverageLeaks = 0;
+const coverageCases = Object.values(coverage).flat();
+for (const marked of coverageCases) {
+  const { input, fragments } = probeInput(marked);
+  const { output } = await scrub(input, { config, semantic });
+  const leaked = fragments.filter((fragment) => output.includes(fragment));
+  if (leaked.length === 0) continue;
+  coverageLeaks++;
+  console.log(JSON.stringify({ input, leaked }));
+}
+console.log("Coverage cases retaining a marked fragment", {
+  cases: coverageCases.length,
+  full: coverageLeaks,
+});
+if (coverageLeaks) process.exitCode = 1;
+
+let changedByRules = 0;
+let changedByModel = 0;
+for (const document of cleanDocuments) {
+  const rules = await scrub(document, { config });
+  const full = await scrub(document, { config, semantic });
+  if (rules.output !== document) changedByRules++;
+  if (full.output !== document) changedByModel++;
+  for (const { sourceStart, sourceEnd, detector } of full.replacements)
+    console.log(
+      JSON.stringify({ falsePositive: document.slice(sourceStart, sourceEnd), detector }),
+    );
+}
+console.log("Clean documents changed", {
+  documents: cleanDocuments.length,
+  rules: changedByRules,
+  full: changedByModel,
+});
