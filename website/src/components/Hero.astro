@@ -1,173 +1,132 @@
 ---
-import { EXAMPLES } from "../data/shots.ts";
 import { LINKS } from "../data/site.ts";
-import Lines from "./Lines.astro";
-import Mark from "./Mark.astro";
-
-const { original, scrubbed } = EXAMPLES.passage;
+import Shot from "./Shot.astro";
 ---
 
 <section class="hero" id="top">
-  <div class="page words">
-    <h1>Take sensitive data out of your&nbsp;logs.</h1>
+  <div class="intro">
+    <h1>
+      Share logs without <span>sharing secrets.</span>
+    </h1>
     <p class="lead">
-      Leshy replaces names, addresses and API keys with realistic fakes before you paste a log into
-      a bug report or an AI chat. The original log stays on your computer.
+      Leshy replaces names, emails and API keys in logs, JSON and stack traces with realistic fakes.
+      It runs entirely offline.
     </p>
-    <div class="action">
-      <a class="button" href={LINKS.releases}>
-        Download Leshy
-      </a>
-      <p class="small muted">Free for macOS, Windows and Linux</p>
-    </div>
+    <a class="button" href={LINKS.releases}>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+      </svg>
+      Download Leshy
+    </a>
+    <p class="platforms">Free for macOS, Windows and Linux</p>
   </div>
-
-  <figure class="passage" data-watch>
-    <figcaption class="visually-hidden">
-      A customer’s name changes in both the sign-in entry and the refund note. The order number and
-      status code stay the same.
-    </figcaption>
-    <div class="before">
-      <h2>Original</h2>
-      <Lines lines={original} />
-    </div>
-    <div class="mark-holder">
-      <Mark />
-    </div>
-    <div class="after">
-      <h2>Scrubbed</h2>
-      <Lines lines={scrubbed} fake />
-    </div>
-  </figure>
+  <div class="preview">
+    <Shot
+      scene="scrub"
+      alt="Leshy highlights the customer details, card number, IP addresses and database credentials it replaced in a payment error log."
+      sizes="(max-width: 720px) 92vw, (max-width: 1400px) 80vw, 1120px"
+    />
+  </div>
 </section>
-
-<script>
-  import { startWatching } from "../scripts/watch.ts";
-
-  startWatching(document.querySelector<HTMLElement>("[data-watch]")!);
-</script>
 
 <style>
   .hero {
-    --line-delay: 130ms;
+    position: relative;
+    isolation: isolate;
+    margin-bottom: clamp(44px, 6vw, 88px);
   }
-  .words {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: clamp(20px, 2.4vw, 36px) 48px;
-    padding-block: clamp(20px, 2.4vw, 44px) clamp(28px, 2.8vw, 48px);
+  .intro {
+    position: relative;
+    padding: clamp(44px, 4.5vw, 76px) var(--gutter) clamp(36px, 3.2vw, 54px);
+    text-align: center;
+  }
+  .intro::before {
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    bottom: max(-22vw, -360px);
+    height: min(55vw, 900px);
+    background: url("../assets/forest-light.webp") center 40% / cover no-repeat;
+    mask-image: linear-gradient(transparent, black 10% 70%, transparent);
+    content: "";
+  }
+  :global(.dark) .intro::before {
+    background-image:
+      radial-gradient(ellipse 20% 12% at 50% 54%, #0c111288, transparent),
+      url("../assets/forest-dark.webp");
   }
   h1 {
-    grid-column: 1 / -1;
-    max-width: 10.4em;
-    font-size: clamp(54px, 9.4vw, 148px);
-    line-height: 0.9;
+    font-size: clamp(54px, 6.4vw, 100px);
+    line-height: 0.99;
+    letter-spacing: -0.04em;
+    font-weight: 720;
+  }
+  h1 span {
+    display: block;
+    color: var(--primary);
   }
   .lead {
-    max-width: 44ch;
-    font-size: 1.16em;
-    line-height: 1.46;
+    max-width: 54ch;
+    margin: 22px auto 28px;
+    font-size: clamp(17px, 1.5vw, 21px);
+    line-height: 1.45;
+    text-wrap: balance;
   }
-  .action {
-    display: grid;
-    gap: 8px;
-    justify-items: center;
+  .button {
+    gap: 10px;
   }
-
-  .passage {
-    --ground: var(--card);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(200px, 19.5vw, 290px) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(20px, 3.4vw, 56px);
-    padding: clamp(28px, 2.6vw, 48px) var(--gutter);
-    overflow: clip;
-    border-block: 1px solid var(--border);
-    background: var(--card);
+  .platforms {
+    margin: 12px auto 0;
+    font-size: 15px;
+    font-weight: 500;
   }
-  .passage h2 {
-    margin-bottom: 10px;
-    color: var(--muted-foreground);
-    font-size: 14px;
-    font-stretch: 100%;
-    font-weight: 650;
-    letter-spacing: -0.012em;
-    line-height: 1.5;
+  .preview {
+    width: min(80%, 1120px);
+    margin-inline: auto;
+    animation: enter 620ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
-  .passage :global(pre) {
-    font-size: clamp(11px, 1.04vw, 15.5px);
-    line-height: 2;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .before {
-    justify-self: end;
-    text-align: right;
-  }
-
-  /* The lines come out on the right one by one, and the eye follows them down. */
-  .after :global(.line) {
-    animation: come-out 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-    animation-delay: calc(500ms + var(--row) * var(--line-delay));
-  }
-  .mark-holder :global(.eye) {
-    animation: open 380ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-  .mark-holder :global(.pupil) {
-    animation: follow calc(900ms + 8 * var(--line-delay)) 400ms ease-in-out;
-    transition: transform 160ms ease-out;
-  }
-  @keyframes come-out {
+  @keyframes enter {
     from {
-      clip-path: inset(0 100% 0 0);
-      transform: translateX(-28px);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
+      opacity: 0;
+      transform: translateY(20px);
     }
   }
-  @keyframes open {
-    from {
-      transform: scaleY(0.06);
+  @media (720px < width <= 960px) {
+    .intro::before {
+      bottom: -27vw;
     }
   }
-  @keyframes follow {
-    0% {
-      transform: translate(0, 0);
+  @media (max-width: 720px) {
+    h1 {
+      font-size: min(10.6vw, 54px);
     }
-    15% {
-      transform: translate(8px, -5px);
+    .intro {
+      padding-bottom: 60px;
     }
-    80% {
-      transform: translate(8px, 5px);
+    .preview {
+      width: var(--page);
     }
-    100% {
-      transform: translate(0, 0);
+    .platforms {
+      font-size: 14px;
     }
   }
-
-  @media (max-width: 1020px) {
-    .passage {
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: start;
+  @media (max-width: 440px) {
+    .intro {
+      padding-bottom: 88px;
     }
-    .passage :global(pre) {
-      font-size: clamp(11.5px, 3.1vw, 15px);
-      line-height: 1.8;
-    }
-    .before {
-      justify-self: start;
-      text-align: left;
-    }
-    .mark-holder {
-      width: 148px;
-    }
-    .words {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .action {
-      justify-items: start;
+    .intro::before {
+      /* Keep the sun between the platform list and the screenshot. */
+      bottom: calc(42px - 40vw);
     }
   }
 </style>

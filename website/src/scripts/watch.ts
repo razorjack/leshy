@@ -1,4 +1,4 @@
-/** The hero's watcher looks at the pointer, as Leshy watches whatever moves through its woods. */
+/** The watcher in the header looks at the pointer, as Leshy watches whatever moves through its woods. */
 
 /** How far the pupil can travel inside the eye, in the drawing's units. */
 const REACH = { x: 9, y: 5 };

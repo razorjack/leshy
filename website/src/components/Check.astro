@@ -8,7 +8,7 @@ const HALF = "(max-width: 860px) 92vw, 640px";
 ---
 
 <section class="check" id="check">
-  <div class="page">
+  <div class="page content">
     <div class="opening">
       <h2>Before you share</h2>
       <div class="honest">
@@ -22,17 +22,6 @@ const HALF = "(max-width: 860px) 92vw, 640px";
           full. It left {number(partial)} partly visible and missed {missed} entirely.
         </p>
       </div>
-    </div>
-
-    <div class="shots">
-      <figure class="table">
-        <Shot
-          scene="table"
-          closeUp
-          alt="The replacement table pairs each original value with its replacement and shows the type, count and Keep button."
-          sizes="(max-width: 860px) 92vw, 720px"
-        />
-      </figure>
       <div class="caption first">
         <h3>Check repeated values</h3>
         <p class="muted">
@@ -40,7 +29,16 @@ const HALF = "(max-width: 860px) 92vw, 640px";
           something you need for debugging, choose <strong>Keep</strong> to restore it.
         </p>
       </div>
-
+    </div>
+    <figure class="table">
+      <Shot
+        scene="table"
+        closeUp
+        alt="The replacement table pairs each original value with its replacement and shows the type, count and Keep button."
+        sizes="(max-width: 860px) 92vw, 720px"
+      />
+    </figure>
+    <div class="shots">
       <figure class="half">
         <Shot
           scene="redact"
@@ -78,11 +76,15 @@ const HALF = "(max-width: 860px) 92vw, 640px";
   .check {
     margin-top: var(--section);
   }
-  .opening {
+  .content {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px clamp(32px, 5vw, 88px);
-    align-items: start;
+    gap: clamp(40px, 5vw, 80px) clamp(32px, 5vw, 88px);
+    align-items: center;
+  }
+  .opening {
+    display: grid;
+    gap: 28px;
   }
   .honest {
     display: grid;
@@ -90,20 +92,16 @@ const HALF = "(max-width: 860px) 92vw, 640px";
   }
   .shots {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    align-items: center;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
     gap: clamp(40px, 5vw, 80px) clamp(24px, 3.4vw, 56px);
-    margin-top: clamp(32px, 4vw, 64px);
   }
   .table {
-    grid-column: span 7;
+    grid-area: 1 / 1;
   }
   .first {
-    grid-column: span 5;
-  }
-  .half {
-    grid-column: span 6;
-    align-self: start;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
   }
   .caption h3 {
     margin-bottom: 6px;
@@ -116,16 +114,12 @@ const HALF = "(max-width: 860px) 92vw, 640px";
     margin-top: 28px;
   }
   @media (max-width: 860px) {
-    .opening {
+    .content,
+    .shots {
       grid-template-columns: minmax(0, 1fr);
     }
-    .table,
-    .first,
-    .half {
-      grid-column: 1 / -1;
-    }
-    .first {
-      margin-top: -22px;
+    .table {
+      grid-area: auto;
     }
     .half .caption {
       margin-top: 18px;

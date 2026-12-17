@@ -15,7 +15,7 @@ const { lines, fake = false, numbered = false } = Astro.props;
   class:list={{
     numbered,
   }}
->{lines.map((line, index) => (<span class="line" style={`--row: ${index}`}>{line.map((piece) => typeof piece === "string" ? piece : <mark class:list={["mark", `mark-${piece.group}`, { fake }]}>{piece.text}</mark>)}{"\n"}</span>))}</pre>
+>{lines.map((line) => (<span class="line">{line.map((piece) => typeof piece === "string" ? piece : <mark class:list={["mark", `mark-${piece.group}`, { fake }]}>{piece.text}</mark>)}{"\n"}</span>))}</pre>
 
 <style>
   pre {

@@ -37,9 +37,20 @@ import { LINKS } from "../data/site.ts";
     color: var(--on-deep);
   }
   h2 {
-    font-size: clamp(60px, 12.1vw, 178px);
-    line-height: 0.88;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(44px, 7.6vw, 110px);
+    line-height: 0.97;
     color: var(--on-deep-accent);
+  }
+  h2::after {
+    flex: none;
+    width: 1.94em;
+    aspect-ratio: 1;
+    background: currentColor;
+    mask: url("../../../assets/brand/watcher.svg") center / contain no-repeat;
+    content: "";
   }
   .facts {
     display: grid;
@@ -70,6 +81,9 @@ import { LINKS } from "../data/site.ts";
     font-size: 0.86em;
   }
   @media (max-width: 860px) {
+    h2::after {
+      display: none;
+    }
     .facts {
       grid-template-columns: minmax(0, 1fr);
     }

@@ -6,6 +6,7 @@ import Lines from "./Lines.astro";
 const formats = [
   { name: "json", label: "Partial JSON" },
   { name: "log", label: "Server log" },
+  { name: "passage", label: "Refund note" },
   { name: "ruby", label: "Ruby" },
   { name: "sql", label: "SQL" },
   { name: "chat", label: "Support chat" },
@@ -24,56 +25,63 @@ const customer = firstName(EXAMPLES.json.original);
 const fakeCustomer = firstName(EXAMPLES.json.scrubbed);
 ---
 
-<section class="page same" id="formats" data-viewer>
-  <div class="words">
-    <h2>Follow the same customer across files</h2>
-    <p>
-      Even if you paste the order history and the support chat separately, {customer} becomes
-      {fakeCustomer} in both. Switch to the server log to see how the email address changes to
-      match.
-    </p>
-    <p>
-      The JSON here cuts off in the middle of a timestamp. Leshy can scrub fragments like this while
-      keeping the original spacing and line breaks.
-    </p>
-    <ul class="formats" aria-label="Choose an example">
-      {formats.map(({ name, label }, index) => (
-        <li>
-          <button type="button" aria-pressed={index === 0 ? "true" : "false"} value={name}>
-            {label}
-          </button>
-        </li>
-      ))}
-    </ul>
-  </div>
-
-  <div class="pane">
-    <div class="pane-top">
-      <h3 data-title>{formats[0].label}</h3>
-      <div class="switcher" role="group" aria-label="Compare original and scrubbed text">
-        {views.map(({ name, label }) => (
-          <button type="button" aria-pressed={name === "scrubbed" ? "true" : "false"} value={name}>
-            {label}
-          </button>
+<section id="formats" data-viewer>
+  <div class="page same">
+    <div class="words">
+      <h2>Consistent across files</h2>
+      <p>
+        Paste the order history and support chat separately and
+        <mark class="mark mark-identity">{customer}</mark> becomes
+        <mark class="mark mark-identity fake">{fakeCustomer}</mark> in both. Switch to the server
+        log to see how the email address changes to match.
+      </p>
+      <p>
+        The JSON here cuts off in the middle of a timestamp. Leshy can scrub fragments like this
+        while keeping the original spacing and line breaks.
+      </p>
+      <ul class="formats" aria-label="Choose an example">
+        {formats.map(({ name, label }, index) => (
+          <li>
+            <button type="button" aria-pressed={index === 0 ? "true" : "false"} value={name}>
+              {label}
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
-    <div class="editor">
-      {formats.map((format) =>
-        views.map((view) => (
-          <div
-            data-format={format.name}
-            data-view={view.name}
-            hidden={format.name !== "json" || view.name !== "scrubbed"}
-          >
-            <Lines
-              lines={EXAMPLES[format.name][view.name]}
-              fake={view.name === "scrubbed"}
-              numbered
-            />
-          </div>
-        )),
-      )}
+
+    <div class="pane">
+      <div class="pane-top">
+        <h3 data-title>{formats[0].label}</h3>
+        <div class="switcher" role="group" aria-label="Compare original and scrubbed text">
+          {views.map(({ name, label }) => (
+            <button
+              type="button"
+              aria-pressed={name === "scrubbed" ? "true" : "false"}
+              value={name}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="editor">
+        {formats.map((format) =>
+          views.map((view) => (
+            <div
+              data-format={format.name}
+              data-view={view.name}
+              hidden={format.name !== "json" || view.name !== "scrubbed"}
+            >
+              <Lines
+                lines={EXAMPLES[format.name][view.name]}
+                fake={view.name === "scrubbed"}
+                numbered
+              />
+            </div>
+          )),
+        )}
+      </div>
     </div>
   </div>
 </section>
@@ -85,12 +93,15 @@ const fakeCustomer = firstName(EXAMPLES.json.scrubbed);
 </script>
 
 <style>
+  section {
+    background: var(--secondary);
+    padding-block: var(--section);
+  }
   .same {
     display: grid;
     grid-template-columns: 5fr 7fr;
     gap: 40px clamp(32px, 5vw, 88px);
     align-items: center;
-    margin-top: var(--section);
   }
   .words {
     display: grid;
@@ -122,10 +133,11 @@ const fakeCustomer = firstName(EXAMPLES.json.scrubbed);
   }
   .formats [aria-pressed="true"] {
     border-color: var(--primary);
-    background: var(--secondary);
-    color: var(--secondary-foreground);
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
   .pane {
+    box-shadow: var(--shadow);
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 13px;
@@ -135,7 +147,8 @@ const fakeCustomer = firstName(EXAMPLES.json.scrubbed);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
     min-height: 60px;
     padding: 8px 12px 8px 22px;
     border-bottom: 1px solid var(--border);
