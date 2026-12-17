@@ -25,7 +25,7 @@ interface UniqueLine extends Line {
 export interface CondensedText {
   text: string;
   /** Findings in the condensed text, placed on every line they stand for. */
-  expand: (spans: Span[], input: string) => Span[];
+  expand: (spans: Span[]) => Span[];
 }
 
 const splitLines = (input: string): Line[] =>
@@ -66,6 +66,25 @@ const clip = (span: Span, line: UniqueLine): Span | undefined => {
   return start < end ? { ...span, start, end } : undefined;
 };
 
+/** Findings sorted by start, each copied to the lines that share its template. */
+const placeOnRepeats = (unique: UniqueLine[], spans: Span[], input: string): Span[] => {
+  const sorted = [...spans].sort((left, right) => left.start - right.start);
+  const longest = Math.max(0, ...sorted.map((span) => span.end - span.start));
+  const placed: Span[] = [];
+  let first = 0;
+  for (const line of unique) {
+    while (first < sorted.length && sorted[first]!.start + longest <= line.condensedStart) first++;
+    const lineEnd = line.condensedStart + line.text.length;
+    for (let index = first; index < sorted.length && sorted[index]!.start < lineEnd; index++) {
+      const clipped = clip(sorted[index]!, line);
+      if (!clipped) continue;
+      for (const target of [line, ...line.repeats])
+        placed.push(placeOn(clipped, line, target, input));
+    }
+  }
+  return placed;
+};
+
 export const condense = (input: string): CondensedText => {
   const byTemplate = new Map<string, UniqueLine>();
   const unique: UniqueLine[] = [];
@@ -83,24 +102,5 @@ export const condense = (input: string): CondensedText => {
     if (template !== undefined) byTemplate.set(template, added);
   }
   if (text.length === input.length) return { text: input, expand: (spans) => spans };
-
-  const expand = (spans: Span[], source: string): Span[] => {
-    const sorted = [...spans].sort((left, right) => left.start - right.start);
-    const longest = Math.max(0, ...sorted.map((span) => span.end - span.start));
-    const placed: Span[] = [];
-    let first = 0;
-    for (const line of unique) {
-      while (first < sorted.length && sorted[first]!.start + longest <= line.condensedStart)
-        first++;
-      const lineEnd = line.condensedStart + line.text.length;
-      for (let index = first; index < sorted.length && sorted[index]!.start < lineEnd; index++) {
-        const clipped = clip(sorted[index]!, line);
-        if (!clipped) continue;
-        for (const target of [line, ...line.repeats])
-          placed.push(placeOn(clipped, line, target, source));
-      }
-    }
-    return placed;
-  };
-  return { text, expand };
+  return { text, expand: (spans) => placeOnRepeats(unique, spans, input) };
 };

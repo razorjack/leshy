@@ -155,5 +155,5 @@ export const detectSemantic = async (
     }
   }
   cache?.finishRun();
-  return condensed.expand([...spansByPosition.values()], input);
+  return condensed.expand([...spansByPosition.values()]);
 };
