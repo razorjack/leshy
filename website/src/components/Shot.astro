@@ -1,0 +1,77 @@
+---
+import { detailPicture, type Scene, type Theme, windowPicture } from "../data/shots.ts";
+
+/**
+ * One of the app's screenshots in the page's theme. Both versions are in the page and CSS shows
+ * one; browsers do not fetch a hidden lazy image. On a phone, where a whole window is too small to
+ * read, it is the scene's close-up. It opens the full window.
+ */
+interface Props {
+  scene: Scene;
+  alt: string;
+  /** Shows the close-up at every width. */
+  closeUp?: boolean;
+  /** How wide the page shows it, for the browser's choice between the two sizes. */
+  sizes?: string;
+}
+const { scene, alt, closeUp = false, sizes = "(max-width: 1440px) 92vw, 1320px" } = Astro.props;
+
+const versions = (["light", "dark"] as Theme[]).map((theme) => {
+  const window = windowPicture(scene, theme);
+  const detail = detailPicture(scene, theme);
+  return { theme, window, detail, shown: closeUp ? detail : window };
+});
+---
+
+{versions.map(({ theme, window, detail, shown }) => (
+  <a
+    class:list={["shot", `for-${theme}`, { "close-up": closeUp }]}
+    href={window.src}
+    title="Open the full-size screenshot"
+  >
+    <picture>
+      <source
+        media="(max-width: 720px)"
+        srcset={detail.srcset}
+        width={detail.width}
+        height={detail.height}
+      />
+      <img
+        src={shown.src}
+        srcset={shown.srcset}
+        sizes={sizes}
+        width={shown.width}
+        height={shown.height}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </a>
+))}
+
+<style>
+  .shot {
+    display: block;
+    cursor: zoom-in;
+  }
+  img {
+    width: 100%;
+    filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.5)) drop-shadow(0 22px 34px rgb(8 40 30 / 0.2));
+  }
+  .for-dark img {
+    filter: drop-shadow(0 0 1px rgb(190 230 215 / 0.8)) drop-shadow(0 22px 34px rgb(0 0 0 / 0.4));
+  }
+  .close-up img {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    filter: none;
+  }
+  @media (max-width: 720px) {
+    .shot img {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      filter: none;
+    }
+  }
+</style>

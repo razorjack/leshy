@@ -1,0 +1,76 @@
+---
+import { LINKS } from "../data/site.ts";
+---
+
+<section class="private" id="privacy">
+  <div class="page">
+    <h2>Nothing leaves the woods.</h2>
+    <div class="facts">
+      <p>
+        <strong>It works offline</strong>
+        The language model comes with the app. The app also blocks every web request.{" "}
+        <a href={LINKS.networkBlock}>How the block works</a>
+      </p>
+      <p>
+        <strong>It keeps no copies</strong>
+        The text you paste stays in memory until you clear it or quit. Leshy saves only your
+        settings and the window’s size and position.
+      </p>
+      <p>
+        <strong>It has no server</strong>
+        There is no account and no telemetry. The{" "}
+        <a href={LINKS.repository}>source code is public</a> if you want to check.
+      </p>
+    </div>
+    <p class="name-note">
+      In Slavic folklore, the leshy is the spirit that watches over everything in its forest.
+    </p>
+  </div>
+</section>
+
+<style>
+  .private {
+    margin-top: var(--section);
+    padding-block: clamp(64px, 8vw, 128px) clamp(48px, 5vw, 80px);
+    background: var(--deep);
+    color: var(--on-deep);
+  }
+  h2 {
+    font-size: clamp(60px, 12.1vw, 178px);
+    line-height: 0.88;
+    color: var(--on-deep-accent);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px clamp(24px, 4vw, 64px);
+    margin-top: clamp(36px, 4.4vw, 68px);
+    color: var(--on-deep-muted);
+  }
+  .facts strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--on-deep);
+    font-size: 1.2em;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+  }
+  a {
+    color: var(--on-deep);
+    text-decoration-color: var(--on-deep-accent);
+  }
+  a:hover {
+    color: var(--on-deep-accent);
+  }
+  .name-note {
+    margin-top: clamp(40px, 5vw, 72px);
+    color: var(--on-deep-muted);
+    max-width: none;
+    font-size: 0.86em;
+  }
+  @media (max-width: 860px) {
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

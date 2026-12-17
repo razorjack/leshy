@@ -1,0 +1,49 @@
+---
+import type { Line } from "../../screenshots/manifest.ts";
+
+/** Text read back from the app, with its highlights. */
+interface Props {
+  lines: Line[];
+  /** Whether the highlighted values are the fakes or the originals. */
+  fake?: boolean;
+  numbered?: boolean;
+}
+const { lines, fake = false, numbered = false } = Astro.props;
+---
+
+<pre
+  class:list={{
+    numbered,
+  }}
+>{lines.map((line, index) => (<span class="line" style={`--row: ${index}`}>{line.map((piece) => typeof piece === "string" ? piece : <mark class:list={["mark", `mark-${piece.group}`, { fake }]}>{piece.text}</mark>)}{"\n"}</span>))}</pre>
+
+<style>
+  pre {
+    font-family: var(--mono);
+    tab-size: 4;
+  }
+  .line {
+    display: block;
+    min-height: 1lh;
+  }
+  .numbered {
+    counter-reset: line;
+  }
+  .numbered .line {
+    position: relative;
+    padding-left: 4ch;
+    counter-increment: line;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .numbered .line::before {
+    position: absolute;
+    left: 0;
+    width: 2ch;
+    color: var(--muted-foreground);
+    font-size: 0.88em;
+    text-align: right;
+    content: counter(line) / "";
+    opacity: 0.72;
+  }
+</style>

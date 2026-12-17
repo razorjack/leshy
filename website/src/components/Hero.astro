@@ -1,0 +1,170 @@
+---
+import { EXAMPLES } from "../data/shots.ts";
+import { LINKS } from "../data/site.ts";
+import Lines from "./Lines.astro";
+import Mark from "./Mark.astro";
+
+const { original, scrubbed } = EXAMPLES.passage;
+---
+
+<section class="hero" id="top">
+  <div class="page words">
+    <h1>Scrub your&nbsp;logs before you share them.</h1>
+    <p class="lead">
+      Before a log goes into an LLM, a ticket or a Slack thread, Leshy swaps the names, emails,
+      addresses and keys in it for realistic fakes. It all happens on your computer.
+    </p>
+    <div class="action">
+      <a class="button" href={LINKS.releases}>
+        Download on GitHub
+      </a>
+      <p class="small muted">Free for macOS, Windows and Linux</p>
+    </div>
+  </div>
+
+  <figure class="passage" data-watch>
+    <figcaption class="visually-hidden">
+      Eight log lines before and after Leshy replaced the sensitive values in them.
+    </figcaption>
+    <div class="before">
+      <h2>Original</h2>
+      <Lines lines={original} />
+    </div>
+    <div class="mark-holder">
+      <Mark />
+    </div>
+    <div class="after">
+      <h2>Scrubbed</h2>
+      <Lines lines={scrubbed} fake />
+    </div>
+  </figure>
+</section>
+
+<script>
+  import { startWatching } from "../scripts/watch.ts";
+
+  startWatching(document.querySelector<HTMLElement>("[data-watch]")!);
+</script>
+
+<style>
+  .hero {
+    --line-delay: 130ms;
+  }
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: clamp(20px, 2.4vw, 36px) 48px;
+    padding-block: clamp(20px, 2.4vw, 44px) clamp(28px, 2.8vw, 48px);
+  }
+  h1 {
+    grid-column: 1 / -1;
+    max-width: 10.4em;
+    font-size: clamp(54px, 9.4vw, 148px);
+    line-height: 0.9;
+  }
+  .lead {
+    max-width: 44ch;
+    font-size: 1.16em;
+    line-height: 1.46;
+  }
+  .action {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+  }
+
+  .passage {
+    --ground: var(--card);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(200px, 19.5vw, 290px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 3.4vw, 56px);
+    padding: clamp(28px, 2.6vw, 48px) var(--gutter);
+    overflow: clip;
+    border-block: 1px solid var(--border);
+    background: var(--card);
+  }
+  .passage h2 {
+    margin-bottom: 10px;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    font-stretch: 100%;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    line-height: 1.5;
+  }
+  .passage :global(pre) {
+    font-size: clamp(12px, 1.04vw, 15.5px);
+    line-height: 2;
+  }
+  .before {
+    justify-self: end;
+    text-align: right;
+  }
+
+  /* The lines come out on the right one by one, and the eye follows them down. */
+  .after :global(.line) {
+    animation: come-out 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(500ms + var(--row) * var(--line-delay));
+  }
+  .mark-holder :global(.eye) {
+    animation: open 380ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .mark-holder :global(.pupil) {
+    animation: follow calc(900ms + 8 * var(--line-delay)) 400ms ease-in-out;
+    transition: transform 160ms ease-out;
+  }
+  @keyframes come-out {
+    from {
+      clip-path: inset(0 100% 0 0);
+      transform: translateX(-28px);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes open {
+    from {
+      transform: scaleY(0.06);
+    }
+  }
+  @keyframes follow {
+    0% {
+      transform: translate(0, 0);
+    }
+    15% {
+      transform: translate(8px, -5px);
+    }
+    80% {
+      transform: translate(8px, 5px);
+    }
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .passage {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+    .passage :global(pre) {
+      font-size: clamp(11.5px, 3.1vw, 15px);
+      line-height: 1.8;
+    }
+    .before {
+      justify-self: start;
+      text-align: left;
+    }
+    .mark-holder {
+      width: 148px;
+    }
+    .words {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .action {
+      justify-items: start;
+    }
+  }
+</style>

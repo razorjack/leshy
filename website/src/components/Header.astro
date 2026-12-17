@@ -1,0 +1,86 @@
+---
+import { LINKS } from "../data/site.ts";
+import ThemeSwitch from "./ThemeSwitch.astro";
+---
+
+<header>
+  <div class="page bar">
+    <a class="name" href="#top">
+      <span class="logo" aria-hidden="true"></span>
+      Leshy
+    </a>
+    <nav aria-label="Page">
+      <a href="#detection">What it finds</a>
+      <a href="#privacy">Privacy</a>
+      <a href={LINKS.repository}>GitHub</a>
+    </nav>
+    <ThemeSwitch />
+    <a class="button" href="#download">
+      Download
+    </a>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    background: var(--background);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    min-height: 68px;
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+  }
+  .name:hover {
+    color: inherit;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    mask: url("../../../assets/brand/watcher.svg") center / contain no-repeat;
+  }
+  nav {
+    display: flex;
+    gap: clamp(14px, 2vw, 28px);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  nav a {
+    padding-block: 10px;
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--foreground);
+  }
+  .button {
+    min-height: 38px;
+    padding: 4px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  @media (max-width: 820px) {
+    nav {
+      display: none;
+    }
+  }
+  @media (max-width: 420px) {
+    .button {
+      display: none;
+    }
+  }
+</style>

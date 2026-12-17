@@ -1,0 +1,29 @@
+---
+import Check from "../components/Check.astro";
+import Detection from "../components/Detection.astro";
+import Download from "../components/Download.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Private from "../components/Private.astro";
+import SameFake from "../components/SameFake.astro";
+import Window from "../components/Window.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Leshy – scrub your logs before you share them"
+  description="A free desktop app that replaces names, emails, keys and other sensitive values in your logs with realistic fakes before you paste them into an LLM, a ticket or a chat. It runs entirely on your computer."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Window />
+    <SameFake />
+    <Detection />
+    <Check />
+    <Private />
+    <Download />
+  </main>
+  <Footer />
+</Base>

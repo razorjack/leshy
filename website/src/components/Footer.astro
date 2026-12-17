@@ -1,0 +1,39 @@
+---
+import { LINKS } from "../data/site.ts";
+---
+
+<footer>
+  <div class="page end">
+    <nav aria-label="More">
+      <a href={LINKS.repository}>GitHub</a>
+      <a href={LINKS.releases}>Releases</a>
+      <a href={LINKS.source}>Run from source</a>
+      <a href={LINKS.evaluation}>Detection tests</a>
+    </nav>
+    <p class="muted">
+      The people, addresses and credentials on this page are made up. The scrubbed versions are what
+      Leshy really produced.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: var(--section);
+    border-top: 1px solid var(--border);
+    font-size: 0.86em;
+  }
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px 48px;
+    padding-block: 36px 52px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+</style>

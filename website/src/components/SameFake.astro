@@ -1,0 +1,180 @@
+---
+import { EXAMPLES } from "../data/shots.ts";
+import Lines from "./Lines.astro";
+
+const formats = [
+  { name: "json", label: "Cut-off JSON" },
+  { name: "log", label: "Logs" },
+  { name: "ruby", label: "Ruby inspect" },
+  { name: "sql", label: "SQL" },
+  { name: "chat", label: "Chat" },
+] as const;
+const views = [
+  { name: "original", label: "Original" },
+  { name: "scrubbed", label: "Scrubbed" },
+] as const;
+---
+
+<section class="page same" id="formats" data-viewer>
+  <div class="words">
+    <h2>The same value always gets the same fake</h2>
+    <p>
+      Maya Bennett becomes Jon Huels on every line and in every paste, and the email address changes
+      to match. Whoever reads the log, a colleague or an LLM, can still follow one customer through
+      it.
+    </p>
+    <p>
+      Leshy works on plain text, so it doesn’t matter if the JSON is cut off or three formats share
+      one paste. Record IDs, timestamps, status codes and indentation stay as they were.
+    </p>
+    <ul class="formats" aria-label="Example format">
+      {formats.map(({ name, label }, index) => (
+        <li>
+          <button type="button" aria-pressed={index === 0 ? "true" : "false"} value={name}>
+            {label}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="pane">
+    <div class="pane-top">
+      <h3 data-title>{formats[0].label}</h3>
+      <div class="switcher" role="group" aria-label="Version">
+        {views.map(({ name, label }) => (
+          <button type="button" aria-pressed={name === "scrubbed" ? "true" : "false"} value={name}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="editor">
+      {formats.map((format) =>
+        views.map((view) => (
+          <div
+            data-format={format.name}
+            data-view={view.name}
+            hidden={format.name !== "json" || view.name !== "scrubbed"}
+          >
+            <Lines
+              lines={EXAMPLES[format.name][view.name]}
+              fake={view.name === "scrubbed"}
+              numbered
+            />
+          </div>
+        )),
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startViewer } from "../scripts/viewer.ts";
+
+  startViewer(document.querySelector<HTMLElement>("[data-viewer]")!);
+</script>
+
+<style>
+  .same {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 40px clamp(32px, 5vw, 88px);
+    align-items: center;
+    margin-top: var(--section);
+  }
+  .words {
+    display: grid;
+    gap: 18px;
+  }
+  .words h2 {
+    margin-bottom: 6px;
+  }
+  .formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .formats button {
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 1px solid var(--input);
+    border-radius: 8px;
+    background: none;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .formats button:hover {
+    border-color: var(--primary);
+  }
+  .formats [aria-pressed="true"] {
+    border-color: var(--primary);
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+  .pane {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+  }
+  .pane-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    padding: 8px 12px 8px 22px;
+    border-bottom: 1px solid var(--border);
+    background: var(--chrome);
+  }
+  .pane-top h3 {
+    font-size: 15px;
+  }
+  .pane-top .switcher button {
+    padding-inline: 12px;
+  }
+  /* The examples share one cell, so switching between them never moves the page. */
+  .editor {
+    display: grid;
+    padding: 24px 22px 28px 16px;
+    font-size: clamp(12px, 1vw, 15px);
+    line-height: 1.75;
+  }
+  .editor > div {
+    grid-area: 1 / 1;
+  }
+  .editor > [hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .editor :global(.mark) {
+    transition: box-shadow 120ms;
+  }
+  .editor :global(.mark.same-value) {
+    box-shadow: 0 0 0 1.5px oklch(var(--mark-l) var(--mark-c) var(--mark-h));
+  }
+  @media (scripting: none) {
+    .formats,
+    .switcher {
+      display: none;
+    }
+  }
+  @media (max-width: 1020px) {
+    .same {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .pane-top {
+      padding-left: 16px;
+    }
+    .editor {
+      padding: 18px 14px 20px 6px;
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import Shot from "./Shot.astro";
+---
+
+<section class="window" id="app">
+  <div class="page">
+    <Shot
+      scene="scrub"
+      alt="The Leshy window. A payment error log is on the left, and the same log on the right has ten values replaced with fakes: a name, an email, a phone number, an address, a card, two IP addresses and a database login."
+    />
+    <div class="words">
+      <h2>Paste, read, copy</h2>
+      <p>
+        Paste production output or drop a file on the window. Leshy scrubs it straight away and
+        marks every value it replaced. Read it through, then copy the result and paste it where you
+        need it.
+      </p>
+      <dl class="keys">
+        <dt>
+          <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>C</kbd>
+        </dt>
+        <dd>copies the scrubbed text</dd>
+        <dt>
+          <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>X</kbd>
+        </dt>
+        <dd>copies it and clears both panes</dd>
+        <dd class="muted other">On Windows and Linux, use Ctrl.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .window {
+    padding-block: clamp(40px, 5vw, 80px) clamp(48px, 5vw, 84px);
+    background: var(--secondary);
+  }
+  .words {
+    display: grid;
+    grid-template-columns: 4fr 4fr 4fr;
+    align-items: start;
+    gap: 20px clamp(24px, 4vw, 64px);
+    margin-top: clamp(40px, 4.6vw, 72px);
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 14px;
+    font-size: 0.86em;
+  }
+  .keys dt {
+    white-space: nowrap;
+  }
+  .other {
+    grid-column: 1 / -1;
+  }
+  kbd {
+    display: inline-block;
+    min-width: 1.7em;
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--input);
+    border-radius: 5px;
+    background: var(--card);
+    box-shadow: 0 1px var(--input);
+    font: inherit;
+    font-size: 0.86em;
+    font-weight: 500;
+    text-align: center;
+  }
+  @media (max-width: 1020px) {
+    .words {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

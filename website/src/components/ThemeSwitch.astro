@@ -1,0 +1,51 @@
+---
+/** The app's own theme switch (src/lib/components/ThemeToggle.svelte). It also switches the screenshots. */
+const themes = [
+  {
+    setting: "light",
+    label: "Light",
+    icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41",
+  },
+  {
+    setting: "dark",
+    label: "Dark",
+    icon: "M20.99 12.49a9 9 0 1 1-9.48-9.47c.4-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.34-.21.82 0 .8.4Z",
+  },
+  {
+    setting: "system",
+    label: "Follow system",
+    icon: "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 21h8M12 17v4",
+  },
+];
+---
+
+<div class="switcher" role="group" aria-label="Theme" data-theme-switch>
+  {themes.map(({ setting, label, icon }) => (
+    <button type="button" title={label} aria-label={label} aria-pressed="false" value={setting}>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d={icon} />
+      </svg>
+    </button>
+  ))}
+</div>
+
+<script>
+  import { startThemeSwitch } from "../scripts/theme-switch.ts";
+
+  startThemeSwitch(document.querySelector<HTMLElement>("[data-theme-switch]")!);
+</script>
+
+<style>
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+  @media (scripting: none) {
+    div {
+      display: none;
+    }
+  }
+</style>

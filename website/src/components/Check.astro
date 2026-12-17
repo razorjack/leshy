@@ -1,0 +1,133 @@
+---
+import { documents, full, missed, partial, total } from "../data/evaluation.ts";
+import { LINKS } from "../data/site.ts";
+import Shot from "./Shot.astro";
+
+const number = (value: number) => value.toLocaleString("en-US");
+const HALF = "(max-width: 860px) 92vw, 640px";
+---
+
+<section class="check" id="check">
+  <div class="page">
+    <div class="opening">
+      <h2>Check it before you copy</h2>
+      <div class="honest">
+        <p>
+          Detection misses things, and it sometimes replaces too much. In our test on{" "}
+          {number(documents)} made-up documents, Leshy fully replaced {number(full)} of{" "}
+          {number(total)} sensitive values, replaced part of {number(partial)} and missed {missed}.
+          Your logs will differ, so read the result before you share it.
+        </p>
+        <p>
+          <a href={LINKS.evaluation}>How we tested it</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure class="table">
+        <Shot
+          scene="table"
+          closeUp
+          alt="Leshy’s table of replacements, with each original next to its fake, its type, how often it appears and a Keep button."
+          sizes="(max-width: 860px) 92vw, 720px"
+        />
+      </figure>
+      <div class="caption first">
+        <h3>See what became what</h3>
+        <p class="muted">
+          The table lists every original next to its fake. Choose <strong>Keep</strong> to put a
+          value back, or click the fake in the text.
+        </p>
+      </div>
+
+      <figure class="half">
+        <Shot
+          scene="redact"
+          alt="The word hydra selected in the original log, with a Redact all matches button below it."
+          sizes={HALF}
+        />
+        <figcaption class="caption">
+          <h3>Catch what it missed</h3>
+          <p class="muted">
+            Leshy can’t know your codenames. Select one, choose <strong>Redact all matches</strong>{" "}
+            and every copy of it is replaced.
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="half">
+        <Shot
+          scene="settings"
+          alt="Leshy’s settings, with a switch for each detector and a form for adding your own rules."
+          sizes={HALF}
+        />
+        <figcaption class="caption">
+          <h3>Add your own rules</h3>
+          <p class="muted">
+            Give it a pattern or a field name for your ticket numbers and badge IDs. You can also
+            turn off any detector you don’t need.
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .check {
+    margin-top: var(--section);
+  }
+  .opening {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px clamp(32px, 5vw, 88px);
+    align-items: start;
+  }
+  .honest {
+    display: grid;
+    gap: 10px;
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 80px) clamp(24px, 3.4vw, 56px);
+    margin-top: clamp(32px, 4vw, 64px);
+  }
+  .table {
+    grid-column: span 7;
+  }
+  .first {
+    grid-column: span 5;
+  }
+  .half {
+    grid-column: span 6;
+    align-self: start;
+  }
+  .caption h3 {
+    margin-bottom: 6px;
+  }
+  .caption strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .half .caption {
+    margin-top: 28px;
+  }
+  @media (max-width: 860px) {
+    .opening {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .table,
+    .first,
+    .half {
+      grid-column: 1 / -1;
+    }
+    .first {
+      margin-top: -22px;
+    }
+    .half .caption {
+      margin-top: 18px;
+    }
+  }
+</style>
