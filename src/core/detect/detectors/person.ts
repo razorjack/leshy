@@ -1,6 +1,15 @@
 import type { SemanticDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
 
+const NAME_KEY =
+  /(?:^|_)(?:first|last|full|middle|given|family|maiden|display|preferred|legal|billing|shipping|customer|client|contact|recipient|sender|beneficiary|card_?holder|account_?holder|student|patient|employee|passenger|guest|guardian|parent|teacher|doctor|manager)_?names?$|^(?:names?|surname|[fl]name|guardian|teacher)$|(?:^|_)(?:card|account|policy)_?holder$/i;
+
+// These fields hold a login, a team or an id as often as a person.
+const ROLE_KEY =
+  /(?:^|_)(?:author|assignee|owner|reporter|approver|reviewer|requester|recipient|sender|beneficiary|payee|payer|signatory|signature|signed_by|patient|student|employee|member|passenger|guest|customer|client|contact(?:_person)?|next_of_kin|emergency_contact|doctor|physician|manager|supervisor|attendee|participant|created_by|updated_by|assigned_to)$/i;
+
+const FULL_NAME = /^\p{Lu}[\p{L}\p{M}'’.-]*(?:[ \u00a0]\p{Lu}[\p{L}\p{M}'’.-]*){1,3}$/u;
+
 export const person: SemanticDetector = {
   id: "person",
   label: "Person name",
@@ -8,6 +17,7 @@ export const person: SemanticDetector = {
   kind: "semantic",
   enabled: true,
   labels: ["person"],
-  keys: /(?:^|_)(?:first|last|full|middle|given|family|maiden|display|preferred|customer|contact|student|patient|employee|guardian|parent|teacher)_?name$|^(?:name|surname|guardian|teacher)$/i,
+  keys: new RegExp(`${NAME_KEY.source}|${ROLE_KEY.source}`, "i"),
+  accepts: (value, key) => !ROLE_KEY.test(key) || NAME_KEY.test(key) || FULL_NAME.test(value),
   generate: generators.person,
 };

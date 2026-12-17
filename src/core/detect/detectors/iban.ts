@@ -1,7 +1,7 @@
 import type { CustomDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
 
-const mod97 = (iban: string): boolean => {
+export const mod97 = (iban: string): boolean => {
   iban = iban.replace(/\s/g, "").toUpperCase();
   if (iban.length < 15 || iban.length > 34) return false;
   const rearranged = iban.slice(4) + iban.slice(0, 4);

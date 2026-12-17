@@ -1,10 +1,18 @@
 import type { Detector } from "../../types.ts";
 import { email } from "./email.ts";
-import { phone } from "./phone.ts";
+import { phone, phoneParty, statedPhone } from "./phone.ts";
 import { ipv4, ipv6 } from "./ip.ts";
 import { mac } from "./mac.ts";
 import { creditCard } from "./creditCard.ts";
-import { account, identityNumber, device } from "./identifiers.ts";
+import {
+  account,
+  device,
+  identityNumber,
+  labelledIdentifier,
+  lastDigits,
+  maskedNumber,
+  wallet,
+} from "./identifiers.ts";
 import { iban } from "./iban.ts";
 import { jwt } from "./jwt.ts";
 import { apiKey } from "./apiKey.ts";
@@ -31,9 +39,9 @@ import { person } from "./person.ts";
 import { username } from "./username.ts";
 import { address, city, postcode, street } from "./address.ts";
 import { org } from "./org.ts";
-import { birthDate } from "./birthDate.ts";
+import { birthDate, statedBirthDate } from "./birthDate.ts";
 import { coordinates } from "./coordinates.ts";
-import { cardCode, cardExpiry } from "./cardFields.ts";
+import { cardCode, cardExpiry, cardTrack, statedCardCode, statedCardExpiry } from "./cardFields.ts";
 
 /**
  * Country-neutral detectors, always on. Anything that only makes sense inside
@@ -41,13 +49,20 @@ import { cardCode, cardExpiry } from "./cardFields.ts";
  * the tie-break for equal-tier, equal-length overlaps.
  */
 export const builtins: Detector[] = [
+  cardTrack,
   creditCard,
   cardCode,
+  statedCardCode,
   cardExpiry,
+  statedCardExpiry,
   iban,
   account,
   identityNumber,
   device,
+  wallet,
+  labelledIdentifier,
+  maskedNumber,
+  lastDigits,
   jwt,
   password,
   sessionId,
@@ -70,6 +85,7 @@ export const builtins: Detector[] = [
   ipv6,
   ipv4,
   phone,
+  statedPhone,
   uuid,
   hostname,
   username,
@@ -80,5 +96,7 @@ export const builtins: Detector[] = [
   address,
   org,
   birthDate,
+  statedBirthDate,
   coordinates,
+  phoneParty,
 ];

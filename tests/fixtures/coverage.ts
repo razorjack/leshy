@@ -163,6 +163,27 @@ export const coverage: Record<string, string[]> = {
     "-----BEGIN PGP PRIVATE KEY BLOCK-----\n\n<<lQOYBGNkq1kBCADJ8Wv0dZk3>>\n-----END PGP PRIVATE KEY BLOCK-----",
     String.raw`{"k":"-----BEGIN PRIVATE KEY-----\n<<MIIEvQIBADANBgkqhkiG9w0B>>\n-----END PRIVATE KEY-----\n"}`,
   ],
+  identifiers: [
+    '{"account_number":"<<0173382476>>","routing_number":"<<021000021>>"}',
+    '{"passport_number":"<<AB3954123>>","drivers_license":"<<D1234567>>"}',
+    '{"device_id":"<<a1b2c3d4e5f60718>>","idfa":"<<EA7583CD-A667-48BC-B806-42ECB2B48606>>"}',
+    "SSN <<219091234>> on file",
+    "passport <<AB3954123>> expired",
+    "card ending in <<4821>> declined",
+    "card <<4242********4821>> declined",
+    "DOB <<03/08/1986>>",
+    "born on <<3 August 1986>> in Salem",
+  ],
+  phones: [
+    "call me at <<2025550183>>",
+    "phone <<601 234 567>> no answer",
+    '{"from":"<<+48601234567>>","to":"<<+48601234568>>"}',
+    "WhatsApp: <<601234567>>",
+  ],
+  cardText: [
+    "Visa 4111 1111 1111 1111 exp <<12/27>> cvv <<123>>",
+    "<<%B4111111111111111^WRZESNIEWSKA/ANNA^2712101000000000>>?",
+  ],
 };
 
 export const clean: Record<string, string[]> = {
@@ -200,4 +221,12 @@ export const clean: Record<string, string[]> = {
     '{"key":"theme","value":"dark"}',
     "CN=*.shop.test, O=Let's Encrypt",
   ],
+  identifiers: [
+    "build 20260307 finished in 1532 ms, 4821 files",
+    '{"account_status":"active","device_type":"phone","identity_provider":"okta"}',
+    "server born again after restart",
+    "ending in 10 seconds",
+    "exported 12/27 rows",
+  ],
+  phones: ["call stack 2025550183 overflow", "from 100 to 200", "order 601234567 shipped"],
 };

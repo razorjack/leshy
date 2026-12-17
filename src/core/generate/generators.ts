@@ -3,7 +3,7 @@ import type { Generate } from "../types.ts";
 import { VENDOR_PREFIXES } from "../vendorKeys.ts";
 import { fakerFor } from "./faker.ts";
 import { LOCALES, type Locale, locales } from "./locales.ts";
-import { digit, mapDigitRuns, pad } from "./shape.ts";
+import { digit, mapDigitRuns, pad, reshape } from "./shape.ts";
 
 /**
  * Per-type fake generators (docs/adr/0002 table). Each is a pure function of its
@@ -155,7 +155,7 @@ const creditCard: Generate = (context) => {
 };
 
 /** Two IBAN check digits so `country + check + bban` passes mod-97. */
-const ibanCheckDigits = (country: string, bban: string): string => {
+export const ibanCheckDigits = (country: string, bban: string): string => {
   const expanded = `${bban}${country}00`.replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));
   let remainder = 0;
   for (const character of expanded) {
@@ -192,19 +192,6 @@ const jwt: Generate = (context) => {
     .map((segment) => fakeSegment(segment.length))
     .join(".");
 };
-
-/** Same length, same character classes, same separators, none of the bytes. */
-const reshape = (faker: Faker, source: string): string =>
-  Array.from(source, (character) => {
-    if (/[0-9]/.test(character)) return digit(faker);
-    if (/[A-Z]/.test(character)) {
-      return faker.string.alpha({ length: 1, casing: "upper" });
-    }
-    if (/[a-z]/.test(character)) {
-      return faker.string.alpha({ length: 1, casing: "lower" });
-    }
-    return character; // preserve separators like '_' and '-'
-  }).join("");
 
 const apiKey: Generate = (context) => {
   const faker = fakerFor(context.seed, "en");

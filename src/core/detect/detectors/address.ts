@@ -8,7 +8,7 @@ export const address: SemanticDetector = {
   kind: "semantic",
   enabled: true,
   labels: ["address", "location"],
-  keys: /address(?:es|_?\d+)?$/i,
+  keys: /address(?:es|_?\d+)?$|(?:^|_)addr(?:ess)?_?\d?$/i,
   generate: generators.address,
 };
 
@@ -22,7 +22,9 @@ export const street: KeyDetector = {
   type: "street",
   kind: "key",
   enabled: true,
-  keys: /street|address_?line/i,
+  keys: /street|address_?line|^(?:line|addr)_?[12]$/i,
+  // `line1` is also a line of code or text.
+  accepts: (value, key) => !/^line/i.test(key) || /\d.*\p{L}|\p{L}.*\d/u.test(value),
   generate: generators.street,
 };
 
@@ -32,7 +34,7 @@ export const city: KeyDetector = {
   type: "city",
   kind: "key",
   enabled: true,
-  keys: /(?:^|_)(?:city|town)$|locality/i,
+  keys: /(?:^|_)(?:city|town|city_?name|(?:birth_?place|place_?of_?birth)|county)$|locality/i,
   generate: generators.city,
 };
 

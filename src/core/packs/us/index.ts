@@ -1,12 +1,12 @@
 import type { CountryPack } from "../../types.ts";
 import { address } from "./address.ts";
-import { ssn } from "./ssn.ts";
+import { ssn, statedSsn } from "./ssn.ts";
 
 export const us: CountryPack = {
   id: "us",
   label: "United States",
   locale: "en",
-  detectors: [ssn, address],
+  detectors: [ssn, statedSsn, address],
   preserve: [
     {
       id: "fake-ssn",

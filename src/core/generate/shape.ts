@@ -14,3 +14,16 @@ export const mapDigitRuns = (
   let runIndex = 0;
   return source.replace(/\d+/g, (run) => replaceRun(run, runIndex++));
 };
+
+/** Same length, same character classes, same separators, none of the bytes. */
+export const reshape = (faker: Faker, source: string): string =>
+  Array.from(source, (character) => {
+    if (/[0-9]/.test(character)) return digit(faker);
+    if (/[A-Z]/.test(character)) {
+      return faker.string.alpha({ length: 1, casing: "upper" });
+    }
+    if (/[a-z]/.test(character)) {
+      return faker.string.alpha({ length: 1, casing: "lower" });
+    }
+    return character; // preserve separators like '_' and '-'
+  }).join("");

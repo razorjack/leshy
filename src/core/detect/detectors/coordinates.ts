@@ -9,6 +9,10 @@ export const coordinates: KeyDetector = {
   type: "geo",
   kind: "key",
   enabled: true,
-  keys: /(?:^|_)(?:lat|latitude|lng|lon|long|longitude|coords?|coordinates|geo(?:location)?)$/i,
+  keys: /(?:^|_)(?:lat|latitude|lng|lon|long|longitude|lat_?l(?:ng|on)|gps|coords?|coordinates|geo(?:location)?|position|location|point)$/i,
+  // A position or location is a place name or an offset unless it is a pair.
+  accepts: (value, key) =>
+    !/(?:gps|position|location|point)$/i.test(key) ||
+    /^-?\d{1,3}\.\d{2,},\s*-?\d{1,3}\.\d{2,}$/.test(value),
   generate: generators.geo,
 };
