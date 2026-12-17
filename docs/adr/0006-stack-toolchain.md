@@ -56,6 +56,8 @@ Status: accepted
    outside both tsconfig includes so the build stays green. To run `npm run test:e2e`:
    install `@playwright/test` with `npm install --no-save`. Run `npx playwright install chromium`
    for the PWA or set `LESHY_EXECUTABLE` to a packaged app for Electron.
+   The website is a separate package with its own lockfile (docs/website.md). Its Astro and
+   Playwright dependencies never reach the app's install.
 9. **Windows inference.** On Windows 11 x64 with NVIDIA graphics, Electron 43
    reported a WebGPU adapter and loaded the model, yet left all four model-only
    names and one organization in the gold samples untouched. This reproduced with

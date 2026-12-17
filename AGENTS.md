@@ -39,6 +39,7 @@ npm run desktop           # Electron shell: build + launch (adr/0007)
 npm run desktop:pack      # release/mac-arm64/Leshy.app; :dist makes .dmg / .AppImage
 npm run desktop:install   # Linux: pack, then install under ~/.local/share + launcher
 npm run icons:macos       # regenerate committed Assets.car + ICNS; needs Xcode 26
+npm run screenshots       # website pictures from the real app; macOS only (docs/website.md)
 npm run check             # oxfmt + oxlint + type-aware lint + svelte-check + tsc
 npm run test              # vitest unit tests (no model needed, CI-safe)
 npm run spike             # full-pipeline validation incl. the real model → must PASS
@@ -71,8 +72,9 @@ src/lib/        components (App shell; ui/ = generated shadcn, lint-exempt)
 electron/       desktop shell: main.ts serves dist/ from app://leshy, plus menu and window state (adr/0007)
 leshy.config.ts user detector config — code, statically imported by the worker
 scripts/        fetch-model, icons, linux-install, spike/ (the validation harness — keep PASSing)
+website/        Astro one-page site, leshy.razorjack.net; own package + screenshot harness
 tests/          vitest + gold fixtures (tests/fixtures/samples.ts)
-docs/           architecture.md · implementation-plan.md · adr/0001–0008
+docs/           architecture.md · website.md · implementation-plan.md · adr/0001–0008
 ```
 
 ## Detection model in one paragraph
@@ -216,5 +218,5 @@ Why GLiNER / thresholds / fallbacks → adr/0001 · fake derivation & idempotenc
 adr/0002 · why no parsers → adr/0003 · preserve-vs-redact tiers → adr/0004 · palette,
 type, the eye → adr/0005 · toolchain quirks (amaro regex bug, tsgolint limits,
 allowScripts) → adr/0006 · desktop shell → adr/0007 · country packs & locales →
-adr/0008 · module boundaries & worker contract → architecture.md ·
+adr/0008 · website, its screenshots and publishing → website.md · module boundaries & worker contract → architecture.md ·
 what to build next → implementation-plan.md.

@@ -116,4 +116,5 @@ See [docs/adr/0007](docs/adr/0007-desktop-shell.md).
 - `npm run benchmark` – evaluate the default pipeline on 1,920 synthetic documents
 
 [AGENTS.md](AGENTS.md) (operating manual) · [docs/architecture.md](docs/architecture.md) ·
-[docs/adr/](docs/adr/) (decisions) · [docs/implementation-plan.md](docs/implementation-plan.md).
+[docs/adr/](docs/adr/) (decisions) ·
+[docs/website.md](docs/website.md) · [docs/implementation-plan.md](docs/implementation-plan.md).
