@@ -9,14 +9,14 @@ const { original, scrubbed } = EXAMPLES.passage;
 
 <section class="hero" id="top">
   <div class="page words">
-    <h1>Scrub your&nbsp;logs before you share them.</h1>
+    <h1>Take sensitive data out of your&nbsp;logs.</h1>
     <p class="lead">
-      Before a log goes into an LLM, a ticket or a Slack thread, Leshy swaps the names, emails,
-      addresses and keys in it for realistic fakes. It all happens on your computer.
+      Leshy replaces names, addresses and API keys with realistic fakes before you paste a log into
+      a bug report or an AI chat. The original log stays on your computer.
     </p>
     <div class="action">
       <a class="button" href={LINKS.releases}>
-        Download on GitHub
+        Download Leshy
       </a>
       <p class="small muted">Free for macOS, Windows and Linux</p>
     </div>
@@ -24,7 +24,8 @@ const { original, scrubbed } = EXAMPLES.passage;
 
   <figure class="passage" data-watch>
     <figcaption class="visually-hidden">
-      Eight log lines before and after Leshy replaced the sensitive values in them.
+      A customer’s name changes in both the sign-in entry and the refund note. The order number and
+      status code stay the same.
     </figcaption>
     <div class="before">
       <h2>Original</h2>
@@ -95,8 +96,10 @@ const { original, scrubbed } = EXAMPLES.passage;
     line-height: 1.5;
   }
   .passage :global(pre) {
-    font-size: clamp(12px, 1.04vw, 15.5px);
+    font-size: clamp(11px, 1.04vw, 15.5px);
     line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .before {
     justify-self: end;

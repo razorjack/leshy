@@ -10,16 +10,16 @@ const HALF = "(max-width: 860px) 92vw, 640px";
 <section class="check" id="check">
   <div class="page">
     <div class="opening">
-      <h2>Check it before you copy</h2>
+      <h2>Before you share</h2>
       <div class="honest">
         <p>
-          Detection misses things, and it sometimes replaces too much. In our test on{" "}
-          {number(documents)} made-up documents, Leshy fully replaced {number(full)} of{" "}
-          {number(total)} sensitive values, replaced part of {number(partial)} and missed {missed}.
-          Your logs will differ, so read the result before you share it.
+          Read the whole result, including the text Leshy left alone. If Leshy flags a value for
+          review, you can redact it or confirm you’ve checked it before copying or saving.
         </p>
         <p>
-          <a href={LINKS.evaluation}>How we tested it</a>
+          In our <a href={LINKS.evaluation}>model comparison</a> across {number(documents)}{" "}
+          synthetic documents, Leshy replaced {number(full)} of {number(total)} sensitive values in
+          full. It left {number(partial)} partly visible and missed {missed} entirely.
         </p>
       </div>
     </div>
@@ -29,43 +29,44 @@ const HALF = "(max-width: 860px) 92vw, 640px";
         <Shot
           scene="table"
           closeUp
-          alt="Leshy’s table of replacements, with each original next to its fake, its type, how often it appears and a Keep button."
+          alt="The replacement table pairs each original value with its replacement and shows the type, count and Keep button."
           sizes="(max-width: 860px) 92vw, 720px"
         />
       </figure>
       <div class="caption first">
-        <h3>See what became what</h3>
+        <h3>Check repeated values</h3>
         <p class="muted">
-          The table lists every original next to its fake. Choose <strong>Keep</strong> to put a
-          value back, or click the fake in the text.
+          In Table view, sort by count to see which values appear most often. If Leshy replaced
+          something you need for debugging, choose <strong>Keep</strong> to restore it.
         </p>
       </div>
 
       <figure class="half">
         <Shot
           scene="redact"
-          alt="The word hydra selected in the original log, with a Redact all matches button below it."
+          alt="The codename “hydra” is selected in a deployment log. Redact all matches appears below the original text."
           sizes={HALF}
         />
         <figcaption class="caption">
-          <h3>Catch what it missed</h3>
+          <h3>Redact a project codename</h3>
           <p class="muted">
-            Leshy can’t know your codenames. Select one, choose <strong>Redact all matches</strong>{" "}
-            and every copy of it is replaced.
+            In this log, “hydra” is a private project name. Select it once in the original and
+            choose <strong>Redact all matches</strong> to replace it throughout the document.
           </p>
         </figcaption>
       </figure>
       <figure class="half">
         <Shot
           scene="settings"
-          alt="Leshy’s settings, with a switch for each detector and a form for adding your own rules."
+          alt="Settings shows a rule for badge numbers and a new pattern for support tickets."
           sizes={HALF}
         />
         <figcaption class="caption">
-          <h3>Add your own rules</h3>
+          <h3>Save a rule for next time</h3>
           <p class="muted">
-            Give it a pattern or a field name for your ticket numbers and badge IDs. You can also
-            turn off any detector you don’t need.
+            Add a rule for a field like <code>badge_no</code>, or use a regular expression to match
+            ticket numbers like <code>TKT-004219</code> anywhere in the text.
+            <a href={LINKS.configuration}>How to write a rule</a>
           </p>
         </figcaption>
       </figure>

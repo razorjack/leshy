@@ -6,25 +6,25 @@ import Shot from "./Shot.astro";
   <div class="page">
     <Shot
       scene="scrub"
-      alt="The Leshy window. A payment error log is on the left, and the same log on the right has ten values replaced with fakes: a name, an email, a phone number, an address, a card, two IP addresses and a database login."
+      alt="Leshy highlights the customer details, card number, IP addresses and database credentials it replaced in a payment error log."
     />
     <div class="words">
-      <h2>Paste, read, copy</h2>
+      <h2>See what changed</h2>
       <p>
-        Paste production output or drop a file on the window. Leshy scrubs it straight away and
-        marks every value it replaced. Read it through, then copy the result and paste it where you
-        need it.
+        Paste a stack trace or drop a log file into Leshy. Compare the two versions side by side.
+        Hover over any replacement to see the original value. When you’re ready, copy the scrubbed
+        text or save it as a new file.
       </p>
       <dl class="keys">
         <dt>
           <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>C</kbd>
         </dt>
-        <dd>copies the scrubbed text</dd>
+        <dd>Copy scrubbed text</dd>
         <dt>
           <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>X</kbd>
         </dt>
-        <dd>copies it and clears both panes</dd>
-        <dd class="muted other">On Windows and Linux, use Ctrl.</dd>
+        <dd>Copy and clear both panes</dd>
+        <dd class="muted other">Use Ctrl instead of ⌘ on Windows and Linux.</dd>
       </dl>
     </div>
   </div>

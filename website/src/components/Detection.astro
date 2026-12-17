@@ -5,46 +5,53 @@ import Lines from "./Lines.astro";
 const methods = [
   {
     title: "Patterns and checksums",
-    text: "Emails, card numbers, IP addresses, keys and national IDs have a known shape. Where the format includes a checksum, Leshy verifies it.",
+    text: "To tell a credit card number from an order ID, Leshy checks the length, the first digit and the Luhn checksum.",
     example: EXAMPLES.checksum,
   },
   {
     title: "Field names",
-    text: "The value under “surname” is a surname, however unusual it is. This works in JSON, Ruby hashes, log fields, CSV headers and SQL, valid or not.",
+    text: "The “surname” field tells Leshy to replace the value even if the name is unfamiliar. Column names in CSV files and SQL statements work the same way.",
     example: EXAMPLES.field,
   },
   {
-    title: "A language model on your computer",
-    text: "Names, companies and addresses in ordinary sentences have no fixed pattern and no field name. A small model that comes with the app finds those.",
+    title: "Free text",
+    text: "A local language model called GLiNER looks for names, companies and addresses in places like error messages and support notes.",
     example: EXAMPLES.model,
   },
 ];
 /** The app's color groups (src/lib/marks.ts). */
 const groups = [
-  { group: "identity", title: "Identity", values: "names, usernames, organizations" },
-  { group: "contact", title: "Contact", values: "email addresses, phone numbers" },
+  {
+    group: "identity",
+    title: "People and organizations",
+    values: "Names, usernames and company names",
+  },
+  { group: "contact", title: "Contact details", values: "Email addresses and phone numbers" },
   {
     group: "location",
     title: "Location",
-    values: "street addresses, cities, postal codes, coordinates",
+    values: "Street addresses, cities, postal codes and coordinates",
   },
-  { group: "network", title: "Network", values: "IP addresses, MAC addresses, hostnames" },
+  {
+    group: "network",
+    title: "Network details",
+    values: "IP addresses, MAC addresses and hostnames",
+  },
   {
     group: "secret",
-    title: "Secret",
-    values: "passwords, API keys, tokens, cookies, private keys, logins in URLs",
+    title: "Secrets",
+    values: "Passwords, API keys, tokens, cookies, private keys and credentials in URLs",
   },
   {
     group: "id",
-    title: "ID",
-    values:
-      "payment cards, IBANs, bank accounts, birth dates, and US, Polish and German personal ID numbers",
+    title: "Personal and financial data",
+    values: "Birth dates, card numbers, bank accounts, IBANs and national IDs from 12 countries",
   },
 ];
 ---
 
 <section class="page detection" id="detection">
-  <h2>Three ways to find a value</h2>
+  <h2>How Leshy spots sensitive data</h2>
   <dl class="methods">
     {methods.map(({ title, text, example }) => (
       <div>

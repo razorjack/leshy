@@ -7,11 +7,11 @@ import { LINKS } from "../data/site.ts";
     <h2>Download Leshy</h2>
     <div class="get">
       <p>
-        Pick the file for your computer under <strong>Assets</strong> on the latest release. It’s
-        about 270 MB, because the language model is included.
+        Open the latest release on GitHub and look under <strong>Assets</strong> for your operating
+        system. The download includes the language model.
       </p>
       <a class="button" href={LINKS.releases}>
-        Download on GitHub
+        View downloads on GitHub
       </a>
     </div>
   </div>
@@ -25,8 +25,8 @@ import { LINKS } from "../data/site.ts";
         </span>
       </dt>
       <dd class="muted">
-        Drag Leshy into Applications. Apple hasn’t notarized it, so macOS may block the first
-        launch. You can allow it in System Settings, under Privacy &amp; Security.
+        Open the disk image and drag Leshy into Applications. The app isn’t notarized, so macOS may
+        block it the first time you open it. Check System Settings → Privacy &amp; Security.
       </dd>
     </div>
     <div>
@@ -37,8 +37,9 @@ import { LINKS } from "../data/site.ts";
         </span>
       </dt>
       <dd class="muted">
-        Run the installer. It installs for your account only. It isn’t signed, so Windows may warn
-        about an unknown publisher. <a href={LINKS.windowsGuide}>Windows guide</a>
+        Run the installer to add Leshy to your Start menu. It installs for your account only.
+        Windows may show an unknown publisher warning because the installer is unsigned.
+        <a href={LINKS.windowsGuide}>Windows setup guide</a>
       </dd>
     </div>
     <div>
@@ -49,8 +50,8 @@ import { LINKS } from "../data/site.ts";
         </span>
       </dt>
       <dd class="muted">
-        Make the file executable and run it. To add Leshy to your launcher,
-        <a href={LINKS.source}>install it from source</a>.
+        Make the AppImage executable, then run it directly. If you’d like a launcher entry,
+        <a href={LINKS.desktopBuild}>install Leshy from source</a>.
       </dd>
     </div>
   </dl>

@@ -9,7 +9,8 @@ export const LINKS = {
   releases: `${REPOSITORY}/releases/latest`,
   source: `${REPOSITORY}#run-locally`,
   evaluation: `${FILES}/docs/evaluation/README.md`,
-  networkBlock: `${FILES}/docs/adr/0007-desktop-shell.md`,
-  configuration: `${FILES}/leshy.config.ts`,
+  networkBlock: `${FILES}/docs/adr/0007-desktop-shell.md#network-and-permissions`,
+  configuration: `${FILES}/docs/detectors.md#rules-in-settings`,
+  desktopBuild: `${FILES}/docs/development.md#build-a-desktop-app`,
   windowsGuide: `${FILES}/docs/windows.md`,
 };

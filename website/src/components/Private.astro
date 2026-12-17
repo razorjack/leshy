@@ -7,23 +7,24 @@ import { LINKS } from "../data/site.ts";
     <h2>Nothing leaves the woods.</h2>
     <div class="facts">
       <p>
-        <strong>It works offline</strong>
-        The language model comes with the app. The app also blocks every web request.{" "}
-        <a href={LINKS.networkBlock}>How the block works</a>
+        <strong>Offline from the first launch</strong>
+        The desktop app comes with its own language model and
+        <a href={LINKS.networkBlock}>blocks network requests</a>. You don’t need an account, and
+        Leshy collects no telemetry.
       </p>
       <p>
-        <strong>It keeps no copies</strong>
-        The text you paste stays in memory until you clear it or quit. Leshy saves only your
-        settings and the window’s size and position.
+        <strong>No document history</strong>
+        Leshy works in memory. It saves your preferences, custom rules and window position locally.
+        It doesn’t keep a copy of the text you paste or the files you open.
       </p>
       <p>
-        <strong>It has no server</strong>
-        There is no account and no telemetry. The{" "}
-        <a href={LINKS.repository}>source code is public</a> if you want to check.
+        <strong>Consistent replacements</strong>A random value called a salt lets Leshy generate the
+        same replacements each time you open the app, without storing the originals. Choose{" "}
+        <b>New salt</b> in Settings for different replacements.
       </p>
     </div>
     <p class="name-note">
-      In Slavic folklore, the leshy is the spirit that watches over everything in its forest.
+      Leshy takes its name from the guardian of the forest in Slavic folklore.
     </p>
   </div>
 </section>

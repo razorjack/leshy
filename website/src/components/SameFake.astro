@@ -4,11 +4,11 @@ import { EXAMPLES } from "../data/shots.ts";
 import Lines from "./Lines.astro";
 
 const formats = [
-  { name: "json", label: "Cut-off JSON" },
-  { name: "log", label: "Logs" },
-  { name: "ruby", label: "Ruby inspect" },
+  { name: "json", label: "Partial JSON" },
+  { name: "log", label: "Server log" },
+  { name: "ruby", label: "Ruby" },
   { name: "sql", label: "SQL" },
-  { name: "chat", label: "Chat" },
+  { name: "chat", label: "Support chat" },
 ] as const;
 const views = [
   { name: "original", label: "Original" },
@@ -26,17 +26,17 @@ const fakeCustomer = firstName(EXAMPLES.json.scrubbed);
 
 <section class="page same" id="formats" data-viewer>
   <div class="words">
-    <h2>The same value always gets the same fake</h2>
+    <h2>Follow the same customer across files</h2>
     <p>
-      {customer} becomes {fakeCustomer} on every line and in every paste, and the email address
-      changes to match. Whoever reads the log, a colleague or an LLM, can still follow one customer
-      through it.
+      Even if you paste the order history and the support chat separately, {customer} becomes
+      {fakeCustomer} in both. Switch to the server log to see how the email address changes to
+      match.
     </p>
     <p>
-      Leshy works on plain text, so it doesn’t matter if the JSON is cut off or three formats share
-      one paste. Record IDs, timestamps, status codes and indentation stay as they were.
+      The JSON here cuts off in the middle of a timestamp. Leshy can scrub fragments like this while
+      keeping the original spacing and line breaks.
     </p>
-    <ul class="formats" aria-label="Example format">
+    <ul class="formats" aria-label="Choose an example">
       {formats.map(({ name, label }, index) => (
         <li>
           <button type="button" aria-pressed={index === 0 ? "true" : "false"} value={name}>
@@ -50,7 +50,7 @@ const fakeCustomer = firstName(EXAMPLES.json.scrubbed);
   <div class="pane">
     <div class="pane-top">
       <h3 data-title>{formats[0].label}</h3>
-      <div class="switcher" role="group" aria-label="Version">
+      <div class="switcher" role="group" aria-label="Compare original and scrubbed text">
         {views.map(({ name, label }) => (
           <button type="button" aria-pressed={name === "scrubbed" ? "true" : "false"} value={name}>
             {label}
