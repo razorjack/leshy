@@ -9,7 +9,7 @@
         "width": 960,
         "height": 982
       },
-      "sources": "2a780dc66018f491"
+      "sources": "36c21d65ba252a75"
     },
     "table": {
       "window": {
@@ -20,7 +20,7 @@
         "width": 960,
         "height": 982
       },
-      "sources": "2a780dc66018f491"
+      "sources": "36c21d65ba252a75"
     },
     "redact": {
       "window": {
@@ -31,7 +31,7 @@
         "width": 960,
         "height": 1063
       },
-      "sources": "2a780dc66018f491"
+      "sources": "36c21d65ba252a75"
     },
     "settings": {
       "window": {
@@ -42,10 +42,10 @@
         "width": 960,
         "height": 926
       },
-      "sources": "2a780dc66018f491"
+      "sources": "36c21d65ba252a75"
     }
   },
   "examples": {
-    "sources": "542ebc95688a04da"
+    "sources": "3a18fa12a4f3d057"
   }
 }
