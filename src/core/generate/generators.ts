@@ -1,5 +1,6 @@
 import type { Faker } from "@faker-js/faker";
 import type { Generate } from "../types.ts";
+import { VENDOR_PREFIXES } from "../vendorKeys.ts";
 import { fakerFor } from "./faker.ts";
 import { LOCALES, type Locale, locales } from "./locales.ts";
 import { digit, mapDigitRuns, pad } from "./shape.ts";
@@ -192,25 +193,6 @@ const jwt: Generate = (context) => {
     .join(".");
 };
 
-// Known secret prefixes (mirrors api-key detector) kept verbatim on the fake.
-const API_PREFIXES = [
-  "github_pat_",
-  "sk_live_",
-  "pk_live_",
-  "whsec_",
-  "ghp_",
-  "gho_",
-  "xoxb-",
-  "xoxp-",
-  "xoxa-",
-  "xoxr-",
-  "xoxs-",
-  "AKIA",
-  "ASIA",
-  "AIza",
-  "sk-",
-];
-
 /** Same length, same character classes, same separators, none of the bytes. */
 const reshape = (faker: Faker, source: string): string =>
   Array.from(source, (character) => {
@@ -230,7 +212,7 @@ const apiKey: Generate = (context) => {
   // Only a recognised vendor prefix survives. Anything else is opaque secret
   // material — key-context hits ('secret', 'token') have no prefix by
   // definition, and keeping their first characters leaks the real value.
-  const prefix = API_PREFIXES.find((candidate) => source.startsWith(candidate)) ?? "";
+  const prefix = VENDOR_PREFIXES.find((candidate) => source.startsWith(candidate)) ?? "";
   return `${prefix}${reshape(faker, source.slice(prefix.length))}`;
 };
 

@@ -5,6 +5,15 @@ import { clean, coverage } from "./fixtures/coverage.ts";
 import { probeInput } from "./fixtures/release.ts";
 
 const config = resolveConfig();
+const isJson = (text: string): boolean => {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 const title = (text: string): string => JSON.stringify(text).slice(0, 90);
 
 for (const [area, samples] of Object.entries(coverage)) {
@@ -17,6 +26,7 @@ for (const [area, samples] of Object.entries(coverage)) {
         for (const { fake, sourceStart, sourceEnd } of replacements)
           expect(fake).not.toBe(input.slice(sourceStart, sourceEnd));
         expect(output.split("\n")).toHaveLength(input.split("\n").length);
+        expect(isJson(output)).toBe(isJson(input));
       });
     }
   });

@@ -35,9 +35,19 @@ export const password: KeyDetector = {
   type: "secret",
   kind: "key",
   enabled: true,
-  keys: /pass(?:word|phrase|wd)|(?:^|_)pwd(?:$|_)/i,
+  keys: /pass(?:word|phrase|wd|code)|(?:^|_)(?:pwd(?:$|_)|pass$)/i,
+  // `pass: 34` counts passing tests.
+  accepts: (value, key) => !/(?:^|_)pass$/i.test(key) || !/^\d{1,3}$/.test(value),
   generate: generators.secret,
 };
+
+const SECRET_KEY =
+  /secret|tokens?(?:_?(?:hash|digest))?$|credentials?$|(?:^|_)(?:access|private|signing|signature|encryption|decryption|master|account|shared|service|deploy|license|webhook)_?key$|(?:^|_)security_answer$|(?:recovery|backup)_?codes?$/i;
+const ONE_TIME_CODE =
+  /(?:^|_)(?:pin|otp|totp)$|(?:^|_)(?:otp|mfa|2fa|tfa|sms|verification|confirmation|activation|login|auth|access)_?code$/i;
+const OPAQUE_KEY = /(?:^|_)(?:auth|bearer|signature|sig|hmac)$/i;
+const ENV_KEY =
+  /^(?!(?:.*_)?(?:PRIMARY|FOREIGN|PUBLIC|CACHE|SORT|PARTITION|ROUTING|I18N)_KEY$)[A-Z][A-Z\d_]*_KEY$/;
 
 // Anything under a `*_secret` or `*_token` key. No prefix survives on the fake
 // (there is none to keep), so the shape-only secret generator is the right one.
@@ -47,7 +57,17 @@ export const token: KeyDetector = {
   type: "secret",
   kind: "key",
   enabled: true,
-  keys: /secret|token$/i,
+  keys: new RegExp(
+    [SECRET_KEY, ONE_TIME_CODE, OPAQUE_KEY].map((pattern) => pattern.source).join("|") + "|_key$",
+    "i",
+  ),
+  // The loose names also label ordinary values, so those must look opaque.
+  accepts: (value, key) => {
+    if (SECRET_KEY.test(key)) return true;
+    if (ONE_TIME_CODE.test(key)) return /^(?=.*\d)[\w-]{4,12}$/.test(value);
+    if (OPAQUE_KEY.test(key)) return /^\S{12,}$/.test(value);
+    return ENV_KEY.test(key) && /^\S{12,}$/.test(value);
+  },
   generate: generators.secret,
 };
 
@@ -64,11 +84,27 @@ export const sessionId: KeyDetector = {
 // `Authorization: Bearer x`, `"authorization": "x"`, `authorization=x`. The
 // header name and the scheme word stay; only the credential is replaced.
 const AUTH_HEADER =
-  /\b(?:proxy-)?authorization["']?\s*[:=]\s*["']?(?:(?:bearer|basic|digest|token|apikey|hmac)\s+)?([^\s"',;}\])]+)/gi;
+  /\b(?:proxy-)?authorization["']?\s*[:=]\s*["']?(?:(?:(?:bearer|basic|token|apikey|hmac|negotiate|ntlm|ssws|sso-key)|[A-Za-z][\w-]{1,20}(?=\s+[^\s"',;=]{16}))\s+)?(?!(?:digest|signature|oauth|hawk|aws4-hmac-sha256|token)\s)([^\s"',;}\])]+)/gi;
+
+// Some schemes carry named parameters instead of one credential.
+const PARAMETER_HEADER =
+  /\b(?:proxy-)?authorization["']?\s*[:=]\s*["']?(?:digest|signature|oauth|hawk|aws4-hmac-sha256|token)\s+([^\r\n]*)/gi;
+const AUTH_PARAMETER =
+  /\b(?:username|response|c?nonce|opaque|credential|signature|token|id|mac|keyid|oauth_(?:token|signature|consumer_key|nonce))=\\?["']?([^\s"'\\,;]+)/gi;
 
 // A scheme word alone still names a credential. Requiring a digit keeps prose
 // ("Basic authentication is required") out.
 const BARE_SCHEME = /\b(?:bearer|basic)\s+(?=[^\s"']*\d)([A-Za-z0-9+/=_.~-]{16,})/gi;
+
+const authParameters = (input: string): Hit[] => {
+  const hits: Hit[] = [];
+  for (const header of input.matchAll(PARAMETER_HEADER)) {
+    const offset = header.index + header[0].length - header[1]!.length;
+    for (const hit of tail(header[1]!, AUTH_PARAMETER))
+      hits.push({ ...hit, start: hit.start + offset, end: hit.end + offset });
+  }
+  return hits;
+};
 
 export const authHeader: CustomDetector = {
   id: "auth-header",
@@ -76,7 +112,94 @@ export const authHeader: CustomDetector = {
   type: "secret",
   kind: "custom",
   enabled: true,
-  match: (input) => [...tail(input, AUTH_HEADER), ...tail(input, BARE_SCHEME)],
+  match: (input) => [
+    ...tail(input, AUTH_HEADER),
+    ...authParameters(input),
+    ...tail(input, BARE_SCHEME),
+  ],
+  generate: generators.secret,
+};
+
+// Links that act as a login: the token in the path or query is the credential.
+const LINK_PATH =
+  /\/(?:reset[-_]?password|password[-_]?resets?|password\/(?:reset|edit)|invit(?:e|ation)s?|confirm(?:ation)?s?|verify|verification|activat(?:e|ion)|magic[-_]?links?|unsubscribe)\/((?=[\w.-]*\d)[\w-]{16,}(?:\.[\w-]+)*)/gi;
+const LINK_CODE = /[?&](?:code|key|ticket|samlresponse|assertion)=([^\s&#"'<>]{8,})/gi;
+
+export const linkToken: CustomDetector = {
+  id: "link-token",
+  label: "Login or invite link",
+  type: "secret",
+  kind: "custom",
+  enabled: true,
+  match: (input) => [...tail(input, LINK_PATH), ...tail(input, LINK_CODE)],
+  generate: generators.secret,
+};
+
+const SECRET_FLAG =
+  /\s--?(?:password|passwd|pass|pwd|token|auth-token|secret|api-?key|access-?key|secret-?key)(?:=|\s+)["']?([^\s"'=-][^\s"']*)/gi;
+// `docker run -u 1000:1000` passes a uid and gid.
+const USER_FLAG =
+  /\s(?:-u|--user|--proxy-user)[=\s]?\s*["']?(?!\d+:\d+(?:\s|$))([^\s:"'/]+:[^\s"']+)/g;
+const MYSQL_FLAG = /\b(?:mysql\w*|mariadb)\b[^\r\n|;]{0,200}?\s-p["']?([^\s"']+)/g;
+const SSHPASS_FLAG = /\bsshpass\s+-p\s*["']?([^\s"']+)/g;
+const CONNECTION_STRING = /;\s*(?:password|pwd)\s*=\s*([^;"'\r\n]+)/gi;
+
+/** Credentials passed on a command line or in an ADO-style connection string. */
+export const commandSecret: CustomDetector = {
+  id: "command-secret",
+  label: "Command-line credential",
+  type: "secret",
+  kind: "custom",
+  enabled: true,
+  match: (input) =>
+    [SECRET_FLAG, USER_FLAG, MYSQL_FLAG, SSHPASS_FLAG, CONNECTION_STRING].flatMap((pattern) =>
+      tail(input, pattern),
+    ),
+  generate: generators.secret,
+};
+
+// "password is required" is prose, "password is Hunter22" is not: a stated
+// password has a digit, a symbol inside, or capitals past the first letter.
+const STATED_PASSWORD =
+  /\b(?:password|passcode|passwort|kennwort|has[łl]o)(?:\s+(?:is|was|to|ist|lautet)|\s*:)?\s+["'\x60]?((?=\S*(?:\d|[!@#$%^&*]|[^\s\p{Lu}]\p{Lu}))[^\s"'\x60=:]{6,64})(?=$|[\s"'\x60.,])/giu;
+const STATED_CODE =
+  /\b(?:verification|security|confirmation|login|one[- ]time|authentication|authorization|2fa|mfa|otp|g|weryfikacyjny|autoryzacyjny)[- ]?(?:code|pin|password|passcode|kod)?\b(?:\s+(?:is|to|ist|for\s+\S+\s+is))?\s*:?\s*((?:[A-Z]{1,2}-)?\d{4,8})(?![\d.:-])/gi;
+
+export const statedSecret: CustomDetector = {
+  id: "stated-secret",
+  label: "Password or code in text",
+  type: "secret",
+  kind: "custom",
+  enabled: true,
+  match: (input) => [...tail(input, STATED_PASSWORD), ...tail(input, STATED_CODE)],
+  generate: generators.secret,
+};
+
+const PASSWORD_HASH =
+  /\$(?:2[abxy]\$\d\d\$[./A-Za-z0-9]{53}|argon2(?:id|i|d)\$[^\s"',;]+|[156]\$[^\s"',;$]+\$[./A-Za-z0-9]{20,})/g;
+
+export const passwordHash: StructuralDetector = {
+  id: "password-hash",
+  label: "Password hash",
+  type: "secret",
+  kind: "structural",
+  enabled: true,
+  match: PASSWORD_HASH,
+  validate: () => true,
+  generate: generators.secret,
+};
+
+const BOT_TOKEN =
+  /(?<![\w-])(?:\d{8,10}:AA[\w-]{32,33}|[MNO][\w-]{23,25}\.[\w-]{6}\.[\w-]{27,})(?![\w-])/g;
+
+export const botToken: StructuralDetector = {
+  id: "bot-token",
+  label: "Telegram or Discord bot token",
+  type: "secret",
+  kind: "structural",
+  enabled: true,
+  match: BOT_TOKEN,
+  validate: () => true,
   generate: generators.secret,
 };
 
@@ -93,6 +216,8 @@ export const cookie: CustomDetector = {
   type: "secret",
   kind: "custom",
   enabled: true,
+  // A header printed as `{"name":"Cookie","value":"…"}` has no header line.
+  keys: /^(?:set_)?cookies?_value$/i,
   match: (input) => {
     const hits: Hit[] = [];
     for (const header of input.matchAll(COOKIE_HEADER)) {
@@ -149,6 +274,12 @@ export const awsSecret: StructuralDetector = {
 // RFC 3986 userinfo: `scheme://user:pass@host`. Only `user:pass` is spanned, so
 // the host stays readable (and stays available to the IP and email detectors).
 const URL_USERINFO = /\b[a-z][a-z0-9+.-]{0,30}:\/\/([^\s/@:"']*:[^\s/@"']+)(?=@)/gi;
+// A lone long user part is a token: a Sentry DSN, a git remote.
+const URL_TOKEN = /\bhttps?:\/\/([\w-]{16,})(?=@)/gi;
+// Database drivers accept unescaped `/` and `@` in a password, so the last @
+// before the host ends it.
+const DATABASE_USERINFO =
+  /\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?|mssql|s?ftp):\/\/([^\s:"'/@]*:[^\s"'<>]+)(?=@[\w.-]+(?:[:/?,\s"']|$))/gi;
 
 export const urlCredentials: CustomDetector = {
   id: "url-credentials",
@@ -156,14 +287,16 @@ export const urlCredentials: CustomDetector = {
   type: "secret",
   kind: "custom",
   enabled: true,
-  match: (input) => tail(input, URL_USERINFO),
+  match: (input) =>
+    [URL_USERINFO, URL_TOKEN, DATABASE_USERINFO].flatMap((pattern) => tail(input, pattern)),
   generate: generators.secret,
 };
 
 // One span per base64 body line: the BEGIN/END markers survive, so the reader
 // still sees a key was there, and no generator has to emit a newline.
-const PEM = /(-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----)([\s\S]*?)(?=-----END|$)/g;
-const PEM_BODY = /[A-Za-z0-9+/=]{16,}/g;
+const PEM = /(-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----)([\s\S]*?)(?=-----END|$)/g;
+// Inside a JSON string the line break is a literal `\n`, whose n is not key text.
+const PEM_BODY = /(?<!\\)[A-Za-z0-9+/=]{8,}/g;
 
 export const privateKey: CustomDetector = {
   id: "private-key",

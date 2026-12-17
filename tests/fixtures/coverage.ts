@@ -3,6 +3,12 @@
  * that must disappear with rules alone, so a lucky model hit cannot hide a
  * missing rule. `clean` inputs must come back unchanged.
  */
+// Assembled at runtime: a literal key would trip secret scanners on the repo.
+const MIXED = "aB3dE5fG7hJ9kL2mN4pQ6rS8tU1vW0xY";
+const HEX = "0a1b2c3d4e5f6789";
+const key = (prefix: string, length: number, alphabet = MIXED): string =>
+  `WARN upstream rejected header=${prefix}<<${alphabet.repeat(8).slice(0, length)}>> status=401`;
+
 export const coverage: Record<string, string[]> = {
   labels: [
     "First name: <<Jan>>\nLast name: <<Wrzesniewski>>",
@@ -102,6 +108,61 @@ export const coverage: Record<string, string[]> = {
     '{"last_name":"J&oacute;<<zefowicz>>","full_name":"<<J&oacute;zef>> Wrona"}',
     String.raw`{"body":"id,phone\n42,x","csv":"name=<<Anna+Wrzesniewska>>"}`,
   ],
+  vendorKeys: [
+    key("sk_" + "test_", 24),
+    key("rk_" + "live_", 24),
+    key("ghs_", 36),
+    key("glpat-", 20),
+    key("npm_", 36),
+    key("SG." + MIXED.slice(0, 22) + ".", 43),
+    key("SK", 32, HEX),
+    key("ya29.", 60),
+    key("GOCSPX-", 28),
+    key("xapp-1-", 40),
+    key("hf_", 34),
+    key("dop_v1_", 64, HEX),
+    key("shpat_", 32, HEX),
+    key("dapi", 32, HEX),
+    key("lin_api_", 40),
+    key("hvs.", 90),
+    key("pypi-", 80),
+    key("dckr_pat_", 27),
+    key("ATATT3", 60),
+    key("110201543:AA", 33),
+    `Sentry DSN https://<<${HEX.repeat(2)}>>@o12345.ingest.sentry.io/42`,
+  ],
+  secretFields: [
+    "ENCRYPTION_KEY=<<0f1e2d3c4b5a6978>>\nSTRIPE_KEY=<<whatever12345678>>",
+    '{"access_key":"<<k9s8d7f6g5h4>>","private_key":"<<k9s8d7f6g5h5>>","signing_key":"<<k9s8d7f6g5h6>>"}',
+    '{"credentials":"<<k9s8d7f6g5h4>>","tokens":["<<a9s8d7f6g5h4>>","<<zzs8d7f6g5h4>>"],"token_hash":"<<b9s8d7>>"}',
+    '{"auth":"<<k9s8d7f6g5h4j3k2>>","security_answer":"<<fluffy>>"}',
+    '{"pin":"<<4821>>","otp":"<<482193>>","mfa_code":"<<482194>>","verification_code":"<<482195>>"}',
+    '{"name":"Authorization","value":"Bearer <<kabcdefgh-ijklmnop>>"}',
+    '{"name":"Cookie","value":"sid=<<k9s8d7f6g5h4j3k2>>"}',
+    "AccountName=acct;AccountKey=<<a8Xk29fjQwLmZpR7a8Xk29fjQwLmZpR7>>==;",
+    "Server=db;Uid=sa;Pwd=<<Hunter 22;>>",
+    "hasło: <<Hunter22x>>\nPasswort: <<Hunter23x>>\npass: <<Hunter24x>>",
+  ],
+  secretContexts: [
+    "mysql -u root -p<<Hunter22>> -h db",
+    "psql --password <<Hunter22>> -h db",
+    "curl -u admin:<<Hunter22x>> https://x.test",
+    "sshpass -p '<<Hunter22x>>' ssh host",
+    "my password is <<Hunter22x>> please reset",
+    "Temporary password <<Hunter22x>> was issued",
+    "Your verification code is <<482193>>",
+    "Your G-code is <<G-482193>>",
+    "GET /callback?code=<<k9s8d7f6g5h4j3k2>>&state=xyz",
+    "GET /reset_password/<<k9s8d7f6g5h4j3k2k9s8>>",
+    "https://b.s3.amazonaws.com/f?X-Amz-Expires=60&X-Amz-Signature=<<fe5f80f77d5fa3beca038a248ff027d0>>",
+    "https://acct.blob.core.windows.net/c?sv=2020&sig=<<k9s8d7f6g5h4j3k2k9s8d7f6%3D>>",
+    'Authorization: Digest username="<<jkowalski>>", realm="x", response="<<6629fae49393a05397450978507c4ef1>>"',
+    "Authorization: AWS4-HMAC-SHA256 Credential=<<AKIAIOSFODNN7EXAMPLE>>/2013/us/s3/aws4_request, Signature=<<fe5f80f77d5fa3be>>",
+    "postgres://app:<<p@ss/w0rd>>@db/app",
+    "digest $2a$12$<<K0ByB.6YI2/OYrB4fQOYLe6Tv0datUVf6VZ/2Jzwm879BW5K1cHe>>y",
+    "-----BEGIN PGP PRIVATE KEY BLOCK-----\n\n<<lQOYBGNkq1kBCADJ8Wv0dZk3>>\n-----END PGP PRIVATE KEY BLOCK-----",
+    String.raw`{"k":"-----BEGIN PRIVATE KEY-----\n<<MIIEvQIBADANBgkqhkiG9w0B>>\n-----END PRIVATE KEY-----\n"}`,
+  ],
 };
 
 export const clean: Record<string, string[]> = {
@@ -120,6 +181,17 @@ export const clean: Record<string, string[]> = {
   encoded: [
     "sha=9f86d081884c7d659a2feaa0c55ad015a3bf4f1b image=iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4",
     "processOrderPaymentConfirmation finished AbstractSingletonProxyFactoryBean",
+  ],
+  secrets: [
+    "password is required",
+    "Password was reset successfully",
+    "34 pass, 2 fail\npass: 34",
+    '{"primary_key":"customer_number","cache_key":"products/index/v2","auth":"required"}',
+    "PUBLIC_KEY=ssh-ed25519 I18N_KEY=errors.messages.invalid",
+    "class sk-loading-indicator-container-visible",
+    "error code 500123 at /confirm/step-two",
+    "docker run -u 1000:1000 --user 1000 alpine",
+    "Authorization header missing",
   ],
   markup: [
     '<meta name="viewport" content="width=device-width"><input type="text" name="phone">',

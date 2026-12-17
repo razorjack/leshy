@@ -10,6 +10,7 @@ export const pl: CountryPack = {
   locale: "pl",
   detectors: [pesel, nip, address, organization],
   keyAliases: {
+    password: /^has[łl]o$/,
     person: /^(?:imi[eę]|nazwisko|imie_i_nazwisko)$/,
     phone: /^(?:telefon|nr_telefonu|kom[oó]rka)$/,
     "birth-date": /^data_urodzenia$/,

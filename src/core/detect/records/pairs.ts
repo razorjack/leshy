@@ -16,7 +16,7 @@ const VALUE_KEY = /^(?:value|old|new|before|after|from|to|text|content|old_?valu
 const namesField = (label: string, isField: IsField): boolean =>
   isField(label) ||
   /^[\w.$[\]:-]*[-_.[\]:$][\w.$[\]:-]*$/.test(label) ||
-  /^(?:accept|host|cookie|origin|referer|connection|page|limit|offset|sort|order|query|locale|lang|format|utf8)$/i.test(
+  /^(?:accept|host|cookie|authorization|origin|referer|connection|page|limit|offset|sort|order|query|locale|lang|format|utf8)$/i.test(
     label,
   );
 
@@ -33,8 +33,14 @@ const labelledValues = (
   if (/^name$/i.test(label.key) && !namesField(name, isField)) return;
 
   records.labels.push({ start: offset + label.valueStart, end: offset + label.valueEnd });
-  for (const pair of values)
-    records.fields.push(field(name, pair.value, offset + pair.valueStart, pair.quoted));
+  for (const pair of values) {
+    const start = offset + pair.valueStart;
+    const credential = pair.value.match(/^\w[\w-]*\s+(\S+)$/d);
+    if (/authorization$/i.test(name) && credential)
+      records.fields.push(field("auth_token", credential[1]!, start + credential.indices![1]![0]));
+    else if (/cookie$/i.test(name)) records.fields.push(field("cookie_value", pair.value, start));
+    else records.fields.push(field(name, pair.value, start, pair.quoted));
+  }
 };
 
 // FHIR and some directories split a name into `given` and `family`. Either key

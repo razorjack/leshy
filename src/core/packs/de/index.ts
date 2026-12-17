@@ -8,6 +8,7 @@ export const de: CountryPack = {
   locale: "de",
   detectors: [steuerId, address],
   keyAliases: {
+    password: /^(?:passwort|kennwort)$/,
     person: /^(?:vorname|nachname|familienname)$/,
     phone: /^(?:telefon|telefonnummer|handy|mobilnummer)$/,
     "birth-date": /^geburtsdatum$/,
