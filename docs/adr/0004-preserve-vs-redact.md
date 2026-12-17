@@ -51,6 +51,10 @@ The ordering encodes the policy questions:
   fields have dedicated detection rules. Operational timestamps retain their own rule.
 - The `uuid` detector ships **disabled** — bare UUIDs in debug output are database ids.
   Enabling it for token-heavy domains is one line: `enable: ['uuid']`.
+- The detectors for personal traits also ship **disabled**: `age`, `gender`, `orientation`,
+  `beliefs`, `origin`, `marital-status`, `health`, `blood-type` and `income`. Such a value
+  identifies nobody alone and is often the value being debugged. Turn them on in the
+  settings or with `enable` when the text describes patients, employees or applicants.
 - Everything above is data, not code: `PreserveRule { keys?, match?, isFake? }` in
   `leshy.config.ts` extends the same machinery (worked example in CLAUDE.md).
 

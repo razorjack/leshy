@@ -134,8 +134,9 @@ export const scanKeyValues = (input: string): KeyValue[] => {
 };
 
 // `phone_type` and `password_changed_at` describe a value, they do not hold it.
+// A blood type and a marital status are values of their own.
 const DESCRIPTOR =
-  /_(?:type|kind|status|verified|confirmed|count|size|length|format|enabled|disabled|required|valid|present|label|placeholder|pattern|regex|field|column|index|policy|provider|version|limit|at)$/i;
+  /(?<!blood|marital|civil|hiv)_(?:type|kind|status|verified|confirmed|count|size|length|format|enabled|disabled|required|valid|present|label|placeholder|pattern|regex|field|column|index|policy|provider|version|limit|at)$/i;
 
 /** Names a key may go by, from the most to the least specific. */
 const keyNames = (keyValue: KeyValue): Set<string> => {

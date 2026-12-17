@@ -37,6 +37,11 @@ export const pl: CountryPack = {
     postcode: /^kod_?(?:pocztowy)?$/,
     address: /^adres(?:_?(?:zamieszkania|zameldowania|korespondencyjny|dostawy))?$/,
     org: /^(?:firma|nazwa_?firmy|pracodawca)$/,
+    age: /^wiek$/,
+    gender: /^p[łl]e[ćc]$/,
+    origin: /^narodowo[śs][ćc]$/,
+    health: /^(?:rozpoznanie|choroby?|leki)$/,
+    income: /^(?:pensja|wynagrodzenie|doch[óo]d)$/,
     "identity-number":
       /^(?:(?:nr|numer)_?(?:domu|lokalu|mieszkania|paszportu|legitymacji)|regon|krs|prawo_?jazdy)$/,
   },

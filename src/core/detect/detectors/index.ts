@@ -33,6 +33,7 @@ import {
   webhook,
 } from "./secret.ts";
 import { encodedText } from "./encodedText.ts";
+import { traits } from "./traits.ts";
 import { uuid } from "./uuid.ts";
 import { hostname } from "./hostname.ts";
 import { person } from "./person.ts";
@@ -107,4 +108,5 @@ export const builtins: Detector[] = [
   coordinates,
   statedCoordinates,
   phoneParty,
+  ...traits,
 ];

@@ -22,6 +22,7 @@ export type EntityType =
   | "ip"
   | "mac"
   | "hostname"
+  | "trait"
   | "credit-card"
   | "iban"
   | "jwt"

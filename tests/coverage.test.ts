@@ -46,3 +46,39 @@ it("replaces the argument of a printed call and keeps its name", async () => {
   const { output } = await scrub('{"phone": Decimal("601234567"), "city": None}', { config });
   expect(output).toMatch(/^\{"phone": Decimal\("\d{9}"\), "city": None\}$/);
 });
+
+describe("opt-in traits", () => {
+  const input =
+    '{"age":37,"gender":"female","religion":"catholic","diagnosis":"type 2 diabetes","marital_status":"divorced","blood_type":"AB-","salary":184000,"nationality":"Polish","sexual_orientation":"gay"}';
+  const traits = [
+    "age",
+    "gender",
+    "beliefs",
+    "health",
+    "marital-status",
+    "blood-type",
+    "income",
+    "origin",
+    "orientation",
+  ];
+
+  it("are left alone by default", async () => {
+    expect((await scrub(input, { config })).output).toBe(input);
+  });
+
+  it("are replaced once enabled, and the JSON keeps its value types", async () => {
+    const { output } = await scrub(input, { config: resolveConfig({ enable: traits }) });
+    const before = JSON.parse(input) as Record<string, unknown>;
+    const after = JSON.parse(output) as Record<string, unknown>;
+    for (const [key, value] of Object.entries(before)) {
+      expect(after[key]).not.toBe(value);
+      expect(typeof after[key]).toBe(typeof value);
+    }
+  });
+
+  it("do not claim screen orientation or an image age", async () => {
+    const technical = '{"orientation":"landscape","max_age":300}';
+    const { output } = await scrub(technical, { config: resolveConfig({ enable: traits }) });
+    expect(output).toBe(technical);
+  });
+});

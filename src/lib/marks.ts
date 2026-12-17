@@ -8,7 +8,7 @@ import type { EntityType } from "../core/types.ts";
 export type MarkGroup = "identity" | "contact" | "location" | "network" | "secret" | "id" | "other";
 
 const GROUPS: Record<MarkGroup, EntityType[]> = {
-  identity: ["person", "username", "org"],
+  identity: ["person", "username", "org", "trait"],
   contact: ["email", "phone"],
   location: ["address", "street", "city", "postcode", "geo"],
   network: ["ip", "mac", "hostname"],
