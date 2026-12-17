@@ -43,7 +43,7 @@ const phrases = {
   ],
 } as const;
 
-const fieldsFor = (locale: Locale, seed: number) => {
+export const fieldsFor = (locale: Locale, seed: number) => {
   const faker = fakerFor(seed, locale);
   const name = faker.person.firstName() + " " + faker.person.lastName();
   const address = [
@@ -74,7 +74,7 @@ const types: Record<keyof Fields, string> = {
 };
 
 // Annotate while rendering so identical values and changed spellings each have their own offset.
-const render = (template: string, fields: Fields) => {
+export const render = (template: string, fields: Fields) => {
   let input = "";
   const gold: Gold[] = [];
   for (const part of template.split(/(\{\w+\})/)) {

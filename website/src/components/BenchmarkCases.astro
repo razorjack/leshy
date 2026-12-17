@@ -1,0 +1,172 @@
+---
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { overall } from "../data/benchmarks.ts";
+
+type Example = {
+  split: string;
+  id: string;
+  input: string;
+  gold: { start: number; end: number }[];
+  models: Record<string, Record<string, [number, number, string][]>>;
+};
+const choices: Record<string, string> = {
+  "pl-6-repeat": "Repeated name · Polish",
+  "en-0-headers": "HTTP response · English",
+  "en-0-thread": "Support chat · English",
+  "de-2-exception": "Exception · German",
+  "pl-1-escaped": "Escaped JSON · Polish",
+  "de-1-config": "Configuration · German",
+};
+const source = readFileSync("../docs/evaluation/v1/predictions.jsonl.gz");
+const rows = gunzipSync(source)
+  .toString()
+  .trim()
+  .split("\n")
+  .map((line) => JSON.parse(line) as Example);
+const cases = Object.keys(choices).map((id) =>
+  rows.find((row) => row.split === "fresh" && row.id === id)!,
+);
+const parts = (row: Example, model: string, track: string) => {
+  const { input, gold } = row;
+  const spans = row.models[model]![track]!;
+  const boundaries = new Set([
+    0,
+    input.length,
+    ...gold.flatMap(({ start, end }) => [start, end]),
+    ...spans.flatMap(([start, end]) => [start, end]),
+  ]);
+  const sorted = [...boundaries].sort((a, b) => a - b);
+  return sorted.slice(0, -1).map((position, i) => {
+    const marked = gold.some(({ start, end }) => start <= position && position < end);
+    const covered = spans.some(([start, end]) => start <= position && position < end);
+    let kind = "";
+    if (marked) kind = covered ? "Covered" : "Exposed";
+    else if (covered) kind = "Excess";
+    return { kind, text: input.slice(position, sorted[i + 1]) };
+  });
+};
+---
+
+<div class="choices">
+  <label>
+    Example
+    <select id="case">
+      {cases.map(({ id }) => (
+        <option value={id}>{choices[id]}</option>
+      ))}
+    </select>
+  </label>
+  <label>
+    Model
+    <select id="backend">
+      {overall.map(({ model, name }) => (
+        <option value={model} selected={model === "gliner-x-small"}>
+          {name}
+        </option>
+      ))}
+    </select>
+  </label>
+  <label>
+    Detection
+    <select id="stage">
+      <option value="pipeline">With Leshy</option>
+      <option value="alone">Model alone</option>
+    </select>
+  </label>
+</div>
+<div class="code" aria-live="polite">
+  {cases.map((row) =>
+    overall.map(({ model }) =>
+      ["pipeline", "alone"].map((track) => <pre
+        data-stage={track}
+        data-case={row.id}
+        data-model={model}
+        hidden={track !== "pipeline" || row !== cases[0] || model !== "gliner-x-small"}
+      >{parts(row,model,track).map(({kind,text})=>kind?<mark class={kind} aria-label={kind+": "+text}>{text}</mark>:text)}</pre>),
+    ),
+  )}
+</div>
+<div class="legend">
+  <mark class="Covered">Covered</mark>
+  <mark class="Exposed">Exposed</mark>
+  <mark class="Excess">Excess</mark>
+</div>
+<script>
+  const example = document.querySelector<HTMLSelectElement>("#case")!;
+  const model = document.querySelector<HTMLSelectElement>("#backend")!;
+  const stage = document.querySelector<HTMLSelectElement>("#stage")!;
+  const update = () => {
+    stage.disabled = model.value === "rules";
+    if (stage.disabled) stage.value = "pipeline";
+    for (const item of document.querySelectorAll<HTMLElement>("pre[data-case]")) {
+      item.hidden =
+        item.dataset.stage !== stage.value ||
+        item.dataset.case !== example.value ||
+        item.dataset.model !== model.value;
+    }
+  };
+  example.onchange = model.onchange = stage.onchange = update;
+  update();
+</script>
+<style>
+  .choices,
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .choices {
+    margin: 26px 0 16px;
+  }
+  .code {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 24px;
+    border-radius: 10px;
+  }
+  pre {
+    font: 16px/1.9 var(--mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  mark {
+    color: inherit;
+    border-radius: 3px;
+    padding-block: 2px;
+  }
+  .Covered {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .Exposed {
+    background: color-mix(in srgb, var(--destructive) 16%, transparent);
+    text-decoration: underline var(--destructive) 2px;
+    text-underline-offset: 3px;
+  }
+  .Excess {
+    background: #da951632;
+    text-decoration: underline dotted 2px;
+    text-underline-offset: 3px;
+  }
+  .legend {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+  .legend mark {
+    padding: 2px 6px;
+  }
+  @media (scripting: none) {
+    .choices {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    pre {
+      font-size: 14px;
+    }
+    .code {
+      padding: 16px;
+    }
+  }
+</style>

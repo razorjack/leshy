@@ -8,7 +8,8 @@ export const LINKS = {
   /** The newest release with its installers; GitHub lists every release until one is out. */
   releases: `${REPOSITORY}/releases/latest`,
   source: `${REPOSITORY}#run-locally`,
-  evaluation: `${FILES}/docs/evaluation/README.md`,
+  evaluation: "/benchmarks/",
+  methodology: `${FILES}/docs/evaluation/v1/README.md`,
   networkBlock: `${FILES}/docs/adr/0007-desktop-shell.md#network-and-permissions`,
   configuration: `${FILES}/docs/detectors.md#rules-in-settings`,
   desktopBuild: `${FILES}/docs/development.md#build-a-desktop-app`,

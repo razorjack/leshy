@@ -1,6 +1,6 @@
 # Maintaining leshy.razorjack.net
 
-The [website](../website/) is a single static Astro page. It has its own
+The [website](../website/) uses static Astro pages. It has its own
 package and lockfile because the app overrides Vite with Vite Plus. You can
 build the site using the committed screenshots. The embedded demo also needs
 the root dependencies and a 9.67 MB model. The site build fetches the model
@@ -55,8 +55,13 @@ model download. Review the size shown in the hero when changing the bundle.
   network access or local storage change. [site.ts](../website/src/data/site.ts)
   contains links, including the README's `#run-locally` heading.
 - [Detection figures](../website/src/data/evaluation.ts) come from the GLiNER
-  and Newmean Small rows in [scores.csv](evaluation/scores.csv) at build time. Changes to the
-  engine don't update those measurements.
+  and Newmean Small `legacy` rows in [edition 1](evaluation/v1/scores.csv) at build time.
+  The [benchmark article](../website/src/pages/benchmarks.astro) uses the new set and
+  [archived predictions](evaluation/v1/predictions.jsonl.gz). Engine changes do not
+  update the measurements. Keep each edition frozen and review the conclusions
+  against the new data when publishing a new one. Run
+  `npm --prefix website run test:benchmarks` after building to exercise the chart,
+  filters, examples, downloads and links offline in Chromium.
 - The app and site import [tokens.css](../src/tokens.css) and
   [theme.ts](../src/lib/theme.ts). [Base.astro](../website/src/layouts/Base.astro)
   also reads the theme key before first paint. Test the switch with both sets

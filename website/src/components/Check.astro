@@ -17,9 +17,10 @@ const HALF = "(max-width: 860px) 92vw, 640px";
           review, you can redact it or confirm you’ve checked it before copying or saving.
         </p>
         <p>
-          In our <a href={LINKS.evaluation}>model comparison</a> across {number(documents)}{" "}
-          synthetic documents, Leshy replaced {number(full)} of {number(total)} sensitive values in
-          full. It left {number(partial)} partly visible and missed {missed} entirely.
+          In our <a href={LINKS.evaluation + "#original"}>original test set</a> of{" "}
+          {number(documents)} synthetic documents, Leshy replaced {number(full)} of {number(total)}{" "}
+          sensitive values in full. It left {number(partial)} partly visible and missed{" "}
+          {missed || "none"} entirely.
         </p>
       </div>
       <div class="caption first">

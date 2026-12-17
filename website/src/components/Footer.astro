@@ -8,12 +8,14 @@ import { LINKS } from "../data/site.ts";
       <a href={LINKS.repository}>Source code</a>
       <a href={LINKS.releases}>Latest release</a>
       <a href={LINKS.source}>Run locally</a>
-      <a href={LINKS.evaluation}>Model comparison</a>
+      <a href={LINKS.evaluation}>Benchmarks</a>
     </nav>
-    <p class="muted">
-      We used fictional customer records for the examples on this page. The screenshots and scrubbed
-      text come directly from Leshy.
-    </p>
+    {Astro.url.pathname === "/" && (
+      <p class="muted">
+        We used fictional customer records for the examples on this page. The screenshots and
+        scrubbed text come directly from Leshy.
+      </p>
+    )}
   </div>
 </footer>
 

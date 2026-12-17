@@ -4,22 +4,25 @@ import Mark from "./Mark.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
 const sections = [
-  { href: "#formats", label: "Examples" },
-  { href: "#detection", label: "How it works" },
-  { href: "#privacy", label: "Privacy" },
-  { href: "#download", label: "Download" },
+  { href: "/#formats", label: "Examples" },
+  { href: "/#detection", label: "How it works" },
+  { href: "/#privacy", label: "Privacy" },
+  { href: LINKS.evaluation, label: "Benchmarks" },
+  { href: "/#download", label: "Download" },
 ];
 ---
 
 <header>
   <div class="page bar">
-    <a class="name" href="#top" data-watch>
+    <a class="name" href="/#top" data-watch>
       <Mark />
       Leshy
     </a>
     <nav class="sections" aria-label="Main">
       {sections.map(({ href, label }) => (
-        <a href={href}>{label}</a>
+        <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+          {label}
+        </a>
       ))}
     </nav>
     <div class="tools">
@@ -46,7 +49,9 @@ const sections = [
       </button>
       <nav id="navigation" aria-label="Main" popover>
         {sections.map(({ href, label }) => (
-          <a href={href}>{label}</a>
+          <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+            {label}
+          </a>
         ))}
         <a href={LINKS.repository}>GitHub</a>
       </nav>
@@ -107,6 +112,10 @@ const sections = [
     font-size: 16px;
     font-weight: 500;
   }
+  nav a[aria-current] {
+    color: var(--primary);
+    text-decoration: underline;
+  }
   nav a {
     padding-block: 10px;
   }
@@ -153,12 +162,12 @@ const sections = [
   #navigation a:hover {
     background: var(--secondary);
   }
-  @media (width > 860px) {
+  @media (width > 980px) {
     #navigation {
       display: none;
     }
   }
-  @media (max-width: 860px) {
+  @media (max-width: 980px) {
     .bar {
       min-height: 64px;
     }

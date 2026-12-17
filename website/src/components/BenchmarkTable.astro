@@ -1,0 +1,232 @@
+---
+import { backends, type Backend } from "../../../scripts/benchmark/v1/models.ts";
+import { overall, results, format, columns, keys } from "../data/benchmarks.ts";
+
+const labels: Record<string, string> = {
+  en: "English",
+  pl: "Polish",
+  de: "German",
+  person: "People",
+  org: "Organizations",
+  address: "Addresses",
+  broken: "Truncated JSON",
+  escaped: "Escaped JSON",
+  nested: "Nested JSON",
+  trace: "HTTP request",
+  headers: "HTTP response",
+  stack: "Stack trace",
+  sql: "SQL",
+  csv: "CSV",
+  xml: "XML",
+};
+const options = (group: string) =>
+  results.filter((row) => row.model === "rules" && row.group === group && row.track === "pipeline");
+const url = (id: Backend) => {
+  const model = backends[id];
+  return "https://huggingface.co/" + model.repo + "/tree/" + model.revision;
+};
+---
+
+<div class="filters">
+  <label>
+    Detection
+    <select id="track">
+      <option value="pipeline">Model + Leshy</option>
+      <option value="alone">Model alone</option>
+    </select>
+  </label>
+  <label>
+    Sample
+    <select id="subset">
+      <option value="all">All documents</option>
+      {[
+        ["locale", "Language"],
+        ["entity", "Sensitive value"],
+        ["format", "Format"],
+      ].map(([group, label]) => (
+        <optgroup label={label!}>
+          {options(group!).map(({ subset }) => (
+            <option value={subset}>
+              {labels[subset] ?? subset[0]!.toUpperCase() + subset.slice(1)}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+    </select>
+  </label>
+  <p class="muted" id="sample-count" aria-live="polite">
+    810 occurrences · 180 clean documents
+  </p>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Model comparison">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        {keys.map((key) => (
+          <th scope="col" aria-sort={key === "coverage" ? "descending" : "none"}>
+            <button type="button" value={key}>
+              {columns[key]}
+            </button>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {overall.map((row) => (
+        <tr data-id={row.model}>
+          <th scope="row">
+            {row.model === "rules" ? row.name : <a href={url(row.model as Backend)}>{row.name}</a>}
+          </th>
+          {keys.map((key) => (
+            <td>{format(row, key)}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="muted note">
+  Full is the percentage of occurrences covered from start to finish, regardless of type. Exposed
+  counts sensitive characters left visible. Excess counts unrelated characters covered. False alarms
+  count clean documents changed. A dash means the metric doesn’t apply. Size includes the tokenizer.
+  Timings and peak process memory always refer to the full 600-document Leshy run.
+</p>
+<script>
+  import { select, keys, format, type Column } from "../data/benchmarks.ts";
+  const track = document.querySelector<HTMLSelectElement>("#track")!;
+  const subset = document.querySelector<HTMLSelectElement>("#subset")!;
+  const body = document.querySelector("tbody")!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("thead button");
+  let sort: Column = "coverage";
+  let direction = -1;
+  const update = () => {
+    const rows = select(track.value, subset.value);
+    const sample = rows[0]!;
+    document.querySelector("#sample-count")!.textContent =
+      sample.total +
+      " occurrences" +
+      (sample.group === "entity" ? "" : " · " + sample.negatives + " clean documents");
+    rows.sort((a, b) => direction * ((a[sort] ?? 0) - (b[sort] ?? 0)));
+    body.querySelectorAll("tr").forEach((row) => (row.hidden = true));
+    for (const row of rows) {
+      const tr = body.querySelector<HTMLTableRowElement>(`[data-id="${row.model}"]`)!;
+      tr.hidden = false;
+      keys.forEach((key, i) => (tr.cells[i + 1]!.textContent = format(row, key)));
+      body.append(tr);
+    }
+    const order = direction === 1 ? "ascending" : "descending";
+    for (const button of buttons)
+      button.parentElement!.ariaSort = button.value === sort ? order : "none";
+  };
+  for (const button of buttons)
+    button.onclick = () => {
+      const key = button.value as Column;
+      direction = key === sort ? -direction : 1;
+      sort = key;
+      update();
+    };
+  track.onchange = subset.onchange = update;
+  update();
+</script>
+<style>
+  .filters {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 30px 0 16px;
+  }
+  #sample-count {
+    margin: 0 0 8px auto;
+    font-size: 15px;
+  }
+  .scroll {
+    overflow: auto;
+    border-block: 1px solid var(--input);
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    text-align: right;
+    white-space: nowrap;
+    width: 100%;
+    border-spacing: 0;
+  }
+  td,
+  th {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--background);
+    text-align: left;
+    padding-left: 0;
+    padding-right: 20px;
+  }
+  th {
+    font-weight: 550;
+  }
+  tr:hover :is(td, th) {
+    background: var(--secondary);
+  }
+  td:nth-child(2) {
+    color: var(--primary);
+    font-weight: 650;
+  }
+  thead th {
+    background: var(--muted) !important;
+  }
+  thead th:first-child {
+    padding-left: 8px;
+  }
+  button {
+    color: inherit;
+    background: transparent;
+    border: none;
+    font: inherit;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  button:hover,
+  th:not([aria-sort="none"]) button {
+    color: var(--primary);
+  }
+  button:after {
+    content: " ↕";
+    opacity: 0.5;
+  }
+  [aria-sort="descending"] button:after {
+    content: " ↓";
+    opacity: 1;
+  }
+  [aria-sort="ascending"] button:after {
+    content: " ↑";
+    opacity: 1;
+  }
+
+  @media (max-width: 650px) {
+    table {
+      font-size: 14px;
+    }
+    th:first-child {
+      white-space: normal;
+      min-width: 116px;
+      padding-right: 6px;
+      line-height: 1.2;
+    }
+    .filters {
+      gap: 10px;
+    }
+    #sample-count {
+      margin: 0;
+    }
+  }
+  @media (scripting: none) {
+    .filters {
+      display: none;
+    }
+  }
+</style>

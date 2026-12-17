@@ -13,10 +13,12 @@ import { models } from "../../src/core/detect/semantic/models.ts";
  * tokenizer wiring, onnxruntime-node instead of onnxruntime-web. The e2e
  * smoke test separately checks inference on the renderer's backend.
  */
-export const loadGlinerNode = async (modelId: string): Promise<Gliner> => {
+export const loadGlinerNode = async (
+  modelId: string,
+  modelDirectory = path.join("public", "models", modelId),
+): Promise<Gliner> => {
   const model = models[modelId];
   if (!model) throw new Error(`unknown model '${modelId}'`);
-  const modelDirectory = path.join("public", "models", model.id);
 
   const readJson = <T>(file: string): T =>
     JSON.parse(readFileSync(path.join(modelDirectory, file), "utf8")) as T;

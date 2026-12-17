@@ -1,5 +1,8 @@
 # Local model comparison
 
+See [edition 1](v1/README.md) for the later eleven-model study, new debugging
+examples and a rerun of this corpus on the updated engine.
+
 On December 16, 2026, GLiNER X-Small gave Leshy the highest full coverage of
 the four models tested. It left 1,547 sensitive characters exposed, compared
 with 4,416 for Newmean Large. Newmean Large used about a tenth of the disk
@@ -69,8 +72,7 @@ exposed characters.
 
 The [full counts](scores.csv) break down each run by format, locale and entity.
 Entity rows omit clean-text and document metrics because a document can contain
-several entity types. The [website](../../website/src/data/evaluation.ts) reads
-the `gliner-x-small,overall,all` row from this comparison.
+several entity types. The [website](../../website/src/data/evaluation.ts) now uses the rerun in edition 1.
 
 ### Where the models failed
 

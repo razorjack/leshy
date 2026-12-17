@@ -1,0 +1,3 @@
+model,documents,negatives,falseAlarms,leaking,full,partial,missed,exact,sensitive,exposed,clean,excess
+gliner-x-small,600,180,96,71,739,70,1,614,16379,345,50410,2540
+pii-small,600,180,60,143,661,56,93,602,16379,2548,50410,874

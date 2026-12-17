@@ -6,7 +6,7 @@ import { candidates } from "./models.ts";
 
 // BalticML labels the first subtoken of each word. Leading whitespace belongs
 // to the tokenizer input but stays outside the replacement.
-const balticTokens = (input: string, tokenizer: Tokenizer) => {
+export const balticTokens = (input: string, tokenizer: Tokenizer) => {
   const ids = [tokenizer.token_to_id("<bos>")!];
   const units: Unit[] = [];
   for (const match of input.matchAll(/\s*([\p{L}\p{N}]+|\S)/gu)) {
@@ -18,7 +18,7 @@ const balticTokens = (input: string, tokenizer: Tokenizer) => {
   return { ids, units };
 };
 
-const tensor = (numbers: number[]) =>
+export const tensor = (numbers: number[]) =>
   new ort.Tensor("int64", BigInt64Array.from(numbers, BigInt), [1, numbers.length]);
 
 export const loadClassifier = async (backend: string) => {

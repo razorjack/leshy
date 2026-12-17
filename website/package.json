@@ -2,7 +2,7 @@
   "name": "leshy-website",
   "version": "0.0.0",
   "private": true,
-  "description": "The one-page website for Leshy, leshy.razorjack.net.",
+  "description": "The Leshy website and local model benchmarks.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -15,7 +15,8 @@
     "check": "astro check && prettier --check \"src/**/*.astro\"",
     "format": "prettier --write \"src/**/*.astro\"",
     "screenshots": "node screenshots/capture.ts",
-    "screenshots:check": "node screenshots/check.ts"
+    "screenshots:check": "node screenshots/check.ts",
+    "test:benchmarks": "node test-benchmarks.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
