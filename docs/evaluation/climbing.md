@@ -17,9 +17,10 @@ against [the pinned hashes](v1/models.sha256).
 `npm run climb -- --help` lists the commands. A smoke check compares live and
 replayed predictions on four synthetic development examples without creating
 a campaign. Available targets are `gliner-x-small`, `nym-small`, `nym` (Base)
-and `rules`. Nym uses the [study adapter](../../scripts/benchmark/v1/inference.ts).
-Its tokenizer can fail to align Unicode or line endings and its classifier
-rejects inputs over 256 tokens. The harness counts these failures.
+and `rules`. Nym Small uses the [experimental adapter](../../scripts/climb/predict.ts)
+with UTF-8 fallback alignment and overlapping windows. Nym Base uses the
+[study adapter](../../scripts/benchmark/v1/inference.ts), which can fail
+on Unicode, line endings and inputs over 256 tokens.
 
 Use a clean, isolated branch and keep a recoverable copy of the incumbent
 before editing. Start a different campaign for each model or protocol change.
@@ -95,6 +96,13 @@ JSON nesting, Unicode normalization and line endings. Long logs repeat a name
 across windows. Each occurrence has its own source offsets. The 273 marked
 probes check for surviving fragments only. They do not contribute annotated
 character counts. Some release reproductions also appear in historical studies.
+The [expanded corpus](../../scripts/climb/extended.ts) retains the original
+examples and adds 1,440 development documents and 720 validation documents.
+It mixes generated names with separate synthetic name lists, varies casing
+and normalization, and includes clean technical labels. The generator and
+name dictionary still share some vocabulary. Compare results only within
+the same campaign. Changing the corpus invalidates previous fingerprints.
+
 Keep the [published benchmark](v1/README.md) frozen and out of the search loop.
 
 The [scorer](../../scripts/climb/score.ts) rejects newly introduced scan

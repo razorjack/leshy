@@ -1,3 +1,5 @@
+import { isGivenName } from "../../src/core/generate/givenNames.ts";
+import { isEverydayWord } from "../../src/core/detect/everydayWords.ts";
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { Tokenizer } from "@huggingface/tokenizers";
@@ -83,7 +85,7 @@ export const nymSpans = async (
 // Nym may include a closing quote, or just its escape, in the last
 // subtoken. Keep the entire delimiter outside the replacement.
 export const trimDelimiter = (span: Span, input: string): Span => {
-  let text = span.text.replace(/(?:\\?")+,?$/, "");
+  let text = span.text.replace(/(?:\\?")+[\]}]*,?$/, "");
   if (text.endsWith("\\") && input[span.end] === '"') text = text.slice(0, -1);
   if (!text || text === span.text) return span;
   return { ...span, text, end: span.start + text.length };
@@ -158,7 +160,23 @@ export const recoverNames = async (input: string, infer: Inference) => {
   const primary = await infer(input);
   const edits: NameEdit[] = [];
   let delta = 0;
-  const alternative = input.replace(irregularNames, (text: string, sourceStart: number) => {
+  const lower =
+    /(?<![\p{L}\p{M}\p{N}_])\p{Ll}[\p{Ll}\p{M}'’-]+ \p{Ll}[\p{Ll}\p{M}'’-]+(?![\p{L}\p{M}\p{N}_])/gu;
+  // Never let an adjacent lower-case word consume a spaced name.
+  const pattern = input.search(irregularNames) >= 0 ? irregularNames : lower;
+  const alternative = input.replace(pattern, (text: string, sourceStart: number) => {
+    if (pattern === lower) {
+      const first = text.split(" ")[0]!.normalize("NFC");
+      const before = input.slice(Math.max(0, sourceStart - 64), sourceStart);
+      const labelled =
+        /\b(?:sender|owner|author|reporter|assignee|actor|contact|kontakt|buyer|recipient|employee|customer)["']?\s*[:,=]\s*\\*["']?$/iu.test(
+          before,
+        );
+      const quoted = /(?:^|\n)[ \t]*(?:>+|\[[^\]\n]{1,40}\])[ \t]+$/.test(before);
+      const cell = before.endsWith("\t") && input[sourceStart + text.length] === "\t";
+      if (!labelled && !quoted && !cell && (!isGivenName(first) || isEverydayWord(first)))
+        return text;
+    }
     const normalized = titleCase(text);
     if (normalized !== text) {
       const start = sourceStart + delta;
@@ -174,6 +192,28 @@ export const recoverNames = async (input: string, infer: Inference) => {
   });
   if (!edits.length) return primary;
   return primary.concat(projectNames(input, await infer(alternative), edits, primary));
+};
+
+// Nym occasionally tags a workflow trigger or a trace span kind as
+// a person. Match the schema and the enum, never suppress an entire block.
+export const technicalPredictions = (input: string, spans: Span[]) => {
+  const workflow = /^jobs:[ \t]*\r?$/m.test(input) && /^[ \t]+steps:/m.test(input);
+  const trace = /"trace_?id"\s*:/i.test(input) && /"span_?id"\s*:/i.test(input);
+  if (!workflow && !trace) return spans;
+  return spans.filter((span) => {
+    if (span.type !== "person") return true;
+    const prefix = input.slice(Math.max(0, span.start - 40), span.start);
+    const suffix = input.slice(span.end, span.end + 8);
+    if (trace && /"kind"\s*:\s*"$/.test(prefix) && suffix.startsWith('"'))
+      return !/^(?:SERVER|CLIENT|INTERNAL|CONSUMER|PRODUCER)$/.test(span.text);
+    if (!workflow || !(span.end === input.length || /^[ \t]*\r?\n/.test(suffix))) return true;
+    if (/^on:[ \t]*$/.test(prefix.split("\n").at(-1)!))
+      return !/^(?:push|pull_request|workflow_dispatch|release|schedule|fork)$/.test(span.text);
+    return (
+      !/^[ \t]+-[ \t]+name:[ \t]*$/.test(prefix.split("\n").at(-1)!) ||
+      !/^(?:Build|Test|Install|Deploy|Checkout|Publish|Lint)$/i.test(span.text)
+    );
+  });
 };
 
 const nymSmall = async (): Promise<Inference> => {
@@ -209,7 +249,7 @@ const nymSmall = async (): Promise<Inference> => {
   };
   return async (input) => {
     const spans = await recoverNames(input, inferText);
-    return spans.map((span) => completeSurname(span, input));
+    return technicalPredictions(input, spans).map((span) => completeSurname(span, input));
   };
 };
 

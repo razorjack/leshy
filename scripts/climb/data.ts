@@ -1,3 +1,4 @@
+import { extraDevelopment } from "./extended.ts";
 import { cleanDocuments } from "../../tests/fixtures/cleanDocuments.ts";
 import { coverage } from "../../tests/fixtures/coverage.ts";
 import { probeInput, probes } from "../../tests/fixtures/release.ts";
@@ -84,6 +85,7 @@ const regression = (id: string, marked: string): Case => ({
 
 export const developmentCases = (): Case[] => [
   ...generate(development, 40000, "dev"),
+  ...extraDevelopment(),
   ...cleanDocuments.map((input, i) => ({ id: "control/" + i, format: "control", input, gold: [] })),
   ...Object.entries(probes).map(([name, value]) => regression("release/" + name, value)),
   ...Object.entries(coverage).flatMap(([group, values]) =>

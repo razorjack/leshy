@@ -43,6 +43,15 @@ describe("climbing protocol", () => {
     const all = [...dev, ...validation];
     expect(new Set(all.map((row) => row.input)).size).toBe(all.length);
     expect(new Set(all.map((row) => row.id)).size).toBe(all.length);
+    expect(dev).toHaveLength(2752);
+    expect(validation).toHaveLength(1497);
+    for (const row of all.filter((row) => row.id.startsWith("extra/"))) {
+      let last = 0;
+      for (const { start, end } of row.gold) {
+        expect(start >= last && end > start && end <= row.input.length).toBe(true);
+        last = end;
+      }
+    }
     const turn = dev.find((row) => row.id === "dev/pl/0/turn/windows")!;
     expect(turn.input).toContain("\r\n");
     const names = turn.gold.map(({ start, end }) => turn.input.slice(start, end));

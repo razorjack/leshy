@@ -2,6 +2,7 @@ import { expect, it } from "vite-plus/test";
 import { policy } from "../scripts/climb/target.ts";
 import { scrub } from "../src/core/engine.ts";
 import {
+  technicalPredictions,
   completeSurname,
   recoverNames,
   nymUnits,
@@ -242,4 +243,170 @@ it("finishes a truncated surname without consuming punctuation or code suffixes"
   expect(completeSurname(span, "Ida Henriksen!")).toMatchObject({ text: "Ida Henriksen", end: 13 });
   for (const tail of ["riksen_ID", "riksenId", "riksen2", ": ready", " (test)"])
     expect(completeSurname(span, text + tail)).toBe(span);
+});
+
+const rules = async (input: string) =>
+  (await scrub(input, { config: policy("nym-small").config })).output;
+it("scrubs display names in typed user records and preserves unrelated display labels", async () => {
+  const input = "Employee(display='dara  muñoz', id=34)\nPanel(display='Main Window')";
+  const result = await rules(input);
+  expect(result).not.toContain("muñoz");
+  expect(result).toContain("id=34)\nPanel(display='Main Window')");
+});
+
+it("recognizes lower-case role values, preserving escaped quotes and technical team names", async () => {
+  const input = JSON.stringify({ line: 'owner="anna garcía" actor="Build Agent"' });
+  const output = JSON.parse(await rules(input));
+  expect(output.line).not.toContain("garcía");
+  expect(output.line).toMatch(/^owner="[^"]+" actor="Build Agent"$/);
+  expect(await rules("contact: build agent")).toBe("contact: build agent");
+  const owner = "owner: build agent";
+  expect(await rules(owner)).toBe((await scrub(owner, { config: policy("rules").config })).output);
+});
+
+it("offers plausible lowercase names for a second pass without recasing ordinary technical phrases", async () => {
+  const views: string[] = [];
+  for (const input of ["> anna silva replied: build failed", "call edna   price"]) {
+    await recoverNames(input, async (text) => {
+      views.push(text);
+      return [];
+    });
+  }
+  expect(views).toEqual([
+    "> anna silva replied: build failed",
+    "> Anna Silva replied: build failed",
+    "call edna   price",
+    "call Edna Price",
+  ]);
+});
+
+it("retains column boundaries for lower-case contacts and preserves unknown team labels", async () => {
+  const input = "id\tcontact\tcompany\n42\tanna  müller\tDelta GmbH\n43\tbuild agent\tLake AG";
+  const output = await rules(input);
+  expect(output).not.toContain("müller");
+  for (const value of ["max size", "job title", "delta time", "customer support"]) {
+    const field = 'owner="' + value + '"';
+    expect(await rules(field)).toBe(field);
+  }
+  expect(output).toContain("43\tbuild agent\t");
+});
+
+it("recognizes unfamiliar two-part speakers after a timestamp but preserves ordinary log labels", async () => {
+  const input = "[11:32] Sári Omondi: accepted\n11:33 Support: OK\nTrace Status: pending";
+  const out = await rules(input);
+  expect(out).not.toContain("Omondi");
+  expect(out).toMatch(/^\[11:32\] .+: accepted\n11:33 Support: OK\nTrace Status: pending$/);
+});
+
+it("does not mistake timestamped network logs for conversations", async () => {
+  const input =
+    "10:41 HTTP Request: failed\n10:42 Database Connection: retry\n10:43 Support: testing";
+  const speaker = policy("nym-small").config.detectors.find((d) => d.id === "speaker");
+  if (speaker?.kind !== "custom") throw new Error("Missing speaker detector");
+  expect(speaker.match(input)).toEqual([]);
+  expect(await rules(input)).toBe(input);
+});
+
+it("keeps context words outside mailbox names", async () => {
+  const input = "Contact Sara Jensen <sara@inbox.test>";
+  const out = await rules(input);
+  expect(out.startsWith("Contact ")).toBe(true);
+  expect(out).not.toContain("Jensen");
+  expect(await rules("11:30 HTTP Request: GET")).toBe("11:30 HTTP Request: GET");
+});
+
+it("protects both copies of a mail link name but leaves calls to action alone", async () => {
+  const input = '<a title="anna pérez" href="mailto:test@inbox.test">anna pérez</a>';
+  const output = await rules(input);
+  expect(output).not.toContain("pérez");
+  expect(output).toContain('href="mailto:');
+  expect(await rules(input.replaceAll("anna pérez", "Contact Us"))).toContain(">Contact Us</a>");
+});
+
+it("keeps JSON closing brackets and object boundaries outside predicted names", () => {
+  const input = '[{"id":2,"customer":"River Labs"}]';
+  const start = input.indexOf("River");
+  const span = {
+    type: "org" as const,
+    source: "semantic" as const,
+    score: 0.66,
+    detector: "org",
+    start,
+    end: input.length,
+    text: input.slice(start),
+  };
+  const trimmed = trimDelimiter(span, input);
+  expect(trimmed.text).toBe("River Labs");
+  expect(JSON.parse(input.slice(0, start) + "X" + input.slice(trimmed.end))).toEqual([
+    { id: 2, customer: "X" },
+  ]);
+});
+
+it("tries title case for names outside the dictionary under personal role labels", async () => {
+  const input = 'owner="tshala okoro" state="still running"';
+  const calls: string[] = [];
+  await recoverNames(input, async (text) => {
+    calls.push(text);
+    return [];
+  });
+  expect(calls).toEqual([input, 'owner="Tshala Okoro" state="still running"']);
+});
+
+it("recognizes unfamiliar escaped names corroborated by a following mailbox", async () => {
+  const input = JSON.stringify({
+    line: JSON.stringify({ message: 'Contact: "Tshala Okoro" <tshala@demo.test>' }),
+  });
+  const message = JSON.parse(JSON.parse(await rules(input)).line).message;
+  expect(message).not.toContain("Okoro");
+  expect(message).toMatch(/^Contact: "[^"]+" <[^>]+>$/);
+  expect(await rules("Contact: support team")).toBe("Contact: support team");
+});
+
+it("requests a model check on unfamiliar names in quoted replies and isolated table cells", async () => {
+  const input = "> tshala okoro wrote:\n22\tsøren ngo\t17\nprocess started";
+  const calls: string[] = [];
+  await recoverNames(input, async (text) => {
+    calls.push(text);
+    return [];
+  });
+  expect(calls).toEqual([input, "> Tshala Okoro wrote:\n22\tSøren Ngo\t17\nprocess started"]);
+});
+
+it("recognizes workflow and trace enums only with corroborating schema and field names", () => {
+  const check = (input: string, text: string) => {
+    const start = input.indexOf(text);
+    return technicalPredictions(input, [
+      {
+        type: "person",
+        detector: "person",
+        source: "semantic",
+        text,
+        start,
+        end: start + text.length,
+        score: 0.6,
+      },
+    ]);
+  };
+  expect(check("on: release\njobs:\n  steps:\n    - name: Test", "release")).toEqual([]);
+  expect(check("on: release", "release")).toHaveLength(1);
+  expect(check('{"traceId":"a","spanId":"b","kind":"CLIENT"}', "CLIENT")).toEqual([]);
+  expect(check('{"traceId":"a","spanId":"b","author":"CLIENT"}', "CLIENT")).toHaveLength(1);
+});
+
+it("recognizes mailbox names after an unpunctuated label without claiming plain department contacts", async () => {
+  const input = "Sender tala mora <tala@inbox.test>";
+  const result = await rules(input);
+  expect(result.startsWith("Sender ")).toBe(true);
+  expect(result).not.toContain("mora");
+  for (const value of [
+    "human resources",
+    "front desk",
+    "general inquiries",
+    "operations desk",
+    "office hours",
+    "finance department",
+  ]) {
+    const field = 'contact="' + value + '"';
+    expect(await rules(field)).toBe(field);
+  }
 });
