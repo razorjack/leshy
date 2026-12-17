@@ -23,7 +23,7 @@ export const afterLabel = (input: string, label: string, value: string): Hit[] =
   return hits;
 };
 
-const DAY_FIRST = String.raw`\d{1,2}(?:st|nd|rd|th)?\.? (?:of )?\p{L}{3,12}\.?,? (?:19|20)\d{2}`;
+const DAY_FIRST = String.raw`\d{1,2}(?:st|nd|rd|th|er|º)?\.? (?:of |de )?\p{L}{3,12}\.?,? (?:de )?(?:19|20)\d{2}`;
 const MONTH_FIRST = String.raw`\p{L}{3,12}\.? \d{1,2}(?:st|nd|rd|th)?,? (?:19|20)\d{2}`;
 const NUMERIC = String.raw`(?:19|20)\d{2}[./-]\d{1,2}[./-]\d{1,2}|\d{1,2}[./-]\d{1,2}[./-](?:19|20)?\d{2}`;
 

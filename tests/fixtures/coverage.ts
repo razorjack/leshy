@@ -202,6 +202,23 @@ export const coverage: Record<string, string[]> = {
     "Sozialversicherungsnummer: <<15 070649 C 103>>",
     '{"nachname":"<<Müller>>","geburtsdatum":"<<03.08.1986>>","plz":"<<10115>>","hausnummer":"<<12>>"}',
   ],
+  countries: [
+    "NINO <<AB123456C>>, NHS <<943 476 5919>>, sort code <<12-34-56>>",
+    "lives at <<14 Elm Road, Oxford OX1 4AA>>",
+    "postcode <<SW1A 1AA>> not served",
+    "NIR <<1 85 05 78 006 084 91>> refusé",
+    "né le <<3 août 1986>>, <<12 rue de la Paix, 75002 Paris>>",
+    '{"nom":"<<Wrześniewska>>","date_naissance":"<<1986-08-03>>","code_postal":"<<75002>>"}',
+    "DNI <<12345678Z>> recibido, NIE <<X1234567L>>",
+    "nacido el <<3 de agosto de 1986>>, <<Calle Mayor 12, 28013 Madrid>>",
+    "codice fiscale <<RSSMRA85T10A562S>>, <<Via Roma 12, 00184 Roma>>",
+    "BSN <<111222333>>, <<Keizersgracht 123, 1015 CJ Amsterdam>>",
+    "personnummer <<811228-9874>>, <<Storgatan 5, 111 22 Stockholm>>",
+    "cliente <<529.982.247-25>> da empresa <<11.222.333/0001-81>>",
+    '{"cpf":"<<52998224725>>","cep":"<<01310-100>>","nascimento":"<<03/08/1986>>"}',
+    "SIN <<046 454 286>>, postal <<K1A 0B1>>",
+    "aadhaar <<2341 2341 2346>> and PAN <<ABCPE1234F>>",
+  ],
 };
 
 export const clean: Record<string, string[]> = {
@@ -252,5 +269,12 @@ export const clean: Record<string, string[]> = {
     "kom. 12 plików zmieniono",
     "telefon zajęty, spróbuj później",
     '{"ort_count":3,"stadt_id":42}',
+  ],
+  countries: [
+    "sin(0.5)=0.479 cos=0.877 via 12 hops",
+    "used 1532 MB of 2024 GB in 12 runs",
+    "window 20260307100000 to 20260307110000",
+    "commit 12345678a built, pan: 0.4, sin: 0.5",
+    "cap 100 nodes, nome servers, ring 0",
   ],
 };

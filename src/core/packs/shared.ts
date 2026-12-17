@@ -21,8 +21,8 @@ export const luhn = (digits: string): boolean => {
 };
 
 /**
- * Keeps the layout of a national id but always fails its check, so a fake is
- * recognisably not an issued number and a second pass leaves it alone.
+ * Keeps the layout of a national id but always fails its check, so a fake never
+ * matches an issued number and a second pass over free text leaves it alone.
  */
 export const invalidId =
   (isValid: (text: string) => boolean): Generate =>
@@ -38,6 +38,8 @@ interface NationalId {
   label: string;
   match: RegExp;
   keys: RegExp;
+  /** Limits which values under a matching key are taken. */
+  accepts?: (value: string, key: string) => boolean;
   validate: (text: string) => boolean;
   /** Set when the shape and check together still accept ordinary numbers. */
   heuristic?: boolean;
@@ -83,8 +85,11 @@ export const labelledBirthDate = (id: string, words: string): CustomDetector => 
   generate: generators.dob,
 });
 
+/** Any number of phone length; the word before it carries the meaning. */
+const ANY_PHONE = String.raw`(?:\+|00)?\(?\d(?:[ ()./-]{0,2}\d){6,13}(?![\d:]|[./-]\d)`;
+
 /** Phone numbers introduced by a country's own words. */
-export const labelledPhone = (id: string, words: string, value: string): CustomDetector => ({
+export const labelledPhone = (id: string, words: string, value = ANY_PHONE): CustomDetector => ({
   id,
   label: "Phone number",
   type: "phone",
@@ -92,4 +97,15 @@ export const labelledPhone = (id: string, words: string, value: string): CustomD
   enabled: true,
   match: (input) => afterLabel(input, words, value),
   generate: generators.phone,
+});
+
+/** A country's street grammar, the net under the model for full addresses. */
+export const streetAddress = (id: string, country: string, match: RegExp): StructuralDetector => ({
+  id,
+  label: `Address (${country})`,
+  type: "address",
+  kind: "structural",
+  enabled: true,
+  match,
+  generate: generators.address,
 });

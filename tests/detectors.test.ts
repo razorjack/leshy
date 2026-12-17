@@ -247,7 +247,20 @@ describe("credential detectors", () => {
 
 describe("country packs", () => {
   it("are all loaded by default", () => {
-    expect(resolveConfig().countries).toEqual(["de", "pl", "us"]);
+    expect(resolveConfig().countries).toEqual([
+      "de",
+      "pl",
+      "us",
+      "gb",
+      "fr",
+      "es",
+      "it",
+      "nl",
+      "se",
+      "br",
+      "ca",
+      "in",
+    ]);
   });
 
   it("take their detectors with them when deselected", () => {

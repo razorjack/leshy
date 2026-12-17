@@ -65,3 +65,17 @@ worth having. It is no longer the only one that gets that treatment.
   the PESEL detector and the rule that recognises Leshy's own PESELs go at once.
 - Everything loading by default means the detector list grows with each pack, and with it
   the false-positive surface. That is the trade the recall-first invariant already makes.
+- Nine packs followed before the first release: `gb`, `fr`, `es`, `it`, `nl`, `se`, `br`,
+  `ca` and `in`. `packs/shared.ts` holds what they have in common: `nationalId` for an id
+  with a check, `labelledId`, `labelledBirthDate` and `labelledPhone` for values that only
+  the preceding word identifies, and `streetAddress`. An id whose layout also occurs in
+  phone numbers or plain digit runs is marked `heuristic` (tier 300) even though it has a
+  check. A compact BSN or SIN is taken only after its label or key, because one nine-digit
+  number in ten passes the check.
+- Fakes from `nationalId` keep the layout and always fail the check, so they cannot be
+  somebody's real number and the structural rule ignores them on a second pass. Rules
+  without a check use a range that is never issued instead: NINO prefix `QQ`, PAN holder
+  type `X`, Canadian postal codes starting with `W` or `Z`, and UK postcodes whose last
+  two letters come from `CIKMOV`.
+- Key aliases of every loaded pack apply together. Words that mean something else in
+  English or in code are left out, for example Italian `cap` (postcode) and `via` (street).

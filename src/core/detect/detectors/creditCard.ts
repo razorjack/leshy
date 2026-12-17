@@ -24,8 +24,8 @@ export const creditCard: StructuralDetector = {
   enabled: true,
   match: /(?<![\d.-])\d(?:[ -]?\d){12,18}(?!\d|[.-]\d)/g,
   keys: /card_?(?:number|num|no)|^pan$|(?:^|_)(?:cc|card|credit_?card|cc_?(?:number|num|no))$/i,
-  // `card` alone can hold a brand or a nested object.
-  accepts: (value, key) => /num|no|^pan$/i.test(key) || /^\d[\d -]{10,}$/.test(value),
+  // `card` alone can hold a brand, and `pan` is also a ratio or a tax id.
+  accepts: (value, key) => /num|no/i.test(key) || /^\d[\d -]{10,}$/.test(value),
   validate: (text) => {
     const digits = text.replace(/\D/g, "");
     return digits.length >= 13 && digits.length <= 19 && /^[2-6]/.test(digits) && luhn(digits);

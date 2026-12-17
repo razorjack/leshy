@@ -18,8 +18,8 @@ Leshy is a local privacy tool for developers who want to share logs, JSON, Ruby 
 stack traces, or other production output with an LLM. Paste the original text, review the
 clean result, and copy it out.
 
-Names, email addresses, phone numbers, street addresses, organizations, PESEL and SSN
-numbers, payment cards, IBANs, IP addresses, API keys, and other sensitive values are
+Names, email addresses, phone numbers, street addresses, organizations, birth dates,
+national ids, payment cards, IBANs, IP addresses, API keys, and other sensitive values are
 replaced with realistic fakes. Formatting stays intact, and repeated values receive the
 same replacement, so the result remains useful for debugging. The mapping depends on a
 random salt created on first run, so other people cannot test guesses against your output.
@@ -49,6 +49,9 @@ Leshy combines three kinds of detection:
    `address`, even when the surrounding text is not valid JSON. Leshy also uses
    field names in arrays, common CSV and SQL layouts, and embedded log messages
    to find values such as patient IDs, bank account numbers and device identifiers.
+   National ids and local field names come in country packs: Brazil, Canada, France,
+   Germany, India, Italy, the Netherlands, Poland, Spain, Sweden, the United Kingdom and
+   the United States. All of them are on until you narrow the list in the settings.
 3. **Local language model** finds names, organizations, and free-form addresses that do not
    have a reliable fixed pattern.
 
