@@ -42,6 +42,8 @@ export type DetectorId = string;
 /** Where a span came from. Determines its default precedence tier. */
 export type SpanSource = "structural" | "key-context" | "semantic";
 
+export type NamePart = "first" | "middle" | "last" | "login";
+
 /** A detected occurrence of an entity in the raw input text. */
 export interface Span {
   /** Char offset into the raw input, inclusive. */
@@ -57,6 +59,11 @@ export interface Span {
   score: number;
   /** True when the detector's validate() passed — promotes to TIER.VALIDATED. */
   validated?: boolean;
+  /**
+   * Set on one word of a person found elsewhere in the input, so `Anna` gets
+   * the first name of the fake that replaces `Anna Nowak`.
+   */
+  name?: { of: string; part: NamePart };
 }
 
 /**
@@ -103,6 +110,8 @@ export interface GenerateContext {
    * "jan.kowalski@…", "jan_kowalski" and "Jan Kowalski" map to one fake person.
    */
   personSeed: number;
+  /** Which word of the fake person to produce; unset for a whole value. */
+  namePart?: NamePart;
   /**
    * The locale to generate in. Under `locale: 'auto'` it is sniffed from `hint`
    * (the matched value when omitted); under an explicit locale the hint is

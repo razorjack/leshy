@@ -95,6 +95,7 @@ const generateFake = async ({
     const generateContext = await makeContext({
       original,
       type: span.type,
+      name: span.name,
       salt: context.config.salt,
       locale: context.config.locale,
       retry,
@@ -112,6 +113,8 @@ const generateFake = async ({
       fake = fake.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
     }
     if (!fake || fake === original || originals.has(fake) || FORBIDDEN.test(fake)) continue;
+    // Two people may share a first name; only whole identities must not collide.
+    if (span.name) return fake;
     const owner = fakeOwners.get(fake);
     if (owner !== undefined && owner !== generateContext.normalized) continue;
     fakeOwners.set(fake, generateContext.normalized);

@@ -1,5 +1,5 @@
 import type { Faker } from "@faker-js/faker";
-import type { Generate } from "../types.ts";
+import type { Generate, GenerateContext } from "../types.ts";
 import { VENDOR_PREFIXES } from "../vendorKeys.ts";
 import { fakerFor } from "./faker.ts";
 import { LOCALES, type Locale, locales } from "./locales.ts";
@@ -318,10 +318,24 @@ const matchCase = (fake: string, source: string): string => {
   return fake; // Titlecase / mixed → faker's default titlecase
 };
 
+const withoutDiacritics = (text: string): string =>
+  text.normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").replace(/Ł/g, "L");
+
+const namePartOf = (context: GenerateContext, person: PersonParts, locale: Locale): string => {
+  const middle = fakerFor(context.seedFor("mid:0"), locale).person.firstName();
+  const login = person.first.charAt(0) + person.last;
+  const name = { ...person, middle, login }[context.namePart!];
+  // File names and slugs are ASCII, so their replacements have to be too.
+  const isAscii = /^[\x20-\x7e]+$/.test(context.original);
+  const plain = isAscii ? withoutDiacritics(name).replace(/[^A-Za-z-]/g, "") : name;
+  return matchCase(plain, context.original);
+};
+
 const person: Generate = (context) => {
   const tokens = context.personTokens ?? [context.normalized];
   const locale = context.localeFor(tokens.join(" ")); // see email: linkage, not value
   const { first, last } = personParts(context.personSeed, locale); // links to email
+  if (context.namePart) return namePartOf(context, { first, last }, locale);
   const words = context.original.split(/\s+/).filter(Boolean);
   let names: string[];
   if (words.length <= 1) {
@@ -345,7 +359,9 @@ const username: Generate = (context) => {
   const tokens = context.personTokens;
   let name: string;
   if (tokens) {
-    const { first, last } = personParts(context.personSeed, context.localeFor(tokens.join(" ")));
+    const locale = context.localeFor(tokens.join(" "));
+    const { first, last } = personParts(context.personSeed, locale);
+    if (context.namePart) return namePartOf(context, { first, last }, locale);
     const separator = context.original.match(/[._-]/)?.[0] ?? "";
     name = tokens.length > 1 ? `${first}${separator}${last}` : first;
   } else {
@@ -413,11 +429,21 @@ const FAKER_SUFFIX = new RegExp(
   "i",
 );
 
+/** A company inside a bucket, host or file name. */
+const SLUG = /^[a-z\d]+(?:[-_.][a-z\d]+)*$/;
+
 const org: Generate = (context) => {
   const faker = fakerFor(context.seed, context.localeFor());
   const suffixMatch = context.original.match(ORG_SUFFIX);
   const suffix = suffixMatch?.[1] ?? "";
   const base = faker.company.name().replace(FAKER_SUFFIX, "").trim() || faker.person.lastName();
+  if (SLUG.test(context.original)) {
+    const separator = context.original.match(/[-_.]/)?.[0] ?? "";
+    const words = withoutDiacritics(base)
+      .toLowerCase()
+      .match(/[a-z\d]+/g);
+    return words?.join(separator) ?? "company";
+  }
   return suffix ? `${base} ${suffix}` : base;
 };
 

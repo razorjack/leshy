@@ -2,6 +2,7 @@ import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
 import { nameVariants } from "./names.ts";
+import { findVariants } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
 import { filterSemantic } from "./semanticNoise.ts";
 import { nameTokens } from "../generate/derive.ts";
@@ -256,6 +257,10 @@ const indexWords = (input: string): Map<string, number[]> => {
   return wordStarts;
 };
 
+const distinctValues = (spans: Span[]): Span[] => [
+  ...new Map(spans.map((span) => [`${span.type}\0${span.text}`, span])).values(),
+];
+
 /** One span per distinct value worth following, the first occurrence kept. */
 const repeatSeeds = (spans: Span[]): Span[] => {
   const seedsByText = new Map<string, Span>();
@@ -305,14 +310,15 @@ const occurrencesOf = (text: string, input: string, wordStarts: Map<string, numb
  */
 const findRepeats = (spans: Span[], input: string, keep: string[]): Span[] => {
   const seeds = repeatSeeds(spans);
-  if (seeds.length === 0) return [];
+  const variants = findVariants(input, distinctValues(spans));
+  if (seeds.length === 0 && variants.length === 0) return [];
 
   const wordStarts = indexWords(input);
   const keptRanges = sortMerged(keep.flatMap((text) => occurrencesOf(text, input, wordStarts)));
   const repeats = seeds.flatMap((seed) =>
     occurrencesOf(seed.text, input, wordStarts).map((range) => ({ ...seed, ...range })),
   );
-  return outside(keptRanges, [...repeats, ...nameVariants(input, seeds)]);
+  return outside(keptRanges, [...repeats, ...nameVariants(input, seeds), ...variants]);
 };
 
 /**
@@ -374,7 +380,10 @@ export const resolve = (
     if (!/^["']\s*[:=]/.test(next)) return true;
     return /:\s*\d/.test(next) && !/^(?:name|user|city|username|company|address)$/i.test(span.text);
   });
-  const repeatSpans = allowed(repeats);
+  const enabled = new Set(
+    detectors.filter((detector) => detector.enabled).map((detector) => detector.id),
+  );
+  const repeatSpans = allowed(repeats.filter((span) => enabled.has(span.detector)));
 
   return fillGaps(settledSpans, repeatSpans, input);
 };

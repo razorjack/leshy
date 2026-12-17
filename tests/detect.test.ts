@@ -378,3 +378,44 @@ describe("normalized name repeats", () => {
     ).toHaveLength(1);
   });
 });
+
+describe("values repeated in another spelling", () => {
+  const repeats = async (input: string): Promise<string[]> =>
+    (await detect(input, { config })).slice(1).map((span) => span.text);
+
+  it("follows a name into file names, logins, case endings and single words", async () => {
+    const note = "note=";
+    expect(await repeats(`name="Anna Wrzos" ${note}CV_Anna_Wrzos.pdf`)).toEqual(["Anna", "Wrzos"]);
+    expect(await repeats(`name="Anna Wrzos" ${note}wrzos-anna`)).toEqual(["wrzos", "anna"]);
+    expect(await repeats(`name="Anna Wrzos" ${note}/AnnaWrzos/`)).toEqual(["Anna", "Wrzos"]);
+    expect(await repeats(`name="Anna Wrzos" ${note}/annawrzos/`)).toEqual(["anna", "wrzos"]);
+    expect(await repeats(`name="Anna Wrzos"\nsession opened for awrzos`)).toEqual(["awrzos"]);
+    expect(await repeats(`name="Piotr Wrzesny"\ndla Piotra Wrzesnego`)).toEqual([
+      "Piotra",
+      "Wrzesnego",
+    ]);
+    expect(await repeats(`name="Anna Wrzos"\nAnna says hi, Ms. Wrzos`)).toEqual(["Anna", "Wrzos"]);
+  });
+
+  it("gives every word of a name the matching word of one fake", async () => {
+    const { output } = await scrub('name="Anna Wrzos"\nwrzos_anna.pdf, dear Anna', { config });
+    const [first, last] = output.match(/name="(\S+) (.+)"/)!.slice(1);
+    expect(output.split("\n")[1]).toBe(
+      `${last!.toLowerCase()}_${first!.toLowerCase()}.pdf, dear ${first}`,
+    );
+  });
+
+  it("leaves everyday words and code identifiers alone", async () => {
+    expect(await repeats('name="Will May"\nit will, and may, Will.new')).toEqual([]);
+    expect(await repeats('name="Iris Wrzos"\nIris::Parser.new iris_count=3 Iris(2)')).toEqual([]);
+  });
+
+  it("follows logins, companies and phones across separators", async () => {
+    expect(await repeats('username="xx_wolf9"\n/avatars/xx_wolf9_small.png')).toEqual(["xx_wolf9"]);
+    expect(await repeats('company="Wrzos Logistics"\nwrzos-logistics-prod')).toEqual([
+      "wrzos-logistics",
+    ]);
+    expect(await repeats('phone="+48 601 234 567"\nsms 601234567 failed')).toEqual(["601234567"]);
+    expect(await repeats('phone="+48 601 234 567"\n48601234567,ok')).toEqual(["48601234567"]);
+  });
+});

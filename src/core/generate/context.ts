@@ -1,4 +1,4 @@
-import type { EntityType, GenerateContext, LocaleSetting } from "../types.ts";
+import type { EntityType, GenerateContext, LocaleSetting, Span } from "../types.ts";
 import { deriveSeed, nameTokens, normalise } from "./derive.ts";
 import { localeFor } from "./faker.ts";
 
@@ -45,6 +45,7 @@ const identityOf = (original: string): string => {
 export interface MakeContextOptions {
   original: string;
   type: EntityType;
+  name?: Span["name"];
   salt: string;
   locale?: LocaleSetting;
   retry?: number;
@@ -54,6 +55,7 @@ export interface MakeContextOptions {
 export const makeContext = async ({
   original,
   type,
+  name,
   salt,
   locale = "auto",
   retry = 0,
@@ -61,7 +63,7 @@ export const makeContext = async ({
 }: MakeContextOptions): Promise<GenerateContext> => {
   const normalized = normalise(original, type);
   const tag = retry > 0 ? `:retry:${retry}` : "";
-  const personTokens = nameTokens(identityOf(original));
+  const personTokens = nameTokens(identityOf(name?.of ?? original));
   const personKey = personTokens?.join(" ") ?? normalized;
 
   const cachedSeed = async (scope: string, key: string): Promise<number> => {
@@ -81,6 +83,7 @@ export const makeContext = async ({
     seed,
     personTokens,
     personSeed,
+    namePart: name?.part,
     seedFor: (scope) => hash32(`${seed}:${scope}`),
     localeFor: (hint) => (locale === "auto" ? localeFor(hint ?? original) : locale),
   };
