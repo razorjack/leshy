@@ -1,84 +1,63 @@
-# ADR-0006: Stack and toolchain specifics
+# ADR-0006 · Application stack and toolchain
 
-Status: accepted
+Accepted. [package.json](../../package.json) and the lockfile record versions.
+See [development](../development.md) for build and test commands.
 
-## Decision
+## Application
 
-- **Vite Plus 0.2.2** (beta, MIT) as a **local devDependency** — `vp` runs via npm scripts;
-  no global installer, no machine takeover. `vite` is aliased to
-  `@voidzero-dev/vite-plus-core` via package.json `overrides` (the vp-native layout).
-  Escape hatch: the config surface is standard Vite 8 — if Vite+ beta churn bites,
-  swapping devDeps back to `vite@^8` + `vitest` + eslint/prettier is mechanical.
-- **Node ≥ 22.18 / 24.11** (`engines`, `.node-version` = 24.18.0 for mise/vp). Repo
-  scripts run TypeScript directly on Node's type stripping — no tsx/ts-node.
-- **Svelte 5.56** (runes) on `@sveltejs/vite-plugin-svelte` 7. Plain Vite SPA — **no
-  SvelteKit**: no server runtime exists to accidentally receive data, which makes
-  invariant #1 structural. Routing needs are zero (one screen).
-- **Tailwind 4** via `@tailwindcss/vite`; **shadcn-svelte 1.3** components vendored under
-  `src/lib/components/ui/` with hand-managed `components.json` (its interactive init was
-  bypassed; add components with `npx shadcn-svelte@latest add <name> --yes --no-deps`,
-  then install the peer deps it names).
-- **@huggingface/tokenizers** (standalone, pure JS) for tokenization — NOT full
-  transformers.js, which would drag onnxruntime-node + sharp into the app graph. Token
-  parity with transformers.js was verified in the spike (identical ids incl. `<<ENT>>`).
-- **onnxruntime-web 1.27** for inference (WASM on desktop and Windows, `['webgpu','wasm']` elsewhere).
-  COOP/COEP headers are set in dev/preview and **required on the production host**;
-  the CSP needs `wasm-unsafe-eval` (already in index.html).
-- **PWA**: vite-plugin-pwa 1.3 generateSW. App shell + ort wasm precached
-  (`maximumFileSizeToCacheInBytes` raised to 40 MB); model files are **excluded from
-  precache** and cached at first use by a CacheFirst runtime route on `/models/`.
-  Models are **self-hosted** (fetched to `public/models/` by `npm run models:fetch`,
-  gitignored, shipped in `dist/`) so the running app never contacts a third party.
+Leshy has one screen and no server-side processing. A Svelte 5 SPA with runes
+builds to static files that both a web host and Electron can serve. Tailwind 4
+uses the shared [theme tokens](0005-visual-identity.md). Generated shadcn-svelte
+components live in [ui/](../../src/lib/components/ui/) with configuration in
+[components.json](../../components.json).
 
-## Gotchas (all hit during scaffolding — do not rediscover them)
+Prefer platform APIs for hashing, workers, clipboard access and other browser
+operations. Record the reason for each new dependency here. Keep Faker pinned
+exactly because its data determines [replacement identity](0002-consistency-derivation.md).
+The [Astro website](../website.md) installs separately so it can resolve its
+own Vite and Playwright versions.
 
-1. **Node type stripping (amaro)** mis-parses a class field initialized with a regex
-   literal when a generator method follows — hoist such regexes to module consts
-   (see `gliner/processor.ts`).
-2. **tsgolint** (vp check's type-aware pass) cannot see named exports of `.svelte`
-   modules; the generated `ui/` barrels are excluded from lint
-   (`lint.ignorePatterns`) and owned by `svelte-check`. It also ignores
-   `compilerOptions.baseUrl` — the `$lib` paths deliberately avoid baseUrl.
-3. **`vp test` runs once** (not watch); `vp run <script>` for package scripts;
-   built-in `vp build`/`vp test` cannot be overridden.
-4. **npm allowScripts**: `onnxruntime-node` and `protobufjs` postinstalls are allowlisted
-   in package.json; new native deps will need the same.
-5. **oxfmt** owns formatting (double quotes, semicolons) — never argue with it, run
-   `vp check --fix`.
-6. `@faker-js/faker` is **pinned exactly** — see ADR-0002.
-7. **Per-file `vp check` (the staged pre-commit hook) does not apply
-   `tsconfig.node.json`.** A node script checked in isolation loses its `types: ["node"]`,
-   so `process`/`node:*` fail to resolve — `scripts/spike/run.ts` carries a
-   `/// <reference types="node" />` to self-type. The project gate `npm run check` (which
-   runs `tsc -p tsconfig.node.json`) is authoritative for the scripts.
-8. **The e2e smoke test (`e2e/`, `playwright.config.ts`) is authored but Playwright is
-   NOT installed** — the no-new-deps rule. Those paths are in `lint.ignorePatterns` and
-   outside both tsconfig includes so the build stays green. To run `npm run test:e2e`:
-   install `@playwright/test` with `npm install --no-save`. Run `npx playwright install chromium`
-   for the PWA or set `LESHY_EXECUTABLE` to a packaged app for Electron.
-   The website is a separate package with its own lockfile (docs/website.md). Its Astro and
-   Playwright dependencies never reach the app's install.
-9. **Windows inference.** On Windows 11 x64 with NVIDIA graphics, Electron 43
-   reported a WebGPU adapter and loaded the model, yet left all four model-only
-   names and one organization in the gold samples untouched. This reproduced with
-   onnxruntime-web 1.27.0 and 1.31.1. Threaded WASM caught them. The worker therefore
-   selects WASM on desktop and Windows, including in browsers, without disabling GPU rendering.
-   Before re-enabling WebGPU, verify the hard fixtures in the actual renderer.
-   The Node spike runs a different backend and passed even when Electron failed.
+## Model runtime
 
-10. **Desktop inference and startup check.** The macOS Electron 44 smoke test also
-    left both model-only names intact after WebGPU initialization. WebAssembly
-    covered both. All desktop builds now use WebAssembly. A synthetic inference
-    checks both names once per model session. Other browsers retry a failed GPU
-    check with WebAssembly. A failed final check requires review of rules-only
-    output before export. Run `npm run desktop:build` and set
-    `LESHY_EXECUTABLE=local` for the unpackaged Electron test.
+Use `@huggingface/tokenizers` with the [vendored GLiNER engine](0001-pii-detection.md).
+The standalone tokenizer reproduced the reference token IDs without adding a
+second inference stack. The worker uses `onnxruntime-web`. Only development
+scripts use `onnxruntime-node`.
 
-## Alternatives rejected
+Desktop and Windows browsers use WebAssembly. WebGPU initialized successfully
+but missed model-only names on Windows 11 with Electron 43 and macOS with
+Electron 44. The Node spike passed in both cases. WebAssembly found the names.
+This choice affects inference only.
 
-- **SvelteKit + adapter-static**: adds a server-shaped framework to a one-screen app and
-  weakens the "no server anywhere" story.
-- **Global `vp` install (curl)**: takes over the machine's Node/package-manager
-  environment; unacceptable as a repo requirement.
-- **transformers.js as the tokenizer/runtime**: 3× the dependency surface for the same
-  tokenizer output; its GLiNER support does not exist (upstream issue open since 2024).
+The [worker](../../src/worker/detect.worker.ts) checks that each new session
+finds two synthetic names before using it. Other browsers try WebGPU with WASM
+fallback, then retry with WASM alone on failure. If startup still fails, the
+user must review the rules-only result. Run the [renderer tests](../development.md#test-the-renderer)
+before changing provider selection.
+
+Vite imports the WASM and module URLs from the local package. Prebundle the
+worker dependencies in development so the first paste doesn't trigger a reload.
+`vite-plugin-pwa` generates the service worker for web builds. The precache
+limit is 40 MB per file to accommodate the runtime. [Model files](../architecture.md#hosting)
+use a separate runtime cache.
+
+## Tooling constraints
+
+- Use the local Vite Plus CLI. The root package aliases `vite` to
+  `@voidzero-dev/vite-plus-core` and overrides transitive Vite resolution.
+  `vp build` and `vp test` are built-ins. Use `npm run` for repository scripts.
+- Node runs the TypeScript scripts directly. Use erasable syntax and explicit
+  `.ts` imports. Keep the GLiNER word regex at module scope. Node's type
+  stripper misparsed a regex class field followed by a generator method.
+- Type-aware lint can't resolve named exports from generated Svelte barrels.
+  `svelte-check` covers them. The `$lib` alias uses explicit paths because
+  the lint pass ignores `baseUrl`.
+- The staged hook checks individual files without `tsconfig.node.json`.
+  Node entry points may need `/// <reference types="node" />` for that pass.
+  `npm run check` checks the projects with their own configurations.
+- Review `allowScripts` when adding a native dependency. Electron,
+  `onnxruntime-node` and `protobufjs` have install scripts enabled.
+  The unused `electron-winstaller` script stays disabled.
+- The root package leaves Playwright optional. The root lint and TypeScript
+  projects exclude its configuration and end-to-end tests. Run them explicitly
+  to check renderer behavior.

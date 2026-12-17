@@ -1,56 +1,45 @@
-# ADR-0003: Format handling — raw-text spans, never parsers
+# ADR-0003 · Preserve the original text between replacements
 
-Status: accepted
+Accepted.
 
 ## Decision
 
-Leshy never parses the input. All detection works on the raw string; the only output
-operation is **span splicing**: replace `input.slice(start, end)` for each resolved span,
-copy every other byte through verbatim. Format preservation is therefore a theorem, not a
-test matrix — JSON stays JSON, Ruby inspect stays Ruby inspect, malformed garbage stays
-malformed garbage with its PII gone.
+A paste can start halfway through a JSON object and end in a Ruby stack trace.
+Requiring a complete parse would exclude these inputs. Even for valid JSON,
+serializing the result could change whitespace, escape sequences and number
+formatting.
 
-Structure still informs detection, without parsing:
+Use half-open offsets into the original JavaScript string. For every
+[span](../../src/core/types.ts), `input.slice(start, end)` must equal `span.text`.
+Offsets count UTF-16 code units. [`scrub`](../../src/core/engine.ts) copies the
+gaps between resolved spans verbatim and inserts each replacement once. It
+records both input and output ranges because replacements can change length.
 
-- The **key-value scanner** (`src/core/detect/keyContext.ts`) is one regex pass that
-  recognises the pair shapes of JSON, Ruby inspect, Ruby hashes (`:sym => v`), JS object
-  literals, logfmt and query strings/cookies simultaneously. It yields
-  `{key, value, valueStart, valueEnd}` used by both key-context detection and preserve
-  rules. An unquoted value ends at the first separator of any of those syntaxes —
-  whitespace, `,`, `}`, `]`, `&`, `;` — so `?email=x&token=y` is two pairs rather than one
-  value swallowing the rest of the URL. Unrecognised syntax degrades to "no key hints",
-  never to a failure.
-- Span boundaries always exclude the quotes: replacing an email inside `"…"` keeps the
-  string literal intact.
+## How structure helps detection
 
-### Generator output constraints
+- The [field scanner](../../src/core/detect/keyContext.ts) recognizes assignments,
+  object fields, query parameters, lists and printed values. In `?email=x&token=y`,
+  the ampersand separates two fields and stays outside both replacements.
+- [Record scanners](../../src/core/detect/records/index.ts) associate values with
+  nearby labels or column positions. They also mark syntax so a model guess
+  doesn't consume a header or SQL placeholder.
+- The [embedded scanner](../../src/core/detect/embedded.ts) decodes common URL,
+  HTML and JSON escapes for up to three passes. It maps offsets back to the
+  source before replacement. The separate [Base64 detector](../../src/core/detect/detectors/encodedText.ts)
+  replaces the entire encoded value when its decoded text looks sensitive.
+- The [model](../../src/core/detect/semantic/detect.ts) reads windows of 250
+  words with a 40-word overlap. The splitter counts punctuation so minified
+  JSON also gets divided. Predictions map back to original offsets, and exact
+  duplicates from overlapping windows collapse before resolution.
 
-A fake spliced into a quoted string must not break the quoting. Generators must not emit
-`"`, `'`, `\`, or newlines; the engine validates and reseeds (`:retry:n`) on violation.
-This is cheaper and more robust than context-aware escaping, at the cost of excluding
-names like `O'Brien` from the fake pool — invisible in practice.
+## Limits
 
-### Long inputs
+Generators may not emit either quote character, backslashes, CR or LF. The
+engine retries invalid candidates and handles likely numeric literals separately.
+These checks reduce syntax damage. They can't guarantee valid output in every
+dialect. A manual selection can include syntax too.
 
-Structural and key-context layers are O(input) regex passes — they always see the whole
-text. The semantic model has a 384-token window; the worker chunks text into overlapping
-word windows and remaps offsets (implementation-plan step 8). Overlap-region duplicates
-dedupe naturally in the resolve stage (identical spans merge; overlapping ones resolve).
-
-## Alternatives rejected
-
-- **Per-format parsers** (JSON.parse → walk → re-serialize): breaks on the primary use
-  case (truncated/mixed/hand-mangled debug output), loses byte fidelity (key order,
-  whitespace, escapes), and needs a parser per dialect forever.
-- **tree-sitter / lenient parsers in WASM**: heavy, still per-grammar, and the value they
-  add (key paths) is 95% covered by the one-regex scanner.
-- **Escaping fakes per context** instead of constraining generators: requires knowing the
-  quoting dialect of every span — i.e. parsing, see above.
-
-## Consequences
-
-- Exact-output golden tests are meaningful (byte-for-byte).
-- The scanner's KV regex is a curated, tested asset — new syntaxes (e.g. XML attributes)
-  are additions to it, with fixtures, not new subsystems.
-- Nothing anywhere assumes valid input. Fuzzing the pipeline with garbage must never
-  throw (test in the suite).
+The fidelity guarantee starts with the string passed to the engine. A textarea
+can normalize line endings before that point. For file tests, open and save
+without editing. Check untouched slices in [scrub tests](../../tests/scrub.test.ts)
+and parse known-valid JSON fixtures after scrubbing.

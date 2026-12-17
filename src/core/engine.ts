@@ -25,11 +25,7 @@ const scanFields = (input: string, records: Records): KeyValue[] => {
   return [...pairs, ...records.fields];
 };
 
-/**
- * Detection pipeline: structural + key-context + semantic, resolved by
- * precedence into non-overlapping spans. Fully implemented and validated by
- * scripts/spike against docs/spike-samples (22/22 catches, 0 preserve hits).
- */
+/** Returns non-overlapping source ranges in document order, including manual selections. */
 export const detect = async (input: string, context: EngineContext): Promise<Span[]> => {
   const detectors = context.config.detectors;
   const records = scanRecords(input, detectors);
@@ -125,12 +121,8 @@ const generateFake = async ({
 };
 
 /**
- * Detect → derive → generate → splice. Fakes are spliced left-to-right; bytes
- * outside a span survive verbatim (byte fidelity, adr/0003). Within a run a
- * fake→source map guarantees the same value maps to one fake and two distinct
- * values never collide (reseeding via `:retry:n` on collision or charset
- * violation). Idempotence per adr/0002: structured types via fake-namespace
- * preserve rules; person/address/org within a run.
+ * Copy the gaps between spans verbatim. Each replacement records both ranges
+ * because the generated text can differ in length from the original.
  */
 export const scrub = async (input: string, context: EngineContext): Promise<ScrubResult> => {
   const spans = await detect(input, context);

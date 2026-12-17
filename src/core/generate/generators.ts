@@ -5,18 +5,7 @@ import { fakerFor } from "./faker.ts";
 import { LOCALES, type Locale, locales } from "./locales.ts";
 import { digit, mapDigitRuns, pad, reshape } from "./shape.ts";
 
-/**
- * Per-type fake generators (docs/adr/0002 table). Each is a pure function of its
- * GenerateContext. Structured types (email, ip, mac, ssn, pesel) draw from
- * reserved namespaces no real value occupies, so re-scrubbing is a no-op; the
- * shape-preserving digit types and semantic types land in steps 4–5.
- *
- * Output must never contain quotes, backslashes or newlines — the engine
- * reseeds on violation (adr/0002).
- */
-
-/** first/last name for a seed. Shared by person (step 5) and email linkage so
- * `Jan Kowalski` and `jan.kowalski@…` derive one identity (adr/0002). */
+/** Names and email local parts share the same identity (ADR-0002). */
 export interface PersonParts {
   first: string;
   last: string;

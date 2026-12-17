@@ -24,12 +24,9 @@ const FAKE_MAC =
   /^(?:02([:-])4C\1(?:53\1)(?:[0-9A-F]{2}\1){2}[0-9A-F]{2}|024c\.?53[\da-f]{2}\.?[\da-f]{4})$/;
 
 /**
- * Country-neutral preserve rules; a country pack contributes its own
- * (src/core/packs, adr/0008). `db-ids` and `timestamps` protect debugging value
- * (TIER.PRESERVE_RULE — a validated checksum still beats them). The `fake-*`
- * rules make scrubbing idempotent (TIER.PRESERVE_FAKE): Leshy's own fakes are
- * drawn from reserved namespaces no real value can occupy, so a second pass
- * recognises and keeps them. See docs/adr/0004-preserve-vs-redact.md.
+ * Validated matches override ordinary preserve rules. Recognized fakes take
+ * priority even over validated matches (docs/adr/0004-preserve-vs-redact.md).
+ * Country packs contribute their own rules for generated identifiers.
  */
 export const defaultPreserve: PreserveRule[] = [
   {
