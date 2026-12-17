@@ -31,7 +31,15 @@ left the fewest sensitive characters exposed, but often changed unrelated text.
 The [registry](../../src/core/detect/semantic/models.ts) retains `gliner-multi-pii`
 as an alternative. Fetch it with `npm run models:fetch -- gliner-multi-pii`
 and set `semantic.model` to that ID to try it. The application never switches
-models automatically. Newmean and BalticML remain benchmark-only.
+models automatically. Newmean Large and BalticML remain benchmark-only.
+
+The optional [website demo](../website.md#browser-demo) uses Newmean Small Q4
+to limit the download. Its [classifier](../../src/core/detect/semantic/classifier.ts)
+shares token alignment and BIO decoding with the benchmark. It reads up to
+254 content tokens per window plus two boundary tokens. Windows overlap by
+64 tokens. The decoder takes each half of the overlap from the window that
+gives it more context, then joins predictions across windows. The demo shows
+the coverage difference because the smaller model misses more sensitive values.
 
 ## Thresholds
 

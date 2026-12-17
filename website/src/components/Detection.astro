@@ -1,4 +1,5 @@
 ---
+import ModelLink from "./ModelLink.astro";
 import { EXAMPLES } from "../data/shots.ts";
 import Lines from "./Lines.astro";
 
@@ -15,7 +16,8 @@ const methods = [
   },
   {
     title: "Free text",
-    text: "A local language model called GLiNER looks for names, companies and addresses in places like error messages and support notes.",
+    model: "desktop" as const,
+    text: "looks for names, companies and addresses in error messages and support notes.",
     example: EXAMPLES.model,
   },
 ];
@@ -53,12 +55,19 @@ const groups = [
 <section class="page detection" id="detection">
   <h2>How Leshy spots sensitive data</h2>
   <dl class="methods">
-    {methods.map(({ title, text, example }) => (
+    {methods.map(({ title, text, example, model }) => (
       <div>
         <dt>
           <h3>{title}</h3>
         </dt>
-        <dd class="muted">{text}</dd>
+        <dd class="muted">
+          {model && (
+            <>
+              In the desktop app, <ModelLink model={model} />{" "}
+            </>
+          )}
+          {text}
+        </dd>
         <dd class="example">
           <Lines lines={example.original} />
           <Lines lines={example.scrubbed} fake />

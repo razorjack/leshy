@@ -47,7 +47,7 @@ To add a rule, start with the [detector guide](detectors.md).
 
 The [protocol](../src/worker/protocol.ts) uses request IDs for `warmup` and
 `scrub`. The worker shares one model initialization promise. It checks inference
-on two synthetic names before accepting a session. If initialization fails, the
+on synthetic names before accepting a session. If initialization fails, the
 worker returns a rules-only result with a warning and retries initialization on
 the next model-enabled scan. A failed scrub returns an error.
 
@@ -55,12 +55,13 @@ Only one job can use the ONNX session at a time. The worker retains the newest
 queued job. Between model windows it reports progress and yields to receive
 messages, so it can abandon a superseded scan.
 
-The [model pass](../src/core/detect/semantic/detect.ts) groups long log lines
+The [GLiNER model pass](../src/core/detect/semantic/detect.ts) groups long log lines
 that differ only in digit runs and maps predictions back to each occurrence.
 It caches predictions in memory by window text, label list and threshold.
 Changing a manual correction can reuse those predictions. A completed scan
 discards unused windows. Clearing the editor sends `forget` to clear the cache
-and pending job.
+and pending job. The [website demo](website.md#browser-demo) runs Newmean
+Small without a prediction cache and keeps its settings in memory.
 
 ## What can be exported or stored
 

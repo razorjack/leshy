@@ -28,8 +28,13 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            website/package-lock.json
 
+      - run: npm --prefix .. ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
       - run: npm ci
       - run: npm run check
       - run: npm run build

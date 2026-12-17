@@ -6,9 +6,11 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "predev": "npm --prefix .. run demo:build",
     "dev": "astro dev",
-    "prebuild": "node screenshots/check.ts",
+    "prebuild": "node screenshots/check.ts && npm --prefix .. run demo:build",
     "build": "astro build",
+    "test:demo": "node test-demo.ts",
     "preview": "astro preview",
     "check": "astro check && prettier --check \"src/**/*.astro\"",
     "format": "prettier --write \"src/**/*.astro\"",

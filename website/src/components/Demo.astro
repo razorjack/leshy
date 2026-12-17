@@ -1,0 +1,294 @@
+---
+import ModelLink from "./ModelLink.astro";
+import { demo, desktop } from "../data/evaluation.ts";
+import { LINKS } from "../data/site.ts";
+---
+
+<div class="launch">
+  <button
+    class="button"
+    type="button"
+    aria-haspopup="dialog"
+    aria-describedby="demo-size demo-limit"
+    id="try-demo"
+  >
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 4 20 12 6 20Z" />
+    </svg>
+    Try in browser
+  </button>
+  <p id="demo-size">~11 MB download</p>
+</div>
+
+<dialog id="demo" aria-labelledby="demo-heading" aria-describedby="warning">
+  <div class="notice">
+    <form method="dialog">
+      <button aria-label="Close demo" title="Close demo">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M6 18 18 6" />
+        </svg>
+      </button>
+    </form>
+    <h2 id="demo-heading">Lightweight demo</h2>
+    <p id="warning">
+      This smaller model may miss sensitive information the desktop app detects. Everything runs
+      locally in your browser. Review the output before sharing.
+    </p>
+    <details>
+      <summary>Compare models and benchmark results</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Model</th>
+            <th>Size</th>
+            <th>Full coverage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Demo</th>
+            <td>
+              <ModelLink model="demo" />
+            </td>
+            <td>9.67 MB</td>
+            <td>{demo.coverage}</td>
+          </tr>
+          <tr>
+            <th>Desktop</th>
+            <td>
+              <ModelLink model="desktop" />
+            </td>
+            <td>189 MB</td>
+            <td>{desktop.coverage}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Sizes include the tokenizer before compression. Full coverage is the share of{" "}
+        {desktop.total.toLocaleString("en-US")} sensitive values Leshy replaced completely in our{" "}
+        <a href={LINKS.evaluation} target="_blank" rel="noopener noreferrer">
+          synthetic benchmark
+        </a>
+        .
+      </p>
+    </details>
+  </div>
+  <div class="stage">
+    <span role="status">Loading Leshy…</span>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#demo")!;
+  const stage = dialog.querySelector<HTMLElement>(".stage")!;
+  const status = stage.querySelector("span")!;
+  const loadingMessage = status.textContent;
+  document.querySelector("#try-demo")!.addEventListener("click", () => {
+    dialog.showModal();
+    const frame = document.createElement("iframe");
+    frame.title = "Leshy log scrubber";
+    frame.src = "/demo/index.html";
+    frame.addEventListener("load", () => {
+      const app = frame.contentDocument;
+      if (!app?.querySelector("textarea")) {
+        frame.remove();
+        status.textContent = "Could not load Leshy. Close the demo and try again.";
+        return;
+      }
+      status.hidden = true;
+      app.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          !event.defaultPrevented &&
+          !app.querySelector('[role="dialog"]')
+        )
+          dialog.close();
+      });
+    });
+    stage.append(frame);
+  });
+  dialog.addEventListener("close", () => {
+    stage.querySelector("iframe")?.remove();
+    dialog.querySelector("details")!.open = false;
+    status.hidden = false;
+    status.textContent = loadingMessage;
+  });
+</script>
+
+<style>
+  .button {
+    border: 1px solid var(--primary);
+    background: var(--background);
+    color: var(--primary);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    gap: 10px;
+  }
+  .button:hover {
+    background: var(--accent);
+    color: var(--primary);
+  }
+
+  @media (scripting: none) {
+    .launch {
+      display: none;
+    }
+  }
+  :global(html:has(#demo[open])) {
+    overflow: hidden;
+  }
+  dialog {
+    width: min(96vw, 1440px);
+    height: min(94dvh, 1050px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 24px 96px #0004;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: appear 180ms ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  dialog::backdrop {
+    background: #051914aa;
+    backdrop-filter: blur(5px);
+  }
+  .notice {
+    padding: 16px clamp(16px, 2.25vw, 32px);
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.45;
+    max-height: 50dvh;
+    overflow: auto;
+    flex-shrink: 0;
+  }
+  .notice p {
+    max-width: none;
+  }
+  h2 {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    margin-bottom: 5px;
+  }
+  form {
+    float: right;
+    position: sticky;
+    top: 0;
+    margin: -4px -6px 0 12px;
+  }
+  form button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    color: inherit;
+    background: var(--card);
+    cursor: pointer;
+  }
+  form button:hover {
+    background: var(--accent);
+  }
+  details {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 600;
+    width: fit-content;
+  }
+  table {
+    margin: 8px 0;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+  th,
+  td {
+    padding: 3px 20px 3px 0;
+  }
+  th {
+    font-weight: 600;
+  }
+  thead {
+    color: var(--muted-foreground);
+    border-bottom: 1px solid var(--border);
+  }
+  th:nth-child(n + 3),
+  td:nth-child(n + 3) {
+    text-align: right;
+  }
+  .stage {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+  }
+  .stage:has(span:not([hidden])) :global(iframe) {
+    visibility: hidden;
+  }
+  .stage :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 760px) {
+    dialog {
+      width: 100%;
+      height: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+    .notice {
+      font-size: 13px;
+      padding: 12px 16px;
+    }
+    th,
+    td {
+      padding-right: 8px;
+    }
+    th:last-child,
+    td:last-child {
+      padding-right: 0;
+    }
+  }
+</style>

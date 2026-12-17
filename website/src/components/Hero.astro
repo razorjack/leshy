@@ -1,5 +1,7 @@
 ---
+import ModelLink from "./ModelLink.astro";
 import { LINKS } from "../data/site.ts";
+import Demo from "./Demo.astro";
 import Shot from "./Shot.astro";
 ---
 
@@ -10,25 +12,37 @@ import Shot from "./Shot.astro";
     </h1>
     <p class="lead">
       Leshy replaces names, emails and API keys in logs, JSON and stack traces with realistic fakes.
-      It runs entirely offline.
+      The desktop app runs entirely offline.
     </p>
-    <a class="button" href={LINKS.releases}>
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-      </svg>
-      Download Leshy
-    </a>
-    <p class="platforms">Free for macOS, Windows and Linux</p>
+    <div class="actions">
+      <div>
+        <a class="button" href={LINKS.releases}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+          </svg>
+          Download Leshy
+        </a>
+        <p>macOS, Windows and Linux</p>
+      </div>
+      <Demo />
+    </div>
+    <p id="demo-limit">
+      The demo uses the lightweight{" "}
+      <strong>
+        <ModelLink model="demo" />
+      </strong>
+      model and may miss sensitive data the desktop app catches.
+    </p>
   </div>
   <div class="preview">
     <Shot
@@ -82,13 +96,30 @@ import Shot from "./Shot.astro";
     line-height: 1.45;
     text-wrap: balance;
   }
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
   .button {
     gap: 10px;
   }
-  .platforms {
-    margin: 12px auto 0;
-    font-size: 15px;
+  .actions > :global(div > p) {
+    margin: 10px auto 0;
+    font-size: 14px;
     font-weight: 500;
+  }
+  #demo-limit {
+    margin: 16px auto 0;
+    max-width: 56ch;
+    font-size: 14px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  @media (scripting: none) {
+    #demo-limit {
+      display: none;
+    }
   }
   .preview {
     width: min(80%, 1120px);
@@ -116,8 +147,25 @@ import Shot from "./Shot.astro";
     .preview {
       width: var(--page);
     }
-    .platforms {
-      font-size: 14px;
+  }
+  @media (max-width: 530px) {
+    .actions {
+      gap: 10px;
+    }
+    .actions :global(.button) {
+      padding: 8px 12px;
+      font-size: 15px;
+      min-height: 46px;
+      gap: 6px;
+    }
+    .actions > :global(div > p) {
+      font-size: 12px;
+      margin-top: 7px;
+    }
+  }
+  @media (max-width: 380px) {
+    .actions > :global(div .button svg) {
+      display: none;
     }
   }
   @media (max-width: 440px) {

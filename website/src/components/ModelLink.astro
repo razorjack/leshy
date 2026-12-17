@@ -1,0 +1,13 @@
+---
+import { MODEL_CARDS } from "../data/site.ts";
+
+interface Props {
+  model: keyof typeof MODEL_CARDS;
+}
+
+const { name, url } = MODEL_CARDS[Astro.props.model];
+---
+
+<a href={url} target="_blank" rel="noopener noreferrer">
+  {name}
+</a>

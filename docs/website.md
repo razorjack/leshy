@@ -2,14 +2,16 @@
 
 The [website](../website/) is a single static Astro page. It has its own
 package and lockfile because the app overrides Vite with Vite Plus. You can
-build the site from the committed screenshots without installing the app
-or downloading a model.
+build the site using the committed screenshots. The embedded demo also needs
+the root dependencies and a 9.67 MB model. The site build fetches the model
+on the first run. It does not need the desktop model.
 
 ## Run the site
 
 From the repository root, install the site dependencies and start Astro.
 
 ```sh
+npm ci
 npm --prefix website ci
 npm --prefix website run dev
 ```
@@ -19,13 +21,41 @@ types and Prettier, then `npm --prefix website run build` to check screenshots
 and write `website/dist/`. Use `npm --prefix website run preview` to inspect it.
 The root `npm run check` formats site TypeScript, CSS and JSON but skips site lint.
 
+## Browser demo
+
+**Try in browser** opens a same-origin iframe with the Svelte editor and
+the synthetic payment failure log. Closing the dialog removes the iframe,
+including its worker, settings and salt. The demo reads the site's theme.
+It never registers a service worker or sends document content to a server.
+
+Site development and production builds run `npm run demo:build` at the root.
+Run it again after changing the app while Astro is running. Vite builds into
+`website/public/demo/` without copying the app's public directory. The
+[asset script](../scripts/demo-assets.ts) uses the pinned
+[Newmean Small](https://huggingface.co/newmean-ai/pii-small) Q4 files in
+`.benchmark/`, fetching missing files and checking the [SHA-256 hashes](evaluation/models.sha256).
+The site includes the model [license](../website/public/licenses/newmean/LICENSE.txt)
+and [notice](../website/public/licenses/newmean/NOTICE.txt).
+
+The script gzips the model files and single-threaded WASM runtime into
+`.bin` files. Serve those bytes as static data. The worker uses
+`DecompressionStream` to inflate them. The 11 MB estimate includes compressed
+HTML, CSS and JavaScript plus the font. Actual transfer depends on HTTP
+compression and the browser cache.
+
+After building, run `npm --prefix website run test:demo` with Playwright
+Chromium installed. The [test](../website/test-demo.ts) serves the built
+files from disk inside Chromium. It checks that demo requests start only on
+click, estimates the download, runs a multi-window scan and simulates a failed
+model download. Review the size shown in the hero when changing the bundle.
+
 ## Keep the page in sync
 
 - Check [site copy](../website/src/components/) when shortcuts, installers,
   network access or local storage change. [site.ts](../website/src/data/site.ts)
   contains links, including the README's `#run-locally` heading.
 - [Detection figures](../website/src/data/evaluation.ts) come from the GLiNER
-  row in [scores.csv](evaluation/scores.csv) at build time. Changes to the
+  and Newmean Small rows in [scores.csv](evaluation/scores.csv) at build time. Changes to the
   engine don't update those measurements.
 - The app and site import [tokens.css](../src/tokens.css) and
   [theme.ts](../src/lib/theme.ts). [Base.astro](../website/src/layouts/Base.astro)

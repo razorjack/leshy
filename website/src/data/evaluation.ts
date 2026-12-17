@@ -1,23 +1,31 @@
 import scores from "../../../docs/evaluation/scores.csv?raw";
 
-/** The shipped model's overall row of the detection benchmark (docs/evaluation/README.md). */
-
-const MODEL_ROW = "gliner-x-small,overall,all,";
-
 const [header, ...rows] = scores.trim().split("\n");
-const row = rows.find((line) => line.startsWith(MODEL_ROW));
-if (!header || !row) throw new Error(`docs/evaluation/scores.csv has no row ${MODEL_ROW}`);
+const columns = header!.split(",");
 
-const columns = header.split(",");
-const cells = row.split(",");
-const count = (column: string): number => {
-  const cell = Number(cells[columns.indexOf(column)]);
-  if (!Number.isInteger(cell)) throw new Error(`scores.csv has no count ${column}`);
-  return cell;
+const overall = (model: string) => {
+  const row = rows.find((line) => line.startsWith(model + ",overall,all,"));
+  if (!row) throw new Error("Missing benchmark for " + model);
+  const cells = row.split(",");
+  const count = (column: string): number => {
+    const cell = Number(cells[columns.indexOf(column)]);
+    if (!Number.isInteger(cell)) throw new Error("Missing benchmark count for " + column);
+    return cell;
+  };
+  const full = count("full");
+  const partial = count("partial");
+  const missed = count("missed");
+  const total = full + partial + missed;
+  return {
+    documents: count("documents"),
+    full,
+    partial,
+    missed,
+    total,
+    coverage: ((100 * full) / total).toFixed(2) + "%",
+  };
 };
 
-export const documents = count("documents");
-export const full = count("full");
-export const partial = count("partial");
-export const missed = count("missed");
-export const total = full + partial + missed;
+export const desktop = overall("gliner-x-small");
+export const demo = overall("pii-small");
+export const { documents, full, partial, missed, total } = desktop;

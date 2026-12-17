@@ -29,7 +29,7 @@ but missed model-only names on Windows 11 with Electron 43 and macOS with
 Electron 44. The Node spike passed in both cases. WebAssembly found the names.
 This choice affects inference only.
 
-The [worker](../../src/worker/detect.worker.ts) checks that each new session
+The [GLiNER backend](../../src/worker/glinerBackend.ts) checks that each new session
 finds two synthetic names before using it. Other browsers try WebGPU with WASM
 fallback, then retry with WASM alone on failure. If startup still fails, the
 user must review the rules-only result. Run the [renderer tests](../development.md#test-the-renderer)
@@ -40,6 +40,12 @@ worker dependencies in development so the first paste doesn't trigger a reload.
 `vite-plugin-pwa` generates the service worker for web builds. The precache
 limit is 40 MB per file to accommodate the runtime. [Model files](../architecture.md#hosting)
 use a separate runtime cache.
+
+The [demo backend](../../src/worker/demoBackend.ts) uses the WASM-only entry
+point of the same ONNX runtime, with one thread so the static site needs no
+cross-origin isolation headers. It checks one synthetic name at startup and
+uses the same rules-only review flow on failure. The [site build](../website.md#browser-demo)
+ships only this backend and skips the PWA plugin.
 
 ## Tooling constraints
 

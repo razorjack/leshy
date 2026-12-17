@@ -14,3 +14,8 @@ export const LINKS = {
   desktopBuild: `${FILES}/docs/development.md#build-a-desktop-app`,
   windowsGuide: `${FILES}/docs/windows.md`,
 };
+
+export const MODEL_CARDS = {
+  demo: { name: "Newmean Small", url: "https://huggingface.co/newmean-ai/pii-small" },
+  desktop: { name: "GLiNER X-Small", url: "https://huggingface.co/knowledgator/gliner-x-small" },
+};
