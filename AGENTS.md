@@ -50,7 +50,7 @@ touched. Formatting is oxfmt's opinion: run `vp check --fix`, don't fight it.
 ## Stack (pinned versions in package.json; details & gotchas in docs/adr/0006)
 
 Vite Plus 0.2.2 (local `vp`) · Svelte 5 runes, plain Vite SPA (no SvelteKit) ·
-Tailwind 4 + shadcn-svelte (tokens in `src/app.css`, never stock) · TypeScript strict ·
+Tailwind 4 + shadcn-svelte (tokens in `src/tokens.css`, never stock) · TypeScript strict ·
 onnxruntime-web + vendored GLiNER engine + `@huggingface/tokenizers` ·
 `@faker-js/faker` **pinned exactly** (mapping-breaking if bumped, ADR-0002) ·
 vite-plugin-pwa. Scripts run on Node's native type stripping — relative imports carry

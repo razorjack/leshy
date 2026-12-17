@@ -3,7 +3,7 @@ export type Theme = "light" | "dark";
 export type ThemeSetting = Theme | "system";
 
 const KEY = "leshy-theme";
-// Match --background in app.css so the browser chrome blends with the workspace.
+// Match --background in tokens.css so the browser chrome blends with the workspace.
 const THEME_COLOR: Record<Theme, string> = { dark: "#0c1112", light: "#f3f6f5" };
 
 const darkQuery = (): MediaQueryList => window.matchMedia("(prefers-color-scheme: dark)");

@@ -1,0 +1,123 @@
+/* The palette. The app (app.css) and the website (website/) both import this file. */
+
+/* Theme choices are documented in docs/adr/0005-visual-identity.md. */
+:root {
+  color-scheme: light;
+  --radius: 0.4375rem;
+  --background: #f3f6f5;
+  --foreground: #172321;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --chrome: #fafcfb;
+  --selected: var(--card);
+  --shadow: 0 1px 3px #102e2409;
+
+  --primary: #087457;
+  --primary-foreground: #ffffff;
+  --secondary: #e5f4ed;
+  --secondary-foreground: #174636;
+  --muted: #eaf0ee;
+  --muted-foreground: #546661;
+  --accent: #d7eee5;
+  --accent-foreground: #0e4939;
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: #ffffff;
+  --border: #d8e1de;
+  --input: #c9d6d1;
+  --ring: #148864;
+
+  /* replaced-token highlight (moss tint); the .mark-* classes below change the
+     hue per entity group. Composed in @theme inline, not here: a colour
+     assembled on :root would freeze the hue before any class could change it. */
+  --mark-l: 0.42;
+  --mark-c: 0.09;
+  --mark-h: 158;
+  --mark-a: 0.13;
+  --mark-border-a: 0.45;
+
+  --chart-1: oklch(0.42 0.09 158);
+  --chart-2: oklch(0.62 0.08 125);
+  --chart-3: oklch(0.5 0.06 190);
+  --chart-4: oklch(0.65 0.1 85);
+  --chart-5: oklch(0.45 0.08 55);
+
+  --sidebar: oklch(0.95 0.01 100);
+  --sidebar-foreground: oklch(0.24 0.02 160);
+  --sidebar-primary: oklch(0.42 0.09 158);
+  --sidebar-primary-foreground: oklch(0.97 0.01 95);
+  --sidebar-accent: oklch(0.88 0.04 130);
+  --sidebar-accent-foreground: oklch(0.28 0.05 150);
+  --sidebar-border: oklch(0.87 0.015 110);
+  --sidebar-ring: oklch(0.55 0.1 158);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0c1112;
+  --foreground: #e7efec;
+  --card: #131a1c;
+  --chrome: #172022;
+  --selected: #293737;
+  --shadow: 0 1px 3px #05090925;
+
+  --primary: #63e6b4;
+  --primary-foreground: #06271d;
+  --secondary: #19342e;
+  --secondary-foreground: #abebd3;
+  --muted: #1b2628;
+  --muted-foreground: #9fafaf;
+  --accent: #243f39;
+  --accent-foreground: #bcf2dc;
+  --destructive: oklch(0.7 0.17 25);
+  --destructive-foreground: #0c1112;
+  --border: #2a3638;
+  --input: #3a4b4c;
+  --ring: #4bc99c;
+
+  --mark-l: 0.73;
+  --mark-c: 0.11;
+  --mark-h: 155;
+  --mark-a: 0.16;
+  --mark-border-a: 0.5;
+
+  --chart-1: oklch(0.68 0.11 155);
+  --chart-2: oklch(0.75 0.08 125);
+  --chart-3: oklch(0.65 0.07 190);
+  --chart-4: oklch(0.78 0.1 85);
+  --chart-5: oklch(0.6 0.08 55);
+
+  --sidebar: oklch(0.19 0.02 163);
+  --sidebar-foreground: oklch(0.92 0.012 95);
+  --sidebar-primary: oklch(0.68 0.11 155);
+  --sidebar-primary-foreground: oklch(0.14 0.02 163);
+  --sidebar-accent: oklch(0.28 0.04 150);
+  --sidebar-accent-foreground: oklch(0.9 0.03 125);
+  --sidebar-border: oklch(0.27 0.02 160);
+  --sidebar-ring: oklch(0.68 0.11 155);
+}
+
+/* One hue per entity group (src/lib/marks.ts); lightness and chroma stay the
+   theme's, so every mark recedes the same amount and only the tint differs. */
+.mark-identity {
+  --mark-h: 158;
+}
+.mark-contact {
+  --mark-h: 235;
+}
+.mark-location {
+  --mark-h: 85;
+}
+.mark-network {
+  --mark-h: 296;
+}
+.mark-secret {
+  --mark-h: 25;
+}
+.mark-id {
+  --mark-h: 320;
+}
+.mark-other {
+  --mark-c: 0.02;
+}

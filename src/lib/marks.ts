@@ -3,7 +3,7 @@ import type { EntityType } from "../core/types.ts";
 /**
  * Mark hue by what a value is, not by which detector found it: a reader
  * scanning for "did it get the credentials" wants every secret to look alike.
- * Unknown (custom) types fall into `other`. The classes are in app.css.
+ * Unknown (custom) types fall into `other`. The classes are in tokens.css.
  */
 export type MarkGroup = "identity" | "contact" | "location" | "network" | "secret" | "id" | "other";
 

@@ -19,7 +19,8 @@ color. The mark blinks slowly during detection unless the user prefers reduced m
 ### Palette
 
 The editors use flat backgrounds so the colored highlights stand out. The controls and
-borders use a subtle green tint. The full token sheet lives in `src/app.css`.
+borders use a subtle green tint. The full token sheet lives in
+`src/tokens.css`, which the website also imports.
 
 | Role              | Dark      | Light     |
 | ----------------- | --------- | --------- |
