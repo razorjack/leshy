@@ -1,6 +1,9 @@
 # Hill climbing the Leshy detection pipeline
 
-A campaign tracks one model, a baseline, a maximum number of trials and the
+For timed sessions with multiple pipelines and cached ensemble experiments,
+see [the multi-pipeline guide](race.md).
+
+A single-model campaign tracks one model, a baseline, a maximum number of trials and the
 best accepted code so far (the incumbent). The CLI evaluates local changes.
 An agent or engineer proposes the changes, reviews trade-offs and restores
 rejected edits. Nothing runs on a schedule. The CLI never edits source files,
@@ -22,7 +25,7 @@ with UTF-8 fallback alignment and overlapping windows. Nym Base uses the
 [study adapter](../../scripts/benchmark/v1/inference.ts), which can fail
 on Unicode, line endings and inputs over 256 tokens.
 
-Use a clean, isolated branch and keep a recoverable copy of the incumbent
+Check the working tree and keep a recoverable copy of the incumbent
 before editing. Start a different campaign for each model or protocol change.
 The following example allows up to eight trials. The baseline costs one full
 development and validation pass and consumes no trials.

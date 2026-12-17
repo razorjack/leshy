@@ -32,7 +32,8 @@
     "benchmark:calibrate": "node scripts/benchmark/calibrate.ts",
     "benchmark:v1:fetch": "node scripts/benchmark/v1/fetch.ts",
     "benchmark:v1": "node scripts/benchmark/v1/all.ts",
-    "climb": "node scripts/climb/cli.ts"
+    "climb": "node scripts/climb/cli.ts",
+    "race": "node scripts/race/cli.ts"
   },
   "dependencies": {
     "@faker-js/faker": "10.5.0",

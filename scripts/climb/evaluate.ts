@@ -9,7 +9,7 @@ import type { Inference } from "../benchmark/v1/inference.ts";
 export type Prediction = Pick<Span, "start" | "end" | "score" | "type" | "detector">;
 export type Cache = (Prediction[] | null)[];
 
-const predict = async (input: string, infer: Inference) => {
+export const predict = async (input: string, infer: Inference) => {
   try {
     const spans = await infer(input);
     return spans.map(({ start, end, score, type, detector }) => ({
@@ -25,7 +25,7 @@ const predict = async (input: string, infer: Inference) => {
   }
 };
 
-const restore = (input: string, entries: Prediction[]): Span[] =>
+export const restore = (input: string, entries: Prediction[]): Span[] =>
   entries.map((entry) => {
     const { start, end, score } = entry;
     if (
