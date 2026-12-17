@@ -7,7 +7,7 @@ import type { Span } from "../core/types.ts";
 import type { ResolvedConfig } from "../core/config.ts";
 import { resolveConfig } from "../core/config.ts";
 import { scrub } from "../core/engine.ts";
-import { detectSemantic } from "../core/detect/semantic/detect.ts";
+import { detectSemantic, WindowCache } from "../core/detect/semantic/detect.ts";
 import { models } from "../core/detect/semantic/models.ts";
 import { Gliner } from "../core/detect/semantic/gliner/runtime.ts";
 import { glinerTokenizer } from "../core/detect/semantic/tokenizer.ts";
@@ -17,6 +17,10 @@ import type { WorkerRequest, WorkerResponse, WorkerStage } from "./protocol.ts";
 // wasm + mjs are bundled same-origin via ?url (CSP connect-src 'self'); the
 // service worker precaches them. JSEP build → WebGPU with a wasm fallback.
 ort.env.wasm.wasmPaths = { wasm: wasmUrl, mjs: mjsUrl };
+// The default stops at four threads. Six are about a fifth faster on a ten-core
+// machine, and the share leaves cores for the UI on a smaller one.
+if (self.crossOriginIsolated)
+  ort.env.wasm.numThreads = Math.min(6, Math.ceil(navigator.hardwareConcurrency * 0.6));
 
 const baseConfig = resolveConfig(userConfig);
 
@@ -100,12 +104,25 @@ const getGliner = (): Promise<Gliner> =>
 type ScrubRequest = Extract<WorkerRequest, { kind: "scrub" }>;
 
 const post = (response: WorkerResponse): void => self.postMessage(response);
-const progress = (id: number, stage: WorkerStage): void => post({ id, kind: "progress", stage });
+const progress = (id: number, stage: WorkerStage, fraction?: number): void =>
+  post({ id, kind: "progress", stage, fraction });
 const fail = (id: number, error: unknown): void =>
   post({ id, kind: "error", message: message(error) });
 
 const message = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
+
+const windowCache = new WindowCache();
+
+// The session runs on this thread, so newer requests are only delivered when
+// the event loop turns. Without this a superseded scan would run to its end.
+const nextTurn = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+
+const reportWindow = async (requestId: number, done: number, total: number): Promise<void> => {
+  progress(requestId, "detecting", done / total);
+  await nextTurn();
+  if (queued) throw new Error("superseded");
+};
 
 interface SemanticState {
   semantic?: (input: string) => Promise<Span[]>;
@@ -123,7 +140,10 @@ const prepareSemantic = async (
     const gliner = await getGliner();
     return {
       semantic: (input) =>
-        detectSemantic(input, config.detectors, gliner, config.semantic.threshold),
+        detectSemantic(input, config.detectors, gliner, config.semantic.threshold, {
+          cache: windowCache,
+          onWindow: (done, total) => reportWindow(requestId, done, total),
+        }),
     };
   } catch (error: unknown) {
     // Recall first: the rule-based layers still catch most of the fixture
@@ -182,6 +202,11 @@ self.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
       () => post({ id: request.id, kind: "ready" }),
       (error: unknown) => fail(request.id, error),
     );
+    return;
+  }
+  if (request.kind === "forget") {
+    queued = undefined;
+    windowCache.clear();
     return;
   }
   queued = request;

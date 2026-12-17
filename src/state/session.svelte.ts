@@ -23,6 +23,8 @@ class Session {
    */
   scrubbedFrom = $state("");
   stage = $state<SessionStage>("idle");
+  /** Share of the text the model has read in the current scan, from 0 to 1. */
+  progress = $state(0);
   error = $state<string | undefined>(undefined);
   /** The last result was produced without the model (it failed to load). */
   warning = $state<string | undefined>(undefined);
@@ -57,6 +59,7 @@ class Session {
     this.replacements = [];
     this.scrubbedFrom = "";
     this.stage = "idle";
+    this.progress = 0;
     this.error = undefined;
     this.warning = undefined;
   }
@@ -66,7 +69,8 @@ class Session {
       this.worker = new ScrubWorker();
       // A progress message only matters while a run is in flight; a stale one
       // must not revive the indicator after the input was cleared.
-      this.worker.onStage = (stage) => {
+      this.worker.onStage = (stage, fraction = 0) => {
+        this.progress = fraction;
         if (this.stage === "working" || this.stage === "loading-model") {
           this.stage = stage === "loading-model" ? "loading-model" : "working";
         }
@@ -85,7 +89,10 @@ class Session {
       this.fileName = undefined;
     }
     this.input = input;
-    if (!input.trim()) return;
+    if (!input.trim()) {
+      this.worker?.forget();
+      return;
+    }
     this.stage = "working";
     if (immediate) void this.run(input);
     else this.timer = setTimeout(() => void this.run(input), DEBOUNCE_MS);

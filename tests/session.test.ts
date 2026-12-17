@@ -12,6 +12,7 @@ vi.mock("../src/worker/client.ts", () => ({
   ScrubWorker: class {
     warmup() {}
     cancel() {}
+    forget() {}
     scrub = scan;
   },
 }));

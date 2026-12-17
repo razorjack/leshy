@@ -143,7 +143,7 @@
       {#if session.stage === 'loading-model'}
         Loading model…
       {:else if scanning}
-        Scanning…
+        Scanning…{#if session.progress > 0}&nbsp;{Math.round(session.progress * 100)}%{/if}
       {:else}
         <span class:text-primary={total > 0} class="font-medium">{total} {total === 1 ? 'replacement' : 'replacements'}</span>
       {/if}

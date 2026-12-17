@@ -16,14 +16,15 @@ export class ScrubWorker {
     { resolve: (outcome: ScrubOutcome) => void; reject: (error: Error) => void }
   >();
 
-  onStage: ((stage: WorkerStage) => void) | undefined;
+  onStage: ((stage: WorkerStage, fraction?: number) => void) | undefined;
 
   constructor() {
     this.worker = new Worker(new URL("./detect.worker.ts", import.meta.url), { type: "module" });
     this.worker.addEventListener("message", (event: MessageEvent<WorkerResponse>) => {
       const response = event.data;
       if (response.kind === "progress") {
-        this.onStage?.(response.stage);
+        const isStale = response.fraction !== undefined && response.id !== this.lastScrubId;
+        if (!isStale) this.onStage?.(response.stage, response.fraction);
         return;
       }
       const pendingRequest = this.pending.get(response.id);
@@ -44,6 +45,11 @@ export class ScrubWorker {
   /** Starts model download/initialisation without blocking first paint. */
   warmup(): void {
     this.post({ id: this.nextId++, kind: "warmup" });
+  }
+
+  /** The input was cleared, so nothing derived from it should stay in memory. */
+  forget(): void {
+    this.post({ id: this.nextId++, kind: "forget" });
   }
 
   /**

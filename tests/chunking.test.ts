@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { detectSemantic } from "../src/core/detect/semantic/detect.ts";
+import { detectSemantic, WindowCache } from "../src/core/detect/semantic/detect.ts";
 import { resolveConfig } from "../src/core/config.ts";
 import type { Gliner } from "../src/core/detect/semantic/gliner/runtime.ts";
 import type { GlinerEntity } from "../src/core/detect/semantic/gliner/types.ts";
@@ -111,5 +111,73 @@ describe("semantic cutoffs", () => {
     expect(await types(resolveConfig({ semantic: { threshold: 0.35 } }))).toEqual([]);
     const semantic = { threshold: 0.5, thresholds: { person: 0.25, org: 0.3 } };
     expect(await types(resolveConfig({ semantic }))).toEqual(["person", "org"]);
+  });
+});
+
+describe("repeated model work", () => {
+  const counting = () => {
+    const texts: string[] = [];
+    const gliner = {
+      extractEntities: (text: string): Promise<GlinerEntity[]> => {
+        texts.push(text);
+        return mockGliner.extractEntities(text, [], {});
+      },
+    } as unknown as Gliner;
+    return { texts, gliner };
+  };
+
+  it("reads one line per template and places its findings on every repeat", async () => {
+    const line = (second: number, ms: number): string =>
+      `2026-03-07T10:00:${second}Z level=info msg="login ok for Zorluk" took ${ms}ms`;
+    const input = [line(10, 5), "other Mikvane line", line(11, 1234), line(12, 42)].join("\n");
+    const { texts, gliner } = counting();
+    const spans = await detectSemantic(input, detectors, gliner, 0.35);
+
+    expect(texts.join("").match(/login ok/g)).toHaveLength(1);
+    for (const span of spans) expect(input.slice(span.start, span.end)).toBe(span.text);
+    expect(spans.map((span) => span.text).sort()).toEqual([
+      "Mikvane",
+      "Zorluk",
+      "Zorluk",
+      "Zorluk",
+    ]);
+    expect(new Set(spans.map((span) => span.start))).toHaveLength(4);
+  });
+
+  it("keeps short repeated lines as context", async () => {
+    const { texts, gliner } = counting();
+    const input = '{\n  "status": "open"\n},\n{\n  "status": "open"\n}';
+    await detectSemantic(input, detectors, gliner, 0.35);
+    expect(texts).toEqual([input]);
+  });
+
+  it("reuses windows between runs and forgets them on request", async () => {
+    const input = Array.from({ length: 600 }, (_, i) => `word${i}`).join(" ");
+    const { texts, gliner } = counting();
+    const cache = new WindowCache();
+    const run = (text: string) => detectSemantic(text, detectors, gliner, 0.35, { cache });
+    await run(input);
+    const windowCount = texts.length;
+    await run(input);
+    expect(texts).toHaveLength(windowCount);
+    await run(input + " more");
+    expect(texts).toHaveLength(windowCount + 1);
+    cache.clear();
+    await run(input);
+    expect(texts).toHaveLength(2 * windowCount + 1);
+  });
+
+  it("keeps finished windows of an abandoned run", async () => {
+    const input = Array.from({ length: 600 }, (_, i) => `word${i}`).join(" ");
+    const { texts, gliner } = counting();
+    const cache = new WindowCache();
+    const onWindow = (done: number): void => {
+      if (done === 2) throw new Error("superseded");
+    };
+    const abandoned = detectSemantic(input, detectors, gliner, 0.35, { cache, onWindow });
+    await expect(abandoned).rejects.toThrow("superseded");
+    expect(texts).toHaveLength(2);
+    await detectSemantic(input, detectors, gliner, 0.35, { cache });
+    expect(texts).toHaveLength(3);
   });
 });
