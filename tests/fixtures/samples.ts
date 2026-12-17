@@ -10,8 +10,7 @@ export type Sample = {
   gold: Expectation[];
 };
 
-/** The brief's five sample inputs. Structural + key-context must catch all of
- * these without the model (verified by tests/detect.test.ts). */
+/** These cases must pass with the model disabled. */
 export const samples: Sample[] = [
   {
     name: "json-nested",

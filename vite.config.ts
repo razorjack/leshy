@@ -90,8 +90,7 @@ export default defineConfig(({ mode }) => ({
     options: { typeAware: true, typeCheck: true },
     // generated shadcn-svelte barrels re-export named symbols from .svelte
     // modules, which tsgolint cannot see; svelte-check owns those files.
-    // e2e/ + playwright.config.ts import @playwright/test, an intentionally
-    // uninstalled dev-only dependency (step 17, adr/0006).
+    // Playwright is optional in the root package (docs/development.md).
     // website/ has its own install and its own `npm run check` (docs/website.md).
     ignorePatterns: ["src/lib/components/ui/**", "e2e/**", "playwright.config.ts", "website/**"],
   },

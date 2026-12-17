@@ -10,10 +10,6 @@ import { samples, hardSamples } from "../../tests/fixtures/samples.ts";
 import { addScores, evaluateSample, type SampleScore } from "./evaluate.ts";
 import { loadGlinerNode } from "./gliner-node.ts";
 
-// The PII validation spike (docs/adr/0001-pii-detection.md). Runs the full
-// detection pipeline — structural + key-context + GLiNER — over the brief's
-// samples plus a hard set with no key hints, and fails on any regression.
-//
 // Usage: npm run models:fetch && npm run spike [-- <model-id>]
 
 const modelId = process.argv[2] ?? DEFAULT_MODEL;
