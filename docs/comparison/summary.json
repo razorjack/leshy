@@ -1,0 +1,70 @@
+{
+  "corpus": "673d40ef600bb2ab9a51abe69f66ebdf1dd536af83650e3879b9b96ba9aa4a41",
+  "documents": 2304,
+  "positive": 1728,
+  "occurrences": 3840,
+  "results": {
+    "desktop": {
+      "failedDocuments": 128,
+      "cleanFailures": 259,
+      "defects": 0,
+      "alarms": 259,
+      "whole": 58,
+      "fragments": 71,
+      "identifying": 859,
+      "excess": 7755,
+      "inexact": 435,
+      "uncovered": 1170
+    },
+    "nym": {
+      "failedDocuments": 126,
+      "cleanFailures": 112,
+      "defects": 0,
+      "alarms": 112,
+      "whole": 103,
+      "fragments": 33,
+      "identifying": 1290,
+      "excess": 1210,
+      "inexact": 490,
+      "uncovered": 1474
+    },
+    "context": {
+      "failedDocuments": 128,
+      "cleanFailures": 259,
+      "defects": 0,
+      "alarms": 259,
+      "whole": 58,
+      "fragments": 71,
+      "identifying": 859,
+      "excess": 7755,
+      "inexact": 435,
+      "uncovered": 1170
+    }
+  },
+  "paired": {
+    "desktopVsNym": {
+      "bothFailed": 49,
+      "firstOnlyFailed": 79,
+      "secondOnlyFailed": 77,
+      "bothPassed": 1523
+    },
+    "contextVsNym": {
+      "bothFailed": 49,
+      "firstOnlyFailed": 79,
+      "secondOnlyFailed": 77,
+      "bothPassed": 1523
+    }
+  },
+  "timing": {
+    "desktop": {
+      "medianMs": 9.24,
+      "p95Ms": 21.86,
+      "peakMiB": 971
+    },
+    "nym": {
+      "medianMs": 14.8,
+      "p95Ms": 34.52,
+      "peakMiB": 929
+    }
+  }
+}
