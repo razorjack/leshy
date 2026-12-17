@@ -1,4 +1,5 @@
 import type { NamePart, Span } from "../types.ts";
+import { isEverydayWord } from "./everydayWords.ts";
 
 /**
  * Other spellings of a value that was already detected: `Anna Nowak` as
@@ -11,14 +12,6 @@ const GAP = /^(?:[_\-.+]|%20|, ?|[ \t\u00a0]{1,3})?$/;
 // "will may" is a sentence, "will_may" is a name.
 const JOINED_GAP = /^(?:[_\-.+]|%20)?$/;
 const SPACE = /^[ \t\u00a0]+$/;
-
-// Given names and surnames that are also everyday or technical words. Alone
-// they are left to the model, which reads the sentence around them.
-const AMBIGUOUS = new Set(
-  "will mark grace rose hope faith frank bill page grant chase summer april august june may art dean major price case long young king brown green white black gray grey bush cook baker miller mason carter cooper taylor smith field fields hill wood woods stone banks bond booth cash child church cross day diamond dollar fox gold good hall hardy head holiday house hunt hunter james joy lane law little love marsh max mercy miles moon morning nice noble north olive park parks pace penny pepper piper pope power powers queen ray read reason rich ridge river rivers robin rock rob rush sage sharp short silver sky small snow son south spring star steel storm strong sun swift tab wall ward ware waters wave way weeks wells west wild winter wise wolf worth root user admin test demo null info data table service client server default system core main node react ruby rails java python swift docker jenkins salem alter chance christian dick drew early ford gene gay guy hank harry jack jean jerry jimmy john josh ken lance lee mike nick pat pierce randy skip sandy sue ted terry tony trace victor wade van von der den del las los".split(
-    " ",
-  ),
-);
 
 const fold = (text: string): string =>
   text
@@ -146,8 +139,8 @@ const addPerson = (index: Index, identity: Identity): void => {
   if (surname.length >= MIN_SURNAME_LOGIN)
     addOnce(index.logins, first.charAt(0) + surname, identity);
   if (identity.kind !== "name") return;
-  if (!AMBIGUOUS.has(first)) addOnce(index.lone, first, { identity, word: first, part: "first" });
-  if (AMBIGUOUS.has(surname)) return;
+  if (!isEverydayWord(first)) addOnce(index.lone, first, { identity, word: first, part: "first" });
+  if (isEverydayWord(surname)) return;
   const lone: Lone = { identity, word: surname, part: "last" };
   addOnce(index.lone, surname, lone);
   if (surname.length >= MIN_INFLECTED) addOnce(index.loneStems, stemOf(surname), lone);
@@ -179,7 +172,7 @@ const buildIndex = (identities: Identity[]): Index => {
 
 /** Whether the parts from `position` on spell `words` in order. */
 const spelledAt = (input: string, parts: Part[], position: number, words: string[]): boolean => {
-  const allowedGap = words.every((word) => AMBIGUOUS.has(word)) ? JOINED_GAP : GAP;
+  const allowedGap = words.every((word) => isEverydayWord(word)) ? JOINED_GAP : GAP;
   let spaced = true;
   let exact = true;
   for (let offset = 0; offset < words.length; offset++) {

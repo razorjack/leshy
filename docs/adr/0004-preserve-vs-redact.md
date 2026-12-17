@@ -65,6 +65,10 @@ The ordering encodes the policy questions:
   frames, class-like names, products and paths. It never touches spans from rules, so a
   name under `full_name` is still replaced when it looks like code. A bare `name` next to
   fields such as `version`, `runs-on` or `primary_key` is treated as the name of a thing.
+- **A weak guess needs a neighbour.** With the default model an `org` span below 0.5 or an
+  `address` span below 0.4 is dropped after merging, unless a confident span sits right
+  beside it. The lower cutoffs still apply first, because low-scoring fragments complete a
+  street address. Thresholds set in the config switch this rule off.
 - **A found value is followed into other spellings.** `Anna Nowak` is also replaced in
   `nowak_anna.pdf`, `AnnaNowak`, `anowak`, `Anny Nowak` and as a lone `Anna`. Each word gets
   the matching word of the same fake. A phone number is followed across separators and with

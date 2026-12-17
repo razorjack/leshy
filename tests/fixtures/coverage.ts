@@ -241,6 +241,7 @@ export const coverage: Record<string, string[]> = {
     "Signed-off-by: <<piotr chrzan>> <<<pch@wp.test>>>",
     "On Tue, Mar 3, <<Piotr Chrzan>> wrote:",
     "a1b2c3d4 (<<Piotr Chrzan>> 2024-01-02 10:00:00 +0100 12) foo",
+    "git log: <<pchrzan>> <<<pch@wp.test>>> fixed rounding",
     "Dear Mr. <<Abernathy>>,",
     "Hi <<Siobhán>>,",
     "Regards,\n<<Siobhán>>",
@@ -251,6 +252,19 @@ export const coverage: Record<string, string[]> = {
     "deliver to <<1600 Pennsylvania Ave NW, Washington, DC 20500>>",
     "<<Piękna 12/4, 00-001 Warszawa>>",
     "POINT(<<21.0122287 52.2296756>>)",
+  ],
+  speakers: [
+    "<<Piotr>>: hej\n<<Kasia>>: cześć",
+    "<<Piotr>>: hej",
+    "[10:24] <<Maria>>: cannot log in",
+    '{"messages":["ok",\n"<<Helena>>: where is my parcel?"]}',
+  ],
+  hosts: [
+    "connect to <<crm.wrzos.pl>>:443 failed",
+    "getaddrinfo ENOTFOUND <<mail.wrzos-logistics.test>>",
+    "dial tcp: lookup <<db1.wrzos.test>> on 10.0.0.2:53: no such host",
+    "ssh <<bastion.wrzos.test>>",
+    "connect to <<crm.wrzos.test>>:443 failed, see https://<<crm.wrzos.test>>/login",
   ],
 };
 
@@ -330,5 +344,17 @@ export const clean: Record<string, string[]> = {
     '{"total_tokens":1532,"max_tokens":4096,"token":"EOF"}',
     '{"server":"nginx","host":"localhost","domain":"billing"}',
     "Product Owner: retry 7126",
+  ],
+  speakers: [
+    "Host: localhost\nAccept: text\nConnection: close",
+    "Status: open\nPriority: high\nMark: done",
+    "Price: 42\nColor: red\nSize: large",
+    "Error: ENOENT\nCause: missing file",
+  ],
+  hosts: [
+    "main.go:42 app.module.ts:17 order.rb:88 src/script.pl:12 build.rs:443",
+    "connect to api.stripe.com:443 and localhost:5432 and redis:6379",
+    "connecting to database and resolving dependencies",
+    "https://app.test/orders",
   ],
 };

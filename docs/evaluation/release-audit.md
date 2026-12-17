@@ -9,31 +9,39 @@ Every number below compares `f16ac4f` with this branch.
 
 | Measure                                            | Before | After |
 | -------------------------------------------------- | -----: | ----: |
-| Probes that leaked, rules only, of 509             |    374 |    55 |
+| Probes that leaked, rules only, of 509             |    374 |    53 |
 | Probes that leaked, with the model, of 509         |    163 |    20 |
-| Same probes between log lines, with the model      |    202 |    19 |
-| Unseen cases that leaked, rules only, of 40        |     23 |    18 |
+| Same probes between log lines, with the model      |    202 |    20 |
+| Unseen cases that leaked, rules only, of 40        |     23 |    17 |
 | Unseen cases that leaked, with the model, of 40    |      3 |     0 |
-| Clean documents changed, with the model, of 60     |     47 |    10 |
+| Clean documents changed, with the model, of 100    |     77 |    14 |
 | Benchmark occurrences fully covered, of 2,760      |  2,674 | 2,674 |
-| Benchmark characters replaced outside marked spans |  2,019 | 1,869 |
+| Benchmark characters replaced outside marked spans |  2,019 |   904 |
 | Benchmark negative documents changed, of 360       |      0 |     0 |
 
-The rules were written against the 509 probes and tuned on the 60 clean documents, so those
-rows overstate the improvement on new text. Two of the three clean sets were first measured
-before any tuning on them: 11 of 20 and 12 of 20 documents changed, against 17 and 14 for
-`f16ac4f`. The 40 unseen cases were written after the last rule and nothing was changed
-because of them.
+The rules were written against the 509 probes, and the code-name lists were tuned on the first
+60 clean documents, so those rows overstate the improvement on new text. The 40 unseen cases
+were written after the rules. One login rule was added later because of them.
 
-The remaining probes fall into four groups. Nine are the traits that are off by default.
+Clean documents were written in five sets of 20. The word lists did not generalise: the
+fourth set changed in 16 documents when first measured, against 17 for `f16ac4f`. Model scores
+did separate the two kinds. A guess now needs 0.5 for an organization and 0.4 for an address to
+stand alone, and a weaker one counts only beside a confident hit. That halved the text
+replaced by mistake and lost no benchmark occurrence. The fifth set was written after this
+change and not used for tuning. It changed in 6 of 20 documents, against 13 for `f16ac4f`.
+Typical leftovers are `BUILD SUCCESS` and `WebSocket`.
+
+The remaining probes fall into three groups. Nine are the traits that are off by default.
 Some hold values that cannot exist, such as a card number that fails its checksum or the
-documentation NINO `QQ123456C`, which is also the range Leshy draws fakes from. Some are
+documentation NINO `QQ123456C`, which is also the range Leshy draws fakes from. The others are
 choices: a login under `user_id` and a plain `fingerprint` stay readable for debugging, and a
-BIC identifies a bank. Two are known gaps: a single first name before a colon
-(`Piotr: hej`), and a bare public hostname such as `crm.customer.test:443`.
+BIC identifies a bank.
 
-Clean text is still changed more often than it should be. The model is responsible for nine
-of the ten documents, for example `npm ERR` and `HikariPool-1`.
+A lone first name before a colon is recognised from the first names bundled with Faker, and
+a nickname only next to such a name. `Kasia: hej` alone still survives. A hostname is replaced
+when it has a port, follows a connection phrase or sits under a host key, and then everywhere
+else in the text. A host that appears only inside a URL stays, because most of those are the
+application's own address.
 
 A repetitive 124 KB log took 0.27 s in Node instead of about 13 s, because the model now
 reads each log template once. Varied text gains nothing on the first scan. Before

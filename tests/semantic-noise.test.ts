@@ -69,3 +69,33 @@ describe("model spans on program text", () => {
     }
   });
 });
+
+describe("weak model guesses", () => {
+  const guess = (input: string, text: string, type: string, score: number): Span => {
+    const start = input.indexOf(text);
+    const end = start + text.length;
+    return { start, end, text, type, detector: type, source: "semantic", score };
+  };
+  const outputOf = async (input: string, ...spans: Span[]): Promise<string> =>
+    (await scrub(input, { config, semantic: () => Promise.resolve(spans) })).output;
+
+  it("need a confident neighbour", async () => {
+    const alone = "Consumer rebalancing";
+    expect(await outputOf(alone, guess(alone, "Consumer", "org", 0.4))).toBe(alone);
+
+    const beside = "kontakt z Krystian Wrzos, Koper s.c.";
+    const output = await outputOf(
+      beside,
+      guess(beside, "Krystian Wrzos", "person", 0.9),
+      guess(beside, "Koper s.c.", "org", 0.4),
+    );
+    expect(output).not.toContain("Koper");
+  });
+
+  it("follow explicitly configured thresholds instead", async () => {
+    const input = "Consumer rebalancing";
+    const semantic = () => Promise.resolve([guess(input, "Consumer", "org", 0.4)]);
+    const custom = resolveConfig({ semantic: { thresholds: { org: 0.3 } } });
+    expect((await scrub(input, { config: custom, semantic })).output).not.toContain("Consumer");
+  });
+});

@@ -1,0 +1,67 @@
+import type { CustomDetector, Span } from "../../types.ts";
+import { isGivenName } from "../../generate/givenNames.ts";
+import { generators } from "../../generate/generators.ts";
+import { isEverydayWord } from "../everydayWords.ts";
+
+type Hit = Pick<Span, "start" | "end" | "text">;
+
+// `Piotr: hej`, `[10:24] Kasia: ok`, and the same inside a quoted message.
+const TURN =
+  /^([ \t>*-]*["']?(?:\[?\d{1,2}:\d{2}(?::\d{2})?\]?[ \t]+)?)(\p{Lu}[\p{Ll}\p{M}'’-]{1,24}):[ \t]+\S/u;
+
+// One of these beside a name means a form or a header block, not a conversation.
+const FIELD_WORD =
+  /^(?:accept|account|action|address|amount|author|body|branch|cause|city|code|comment|connection|content|cookie|count|country|customer|date|description|details|duration|email|environment|error|event|expires|file|from|host|id|info|key|level|line|location|message|method|mode|name|note|notes|order|origin|output|path|phone|port|priority|query|reason|referer|request|response|result|role|server|source|state|status|step|subject|summary|time|title|to|total|type|url|user|value|version|warning)$/i;
+
+interface Turn extends Hit {
+  line: number;
+}
+
+const findTurns = (input: string): Turn[] => {
+  const turns: Turn[] = [];
+  let offset = 0;
+  for (const [line, text] of input.split("\n").entries()) {
+    const match = TURN.exec(text);
+    if (match) {
+      const start = offset + match[1]!.length;
+      turns.push({ line, start, end: start + match[2]!.length, text: match[2]! });
+    }
+    offset += text.length + 1;
+  }
+  return turns;
+};
+
+/** Runs of turns on neighbouring lines. */
+const conversations = (turns: Turn[]): Turn[][] => {
+  const blocks: Turn[][] = [];
+  for (const turn of turns) {
+    const block = blocks.at(-1);
+    if (block && turn.line - block.at(-1)!.line === 1) block.push(turn);
+    else blocks.push([turn]);
+  }
+  return blocks;
+};
+
+const isName = (turn: Turn): boolean =>
+  isGivenName(turn.text) && !isEverydayWord(turn.text) && !FIELD_WORD.test(turn.text);
+
+/**
+ * A nickname such as Kasia is in no list, but a known name on the next line
+ * shows that the labels are people.
+ */
+const speakersIn = (block: Turn[]): Turn[] => {
+  const named = block.filter(isName);
+  if (named.length === 0 || block.some((turn) => FIELD_WORD.test(turn.text))) return named;
+  return block;
+};
+
+/** A first name that opens a chat line. The model drops these as field names. */
+export const speaker: CustomDetector = {
+  id: "speaker",
+  label: "Person name",
+  type: "person",
+  kind: "custom",
+  enabled: true,
+  match: (input) => conversations(findTurns(input)).flatMap(speakersIn),
+  generate: generators.person,
+};

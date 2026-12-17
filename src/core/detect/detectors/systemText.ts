@@ -1,5 +1,6 @@
 import type { CustomDetector, StructuralDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
+import { PUBLIC_HOST } from "../codeNoise.ts";
 import { captures } from "./captures.ts";
 import { NOT_A_PERSON } from "./username.ts";
 
@@ -26,6 +27,8 @@ const LOGIN_PATTERNS = [
   new RegExp(String.raw`^[bcdlps-][rwxsStT-]{9}[@+.]? +\d+ ${LOGIN} +\S+ +\d`, "dgm"),
   // shell prompt: `maya@laptop ~ %`, `maya@web-1:/srv$`
   /^\[?([a-z_][\w.-]*)@[\w.-]+(?::| )(?:~|\/)\S*\]? ?[%$#](?: |$)/dgm,
+  // mailbox written with a login: `maya_b <maya@...>`
+  /(?<![\w.@/-])([a-z][\w.-]{2,40}) <[^\s<>@]+@[^\s<>@]+>/dg,
   // chat export: `[10:24] maya_b: hi`
   /^\[\d{1,2}:\d{2}\] ([a-z][\w.-]{2,}): /dgm,
   /(?:assigned to|reviewed by|mentioned by|requested by|thanks|cc|ping|hi|hey|author|reviewer):? @([A-Za-z][\w-]{2,})(?![\w/.])/dgi,
@@ -76,6 +79,50 @@ export const systemHost: CustomDetector = {
     captures(input, HOST_PATTERNS).filter(
       // Kubernetes service names describe the cluster, not a customer.
       (hit) => !/\.svc(?:\.cluster)?\.local$|\.example$|^localhost/i.test(hit.text),
+    ),
+  generate: generators.hostname,
+};
+
+const HOST = String.raw`((?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.){1,6}[a-z]{2,24})(?![\w-]|\.\w)`;
+const REMOTE_HOSTS = [
+  new RegExp(String.raw`(?<![\w./@\\-])${HOST}(?=:\d{2,5}(?!\d|:\d))`, "dgi"),
+  new RegExp(
+    String.raw`\b(?:connect(?:ed|ing|ion)? (?:to|from)|could not resolve(?: host)?:?|resolv(?:e|ing)|ENOTFOUND|EAI_AGAIN|lookup|ping|telnet|ssh|nslookup|dig|upstream|vhost|certificate for|handshake with|hostname|host) ["'\`]?${HOST}(?!\()`,
+    "dgi",
+  ),
+];
+
+// \`main.go:42\` is a source position. Some of these are also country domains,
+// which then need a third label to count as a host. Poland is common enough to
+// also accept a well-known port: `wrzos.pl:443`.
+const FILE_EXTENSION =
+  /\.(?:c|cc|cfg|conf|cpp|cs|css|csv|erl|ex|exs|gem|go|h|hpp|html?|java|js|json|jsx|kt|lock|log|lua|md|mjs|php|pl|py|rb|rs|sass|scala|scss|sh|sql|svelte|swift|tf|toml|ts|tsx|txt|vue|xml|ya?ml)$/i;
+const COUNTRY_DOMAIN = /\.(?:cc|md|pl|py|rs|sh)$/i;
+const SERVICE_PORT =
+  /^:(?:21|22|25|53|80|110|143|389|443|465|587|636|993|995|1433|1521|3306|3389|5432|5671|5672|6379|6443|8000|8080|8443|9092|9200|11211|27017)(?!\d)/;
+
+const isHost = (host: string, after: string): boolean => {
+  if (PUBLIC_HOST.test(host) || /(?:^|\.)example(?:\.(?:com|net|org))?$|\.svc(?:\.|$)/i.test(host))
+    return false;
+  if (!FILE_EXTENSION.test(host)) return true;
+  if (host.split(".").length > 2) return COUNTRY_DOMAIN.test(host);
+  return host.endsWith(".pl") && SERVICE_PORT.test(after);
+};
+
+/**
+ * A server somebody connects to. Its domain often is the customer's name. Hosts
+ * of well-known services stay, and so does a host that appears only in a URL:
+ * most of those are the application's own address.
+ */
+export const remoteHost: CustomDetector = {
+  id: "remote-host",
+  label: "Hostname",
+  type: "hostname",
+  kind: "custom",
+  enabled: true,
+  match: (input) =>
+    captures(input, REMOTE_HOSTS).filter((hit) =>
+      isHost(hit.text, input.slice(hit.end, hit.end + 7)),
     ),
   generate: generators.hostname,
 };

@@ -109,3 +109,29 @@ export const filterSemantic = (
       return true;
     });
 };
+
+/** `Żaneta Grudzień`, `Krystian Żurawski, Koper s.c.` */
+const BESIDE = /^,? $/;
+
+/**
+ * Drops model guesses too weak to stand alone. A confident span right beside
+ * one shows that the text is about a person or a place there, so it stays.
+ * Expects merged spans sorted by start.
+ */
+export const dropWeakGuesses = (spans: Span[], input: string, detectors: Detector[]): Span[] => {
+  const cutoffs = new Map<string, number>();
+  for (const detector of detectors) {
+    if (detector.kind === "semantic") cutoffs.set(detector.id, detector.loneThreshold ?? 0);
+  }
+  const isWeak = (span: Span): boolean =>
+    span.source === "semantic" && span.score < (cutoffs.get(span.detector) ?? 0);
+
+  return spans.filter((span, index) => {
+    if (!isWeak(span)) return true;
+    const previous = spans[index - 1];
+    const next = spans[index + 1];
+    if (previous && !isWeak(previous) && BESIDE.test(input.slice(previous.end, span.start)))
+      return true;
+    return next !== undefined && !isWeak(next) && BESIDE.test(input.slice(span.end, next.start));
+  });
+};

@@ -6,8 +6,8 @@ import type { Range } from "./ranges.ts";
  * prose and reads `OrderService` or `Redis` as an organisation.
  */
 
-// Frames name files and functions. Only the location part is claimed, so an
-// error message on the same line is still read.
+// Text a tool prints in a fixed form. Only that part is claimed, so an error
+// message on the same line is still read.
 const FRAMES = [
   // JS and Java: `at OrderList.render (/app/src/OrderList.tsx:42:13)`
   /^[ \t]*at (?:async |new )?[\w$.<>[\]/ #-]{1,200}\([^()\n]{0,300}\)/gm,
@@ -23,6 +23,14 @@ const FRAMES = [
   // Logger names: `c.e.s.OrderService -`, `[http-nio-8080-exec-5]`
   /(?<![\w.])(?:[a-z]\w{0,60}\.){1,8}[A-Z]\w{1,80}(?= *[-:])/g,
   /\[[a-z][\w-]{0,80}-\d+\]/g,
+  // Rust: `thread 'tokio-runtime-worker' panicked`
+  /\bthread '[^'\n]{1,80}'/g,
+  /^npm (?:ERR!|WARN|error|warn|notice)/gm,
+  // `react-table@7.8.0`
+  /(?<![\w@./-])@?[a-z][\w./-]{0,100}@[\^~]?\d+\.\d+[\w.-]*/g,
+  // `Fri Mar 07 10:00:00.123456 2026`
+  /\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),? (?:[A-Z][a-z]{2} +\d{1,2}|\d{1,2} [A-Z][a-z]{2})(?: \d{4})? \d{2}:\d{2}:\d{2}(?:\.\d+)?(?: [A-Z]{3,4})?(?: \d{4})?/g,
+  /\b(?:Africa|America|Antarctica|Asia|Atlantic|Australia|Europe|Indian|Pacific)\/[A-Z][\w+-]*(?:\/[A-Z]\w*)?/g,
 ];
 
 export const frameRanges = (input: string): Range[] =>
@@ -45,9 +53,16 @@ const CODE_PHRASE =
   /^(?:E[A-Z]{4,}|[A-Z]{3,} \d+|.* (?:API|SDK|CLI|UI)|(?:Building|Creating|Downloading|Installing|Listening|Loading|Running|Started|Starting|Stopped|Stopping|Uncaught|Uploading)\b.*)$/;
 // `web-6d4cf56db6-xk2lp`: a generated workload name
 const WORKLOAD = /^[a-z][a-z\d-]*-(?=[a-z]*\d)[a-z\d]{4,10}(?:-[a-z\d]{5})?$/;
+// `worker1`, `HikariPool-1`
+const NUMBERED_PART =
+  /^(?:worker|web|db|app|api|node|server|host|pod|shard|replica|broker)-?\d+$|^[A-Z]\w*(?:Pool|Thread|Worker|Queue|Executor)-\d+$/;
+const KEYBOARD = /^(?:Ctrl|Cmd|Alt|Shift|Meta)[-+]\w{1,6}$/;
+// `domain: billing` names a module unless the value looks like a host.
+const COMPONENT_KEY =
+  /(?:^|[^\p{L}])(?:app|component|domain|module|queue|server|service|subsystem|task|topic)["']?\s*(?::|=>|=)\s*["']?$/iu;
 
 const PRODUCTS = new Set(
-  "activerecord airflow android angular ansible apache api array aws axios azure babel bash bundler cassandra celery chrome chromium cloudflare cloudfront composer consul cron css curl cypress datadog debian django docker dotnet edge elasticsearch electron eslint etcd express facebook fastapi ffmpeg file firefox flask flutter foo bar baz qux gcp git github gitlab go golang gradle grafana graphql grpc haproxy helm heroku homebrew html http https ios ipados java javascript jdbc jenkins jest jira json jvm jwt kafka kibana kotlin kubectl kubernetes lambda laravel linux logstash macos mariadb maven memcached minio mongo mongodb mongoose mysql netlify next next.js nextjs nginx node node.js nodejs nomad npm nuxt oauth opera oracle pandas passenger php playwright pnpm postgres postgresql prisma prometheus puma pytest python rabbitmq rails react redis requests rspec ruby rust s3 safari sentry sequelize servlet sidekiq slack snowflake spring sql sqlalchemy sqlite sqlstate ssl svelte symfony systemd tailwind tcp terraform tls tomcat traceback typeorm typescript ubuntu unicorn unix vercel vite vue webkit webpack windows wordpress xml yaml yarn zookeeper openssl parquet lighthouse docker-compose npm err none worker mit eof cart checkout orders invoice invoices seq done pending running completed succeeded failed health healthy status settings button dialog workdir expose cmd entrypoint copy from run env arg select insert update delete where join ok error warning warn info debug trace fatal notice".split(
+  "activerecord airflow android angular ansible apache api array aws axios azure babel bash bundler cassandra celery chrome chromium cloudflare cloudfront composer consul cron css curl cypress datadog debian django docker dotnet edge elasticsearch electron eslint etcd express facebook fastapi ffmpeg file firefox flask flutter foo bar baz qux gcp git github gitlab go golang gradle grafana graphql grpc haproxy helm heroku homebrew html http https ios ipados java javascript jdbc jenkins jest jira json jvm jwt kafka kibana kotlin kubectl kubernetes lambda laravel linux logstash macos mariadb maven memcached minio mongo mongodb mongoose mysql netlify next next.js nextjs nginx node node.js nodejs nomad npm nuxt oauth opera oracle pandas passenger php playwright pnpm postgres postgresql prisma prometheus puma pytest python rabbitmq rails react redis requests rspec ruby rust s3 safari sentry sequelize servlet sidekiq slack snowflake spring sql sqlalchemy sqlite sqlstate ssl svelte symfony systemd tailwind tcp terraform tls tomcat traceback typeorm typescript ubuntu unicorn unix vercel vite vue webkit webpack windows wordpress xml yaml yarn zookeeper openssl parquet lighthouse docker-compose npm err none worker mit eof cart checkout orders invoice invoices seq done pending running completed succeeded failed health healthy status settings button dialog workdir expose cmd entrypoint copy from run env arg select insert update delete where join list ok error warning warn info debug trace fatal notice".split(
     " ",
   ),
 );
@@ -55,7 +70,7 @@ const PRODUCTS = new Set(
 const CURRENCY = /^(?:AUD|BRL|CAD|CHF|CNY|CZK|DKK|EUR|GBP|HUF|INR|JPY|NOK|PLN|SEK|USD)$/;
 
 // Hosts of public services say which API failed, not whose data it was.
-const PUBLIC_HOST =
+export const PUBLIC_HOST =
   /(?:^|\.)(?:stripe|github|githubusercontent|gitlab|google|googleapis|gstatic|amazonaws|azure|microsoft|microsoftonline|cloudflare|cloudfront|openai|anthropic|twilio|sendgrid|mailgun|slack|facebook|apple|paypal|sentry|datadoghq|npmjs|pypi|rubygems|docker|jsdelivr|unpkg|w3|mozilla)\.(?:com|net|org|io|dev)$/i;
 
 /** Whether a model span is an identifier, a product or a member of some object. */
@@ -65,13 +80,18 @@ export const isCodeName = (span: Span, input: string): boolean => {
   if (CODE_PHRASE.test(text)) return true;
   if (/\s/.test(text)) return false;
   if (PATH.test(text) || (span.type === "address" && CURRENCY.test(text))) return true;
+  const keyBefore = input.slice(Math.max(0, span.start - 24), span.start);
   if (CLASS_SUFFIX.test(text) || CODE_WORD.test(text) || WORKLOAD.test(text)) return true;
+  if (NUMBERED_PART.test(text) || KEYBOARD.test(text)) return true;
+  if (/^[a-z][a-z-]*$/.test(text) && COMPONENT_KEY.test(keyBefore)) return true;
 
-  const before = input.slice(Math.max(0, span.start - 2), span.start);
+  const before = keyBefore.slice(-2);
   const after = input.slice(span.end, span.end + 2);
   if (LOWER_CAMEL.test(text) && /^\(|^\.\w/.test(after)) return true;
   if (before.endsWith("::") || /^(?:::|\()/.test(after)) return true;
-  return /[\w)]\.$/.test(before) && /^[a-z]\w*$/.test(text);
+  // `System.Linq`, `Shop.Web.Controllers`, `users.foo`
+  if (/^\.[A-Z]/.test(after) || /[A-Za-z]\.$/.test(before)) return /^[A-Za-z]\w*$/.test(text);
+  return before.endsWith(").") && /^[a-z]\w*$/.test(text);
 };
 
 // A bare `name` also labels packages, tables, jobs and containers.

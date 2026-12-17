@@ -53,6 +53,7 @@ src/core/
     resolve.ts              merging, tiers, trim-not-drop, repeats (ADR-0004)
     semanticNoise.ts        trims and drops model spans on field syntax
     codeNoise.ts            stack frames, class names, products: never a person or company
+    everydayWords.ts        names that are also common words
     variants.ts             other spellings of a found value: file names, logins, phones
     detectors/              one file per built-in; index.ts fixes tie-break order
     semantic/
@@ -70,6 +71,7 @@ src/core/
     faker.ts                seeded Faker instances; picks the locale
     locales.ts              the locale table — what Leshy can write fakes in
     generators.ts           per-type generator table
+    givenNames.ts           first names from the bundled locales, to recognise speakers
     shape.ts                shape helpers shared with the pack generators
 src/worker/
   protocol.ts               request/response message types; ScrubOverrides

@@ -176,6 +176,11 @@ export interface SemanticDetector extends DetectorBase {
   labels: string[];
   /** Per-detector override of config.semantic.threshold. */
   threshold?: number;
+  /**
+   * Score a span needs to stand alone. Between the two cutoffs it only extends
+   * a more confident neighbour, such as the house number beside a street.
+   */
+  loneThreshold?: number;
 }
 
 /**

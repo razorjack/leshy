@@ -21,6 +21,10 @@ export const DEFAULT_THRESHOLD = 0.35;
 
 const glinerThresholds: Record<string, number> = { person: 0.35, org: 0.35, address: 0.25 };
 
+// In developer text most false organisations score below these, and nearly every
+// true one above (docs/evaluation/release-audit.md).
+const loneThresholds: Record<string, number> = { org: 0.5, address: 0.4 };
+
 const applyThresholds = (detectors: Detector[], semantic?: Partial<SemanticConfig>): Detector[] => {
   const model = semantic?.model ?? DEFAULT_MODEL;
   const useDefaults = model === DEFAULT_MODEL && semantic?.threshold === undefined;
@@ -29,7 +33,9 @@ const applyThresholds = (detectors: Detector[], semantic?: Partial<SemanticConfi
     let threshold = semantic?.thresholds?.[detector.id] ?? detector.threshold;
     if (threshold === undefined && useDefaults) threshold = glinerThresholds[detector.id];
     if (threshold === undefined) return detector;
-    return { ...detector, threshold };
+    if (!useDefaults || semantic?.thresholds?.[detector.id] !== undefined)
+      return { ...detector, threshold };
+    return { ...detector, threshold, loneThreshold: loneThresholds[detector.id] };
   });
 };
 

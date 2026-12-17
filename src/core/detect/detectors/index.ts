@@ -38,7 +38,8 @@ import { uuid } from "./uuid.ts";
 import { hostname } from "./hostname.ts";
 import { person } from "./person.ts";
 import { statedPerson } from "./personText.ts";
-import { systemHost, systemLogin, tenant, windowsSid } from "./systemText.ts";
+import { speaker } from "./speaker.ts";
+import { remoteHost, systemHost, systemLogin, tenant, windowsSid } from "./systemText.ts";
 import { username } from "./username.ts";
 import { address, city, postcode, street } from "./address.ts";
 import { org } from "./org.ts";
@@ -93,11 +94,13 @@ export const builtins: Detector[] = [
   windowsSid,
   hostname,
   systemHost,
+  remoteHost,
   tenant,
   username,
   systemLogin,
   person,
   statedPerson,
+  speaker,
   street,
   city,
   postcode,

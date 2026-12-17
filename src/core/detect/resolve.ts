@@ -4,7 +4,7 @@ import { scanKeyValues, type KeyValue } from "./keyContext.ts";
 import { nameVariants } from "./names.ts";
 import { findVariants } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
-import { filterSemantic } from "./semanticNoise.ts";
+import { dropWeakGuesses, filterSemantic } from "./semanticNoise.ts";
 import { nameTokens } from "../generate/derive.ts";
 
 const SOURCE_TIER = {
@@ -275,6 +275,11 @@ const repeatSeeds = (spans: Span[]): Span[] => {
       seedsByText.set(span.text, span);
       continue;
     }
+    // `db-prod` is an ordinary word elsewhere, a dotted name is not.
+    if (span.type === "hostname" && span.text.includes(".")) {
+      seedsByText.set(span.text, span);
+      continue;
+    }
     if (!REPEATABLE.has(span.type) || !/\p{L}/u.test(span.text)) continue;
     seedsByText.set(span.text, span);
   }
@@ -368,7 +373,8 @@ export const resolve = (
   });
   const candidates = [...structuralSpans, ...keySpans, ...consistent];
   const protectedRanges = protectedRegions(candidates, preserveRules, keep);
-  const mergedSpans = mergeAdjacent(trimProtected(protectedRanges, candidates, input), input);
+  const visibleCandidates = trimProtected(protectedRanges, candidates, input);
+  const mergedSpans = dropWeakGuesses(mergeAdjacent(visibleCandidates, input), input, detectors);
   const allowed = (spans: Span[]): Span[] =>
     applyPreserve(trimProtected(protectedRanges, spans, input), preserveRules, keyValues, input);
 
