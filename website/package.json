@@ -1,0 +1,30 @@
+{
+  "name": "leshy-website",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The one-page website for Leshy, leshy.razorjack.net.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node screenshots/check.ts",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && prettier --check \"src/**/*.astro\"",
+    "format": "prettier --write \"src/**/*.astro\"",
+    "screenshots": "node screenshots/capture.ts",
+    "screenshots:check": "node screenshots/check.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.0.0",
+    "playwright": "1.63.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0.2"
+  }
+}

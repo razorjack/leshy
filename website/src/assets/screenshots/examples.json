@@ -1,0 +1,644 @@
+{
+  "passage": {
+    "original": [
+      [
+        "09:14:02 signed in: ",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        }
+      ],
+      [
+        "email=",
+        {
+          "text": "maya.bennett@gmail.com",
+          "group": "contact"
+        }
+      ],
+      [
+        "phone=",
+        {
+          "text": "+1 415 555 0142",
+          "group": "contact"
+        }
+      ],
+      [
+        "ship_to=\"",
+        {
+          "text": "142 Cedar Lane, Portland, OR 97205",
+          "group": "location"
+        },
+        "\""
+      ],
+      [
+        "client_ip=",
+        {
+          "text": "81.2.69.142",
+          "group": "network"
+        }
+      ],
+      [
+        "password=",
+        {
+          "text": "tr0ub4dor",
+          "group": "secret"
+        }
+      ],
+      [
+        "order_id=48291 status=402"
+      ],
+      [
+        "note=\"",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        " wants a refund\""
+      ]
+    ],
+    "scrubbed": [
+      [
+        "09:14:02 signed in: ",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        }
+      ],
+      [
+        "email=",
+        {
+          "text": "jon.huels@some-chow.example",
+          "group": "contact"
+        }
+      ],
+      [
+        "phone=",
+        {
+          "text": "+1 267 912 0462",
+          "group": "contact"
+        }
+      ],
+      [
+        "ship_to=\"",
+        {
+          "text": "33146 Homer Ridges, New Chad, NY 47054",
+          "group": "location"
+        },
+        "\""
+      ],
+      [
+        "client_ip=",
+        {
+          "text": "203.0.113.145",
+          "group": "network"
+        }
+      ],
+      [
+        "password=",
+        {
+          "text": "co2ob8xws",
+          "group": "secret"
+        }
+      ],
+      [
+        "order_id=48291 status=402"
+      ],
+      [
+        "note=\"",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        " wants a refund\""
+      ]
+    ]
+  },
+  "json": {
+    "original": [
+      [
+        "{\"event\":\"order.updated\",\"order_id\":48291,"
+      ],
+      [
+        " \"customer\":{\"id\":1873,\"full_name\":\"",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        "\","
+      ],
+      [
+        "   \"email\":\"",
+        {
+          "text": "maya.bennett@gmail.com",
+          "group": "contact"
+        },
+        "\"},"
+      ],
+      [
+        " \"shipping\":\"",
+        {
+          "text": "142 Cedar Lane, Portland, OR 97205",
+          "group": "location"
+        },
+        "\","
+      ],
+      [
+        " \"history\":["
+      ],
+      [
+        "   {\"at\":\"2026-12-16T09:14:02Z\",\"by\":\"",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        "\"},"
+      ],
+      [
+        "   {\"at\":\"2026-12-16T09:20:40Z\",\"by\":\"system\"},"
+      ],
+      [
+        "   {\"at\":\"2026-12-16T10:02:11Z\",\"by\":\"",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        "\"},"
+      ],
+      [
+        "   {\"at\":\"2026-12-16T10:0"
+      ]
+    ],
+    "scrubbed": [
+      [
+        "{\"event\":\"order.updated\",\"order_id\":48291,"
+      ],
+      [
+        " \"customer\":{\"id\":1873,\"full_name\":\"",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        "\","
+      ],
+      [
+        "   \"email\":\"",
+        {
+          "text": "jon.huels@some-chow.example",
+          "group": "contact"
+        },
+        "\"},"
+      ],
+      [
+        " \"shipping\":\"",
+        {
+          "text": "33146 Homer Ridges, New Chad, NY 47054",
+          "group": "location"
+        },
+        "\","
+      ],
+      [
+        " \"history\":["
+      ],
+      [
+        "   {\"at\":\"2026-12-16T09:14:02Z\",\"by\":\"",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        "\"},"
+      ],
+      [
+        "   {\"at\":\"2026-12-16T09:20:40Z\",\"by\":\"system\"},"
+      ],
+      [
+        "   {\"at\":\"2026-12-16T10:02:11Z\",\"by\":\"",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        "\"},"
+      ],
+      [
+        "   {\"at\":\"2026-12-16T10:0"
+      ]
+    ]
+  },
+  "ruby": {
+    "original": [
+      [
+        "#<User id: 1873,"
+      ],
+      [
+        "  full_name: \"",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        "\","
+      ],
+      [
+        "  email: \"",
+        {
+          "text": "maya.bennett@gmail.com",
+          "group": "contact"
+        },
+        "\","
+      ],
+      [
+        "  created_at: \"2024-01-02 10:00:00 +0100\">"
+      ],
+      [],
+      [
+        "{ :user_id => 1873, \"phone\" => \"",
+        {
+          "text": "+1 415 555 0142",
+          "group": "contact"
+        },
+        "\","
+      ],
+      [
+        "  :last_ip => \"",
+        {
+          "text": "81.2.69.142",
+          "group": "network"
+        },
+        "\", :locale => \"en\" }"
+      ]
+    ],
+    "scrubbed": [
+      [
+        "#<User id: 1873,"
+      ],
+      [
+        "  full_name: \"",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        "\","
+      ],
+      [
+        "  email: \"",
+        {
+          "text": "jon.huels@some-chow.example",
+          "group": "contact"
+        },
+        "\","
+      ],
+      [
+        "  created_at: \"2024-01-02 10:00:00 +0100\">"
+      ],
+      [],
+      [
+        "{ :user_id => 1873, \"phone\" => \"",
+        {
+          "text": "+1 267 912 0462",
+          "group": "contact"
+        },
+        "\","
+      ],
+      [
+        "  :last_ip => \"",
+        {
+          "text": "203.0.113.145",
+          "group": "network"
+        },
+        "\", :locale => \"en\" }"
+      ]
+    ]
+  },
+  "log": {
+    "original": [
+      [
+        "2026-12-16T09:14:02Z level=info user_id=1873 ip=",
+        {
+          "text": "81.2.69.142",
+          "group": "network"
+        }
+      ],
+      [
+        "2026-12-16T09:14:03Z level=warn msg=\"card declined for ",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        "\""
+      ],
+      [
+        "2026-12-16T09:14:03Z level=info api_key=",
+        {
+          "text": "9f8a7b6c5d4e3f2a1b",
+          "group": "secret"
+        }
+      ],
+      [
+        "2026-12-16T09:14:05Z level=error host=",
+        {
+          "text": "db-7.internal",
+          "group": "network"
+        }
+      ],
+      [
+        "  could not deliver receipt to ",
+        {
+          "text": "maya.bennett@gmail.com",
+          "group": "contact"
+        }
+      ],
+      [
+        "2026-12-16T09:14:06Z level=info status=402 took=184ms"
+      ]
+    ],
+    "scrubbed": [
+      [
+        "2026-12-16T09:14:02Z level=info user_id=1873 ip=",
+        {
+          "text": "203.0.113.145",
+          "group": "network"
+        }
+      ],
+      [
+        "2026-12-16T09:14:03Z level=warn msg=\"card declined for ",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        "\""
+      ],
+      [
+        "2026-12-16T09:14:03Z level=info api_key=",
+        {
+          "text": "6m2o7l0h0a1a0o5f0m",
+          "group": "secret"
+        }
+      ],
+      [
+        "2026-12-16T09:14:05Z level=error host=",
+        {
+          "text": "same-disconnection.example",
+          "group": "network"
+        }
+      ],
+      [
+        "  could not deliver receipt to ",
+        {
+          "text": "jon.huels@some-chow.example",
+          "group": "contact"
+        }
+      ],
+      [
+        "2026-12-16T09:14:06Z level=info status=402 took=184ms"
+      ]
+    ]
+  },
+  "chat": {
+    "original": [
+      [
+        "[09:20] ",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        ": I was charged twice for one order"
+      ],
+      [
+        "[09:21] Agent: Sorry about that. Which number can I call?"
+      ],
+      [
+        "[09:22] ",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        ": ",
+        {
+          "text": "+1 415 555 0142",
+          "group": "contact"
+        },
+        ", after five"
+      ],
+      [
+        "[09:23] Agent: I asked ",
+        {
+          "text": "Carol Johnson",
+          "group": "identity"
+        },
+        " at ",
+        {
+          "text": "Northwind Freight",
+          "group": "identity"
+        }
+      ],
+      [
+        "        to hold the parcel for ",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        }
+      ],
+      [
+        "[09:25] Agent: Refund issued for order 48291"
+      ]
+    ],
+    "scrubbed": [
+      [
+        "[09:20] ",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        ": I was charged twice for one order"
+      ],
+      [
+        "[09:21] Agent: Sorry about that. Which number can I call?"
+      ],
+      [
+        "[09:22] ",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        ": ",
+        {
+          "text": "+1 267 912 0462",
+          "group": "contact"
+        },
+        ", after five"
+      ],
+      [
+        "[09:23] Agent: I asked ",
+        {
+          "text": "Heidi Harris",
+          "group": "identity"
+        },
+        " at ",
+        {
+          "text": "Littel",
+          "group": "identity"
+        }
+      ],
+      [
+        "        to hold the parcel for ",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        }
+      ],
+      [
+        "[09:25] Agent: Refund issued for order 48291"
+      ]
+    ]
+  },
+  "sql": {
+    "original": [
+      [
+        "INSERT INTO users (id, full_name, email, plan) VALUES"
+      ],
+      [
+        "  (1873, '",
+        {
+          "text": "Maya Bennett",
+          "group": "identity"
+        },
+        "', '",
+        {
+          "text": "maya.bennett@gmail.com",
+          "group": "contact"
+        },
+        "', 'pro'),"
+      ],
+      [
+        "  (1874, '",
+        {
+          "text": "Omar Haddad",
+          "group": "identity"
+        },
+        "', '",
+        {
+          "text": "omar.haddad@gmail.com",
+          "group": "contact"
+        },
+        "', 'free'),"
+      ],
+      [
+        "  (1875, '",
+        {
+          "text": "Carol Johnson",
+          "group": "identity"
+        },
+        "', '",
+        {
+          "text": "carol.johnson@outlook.com",
+          "group": "contact"
+        },
+        "', 'pro');"
+      ]
+    ],
+    "scrubbed": [
+      [
+        "INSERT INTO users (id, full_name, email, plan) VALUES"
+      ],
+      [
+        "  (1873, '",
+        {
+          "text": "Jon Huels",
+          "group": "identity"
+        },
+        "', '",
+        {
+          "text": "jon.huels@some-chow.example",
+          "group": "contact"
+        },
+        "', 'pro'),"
+      ],
+      [
+        "  (1874, '",
+        {
+          "text": "Bethany Huel",
+          "group": "identity"
+        },
+        "', '",
+        {
+          "text": "bethany.huel@total-swing.example",
+          "group": "contact"
+        },
+        "', 'free'),"
+      ],
+      [
+        "  (1875, '",
+        {
+          "text": "Heidi Harris",
+          "group": "identity"
+        },
+        "', '",
+        {
+          "text": "heidi.harris@quarrelsome-silk.example",
+          "group": "contact"
+        },
+        "', 'pro');"
+      ]
+    ]
+  },
+  "checksum": {
+    "original": [
+      [
+        "paid with ",
+        {
+          "text": "4242 4242 4242 4242",
+          "group": "id"
+        }
+      ]
+    ],
+    "scrubbed": [
+      [
+        "paid with ",
+        {
+          "text": "4828 2763 9939 7908",
+          "group": "id"
+        }
+      ]
+    ]
+  },
+  "field": {
+    "original": [
+      [
+        "\"surname\": \"",
+        {
+          "text": "Okonkwo",
+          "group": "identity"
+        },
+        "\""
+      ]
+    ],
+    "scrubbed": [
+      [
+        "\"surname\": \"",
+        {
+          "text": "Vanessa",
+          "group": "identity"
+        },
+        "\""
+      ]
+    ]
+  },
+  "model": {
+    "original": [
+      [
+        "handed over to ",
+        {
+          "text": "Carol Johnson",
+          "group": "identity"
+        }
+      ]
+    ],
+    "scrubbed": [
+      [
+        "handed over to ",
+        {
+          "text": "Heidi Harris",
+          "group": "identity"
+        }
+      ]
+    ]
+  }
+}

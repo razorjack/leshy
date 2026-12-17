@@ -21,6 +21,8 @@
     "desktop:dist": "npm run desktop:build && electron-builder",
     "desktop:install": "npm run desktop:pack && node scripts/linux-install.ts",
     "models:fetch": "node scripts/fetch-model.ts",
+    "screenshots": "npm --prefix website run screenshots --",
+    "screenshots:check": "npm --prefix website run screenshots:check",
     "icons": "node scripts/icons.ts",
     "icons:macos": "node scripts/macos-icon.ts",
     "prepare": "vp config",

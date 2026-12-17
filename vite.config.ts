@@ -82,7 +82,8 @@ export default defineConfig(({ mode }) => ({
   test: {
     include: ["tests/**/*.test.ts", "src/**/*.test.ts"],
   },
-  fmt: {},
+  // Written by the screenshot harness (docs/website.md).
+  fmt: { ignorePatterns: ["website/src/assets/screenshots/*.json"] },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
@@ -91,7 +92,8 @@ export default defineConfig(({ mode }) => ({
     // modules, which tsgolint cannot see; svelte-check owns those files.
     // e2e/ + playwright.config.ts import @playwright/test, an intentionally
     // uninstalled dev-only dependency (step 17, adr/0006).
-    ignorePatterns: ["src/lib/components/ui/**", "e2e/**", "playwright.config.ts"],
+    // website/ has its own install and its own `npm run check` (docs/website.md).
+    ignorePatterns: ["src/lib/components/ui/**", "e2e/**", "playwright.config.ts", "website/**"],
   },
   staged: { "*.{js,ts,svelte,css}": "vp check --fix" },
 }));
