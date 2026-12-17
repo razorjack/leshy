@@ -19,8 +19,8 @@ vi.mock("../src/worker/client.ts", () => ({
 vi.mock("../src/state/clipboard.svelte.ts", () => ({ clipboard: { copy } }));
 vi.mock("../src/lib/files.ts", () => ({ download, scrubbedName: () => "scrubbed.txt" }));
 
-const finish = async (warning?: string) => {
-  scan.mockResolvedValueOnce({ output: "fake", replacements: [], warning });
+const finish = async (warning?: string, leftovers: ScrubOutcome["leftovers"] = []) => {
+  scan.mockResolvedValueOnce({ output: "fake", replacements: [], leftovers, warning });
   session.setInput("original", true);
   await Promise.resolve();
 };
@@ -62,4 +62,17 @@ it("requires review on fallback and protects newer input from clipboard completi
   expect(session.input).toBe("original");
   expect(session.kept).toEqual([]);
   expect(session.reviewed).toBe(false);
+});
+
+it("holds exports until leftover values are redacted or reviewed", async () => {
+  await finish(undefined, [{ text: "original", reason: "token", count: 1 }]);
+  expect(session.canExport).toBe(false);
+  session.reviewed = true;
+  expect(session.canExport).toBe(true);
+
+  scan.mockResolvedValueOnce({ output: "fake", replacements: [], leftovers: [] });
+  session.redact("original");
+  expect(session.reviewed).toBe(false);
+  await Promise.resolve();
+  expect(session.canExport).toBe(true);
 });

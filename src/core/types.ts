@@ -303,7 +303,19 @@ export interface Replacement {
   label: string;
 }
 
+/** Why a value that stayed in the text deserves a look. */
+export type LeftoverReason = "number" | "token" | "email" | "birth-date";
+
+export interface Leftover {
+  text: string;
+  reason: LeftoverReason;
+  /** How often the value occurs. */
+  count: number;
+}
+
 export interface ScrubResult {
   output: string;
   replacements: Replacement[];
+  /** Suspicious values that no detector claimed (see leftovers.ts). */
+  leftovers: Leftover[];
 }

@@ -1,4 +1,4 @@
-import type { Replacement } from "../core/types.ts";
+import type { Leftover, Replacement } from "../core/types.ts";
 import { ScrubWorker } from "../worker/client.ts";
 import type { ScrubOverrides } from "../worker/protocol.ts";
 
@@ -17,6 +17,8 @@ class Session {
   input = $state("");
   output = $state("");
   replacements = $state<Replacement[]>([]);
+  /** Suspicious values still in the output, for the user to judge. */
+  leftovers = $state<Leftover[]>([]);
   /**
    * The input `output` and `replacements` were produced from. While it differs
    * from `input` the source ranges no longer index what the user sees.
@@ -41,12 +43,16 @@ class Session {
   reviewed = $state(false);
   rulesOnly = $state(false);
 
+  get needsReview(): boolean {
+    return this.warning !== undefined || this.leftovers.length > 0;
+  }
+
   get canExport(): boolean {
     return (
       this.stage === "done" &&
       this.output !== "" &&
       this.input === this.scrubbedFrom &&
-      (!this.warning || this.reviewed)
+      (!this.needsReview || this.reviewed)
     );
   }
 
@@ -57,6 +63,7 @@ class Session {
     this.worker?.cancel();
     this.output = "";
     this.replacements = [];
+    this.leftovers = [];
     this.scrubbedFrom = "";
     this.stage = "idle";
     this.progress = 0;
@@ -161,6 +168,7 @@ class Session {
       if (revision !== this.revision) return; // superseded by a newer request
       this.output = outcome.output;
       this.replacements = outcome.replacements;
+      this.leftovers = outcome.leftovers;
       this.scrubbedFrom = input;
       this.warning = outcome.warning;
       this.stage = "done";

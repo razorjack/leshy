@@ -38,4 +38,12 @@ describe("OutputPane render", () => {
     session.replacements = [];
     expect(visibleText()).toContain("Scrubbed text will appear here");
   });
+
+  it("lists leftover values with a way to redact them", () => {
+    session.output = "ref 4821775309";
+    session.leftovers = [{ text: "4821775309", reason: "number", count: 2 }];
+    expect(visibleText()).toMatch(/4821775309\s*×2\s*Redact/);
+    session.leftovers = [];
+    expect(visibleText()).not.toContain("Redact");
+  });
 });

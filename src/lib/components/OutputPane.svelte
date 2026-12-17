@@ -6,6 +6,7 @@
   import { numberLines, splitOutput } from '../segments.ts'
   import EditorPreview from './EditorPreview.svelte'
   import TokenMark from './TokenMark.svelte'
+  import LeftoverReview from './LeftoverReview.svelte'
   import ReplacementsTable from './ReplacementsTable.svelte'
   import { markGroup, type MarkGroup } from '../marks.ts'
   import { copyScrubbed, saveScrubbed } from '../commands.svelte.ts'
@@ -88,6 +89,9 @@
     </div>
   {:else if session.rulesOnly}
     <span class="px-6 py-1 text-xs text-muted-foreground">Rules only · Language model disabled</span>
+  {/if}
+  {#if session.leftovers.length > 0}
+    <LeftoverReview />
   {/if}
   {#if session.kept.length > 0}
     <ul class="flex max-h-1/4 flex-wrap items-center gap-1.5 overflow-auto px-6 pt-3 text-xs text-muted-foreground">

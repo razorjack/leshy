@@ -8,6 +8,7 @@ import type { Records } from "./detect/records/types.ts";
 import { intersects, sortMerged } from "./detect/ranges.ts";
 import { resolve, applySelections } from "./detect/resolve.ts";
 import { makeContext, type SeedCache } from "./generate/context.ts";
+import { findLeftovers } from "./leftovers.ts";
 
 export interface EngineContext {
   config: ResolvedConfig;
@@ -175,5 +176,5 @@ export const scrub = async (input: string, context: EngineContext): Promise<Scru
   }
 
   output += input.slice(sourceCursor);
-  return { output, replacements };
+  return { output, replacements, leftovers: findLeftovers(input, spans, context.config.keep) };
 };
