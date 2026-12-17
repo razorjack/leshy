@@ -10,111 +10,125 @@
 
 <p align="center"><strong>Nothing leaves the woods.</strong></p>
 
-<p align="center">Clean sensitive data out of debugging output without sending it anywhere.</p>
+Leshy replaces personal details and secrets in logs, stack traces and other
+debugging output with realistic fake values. It runs locally on your desktop
+or in your browser. Use it before you paste a log into an LLM or attach a
+production example to a bug report.
 
-![The Leshy desktop app replacing a name, address and phone number that repeat across an order event, including inside a note, with the same fake each time, split diagonally between the light and dark themes](assets/screenshots/leshy-scrubbing-demo.png)
+[Desktop releases](https://github.com/razorjack/leshy/releases/latest) ·
+[Run locally](#run-locally) · [Windows setup](docs/windows.md)
 
-Leshy is a local privacy tool for developers who want to share logs, JSON, Ruby inspects,
-stack traces, or other production output with an LLM. Paste the original text, review the
-clean result, and copy it out.
+![Leshy showing the original order event beside the scrubbed text in light and dark themes](assets/screenshots/leshy-scrubbing-demo.png)
 
-Names, email addresses, phone numbers, street addresses, organizations, birth dates,
-national ids, payment cards, IBANs, IP addresses, API keys, and other sensitive values are
-replaced with realistic fakes. Formatting stays intact, and repeated values receive the
-same replacement, so the result remains useful for debugging. The mapping depends on a
-random salt created on first run, so other people cannot test guesses against your output.
+## Try it
 
-## Nothing leaves the woods
+Choose **Try an example** in the empty **Original** pane, paste some text, or
+drop a text file onto the window. Leshy scans it automatically. You can paste
+a fragment of JSON, a Ruby object, or several formats mixed together.
 
-All processing happens on your computer. Leshy has no server, cloud API, telemetry, or
-account. Pasted text is never persisted. The PWA works offline after its first model
-download, while the desktop app includes the model in its bundle.
+Suppose you're debugging a failed payment. You want to keep the
+order ID and status, and you need to know who the note refers to.
 
-Always review the result before sharing it. Automated detection reduces risk, but cannot
-guarantee that every possible secret or piece of personal information will be found.
+```text
+order_id=48291 status=402
+full_name="Maya Bennett" email=maya.bennett@example.com
+note="Maya Bennett wants a refund"
+```
 
-When long numbers, random-looking tokens, written-out email addresses or possible birth
-dates stay in the text, Leshy lists them above the result. Click one to redact it, or mark
-the list as reviewed. Copy and Save wait until you do either.
+Here's one result from **Scrubbed**. Your replacement names will differ.
 
-If you spot another miss, select it in **Original** and choose **Redact all matches**.
-This replaces every exact occurrence, including text inside a larger value. Click a
-highlighted replacement to keep its original instead. Clear the input, open a new
-file or paste over the whole document to reset these choices. Save uses a neutral
-filename such as `scrubbed.log` so the original filename stays private.
+```text
+order_id=48291 status=402
+full_name="Delia Wisoky" email=delia.wisoky@trusty-pepper.example
+note="Delia Wisoky wants a refund"
+```
 
-## How Leshy finds PII
+Maya becomes Delia in both the customer field and the note. Leshy recognizes
+the same name in the email address and updates it to match. It copies the text
+between replacements unchanged, including spacing, quotes and line breaks.
 
-Health, gender, religion, salary and similar fields are left alone by default, because they
-are often the values being debugged. Turn their detectors on in the settings when needed.
+## Review and share
 
-Leshy combines three kinds of detection:
+**Read the result before sharing it.** Leshy can miss sensitive text, especially
+in free-form notes. Check the unhighlighted text too.
 
-1. **Structural checks** recognize formats such as email, phone, IBAN, PESEL, payment card,
-   IP, JWT, API key, and UUID. Checksums validate formats where possible.
-2. **Key context** recognizes sensitive values under keys such as `full_name`, `email`, or
-   `address`, even when the surrounding text is not valid JSON. Leshy also uses
-   field names in arrays, common CSV and SQL layouts, and embedded log messages
-   to find values such as patient IDs, bank account numbers and device identifiers.
-   National ids and local field names come in country packs: Brazil, Canada, France,
-   Germany, India, Italy, the Netherlands, Poland, Spain, Sweden, the United Kingdom and
-   the United States. All of them are on until you narrow the list in the settings.
-3. **Local language model** finds names, organizations, and free-form addresses that do not
-   have a reliable fixed pattern.
+- Hover over a replacement or focus it to see the original value and what matched.
+  Switch to **Table** to sort or filter by original value, replacement or type.
+- If Leshy missed something, select it in **Original** and choose **Redact all
+  matches**. This replaces every exact occurrence, even inside a longer string.
+- If you need a value for debugging, click its replacement to keep the original.
+  Remove it from **Kept** to scrub it again. Clearing the input, opening a file,
+  or pasting over the entire document resets these choices.
 
-The language model is [`knowledgator/gliner-x-small`](https://huggingface.co/knowledgator/gliner-x-small),
-a GLiNER zero-shot named-entity recognition model with an mT5-small encoder. Its quantized
-ONNX weights are 172.7 MB, and the complete model download is about 189 MB including the
-tokenizer. One model pass handles all semantic labels. It loads once in a Web Worker.
-Desktop builds and Windows browsers use WebAssembly. Other browsers try WebGPU
-and fall back to WebAssembly. Leshy checks inference with synthetic names before
-using a model session. If the model fails to load or pass the check, review the
-rules-only result before enabling Copy or Save.
+Leshy lists suspicious values it left in the text, such as long numbers and
+possible email addresses. Click any that need redacting. If any remain, check
+**Reviewed** after inspecting them. If the language model couldn't start, check
+names, addresses and organizations yourself and mark the result **Reviewed**.
 
-The [model evaluation](docs/evaluation/README.md) compares four local models on English,
-Polish and German debugging examples. It includes coverage, false positives and
-remaining misses. Add structural detectors, GLiNER labels or per-detector thresholds
-through `leshy.config.ts`.
+**Copy** and **Save** become available when the current scan and any required
+review are complete. Both export plain text, even in Table view. Save suggests
+a neutral filename such as `scrubbed.log`. To keep a file's CRLF line endings,
+use **Open file** and **Save** without editing the text.
+
+Use `Ctrl+Shift+C` to copy or `Ctrl+Shift+X` to copy and clear both panes after
+a successful copy. On macOS, use `Cmd` instead of `Ctrl`.
+
+## How detection works
+
+Leshy looks for recognizable patterns such as email addresses, phone numbers,
+payment cards, IP addresses and API keys. It verifies checksums where available.
+Field names help distinguish a birth date from a timestamp. For example, Leshy
+can replace a date under `date_of_birth` and leave it alone under `created_at`.
+It also reads CSV headers, SQL column lists and fields inside log messages.
+
+A local [GLiNER model](docs/adr/0001-pii-detection.md) looks for people,
+organizations and addresses in free text. Leshy combines overlapping matches,
+looks for repeats, and usually keeps database IDs and operational timestamps.
+A valid Polish PESEL still gets replaced under `id`. The [evaluation](docs/evaluation/README.md)
+shows where the rules and model make mistakes.
+
+You can adjust detection in **Settings**. Changes apply to the current text.
+
+- **Countries** selects [local rules](docs/adr/0008-country-packs.md) for national
+  IDs, field names and addresses. All 12 packs are on by default.
+- **Locale** sets the language of generated values.
+- **Detectors** lets you enable optional checks for UUIDs and fields such as
+  health, gender and income. You can also [add a rule](docs/detectors.md) for
+  your own fields.
+
+## What stays on your computer
+
+Leshy doesn't send your text over the network, keep a document history, or
+collect telemetry. The desktop app includes the model and works offline from
+the first launch. The web app downloads the model and tokenizer (about 189 MB)
+from the same site as the app. It can work offline once the app and model are cached.
+
+Leshy saves preferences, custom rules and a random **salt** locally. It uses
+the salt to generate consistent replacements across sessions without saving a
+list of originals. Keep the salt private. Anyone with it can test guesses against
+your output. Choose **New salt** to change the replacements. For a one-off
+redaction, use **Redact all matches** so the value stays out of saved rules.
 
 ## Run locally
 
-Install Git and Node.js (the project uses 24.18.0). Run these commands once from the
-repository root for both the web and desktop apps. In Windows PowerShell, use
-`npm.cmd` in place of `npm` to avoid script execution policy issues.
+Use Git and Node.js 24.18.0 (see [.node-version](.node-version)). From the
+repository root, install dependencies and download the pinned model once.
+In PowerShell, use `npm.cmd` in place of `npm`.
 
-```
+```sh
 npm ci
-npm run models:fetch   # one-time model download, about 189 MB
+npm run models:fetch
 ```
 
-Run `npm run dev` for the web app. For the installable PWA, run `npm run build` and
-then `npm run preview`.
-
-**Windows** · [Setup, installer, tests and troubleshooting](docs/windows.md)
-
-### Desktop app
-
-```
-npm run desktop          # build the shell and launch it
-npm run desktop:pack     # unpacked application under release/
-npm run desktop:install  # Linux: install for the current user, with a launcher entry
-npm run desktop:dist     # Windows .exe installer, macOS .dmg or Linux .AppImage
-```
-
-On Windows x64, launch `release\win-unpacked\Leshy.exe` directly or run
-`release\Leshy Setup <version>.exe` to install for the current user.
-On Apple silicon, drag `release/mac-arm64/Leshy.app` to `/Applications`.
-`node scripts/linux-install.ts --remove` uninstalls the Linux copy. Linux builds also
-cross-compile from macOS: `npx electron-builder --linux AppImage --x64`.
-See [docs/adr/0007](docs/adr/0007-desktop-shell.md).
+- **Desktop** – Run `npm run desktop` to build and launch Electron.
+- **Web** – Run `npm run dev` and open the URL it prints.
+- **Installable web app** – Run `npm run build`, then `npm run preview`.
+  Open the local URL and scrub the example while online to cache the model.
 
 ## Development
 
-- `npm run check` / `npm run test` – quality checks
-- `npm run spike` – full detection-pipeline validation against golden samples
-- `node scripts/benchmark/release-probes.ts` – [release regressions](docs/evaluation/release-audit.md) with rules alone and with the local model
-- `npm run benchmark` – evaluate the default pipeline on 1,920 synthetic documents
-
-[AGENTS.md](AGENTS.md) (operating manual) · [docs/architecture.md](docs/architecture.md) ·
-[docs/adr/](docs/adr/) (decisions) ·
-[docs/website.md](docs/website.md) · [docs/implementation-plan.md](docs/implementation-plan.md).
+Start with the [build and test guide](docs/development.md) for installers,
+offline checks and renderer tests. The [architecture](docs/architecture.md)
+follows a document from input to export and links to the design decisions.
+See [detectors](docs/detectors.md) to extend Leshy and the
+[website guide](docs/website.md) to update the site or its screenshots.

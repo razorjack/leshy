@@ -1,69 +1,52 @@
 # Leshy on Windows
 
-Tested on Windows 11 Pro x64 with Node 24.18.0, npm 11.16.0 and Electron 43.4.1.
-The installed app includes the model and runs offline. Only developers need Node.
+For an installed copy, use the `Leshy Setup <version>.exe` installer from
+[GitHub releases](https://github.com/razorjack/leshy/releases/latest). It
+installs for the current user under `%LOCALAPPDATA%\Programs\leshy` and adds
+a Start menu shortcut. The model is included. You can run offline without
+Node.js. Uninstall through **Settings → Apps → Installed apps**.
 
-## Set up a checkout
+## Build from source on Windows x64
 
 Install [Git for Windows](https://gitforwindows.org/) and
 [Node.js 24.18.0 x64](https://nodejs.org/dist/v24.18.0/node-v24.18.0-x64.msi).
-Open a new PowerShell window after installing them. If you use an integrated
-terminal, restart the editor too so it inherits the updated PATH.
+Open a new PowerShell window so it picks up the updated PATH. If you already
+have a checkout, start at `npm.cmd ci` in the repository root.
 
 ```powershell
-git --version
-node --version
-npm.cmd --version
 git clone https://github.com/razorjack/leshy.git
 Set-Location leshy
 npm.cmd ci
 npm.cmd run models:fetch
+npm.cmd run desktop
 ```
 
-In an existing checkout, start with `npm.cmd ci` at the repository root.
-`npm.cmd` and `npx.cmd` work even when PowerShell blocks `npm.ps1`. Leave the
-execution policy alone. The local Vite Plus CLI and prebuilt native packages
-come from npm. No global `vp`, WSL, Python or Visual Studio build tools were
-needed for the tested x64 build.
+Use `npm.cmd` and `npx.cmd` if PowerShell blocks `npm.ps1`. You can leave the
+execution policy unchanged. Setup downloads npm packages and about 189 MB of
+model files. Electron and the packaging tools may fetch binaries on first use.
+If the model download stops, rerun `npm.cmd run models:fetch`. It reuses files
+in `public\models` that match their pinned checksums.
 
-The first setup needs network access for npm and the roughly 189 MB model from
-Hugging Face. Electron and the packaging tools also download binaries on first
-use. Keep `public\models` in place. If a download stops, rerun
-`npm.cmd run models:fetch`. Files that match their pinned checksums are reused. The desktop build checks
-the same checksums before packaging.
+| Command                    | Result                                                                    |
+| -------------------------- | ------------------------------------------------------------------------- |
+| `npm.cmd run dev`          | Start the web development server.                                         |
+| `npm.cmd run desktop:pack` | Build `release\win-unpacked\Leshy.exe`. Keep the directory together.      |
+| `npm.cmd run desktop:dist` | Build `release\Leshy Setup <version>.exe`. Local installers are unsigned. |
 
-## Run and package
+The original Windows 11 Pro x64 build used Node 24.18.0, npm 11.16.0 and
+Electron 43.4.1. It required no WSL, Python or Visual Studio build tools.
+The [package](../package.json) now uses Electron 44.
 
-| PowerShell command         | Result                                                                                   |
-| -------------------------- | ---------------------------------------------------------------------------------------- |
-| `npm.cmd run dev`          | Development server with hot reload. Open the URL it prints.                              |
-| `npm.cmd run desktop`      | Build and launch Electron from the checkout.                                             |
-| `npm.cmd run desktop:pack` | Unpacked x64 app at `release\win-unpacked\Leshy.exe`. Keep the whole directory together. |
-| `npm.cmd run desktop:dist` | Per-user NSIS installer at `release\Leshy Setup <version>.exe`.                          |
+## Check the renderer
 
-Run the setup executable to install under `%LOCALAPPDATA%\Programs\leshy`
-and add a Start menu shortcut. Remove it through **Settings → Apps → Installed
-apps**. The Linux-only `desktop:install` script is unnecessary on Windows.
-Local builds are unsigned, so Windows may show an unknown publisher warning.
+Run `npm.cmd run check`, `npm.cmd run test` and `npm.cmd run spike` for the
+[standard checks](development.md#check-a-change). The spike uses native ONNX.
+Windows browsers and Electron use [WebAssembly](adr/0006-stack-toolchain.md#model-runtime)
+because WebGPU could initialize and still miss names.
 
-For the PWA, run `npm.cmd run build` followed by `npm.cmd run preview`.
-Use the local URL in Edge or Chrome. Wait for the service worker to activate
-and scrub a sample while online to cache the model before testing offline.
-Web and desktop builds share `dist`. Rebuild the web version after a desktop
-build to restore the service worker.
-
-## Verify the build
-
-```powershell
-npm.cmd run check
-npm.cmd run test
-npm.cmd run spike
-```
-
-The spike uses native ONNX. To check the actual Windows renderer, run these
-optional tests after `desktop:pack` or `desktop:dist`. They use a separate
-Electron profile and check a JSON paste, names identifiable only by the model,
-and a file with a Polish filename and CRLF line endings.
+After `desktop:pack` or `desktop:dist`, run the optional Playwright tests in a
+fresh PowerShell session. They use a separate profile and exercise the unpacked
+application, including a file with a Polish filename and CRLF line endings.
 
 ```powershell
 npm.cmd install --no-save @playwright/test
@@ -73,26 +56,24 @@ try {
 } finally {
     Remove-Item Env:\LESHY_EXECUTABLE
 }
-
-# Optional PWA test
-npx.cmd playwright install chromium
-npm.cmd run test:e2e
 ```
 
-## Windows specifics
+With `LESHY_EXECUTABLE` unset, run `npx.cmd playwright install chromium` and
+`npm.cmd run test:e2e` to check the web build. For a manual offline check,
+run `npm.cmd run build` followed by `npm.cmd run preview` and follow the
+[offline test](development.md#manual-checks). The desktop build overwrites
+the same `dist` directory and omits the service worker.
 
-- **A rebuild fails with a file in use.** Close the unpacked app before replacing
-  `release\win-unpacked`. Stop the dev server and Electron before reinstalling
-  dependencies with `npm.cmd ci`.
-- **Electron fails to import BrowserWindow.** Some integrated terminals set
+## Troubleshooting
+
+- **File in use.** Close the unpacked app before rebuilding. Stop Electron
+  and the dev server before running `npm.cmd ci` again.
+- **Missing `BrowserWindow` export.** Some integrated terminals set
   `ELECTRON_RUN_AS_NODE`. Run
-  `Remove-Item Env:\ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue` in that
-  terminal and retry.
-- **WebGPU appears available.** The worker deliberately uses threaded WebAssembly
-  on Windows. A working GPU adapter still missed names in the Windows smoke test.
-  See [ADR-0006](adr/0006-stack-toolchain.md).
-- **Line endings matter.** Git checks out source and shell hooks with LF, even
-  with `core.autocrlf=true`. For logs that must keep CRLF, use **Open file** and
-  **Save** without editing the text. A browser text area normalizes line endings.
-- **Shortcuts.** Ctrl+Shift+C copies the scrubbed output. Ctrl+Shift+X copies and
-  clears the input on success. Alt reveals the Electron menu.
+  `Remove-Item Env:\ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue`
+  in that terminal and retry.
+- **Line endings changed.** Use **Open file** and **Save** without editing.
+  The text area normalizes line endings. Git uses LF for source and hooks
+  even with `core.autocrlf=true`.
+- **Hidden menu.** Press `Alt` to show it. `Ctrl+Shift+C` copies scrubbed
+  text and `Ctrl+Shift+X` also clears the input if the copy succeeds.

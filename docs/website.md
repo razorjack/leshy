@@ -1,93 +1,83 @@
-# The website
+# Maintaining leshy.razorjack.net
 
-Astro builds leshy.razorjack.net as a single static page. The site has its own package and
-lockfile in `website/`, because the app's `package.json` overrides Vite with Vite Plus.
+The [website](../website/) is a single static Astro page. It has its own
+package and lockfile because the app overrides Vite with Vite Plus. You can
+build the site from the committed screenshots without installing the app
+or downloading a model.
+
+## Run the site
+
+From the repository root, install the site dependencies and start Astro.
 
 ```sh
-cd website
-npm ci
-npm run dev        # http://localhost:4321
-npm run check      # Astro's type check and Prettier
-npm run build      # checks the screenshots, then builds into website/dist
-npm run preview    # serves the build
+npm --prefix website ci
+npm --prefix website run dev
 ```
 
-The root's `npm run check` formats the site's `.ts`, `.css` and `.json` files but does not lint
-them, since it runs without the site's dependencies.
+Open the URL Astro prints. Run `npm --prefix website run check` for Astro
+types and Prettier, then `npm --prefix website run build` to check screenshots
+and write `website/dist/`. Use `npm --prefix website run preview` to inspect it.
+The root `npm run check` formats site TypeScript, CSS and JSON but skips site lint.
 
-## What it shares with the app
+## Keep the page in sync
 
-- **Colors.** Both import [src/tokens.css](../src/tokens.css), including the highlight hues.
-- **Themes.** The switch in the header runs the app's [theme code](../src/lib/theme.ts). It starts
-  on the system's theme and changes the page and every screenshot together. An inline script in
-  `Base.astro` sets the theme before the first paint and repeats the app's storage key.
-- **The mark.** The logo uses `assets/brand/watcher.svg`. `Mark.astro` repeats its shapes as
-  inline SVG so the eye can move. Update both if the drawing changes.
-- **Detection figures.** The counts under "Check it before you copy" come from
-  [scores.csv](evaluation/scores.csv) at build time.
-- **Screenshots and text examples.** Both come from the real app, as described below.
+- Check [site copy](../website/src/components/) when shortcuts, installers,
+  network access or local storage change. [site.ts](../website/src/data/site.ts)
+  contains links, including the README's `#run-locally` heading.
+- [Detection figures](../website/src/data/evaluation.ts) come from the GLiNER
+  row in [scores.csv](evaluation/scores.csv) at build time. Changes to the
+  engine don't update those measurements.
+- The app and site import [tokens.css](../src/tokens.css) and
+  [theme.ts](../src/lib/theme.ts). [Base.astro](../website/src/layouts/Base.astro)
+  also reads the theme key before first paint. Test the switch with both sets
+  of screenshots. The site uses the width axis of Archivo for headlines.
+- [Mark.astro](../website/src/components/Mark.astro) repeats the shapes from
+  [watcher.svg](../assets/brand/watcher.svg) to animate the eye. Update both
+  copies if the mark changes.
 
-Archivo is the app's typeface. The site loads the variable font with the width axis and sets
-headlines at the narrowest width.
+## Refresh screenshots and examples
 
-After a change to shortcuts, installers, network blocking or what the app stores, check the copy in
-`website/src/components/`. Links are in [site.ts](../website/src/data/site.ts).
-
-## Screenshots
+Capture requires macOS, the [root setup](../README.md#run-locally), the site
+install above and Screen Recording permission for the terminal. In `website/`,
+run `npx playwright install chromium` once for the social preview. Return to
+the repository root for these commands.
 
 ```sh
-npm run screenshots                      # every scene, both themes
-npm run screenshots -- --only table      # some scenes
-npm run screenshots -- --only examples   # just the text examples
-npm run screenshots -- --out /tmp/shots  # somewhere else
+npm run screenshots
 npm run screenshots:check
 ```
 
-Capture needs **macOS**, the root's and the site's `npm ci`, `npm run models:fetch`, and Screen
-Recording permission for the terminal (System Settings → Privacy & Security). Chromium draws the
-social preview: run `npx playwright install chromium` in `website/` once. A full run takes about 30
-seconds. The app briefly comes to the front for each picture, so **don't type during capture**.
+The app briefly takes focus for each picture. Avoid typing during capture.
+[The capture script](../website/screenshots/capture.ts) builds Electron in a
+temporary directory, opens fresh profiles for both themes and uses a fixed
+salt. It leaves the checkout's `dist/` and personal preferences alone.
 
-[capture.ts](../website/screenshots/capture.ts) builds the desktop app in a temporary folder and runs
-it once per theme with a fresh profile, so it leaves `dist/` and your own Leshy settings alone. A
-fixed salt keeps the fakes the same in both themes and across runs. Nothing is written to the site
-until every scene has succeeded.
+Use `npm run screenshots -- --only scrub,table` to select scenes or
+`npm run screenshots -- --only examples` for text alone. A partial run still
+reads the examples and rebuilds the social image and contact sheet. Use
+`npm run screenshots -- --out /tmp/shots` for a full capture in another directory.
 
-| Output in `website/src/assets/screenshots/` | Use                                                |
-| ------------------------------------------- | -------------------------------------------------- |
-| `<scene>-<theme>.webp`, `-small.webp`       | The window at 2x and 1x                            |
-| `<scene>-<theme>-detail.webp`               | The close-up that phones show instead              |
-| `examples.json`                             | Scrubbed text read back from the app's two panes   |
-| `social.png`                                | The link preview, from `social.html`               |
-| `screenshots.json`                          | Sizes, and a hash of the sources behind each entry |
+Edit [documents.ts](../website/screenshots/documents.ts) for synthetic inputs
+and [scenes.ts](../website/screenshots/scenes.ts) for window sizes and actions.
+The manual redaction scene needs a codename the detectors miss. Replace
+`hydra` if it starts matching. Place new scenes with `<Shot scene="…">`.
 
-Look a run over in `test-results/website-screenshots.png` before committing it.
-
-- The scrubbed text is in [documents.ts](../website/screenshots/documents.ts). Use invented people
-  and reserved or published test numbers. The model decides what is replaced, so read the output
-  after an edit.
-- [scenes.ts](../website/screenshots/scenes.ts) brings up each state and sets its window size. For a
-  new scene, add it there and place it with `<Shot scene="…">`.
-- The codename in the **redact** scene has to be a word Leshy misses. If a detection change starts to
-  catch `hydra`, choose another one.
-
-`npm run screenshots:check` also runs before each site build. It fails if a picture is missing. If
-the app's sources changed since the capture it only warns, because a source change may not be
-visible.
+Review `test-results/website-screenshots.png` and the generated text before
+committing. [The asset directory](../website/src/assets/screenshots/) contains
+the 2x, 1x (`-small`) and phone (`-detail`) WebP images, `examples.json`,
+`social.png` and the sizes and source hashes in `screenshots.json`. The build
+fails for missing scene images. A changed source hash produces a warning
+because even a comment can change the hash without changing the picture.
 
 ## Publishing
 
-[The website workflow](../.github/workflows/website.yml) builds the page and deploys it to GitHub
-Pages. It runs only by hand, from **Actions → Website → Run workflow**, so a push cannot put the page
-ahead of the released app.
+The [Website workflow](../.github/workflows/website.yml) runs manually from
+**Actions → Website → Run workflow**. It checks and builds the site, then
+deploys `website/dist/` to GitHub Pages. Pushing a commit doesn't deploy it.
+Download links follow the latest GitHub release, so a new release alone
+doesn't require rebuilding the site.
 
-Before the first deployment:
-
-1. In the repository's **Settings → Pages**, set the source to **GitHub Actions** and the custom
-   domain to `leshy.razorjack.net`.
-2. At the DNS provider, add a `CNAME` record for `leshy` that points to `razorjack.github.io`.
-3. Turn on **Enforce HTTPS** once GitHub has the certificate.
-4. Publish a release with the `.dmg`, `.exe` and `.AppImage` files. The download buttons open the
-   latest release, which is an empty page until one exists.
-
-A new app version needs no site rebuild.
+For a new deployment, select **GitHub Actions** in **Settings → Pages**, set
+the custom domain to `leshy.razorjack.net` and point the `leshy` CNAME to
+`razorjack.github.io`. Enable HTTPS once the certificate is ready. Check that
+the latest release includes the DMG, EXE and AppImage linked from the page.
