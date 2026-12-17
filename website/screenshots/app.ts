@@ -114,12 +114,20 @@ export const scrub = async (page: Page, text: string, fileName = "sample.log"): 
   });
   await page.waitForFunction(
     (expected) => {
-      const copy = document.querySelector<HTMLButtonElement>('button[aria-label="Copy"]');
-      return document.querySelector("textarea")?.value === expected && copy?.disabled === false;
+      const original = document.querySelector("textarea")?.value;
+      const status = document.querySelector('section.pane [role="status"]')?.textContent ?? "";
+      return original === expected && /\d+ replacements?/.test(status);
     },
     text,
     { timeout: SCRUB_TIMEOUT_MS },
   );
+  await requireModel(page);
+};
+
+/** Without its model Leshy still answers, with a warning and more misses. */
+const requireModel = async (page: Page): Promise<void> => {
+  const warning = page.getByText("Rules only", { exact: false });
+  if (await warning.isVisible()) throw new Error("the language model did not load");
 };
 
 /**

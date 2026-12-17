@@ -1,4 +1,5 @@
 ---
+import type { Line } from "../../screenshots/manifest.ts";
 import { EXAMPLES } from "../data/shots.ts";
 import Lines from "./Lines.astro";
 
@@ -13,15 +14,23 @@ const views = [
   { name: "original", label: "Original" },
   { name: "scrubbed", label: "Scrubbed" },
 ] as const;
+
+const firstName = (lines: Line[]): string => {
+  for (const piece of lines.flat())
+    if (typeof piece !== "string" && piece.group === "identity") return piece.text;
+  throw new Error("the example has no name in it");
+};
+const customer = firstName(EXAMPLES.json.original);
+const fakeCustomer = firstName(EXAMPLES.json.scrubbed);
 ---
 
 <section class="page same" id="formats" data-viewer>
   <div class="words">
     <h2>The same value always gets the same fake</h2>
     <p>
-      Maya Bennett becomes Jon Huels on every line and in every paste, and the email address changes
-      to match. Whoever reads the log, a colleague or an LLM, can still follow one customer through
-      it.
+      {customer} becomes {fakeCustomer} on every line and in every paste, and the email address
+      changes to match. Whoever reads the log, a colleague or an LLM, can still follow one customer
+      through it.
     </p>
     <p>
       Leshy works on plain text, so it doesn’t matter if the JSON is cut off or three formats share
