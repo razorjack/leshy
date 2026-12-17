@@ -8,6 +8,6 @@ export const organization: StructuralDetector = {
   kind: "structural",
   enabled: true,
   match:
-    /(?<!\p{L})\p{Lu}[\p{L}'-]+(?: \p{Lu}[\p{L}'-]+){0,3} (?:(?:[Ss]p\.? *)?z *o\.? *o\.?|[Ss]p\.? *[pjk]\.?)/gu,
+    /(?<!\p{L})\p{Lu}[\p{L}'-]{1,40}(?: \p{Lu}[\p{L}'-]{1,40}){0,3} (?:(?:[Ss]p\.? *)?z *o\.? *o\.?|[Ss]p\.? *[pjk]\.?)/gu,
   generate: generators.org,
 };

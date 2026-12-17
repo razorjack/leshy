@@ -36,11 +36,13 @@ import { encodedText } from "./encodedText.ts";
 import { uuid } from "./uuid.ts";
 import { hostname } from "./hostname.ts";
 import { person } from "./person.ts";
+import { statedPerson } from "./personText.ts";
+import { systemHost, systemLogin, tenant, windowsSid } from "./systemText.ts";
 import { username } from "./username.ts";
 import { address, city, postcode, street } from "./address.ts";
 import { org } from "./org.ts";
 import { birthDate, statedBirthDate } from "./birthDate.ts";
-import { coordinates } from "./coordinates.ts";
+import { coordinates, statedCoordinates } from "./coordinates.ts";
 import { cardCode, cardExpiry, cardTrack, statedCardCode, statedCardExpiry } from "./cardFields.ts";
 
 /**
@@ -87,9 +89,14 @@ export const builtins: Detector[] = [
   phone,
   statedPhone,
   uuid,
+  windowsSid,
   hostname,
+  systemHost,
+  tenant,
   username,
+  systemLogin,
   person,
+  statedPerson,
   street,
   city,
   postcode,
@@ -98,5 +105,6 @@ export const builtins: Detector[] = [
   birthDate,
   statedBirthDate,
   coordinates,
+  statedCoordinates,
   phoneParty,
 ];

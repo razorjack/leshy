@@ -76,8 +76,14 @@ const ipv6: Generate = (context) => {
 };
 
 const mac: Generate = (context) => {
-  const separator = context.original.includes("-") ? "-" : ":";
   const faker = fakerFor(context.seed, "en");
+  // Cisco prints aabb.ccdd.eeff, drivers print aabbccddeeff.
+  if (!/[:-]/.test(context.original)) {
+    const tail = faker.string.hexadecimal({ length: 6, casing: "lower", prefix: "" });
+    const digits = `024c53${tail}`;
+    return context.original.includes(".") ? digits.match(/.{4}/g)!.join(".") : digits;
+  }
+  const separator = context.original.includes("-") ? "-" : ":";
   const rest = Array.from({ length: 3 }, () =>
     faker.string.hexadecimal({ length: 2, casing: "upper", prefix: "" }),
   );

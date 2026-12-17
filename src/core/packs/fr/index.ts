@@ -44,7 +44,7 @@ const labelled = labelledId({
 const address = streetAddress(
   "fr-address",
   "FR",
-  /(?<![\p{L}\d])\d{1,4}(?: ?(?:bis|ter))?,? (?:rue|avenue|av\.|boulevard|bd|place|chemin|all[ée]e|impasse|quai|cours|route) (?:(?:de|du|des|la|le|les|l'|d')[ ]?){0,3}\p{L}[\p{L}'’-]*(?: \p{Lu}[\p{L}'’-]*){0,4}(?:,? \d{5} \p{Lu}[\p{L}'’-]*(?: \p{Lu}[\p{L}'’-]*){0,3})?/giu,
+  /(?<![\p{L}\d])\d{1,4}(?: ?(?:bis|ter))?,? (?:rue|avenue|av\.|boulevard|bd|place|chemin|all[ée]e|impasse|quai|cours|route) (?:(?:de|du|des|la|le|les|l'|d')[ ]?){0,3}\p{L}[\p{L}'’-]{0,40}(?: \p{Lu}[\p{L}'’-]{0,40}){0,4}(?:,? \d{5} \p{Lu}[\p{L}'’-]{0,40}(?: \p{Lu}[\p{L}'’-]{0,40}){0,3})?/giu,
 );
 
 export const fr: CountryPack = {

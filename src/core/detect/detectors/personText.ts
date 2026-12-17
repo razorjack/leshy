@@ -1,0 +1,45 @@
+import type { CustomDetector } from "../../types.ts";
+import { generators } from "../../generate/generators.ts";
+import { captures } from "./captures.ts";
+
+// Starting only at a word boundary keeps long encoded runs linear.
+const WORD = String.raw`(?<![\p{L}\p{M}\d])\p{Lu}[\p{L}\p{M}'’-]{1,40}`;
+const INITIAL = String.raw`(?<![\p{L}\p{M}\d])\p{Lu}\.`;
+const NAME = String.raw`(?:${WORD}|${INITIAL})(?:[ \u00a0](?:(?:van|von|de|der|den|da|di|del|la|el|bin) )*(?:${WORD}|${INITIAL})){0,3}`;
+const FULL_NAME = String.raw`(?:${WORD}|${INITIAL})(?:[ \u00a0](?:(?:van|von|de|der|den|da|di|del|la|el|bin) )*(?:${WORD}|${INITIAL})){1,3}`;
+const TITLE = String.raw`(?:Mr|Mrs|Ms|Miss|Mx|Dr|Prof|Mme|Mlle|Herrn?|Frau|Pana?|Pani|Panią|Señora?|Sra?|Signora?|Sig)`;
+
+const PATTERNS = [
+  // `Maya Bennett <maya@...>` in headers, commits and trailers
+  new RegExp(String.raw`(${FULL_NAME})"? <[^\s<>@]+@[^\s<>@]+>`, "dgu"),
+  /^(?:Author|Commit|Committer|Signed-off-by|Co-authored-by|Reviewed-by|Acked-by|Tested-by|Reported-by): ?([^<\n]{2,60}?) </dgim,
+  // git blame and quoted replies
+  new RegExp(String.raw`^\^?[\da-f]{7,40} (?:\S+ +)?\((${NAME}) +\d{4}-\d\d-\d\d `, "dgmu"),
+  new RegExp(String.raw`^>* ?On .{6,50}[,\d] (${NAME}) wrote:`, "dgmu"),
+  new RegExp(String.raw`(?<!\p{L})${TITLE}\.? (${NAME})`, "dgu"),
+  new RegExp(
+    String.raw`(?<!\p{L})(?:Dear|Hello|Hi|Hey|Cześć|Witaj|Hallo|Lieber?|Bonjour|Hola|Ciao|Olá|Hej) (?!(?:World|All|Team|There|Everyone|Customer|Sir|Madam|Support|User|Client|Friend|Admin)\b)(${NAME})(?=\s*[,!\n])`,
+    "dgu",
+  ),
+  new RegExp(
+    String.raw`^(?:(?:Best|Kind|Warm) )?(?:[Rr]egards|Best|Thanks|Cheers|Sincerely|Pozdrawiam|Grüße|Cordialement|Saludos|Atentamente),?[ \t]*\r?\n+(${NAME})[ \t]*$`,
+    "dgmu",
+  ),
+  new RegExp(
+    String.raw`\b(?:[Mm]y name is|[Nn]azywam się|[Ii]ch heiße|[Mm]ein Name ist|[Jj]e m'appelle|[Mm]e llamo|[Mm]i chiamo) (${NAME})`,
+    "dgu",
+  ),
+  // chat transcript with clock times
+  new RegExp(String.raw`^\[?\d{1,2}:\d{2}(?::\d{2})?\]? (${FULL_NAME}): `, "dgmu"),
+];
+
+/** Names introduced by a title, a greeting, a mail header or a commit trailer. */
+export const statedPerson: CustomDetector = {
+  id: "stated-person",
+  label: "Person name",
+  type: "person",
+  kind: "custom",
+  enabled: true,
+  match: (input) => captures(input, PATTERNS),
+  generate: generators.person,
+};

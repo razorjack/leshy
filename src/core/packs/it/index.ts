@@ -46,7 +46,7 @@ const labelled = labelledId({
 const address = streetAddress(
   "it-address",
   "IT",
-  /(?<!\p{L})(?:Via|Viale|V\.le|Piazza|P\.zza|Corso|Largo|Vicolo|Strada) (?:(?:del|della|dei|delle|di|d'|dell') ?)?\p{Lu}[\p{L}'’.-]*(?: (?:(?:del|della|dei|delle|di|e) )?\p{Lu}[\p{L}'’-]*){0,3},? \d{1,4}(?:\/?[A-Za-z](?!\p{L}))?(?:,? \d{5} \p{Lu}[\p{L}'’-]*(?: \p{Lu}[\p{L}'’-]*){0,3}(?: \([A-Z]{2}\))?)?/gu,
+  /(?<!\p{L})(?:Via|Viale|V\.le|Piazza|P\.zza|Corso|Largo|Vicolo|Strada) (?:(?:del|della|dei|delle|di|d'|dell') ?)?\p{Lu}[\p{L}'’.-]{0,40}(?: (?:(?:del|della|dei|delle|di|e) )?\p{Lu}[\p{L}'’-]{0,40}){0,3},? \d{1,4}(?:\/?[A-Za-z](?!\p{L}))?(?:,? \d{5} \p{Lu}[\p{L}'’-]{0,40}(?: \p{Lu}[\p{L}'’-]{0,40}){0,3}(?: \([A-Z]{2}\))?)?/gu,
 );
 
 export const it: CountryPack = {

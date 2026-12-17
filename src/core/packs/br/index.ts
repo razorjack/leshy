@@ -61,7 +61,7 @@ const labelled = labelledId({
 const address = streetAddress(
   "br-address",
   "BR",
-  /(?<!\p{L})(?:Rua|R\.|Avenida|Av\.|Travessa|Alameda|Praça|Rodovia) (?:(?:da|do|das|dos|de) )?\p{Lu}[\p{L}.'’-]*(?: (?:(?:da|do|das|dos|de|e) )?\p{Lu}[\p{L}'’-]*){0,4},? (?:n[ºo.]? ?)?\d{1,5}(?:(?:,| -)? \p{Lu}[\p{L}'’-]*(?: \p{Lu}[\p{L}'’-]*){0,3}(?:(?:,| -|\/) ?[A-Z]{2}(?!\p{L}))?)?(?:,? \d{5}-\d{3})?/gu,
+  /(?<!\p{L})(?:Rua|R\.|Avenida|Av\.|Travessa|Alameda|Praça|Rodovia) (?:(?:da|do|das|dos|de) )?\p{Lu}[\p{L}.'’-]{0,40}(?: (?:(?:da|do|das|dos|de|e) )?\p{Lu}[\p{L}'’-]{0,40}){0,4},? (?:n[ºo.]? ?)?\d{1,5}(?:(?:,| -)? \p{Lu}[\p{L}'’-]{0,40}(?: \p{Lu}[\p{L}'’-]{0,40}){0,3}(?:(?:,| -|\/) ?[A-Z]{2}(?!\p{L}))?)?(?:,? \d{5}-\d{3})?/gu,
 );
 
 export const br: CountryPack = {

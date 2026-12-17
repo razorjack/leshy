@@ -20,7 +20,8 @@ const EXAMPLE_HOST = /^[a-z0-9.-]+\.example(?::\d+)?$/i;
 const DOC_IPV6 = /^2001:0*db8:/i;
 
 // Local administration alone is common on real devices. Reserve a narrow prefix.
-const FAKE_MAC = /^02([:-])4C\1(?:53\1)(?:[0-9A-F]{2}\1){2}[0-9A-F]{2}$/;
+const FAKE_MAC =
+  /^(?:02([:-])4C\1(?:53\1)(?:[0-9A-F]{2}\1){2}[0-9A-F]{2}|024c\.?53[\da-f]{2}\.?[\da-f]{4})$/;
 
 /**
  * Country-neutral preserve rules; a country pack contributes its own

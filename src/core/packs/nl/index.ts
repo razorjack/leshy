@@ -37,7 +37,7 @@ const labelled = labelledId({
 const address = streetAddress(
   "nl-address",
   "NL",
-  /(?<!\p{L})\p{Lu}[\p{L}'’-]*(?: (?:van |de |der |den )*\p{Lu}[\p{L}'’-]*){0,3} \d{1,5}(?:[ -]?[A-Za-z\d]{1,3})?,? \d{4} ?[A-Z]{2},? \p{Lu}[\p{L}'’-]*(?: (?:aan |den |de )*\p{Lu}[\p{L}'’-]*){0,2}/gu,
+  /(?<!\p{L})\p{Lu}[\p{L}'’-]{0,40}(?: (?:van |de |der |den )*\p{Lu}[\p{L}'’-]{0,40}){0,3} \d{1,5}(?:[ -]?[A-Za-z\d]{1,3})?,? \d{4} ?[A-Z]{2},? \p{Lu}[\p{L}'’-]{0,40}(?: (?:aan |den |de )*\p{Lu}[\p{L}'’-]{0,40}){0,2}/gu,
 );
 
 export const nl: CountryPack = {

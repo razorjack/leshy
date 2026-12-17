@@ -65,7 +65,7 @@ const address = streetAddress(
   "gb-address",
   "UK",
   new RegExp(
-    String.raw`(?<![\p{L}\d])(?:(?:Flat|Unit|Apartment) \w{1,5},? )?\d{1,5}[A-Za-z]? (?:\p{Lu}[\p{L}'’-]* ){1,4}(?:Road|Street|Lane|Avenue|Drive|Close|Way|Place|Crescent|Gardens|Terrace|Court|Square|Hill|Row|Mews|Grove),? (?:\p{Lu}[\p{L}'’-]*,? ){1,4}${POSTCODE}(?![\p{L}\d])`,
+    String.raw`(?<![\p{L}\d])(?:(?:Flat|Unit|Apartment) \w{1,5},? )?\d{1,5}[A-Za-z]? (?:\p{Lu}[\p{L}'’-]{0,40} ){1,4}(?:Road|Street|Lane|Avenue|Drive|Close|Way|Place|Crescent|Gardens|Terrace|Court|Square|Hill|Row|Mews|Grove),? (?:\p{Lu}[\p{L}'’-]{0,40},? ){1,4}${POSTCODE}(?![\p{L}\d])`,
     "gu",
   ),
 );

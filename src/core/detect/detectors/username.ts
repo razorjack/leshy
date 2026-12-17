@@ -10,8 +10,9 @@ const ACTOR_KEY =
   /(?:^|_)(?:assignee|approver|reviewer|reporter|requester|actor|principal|operator|created_by|updated_by|deleted_by|modified_by|assigned_to|signed_by|uid|owner|author)$/i;
 
 const LOGIN = /^@?[a-z][a-z\d]*(?:[._-][a-z\d]+)*$/;
-const NOT_A_PERSON =
-  /^(?:admin|administrator|anonymous|api|app|automation|batch|bot|ci|cron|daemon|default|deploy|deployment|github-actions|guest|import|job|migration|none|nobody|null|postgres|root|scheduler|seed|service|superuser|support|system|team|unknown|user|web|www-data|worker)$/;
+/** Service accounts and placeholders. */
+export const NOT_A_PERSON =
+  /^(?:_\w+|admin|administrator|all|anonymous|api|app|automation|batch|bin|bot|ci|cron|daemon|default|deploy|deployment|docker|ec2-user|everyone|git|github-actions|guest|here|import|jenkins|job|mail|migration|mysql|nginx|nobody|node|none|null|postgres|redis|root|runner|scheduler|seed|service|sshd|staff|superuser|support|system|systemd[\w-]*|team|ubuntu|unknown|user|vagrant|web|wheel|worker|www-data)$/i;
 
 // A login is an identity of its own shape: `jdoe42`, not `John Doe`. Declared
 // before `person`, whose `_name` pattern would otherwise claim `username`.

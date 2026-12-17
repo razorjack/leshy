@@ -37,7 +37,7 @@ const labelled = labelledId({
 const address = streetAddress(
   "es-address",
   "ES",
-  /(?<!\p{L})(?:Calle|C\/|Avenida|Avda\.|Av\.|Plaza|Pza\.|Paseo|P\.º|Carrer|Ronda|Camino) ?(?:(?:de|del|la|las|los|el) ){0,3}\p{Lu}[\p{L}'’-]*(?: (?:(?:de|del|la|las|los|y) ){0,2}\p{Lu}[\p{L}'’-]*){0,4},? (?:n\.?º ?)?\d{1,4}(?:,? \d{1,2}[ºª](?: ?[A-Z\d]{1,3}(?!\d))?)?(?:,? \d{5} \p{Lu}[\p{L}'’-]*(?: \p{Lu}[\p{L}'’-]*){0,3})?/gu,
+  /(?<!\p{L})(?:Calle|C\/|Avenida|Avda\.|Av\.|Plaza|Pza\.|Paseo|P\.º|Carrer|Ronda|Camino) ?(?:(?:de|del|la|las|los|el) ){0,3}\p{Lu}[\p{L}'’-]{0,40}(?: (?:(?:de|del|la|las|los|y) ){0,2}\p{Lu}[\p{L}'’-]{0,40}){0,4},? (?:n\.?º ?)?\d{1,4}(?:,? \d{1,2}[ºª](?: ?[A-Z\d]{1,3}(?!\d))?)?(?:,? \d{5} \p{Lu}[\p{L}'’-]{0,40}(?: \p{Lu}[\p{L}'’-]{0,40}){0,3})?/gu,
 );
 
 export const es: CountryPack = {
