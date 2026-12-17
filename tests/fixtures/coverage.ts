@@ -184,6 +184,24 @@ export const coverage: Record<string, string[]> = {
     "Visa 4111 1111 1111 1111 exp <<12/27>> cvv <<123>>",
     "<<%B4111111111111111^WRZESNIEWSKA/ANNA^2712101000000000>>?",
   ],
+  polish: [
+    "przelew na <<61 1090 1014 0000 0712 1981 2874>> dzisiaj",
+    "nr_konta=<<61109010140000071219812874>>",
+    "mój numer <<601234567>>, proszę o kontakt",
+    "ur. <<03.08.1986>> w Salem",
+    "data urodzenia: <<3 sierpnia 1986>>",
+    "nr dowodu <<ABA300000>>",
+    "seria i numer <<ABA300000>> wygasa",
+    "KRS <<0000127206>> i REGON <<123456785>>",
+    '{"nazwisko":"<<Wrześniewska>>","kod_pocztowy":"<<33-300>>","miasto":"<<Nowy Sącz>>"}',
+  ],
+  german: [
+    "Kundin geb. <<03.08.1986>> in Salem",
+    "Kontonummer <<0173382476>> gesperrt",
+    "Personalausweis <<L01X00T47>> abgelaufen",
+    "Sozialversicherungsnummer: <<15 070649 C 103>>",
+    '{"nachname":"<<Müller>>","geburtsdatum":"<<03.08.1986>>","plz":"<<10115>>","hausnummer":"<<12>>"}',
+  ],
 };
 
 export const clean: Record<string, string[]> = {
@@ -229,4 +247,10 @@ export const clean: Record<string, string[]> = {
     "exported 12/27 rows",
   ],
   phones: ["call stack 2025550183 overflow", "from 100 to 200", "order 601234567 shipped"],
+  countryWords: [
+    "numer zamówienia 42 gotowy",
+    "kom. 12 plików zmieniono",
+    "telefon zajęty, spróbuj później",
+    '{"ort_count":3,"stadt_id":42}',
+  ],
 };
