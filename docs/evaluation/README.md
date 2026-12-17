@@ -1,7 +1,8 @@
 # Local model comparison
 
 See [edition 1](v1/README.md) for the later eleven-model study, new debugging
-examples and a rerun of this corpus on the updated engine.
+examples and a rerun of this corpus on the updated engine. For new detection
+experiments, use the separate [hill-climbing harness](climbing.md).
 
 On December 16, 2026, GLiNER X-Small gave Leshy the highest full coverage of
 the four models tested. It left 1,547 sensitive characters exposed, compared
