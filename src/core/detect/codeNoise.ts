@@ -1,0 +1,107 @@
+import type { Span } from "../types.ts";
+import type { Range } from "./ranges.ts";
+
+/**
+ * Names that belong to the program, not to a person. The model was trained on
+ * prose and reads `OrderService` or `Redis` as an organisation.
+ */
+
+// Frames name files and functions. Only the location part is claimed, so an
+// error message on the same line is still read.
+const FRAMES = [
+  // JS and Java: `at OrderList.render (/app/src/OrderList.tsx:42:13)`
+  /^[ \t]*at (?:async |new )?[\w$.<>[\]/ #-]{1,200}\([^()\n]{0,300}\)/gm,
+  /^[ \t]*at [^\s()]+:\d+(?::\d+)?$/gm,
+  // Python: `File "/app/worker.py", line 88, in run`
+  /^[ \t]*File "[^"\n]+", line \d+(?:, in [\w<>.]+)?/gm,
+  /^Traceback \(most recent call last\)/gm,
+  // Ruby: "app/models/order.rb:42:in 'Order#total'"
+  /(?<![\w./-])[\w./-]{1,200}\.rb:\d+:in [`'][^'\n]+'/g,
+  // Go: `main.main()` and `goroutine 1 [running]:`
+  /^goroutine \d+ \[[^\]\n]+\]:/gm,
+  /^[\w./*-]{1,200}\([^)\n]{0,200}\)$/gm,
+  // Logger names: `c.e.s.OrderService -`, `[http-nio-8080-exec-5]`
+  /(?<![\w.])(?:[a-z]\w{0,60}\.){1,8}[A-Z]\w{1,80}(?= *[-:])/g,
+  /\[[a-z][\w-]{0,80}-\d+\]/g,
+];
+
+export const frameRanges = (input: string): Range[] =>
+  FRAMES.flatMap((frame) =>
+    Array.from(input.matchAll(frame), (match) => ({
+      start: match.index,
+      end: match.index + match[0].length,
+    })),
+  );
+
+const CLASS_SUFFIX =
+  /^[A-Z]\w*[a-z\d](?:Adapter|Backend|BackOff|Builder|Cache|Class|Client|Collection|Command|Component|Config|Connection|Context|Controller|Error|Event|Exception|Factory|Failure|Filter|Form|Handler|Helper|Hook|Interceptor|Interface|Job|List|Listener|Loader|Lock|Logger|Mailer|Manager|Map|Middleware|Migration|Model|Module|Mutation|Page|Parser|Plugin|Policy|Pool|Processor|Provider|Proxy|Query|Queue|Reader|Record|Repository|Request|Resolver|Resource|Response|Route|Router|Runner|Schema|Screen|Serializer|Server|Service|Session|Set|Stack|State|Store|Stream|Task|Test|Thread|Transaction|Type|Validator|View|Worker|Writer)s?$/;
+const LOWER_CAMEL = /^[a-z][a-z\d]*(?:[A-Z][a-z\d]+)+$/;
+const CODE_WORD =
+  /^(?:[A-Z]*\d[A-Z\d]*|[a-z\d]+(?:_[a-z\d]+)+|[A-Z]{2,5}-[a-f\d]{8,}|\d+(?:\.\d+)*-[a-z]+)$/;
+// Also covers IANA time zones. `Banaś / Malinowski` has spaces around the slash.
+const PATH = /^[\w.-]*(?:\/[\w.@-]*)+$/;
+// `ENOENT`, `EXPOSE 3000`, `Creating network`
+const CODE_PHRASE =
+  /^(?:E[A-Z]{4,}|[A-Z]{3,} \d+|.* (?:API|SDK|CLI|UI)|(?:Building|Creating|Downloading|Installing|Listening|Loading|Running|Started|Starting|Stopped|Stopping|Uncaught|Uploading)\b.*)$/;
+// `web-6d4cf56db6-xk2lp`: a generated workload name
+const WORKLOAD = /^[a-z][a-z\d-]*-(?=[a-z]*\d)[a-z\d]{4,10}(?:-[a-z\d]{5})?$/;
+
+const PRODUCTS = new Set(
+  "activerecord airflow android angular ansible apache api array aws axios azure babel bash bundler cassandra celery chrome chromium cloudflare cloudfront composer consul cron css curl cypress datadog debian django docker dotnet edge elasticsearch electron eslint etcd express facebook fastapi ffmpeg file firefox flask flutter foo bar baz qux gcp git github gitlab go golang gradle grafana graphql grpc haproxy helm heroku homebrew html http https ios ipados java javascript jdbc jenkins jest jira json jvm jwt kafka kibana kotlin kubectl kubernetes lambda laravel linux logstash macos mariadb maven memcached minio mongo mongodb mongoose mysql netlify next next.js nextjs nginx node node.js nodejs nomad npm nuxt oauth opera oracle pandas passenger php playwright pnpm postgres postgresql prisma prometheus puma pytest python rabbitmq rails react redis requests rspec ruby rust s3 safari sentry sequelize servlet sidekiq slack snowflake spring sql sqlalchemy sqlite sqlstate ssl svelte symfony systemd tailwind tcp terraform tls tomcat traceback typeorm typescript ubuntu unicorn unix vercel vite vue webkit webpack windows wordpress xml yaml yarn zookeeper openssl parquet lighthouse docker-compose npm err none worker mit eof cart checkout orders invoice invoices seq done pending running completed succeeded failed health healthy status settings button dialog workdir expose cmd entrypoint copy from run env arg select insert update delete where join ok error warning warn info debug trace fatal notice".split(
+    " ",
+  ),
+);
+
+const CURRENCY = /^(?:AUD|BRL|CAD|CHF|CNY|CZK|DKK|EUR|GBP|HUF|INR|JPY|NOK|PLN|SEK|USD)$/;
+
+// Hosts of public services say which API failed, not whose data it was.
+const PUBLIC_HOST =
+  /(?:^|\.)(?:stripe|github|githubusercontent|gitlab|google|googleapis|gstatic|amazonaws|azure|microsoft|microsoftonline|cloudflare|cloudfront|openai|anthropic|twilio|sendgrid|mailgun|slack|facebook|apple|paypal|sentry|datadoghq|npmjs|pypi|rubygems|docker|jsdelivr|unpkg|w3|mozilla)\.(?:com|net|org|io|dev)$/i;
+
+/** Whether a model span is an identifier, a product or a member of some object. */
+export const isCodeName = (span: Span, input: string): boolean => {
+  const { text } = span;
+  if (PRODUCTS.has(text.toLowerCase()) || PUBLIC_HOST.test(text)) return true;
+  if (CODE_PHRASE.test(text)) return true;
+  if (/\s/.test(text)) return false;
+  if (PATH.test(text) || (span.type === "address" && CURRENCY.test(text))) return true;
+  if (CLASS_SUFFIX.test(text) || CODE_WORD.test(text) || WORKLOAD.test(text)) return true;
+
+  const before = input.slice(Math.max(0, span.start - 2), span.start);
+  const after = input.slice(span.end, span.end + 2);
+  if (LOWER_CAMEL.test(text) && /^\(|^\.\w/.test(after)) return true;
+  if (before.endsWith("::") || /^(?:::|\()/.test(after)) return true;
+  return /[\w)]\.$/.test(before) && /^[a-z]\w*$/.test(text);
+};
+
+// A bare `name` also labels packages, tables, jobs and containers.
+const NAME_KEY = /^["'`*]*name$/i;
+const TECHNICAL_FIELD =
+  /(?:^|[\s{,"'-])(?:version|license|dependencies|devDependencies|scripts|runs-on|uses|run|steps|jobs|primary_key|columns|image|namespace|kind|apiVersion|containers?|schema|datatype|data_type|mime_?type|engine|driver|module|package|workflow|metadata|labels|replicas|ports?|protocol)["']?\s*[:=]|"type"\s*:\s*"(?:table|view|column|index|string|integer|module|function|file|event|metric|job|queue|button|input)"/;
+const PERSONAL_FIELD =
+  /(?:^|[\s{,"'_-])(?:e?mail|phone|mobile|tel|dob|birth\w*|surname|last_?name|address|street|city|ssn|pesel|gender|age)["']?\s*[:=]/i;
+// `service.name`, `thread.name`
+const TECHNICAL_PARENT =
+  /(?:^|[._])(?:app|application|branch|category|cluster|container|database|db|event|file|group|host|image|index|job|log|module|node|package|plan|pod|process|product|project|queue|repo|repository|role|service|table|tag|thread)[._]name$/i;
+const REACH = 160;
+
+/** The text around a field, limited to its own object or YAML block. */
+const neighbourhood = (input: string, { start, end }: Range): string => {
+  const before = input.slice(Math.max(0, start - REACH), start);
+  const after = input.slice(end, end + REACH);
+  const blockStart = Math.max(before.lastIndexOf("}"), before.lastIndexOf("\n\n"));
+  return before.slice(blockStart + 1) + after.split(/\n\n/)[0]!;
+};
+
+export const isTechnicalName = (
+  key: string,
+  value: string,
+  input: string,
+  range: Range,
+): boolean => {
+  if (TECHNICAL_PARENT.test(key)) return true;
+  if (NAME_KEY.test(key) && WORKLOAD.test(value)) return true;
+  if (!NAME_KEY.test(key) || /^\p{Lu}\p{Ll}+ \p{Lu}\p{Ll}+$/u.test(value)) return false;
+  const around = neighbourhood(input, range);
+  return TECHNICAL_FIELD.test(around) && !PERSONAL_FIELD.test(around);
+};

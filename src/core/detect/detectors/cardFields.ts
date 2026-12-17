@@ -21,6 +21,10 @@ export const cardExpiry: KeyDetector = {
   kind: "key",
   enabled: true,
   keys: /^(?:card_?)?(?:exp(?:iry|iration|ires)?(?:_?date)?|exp_?(?:month|year|mm|yy)|valid_?(?:thru|until|to))$/i,
+  // `expires: 3600` and `valid_until: 2026-12-01T10:00:00Z` belong to a session.
+  accepts: (value) =>
+    !/^\d{3,}$|^\d{4}-\d{2}-\d{2}/.test(value) ||
+    /^(?:20\d{2}|(?:0[1-9]|1[0-2])\d{2})$/.test(value),
   generate: generators["card-expiry"],
 };
 

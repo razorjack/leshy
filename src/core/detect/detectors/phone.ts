@@ -12,7 +12,7 @@ export const phone: StructuralDetector = {
   kind: "structural",
   enabled: true,
   match:
-    /(?:(?<![\d/.-])(?:\+\d{1,3}[ .\u00a0-]?)?(?:\(\d{1,4}\)[ .\u00a0-]?)?\d{2,4}(?:[ .\u00a0-]\d{2,8}){1,4}(?!\d|[./-]\d)|(?<![\d/.-])\+\d{7,15}(?!\d|[./-]\d))(?:[ \t]*(?:ext\.?|x|extension)[ :]*\d{1,6}\b)?/gi,
+    /(?:(?<![\d/.-]|\d:)(?:\+\d{1,3}[ .\u00a0-]?)?(?:\(\d{1,4}\)[ .\u00a0-]?)?\d{2,4}(?:[ .\u00a0-]\d{2,8}){1,4}(?!\d|[./-]\d)|(?<![\d/.-])\+\d{7,15}(?!\d|[./-]\d))(?:[ \t]*(?:ext\.?|x|extension)[ :]*\d{1,6}\b)?/gi,
   keys: /phone|mobile|whatsapp|(?:^|_)(?:cell|gsm|tel(?:_?no)?|fax|msisdn(?:_\w+)?|callback|(?:contact|recipient|sender|caller|sms)_?(?:number|no))(?:_?(?:number|no))?$/i,
   // `mobile: "yes"` is a flag.
   accepts: (value) => !/^(?:yes|no|on|off|mobile|home|work|cell|true|false)$/i.test(value),

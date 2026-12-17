@@ -11,5 +11,7 @@ export const hostname: KeyDetector = {
   kind: "key",
   enabled: true,
   keys: /^(?:host|hostname|fqdn|server|server_?name|domain)$|_host(?:name)?$/i,
+  // `server: nginx` and `domain: billing` name software and a module.
+  accepts: (value, key) => !/^(?:server|domain)$/i.test(key) || /[.\d-]/.test(value),
   generate: generators.hostname,
 };

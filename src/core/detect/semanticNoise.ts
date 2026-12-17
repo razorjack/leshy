@@ -1,5 +1,6 @@
 import type { Detector, Span } from "../types.ts";
 import { TIMESTAMP } from "../preserve.ts";
+import { frameRanges, isCodeName } from "./codeNoise.ts";
 import { isSpeaker } from "./names.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
 
@@ -12,18 +13,18 @@ const syntaxRanges = (input: string, recordSyntax: Range[]): Range[] => {
     start: match.index,
     end: match.index + match[0].length,
   }));
-  return sortMerged([...recordSyntax, ...matches]);
+  return sortMerged([...recordSyntax, ...frameRanges(input), ...matches]);
 };
 
 /**
- * The model ignores line breaks, so it can join the last header of a CSV to
- * the first cell of the next row. One span per line keeps the rows apart.
+ * The model ignores line breaks and tabs, so it can join the last header of a
+ * CSV to the first cell of the next row. One span per cell keeps them apart.
  */
-const splitLines = (span: Span, input: string): Span[] => {
-  if (!/[\r\n]/.test(span.text)) return [span];
-  return Array.from(span.text.matchAll(/[^\r\n]+/g), (line) => {
-    const start = span.start + line.index;
-    const end = start + line[0].length;
+const splitCells = (span: Span, input: string): Span[] => {
+  if (!/[\r\n\t]/.test(span.text)) return [span];
+  return Array.from(span.text.matchAll(/[^\r\n\t]+/g), (cell) => {
+    const start = span.start + cell.index;
+    const end = start + cell[0].length;
     return { ...span, start, end, text: input.slice(start, end) };
   });
 };
@@ -93,15 +94,17 @@ export const filterSemantic = (
   detectors: Detector[],
   { input, recordSyntax }: SemanticContext,
 ): Span[] => {
+  if (semantic.length === 0) return [];
   const uncertainTypes = corroboratedTypes(detectors);
   const structuralRegions = sortMerged(structural);
   const syntax = syntaxRanges(input, recordSyntax);
 
   return semantic
-    .flatMap((span) => splitLines(span, input))
+    .flatMap((span) => splitCells(span, input))
     .flatMap((span) => trimSyntax(span, syntax, input))
     .filter((span) => {
-      if (isNoise(span, input) || isFieldName(span, input)) return false;
+      if (isNoise(span, input) || isCodeName(span, input)) return false;
+      if (isFieldName(span, input)) return false;
       if (uncertainTypes.has(span.type)) return intersects(structuralRegions, span);
       return true;
     });

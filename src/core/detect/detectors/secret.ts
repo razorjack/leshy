@@ -51,6 +51,9 @@ const ENV_KEY =
 
 // Anything under a `*_secret` or `*_token` key. No prefix survives on the fake
 // (there is none to keep), so the shape-only secret generator is the right one.
+// Language models count tokens, parsers print them.
+const COUNT_KEY = /tokens$/i;
+
 export const token: KeyDetector = {
   id: "token",
   label: "Secret / token",
@@ -63,6 +66,8 @@ export const token: KeyDetector = {
   ),
   // The loose names also label ordinary values, so those must look opaque.
   accepts: (value, key) => {
+    if (COUNT_KEY.test(key) && /^\d{1,9}$/.test(value)) return false;
+    if (/^(?:EOF|EOL|\W{1,2})$/.test(value)) return false;
     if (SECRET_KEY.test(key)) return true;
     if (ONE_TIME_CODE.test(key)) return /^(?=.*\d)[\w-]{4,12}$/.test(value);
     if (OPAQUE_KEY.test(key)) return /^\S{12,}$/.test(value);

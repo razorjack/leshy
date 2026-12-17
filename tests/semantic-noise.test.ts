@@ -42,3 +42,30 @@ describe("model spans next to structure", () => {
     expect(output).not.toContain("Anna Nowak");
   });
 });
+
+describe("model spans on program text", () => {
+  const noise: Array<[string, string, string]> = [
+    ["Processed by OrderService in 12 ms", "org", "OrderService"],
+    ["Error connecting to Redis (refused)", "org", "Redis"],
+    ["    at OrderList.render (/app/src/OrderList.tsx:42:13)", "org", "OrderList"],
+    ["column users.foo does not exist", "person", "foo"],
+    ["pod web-6d4cf56db6-xk2lp restarted", "address", "web-6d4cf56db6-xk2lp"],
+    ["zone Europe/Warsaw selected", "address", "Europe/Warsaw"],
+  ];
+  for (const [input, type, text] of noise) {
+    it(`leaves ${text} alone`, async () => {
+      expect(await scrubbed(input, type, text)).toBe(input);
+    });
+  }
+
+  it("still replaces names that only resemble code", async () => {
+    for (const [type, text] of [
+      ["person", "DeShawn McDonald"],
+      ["person", "MacArthur"],
+      ["org", "WrzosTech"],
+      ["org", "Banaś / Malinowski"],
+    ] as const) {
+      expect(await scrubbed(`handled for ${text} today`, type, text)).not.toContain(text);
+    }
+  });
+});

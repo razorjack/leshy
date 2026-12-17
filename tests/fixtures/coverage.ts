@@ -320,4 +320,15 @@ export const clean: Record<string, string[]> = {
     "range 10-20-30-40 of 2026-03-07",
   ],
   statedNames: ["Hi there, all done", "Dear Customer,", "Thanks,\n\n42 rows"],
+  technicalNames: [
+    '{"name":"react","version":"19.0.1","license":"MIT"}',
+    "name: Build\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Install\n        run: npm ci",
+    '{"name":"users","type":"table","primary_key":"id"}',
+    '{"service.name":"checkout","process.thread.name":"main"}',
+    "NAME                    READY   STATUS\nweb-6d4cf56db6-xk2lp    1/1     Running",
+    '{"valid_until":"2026-12-01T10:00:00Z","expires":3600,"exp":1767225600}',
+    '{"total_tokens":1532,"max_tokens":4096,"token":"EOF"}',
+    '{"server":"nginx","host":"localhost","domain":"billing"}',
+    "Product Owner: retry 7126",
+  ],
 };

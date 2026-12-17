@@ -1,4 +1,5 @@
 import type { Detector, Span } from "../types.ts";
+import { isTechnicalName } from "./codeNoise.ts";
 import { extendValue, unwrapValue } from "./fieldValue.ts";
 
 export interface KeyValue {
@@ -170,6 +171,12 @@ export const detectorForField = (
   return undefined;
 };
 
+/** `Job User: retry 3` is a status, not a login. */
+const isRetryCount = (input: string, { quoted, value, valueEnd }: KeyValue): boolean =>
+  !quoted &&
+  /^(?:retry|attempt|backoff)$/i.test(value) &&
+  /^ #?\d/.test(input.slice(valueEnd, valueEnd + 3));
+
 /** Values under PII-suggesting keys become key-context spans of that detector. */
 export const detectByKey = (
   input: string,
@@ -183,14 +190,9 @@ export const detectByKey = (
     const detector = detectorForField(scanned, detectors);
     if (!detector) continue;
     const keyValue = extendValue(input, scanned, detector.type);
-    if (
-      detector.id === "username" &&
-      /^user$/i.test(keyValue.key) &&
-      !keyValue.quoted &&
-      /^(?:retry|attempt|backoff)$/i.test(keyValue.value) &&
-      /^ #?\d/.test(input.slice(keyValue.valueEnd, keyValue.valueEnd + 3))
-    )
-      continue;
+    const range = { start: keyValue.valueStart, end: keyValue.valueEnd };
+    if (isTechnicalName(keyValue.label ?? keyValue.key, keyValue.value, input, range)) continue;
+    if (detector.id === "username" && isRetryCount(input, keyValue)) continue;
     spans.push({
       start: keyValue.valueStart,
       end: keyValue.valueEnd,
