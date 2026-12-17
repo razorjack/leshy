@@ -13,6 +13,7 @@
   import * as Dialog from './ui/dialog/index.ts'
   import { Switch } from './ui/switch/index.ts'
 
+  const demo = import.meta.env.MODE === 'demo'
   const SETTINGS_KEY = 'leshy-settings'
   // Pre-v1 storage: overrides and salt under two keys. Read once, then dropped.
   const LEGACY_KEYS = { overrides: 'leshy-overrides', salt: 'leshy-salt' }
@@ -90,6 +91,7 @@
     const overrides = currentOverrides()
     session.setOverrides(overrides, debounce)
 
+    if (demo) return
     const stored: StoredSettings = { v: 1, ...overrides }
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(stored))
     localStorage.removeItem(LEGACY_KEYS.overrides)
@@ -97,6 +99,7 @@
   }
 
   onMount(() => {
+    if (demo) return apply()
     const saved = loadSettings()
     if (saved.salt) salt = saved.salt
     semantic = saved.semanticEnabled ?? baseConfig.semantic.enabled
@@ -257,7 +260,11 @@
     <Dialog.Header>
       <Dialog.Title class="text-xl font-semibold tracking-tight">Settings</Dialog.Title>
       <Dialog.Description>
-        Everything runs locally. Toggles, rules and salt are stored only in this browser.
+        {#if demo}
+          Settings reset when you close the demo.
+        {:else}
+          Everything runs locally. Toggles, rules and salt are stored only in this browser.
+        {/if}
       </Dialog.Description>
     </Dialog.Header>
 
@@ -280,7 +287,7 @@
           </button>
         </span>
         <span class="text-xs text-muted-foreground">
-          Random for each install and stored only here. Anyone who has it can test guesses
+          {demo ? 'Random for each demo session.' : 'Random for each install and stored only here.'} Anyone who has it can test guesses
           against your scrubbed text, so treat it like a password. Enter the same salt on
           another device to get the same fakes there.
         </span>

@@ -19,3 +19,6 @@ release/
 
 # Local model comparisons, outside the web and desktop bundles
 .benchmark/
+
+# Click-to-load website build
+website/public/demo/

@@ -65,7 +65,13 @@ const pwa = () =>
 // The desktop shell serves dist/ itself from app://leshy (adr/0007), so the
 // service worker has nothing to add and no update path it could apply.
 export default defineConfig(({ mode }) => ({
-  plugins: lazyPlugins(() => [svelte(), tailwindcss(), devCsp(), mode !== "desktop" && pwa()]),
+  plugins: lazyPlugins(() => [
+    svelte(),
+    tailwindcss(),
+    devCsp(),
+    mode !== "desktop" && mode !== "demo" && pwa(),
+  ]),
+  publicDir: mode === "demo" ? false : "public",
   resolve: {
     alias: { $lib: path.resolve("./src/lib") },
   },

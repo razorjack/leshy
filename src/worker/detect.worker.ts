@@ -1,102 +1,36 @@
-import * as ort from "onnxruntime-web";
-import wasmUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.wasm?url";
-import mjsUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.mjs?url";
-import { Tokenizer } from "@huggingface/tokenizers";
 import userConfig from "../../leshy.config.ts";
 import type { Span } from "../core/types.ts";
 import type { ResolvedConfig } from "../core/config.ts";
 import { resolveConfig } from "../core/config.ts";
 import { scrub } from "../core/engine.ts";
-import { detectSemantic, WindowCache } from "../core/detect/semantic/detect.ts";
-import { models } from "../core/detect/semantic/models.ts";
-import { Gliner } from "../core/detect/semantic/gliner/runtime.ts";
-import { glinerTokenizer } from "../core/detect/semantic/tokenizer.ts";
-import type { MakeTensor, OrtSession } from "../core/detect/semantic/gliner/types.ts";
+import type { Backend } from "./backend.ts";
 import type { WorkerRequest, WorkerResponse, WorkerStage } from "./protocol.ts";
-
-// wasm + mjs are bundled same-origin via ?url (CSP connect-src 'self'); the
-// service worker precaches them. JSEP build → WebGPU with a wasm fallback.
-ort.env.wasm.wasmPaths = { wasm: wasmUrl, mjs: mjsUrl };
-// The default stops at four threads. Six are about a fifth faster on a ten-core
-// machine, and the share leaves cores for the UI on a smaller one.
-if (self.crossOriginIsolated)
-  ort.env.wasm.numThreads = Math.min(6, Math.ceil(navigator.hardwareConcurrency * 0.6));
 
 const baseConfig = resolveConfig(userConfig);
 
-// The model is heavy (~180 MB): load it once, lazily, and share the promise.
-let glinerPromise: Promise<Gliner> | undefined;
-let glinerReady = false;
-
-const verifyInference = async (gliner: Gliner): Promise<void> => {
-  const sample =
-    '{"assignee":"Bob Smith","note":"escalate to Carol Johnson if unpaid","status":"open"}\r\n';
-  const names = await gliner.extractEntities(
-    sample,
-    ["person", "address", "location", "organization"],
-    { threshold: 0.35 },
-  );
-  for (const name of ["Bob Smith", "Carol Johnson"]) {
-    if (!names.some((entity) => entity.text.includes(name)))
-      throw new Error("Model failed its startup check");
+const loadBackend = async (): Promise<Backend> => {
+  if (import.meta.env.MODE === "demo") {
+    const demo = await import("./demoBackend.ts");
+    return demo.loadBackend();
   }
+  const gliner = await import("./glinerBackend.ts");
+  return gliner.loadBackend(baseConfig.semantic.model);
 };
 
-const loadGliner = async (): Promise<Gliner> => {
-  const model = models[baseConfig.semantic.model];
-  if (!model) throw new Error(`unknown model '${baseConfig.semantic.model}'`);
-  const modelDirectory = `/models/${model.id}`;
-  const json = <T>(file: string): Promise<T> =>
-    fetch(`${modelDirectory}/${file}`).then((response) => response.json() as Promise<T>);
-  const [tokenizerData, tokenizerConfig, weights] = await Promise.all([
-    json<ConstructorParameters<typeof Tokenizer>[0]>(model.files.tokenizer),
-    json<ConstructorParameters<typeof Tokenizer>[1]>(model.files.tokenizerConfig),
-    fetch(`${modelDirectory}/${model.files.weights}`).then((response) => response.arrayBuffer()),
-  ]);
-  const tokenizer = glinerTokenizer(
-    new Tokenizer(tokenizerData, tokenizerConfig),
-    model.tokenizerStyle,
-  );
-  const makeTensor: MakeTensor = (kind, data, dims) =>
-    new ort.Tensor(kind, data as unknown as bigint[], dims);
+let backendPromise: Promise<Backend> | undefined;
+let ready: Backend | undefined;
 
-  const start = async (executionProviders: string[]): Promise<Gliner> => {
-    const session = await ort.InferenceSession.create(weights, { executionProviders });
-    const gliner = new Gliner(session as unknown as OrtSession, makeTensor, tokenizer, {
-      maxWidth: model.maxWidth,
-      clsTokenId: model.clsTokenId,
-    });
-    try {
-      await verifyInference(gliner);
-      return gliner;
-    } catch (error) {
-      await session.release();
-      throw error;
-    }
-  };
-
-  // Electron on macOS and Windows WebGPU can return empty predictions
-  // without throwing. See ADR-0006 for the renderer regression case.
-  if (import.meta.env.MODE === "desktop" || navigator.userAgent.includes("Windows"))
-    return start(["wasm"]);
-  try {
-    return await start(["webgpu", "wasm"]);
-  } catch {
-    return start(["wasm"]);
-  }
-};
-
-const getGliner = (): Promise<Gliner> =>
-  (glinerPromise ??= loadGliner().then(
-    (gliner) => {
-      glinerReady = true;
-      return gliner;
+const getBackend = (): Promise<Backend> =>
+  (backendPromise ??= loadBackend().then(
+    (backend) => {
+      ready = backend;
+      return backend;
     },
     (error: unknown) => {
       // Forget the failure so the next scrub retries. Caching the rejected
       // promise would disable the model until the page reloads, even when the
       // cause was a cold cache or a dropped connection.
-      glinerPromise = undefined;
+      backendPromise = undefined;
       throw error;
     },
   ));
@@ -111,8 +45,6 @@ const fail = (id: number, error: unknown): void =>
 
 const message = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
-
-const windowCache = new WindowCache();
 
 // The session runs on this thread, so newer requests are only delivered when
 // the event loop turns. Without this a superseded scan would run to its end.
@@ -134,16 +66,13 @@ const prepareSemantic = async (
   requestId: number,
 ): Promise<SemanticState> => {
   if (!config.semantic.enabled) return {};
-  if (!glinerReady) progress(requestId, "loading-model");
+  if (!ready) progress(requestId, "loading-model");
 
   try {
-    const gliner = await getGliner();
+    const backend = await getBackend();
     return {
       semantic: (input) =>
-        detectSemantic(input, config.detectors, gliner, config.semantic.threshold, {
-          cache: windowCache,
-          onWindow: (done, total) => reportWindow(requestId, done, total),
-        }),
+        backend.detect(input, config, (done, total) => reportWindow(requestId, done, total)),
     };
   } catch (error: unknown) {
     // Recall first: the rule-based layers still catch most of the fixture
@@ -197,8 +126,8 @@ self.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
   const request = event.data;
   if (request.kind === "warmup") {
     // Warmup never runs inference, so it is safe outside the scrub queue.
-    if (!glinerReady) progress(request.id, "loading-model");
-    getGliner().then(
+    if (!ready) progress(request.id, "loading-model");
+    getBackend().then(
       () => post({ id: request.id, kind: "ready" }),
       (error: unknown) => fail(request.id, error),
     );
@@ -206,7 +135,7 @@ self.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
   }
   if (request.kind === "forget") {
     queued = undefined;
-    windowCache.clear();
+    ready?.clear?.();
     return;
   }
   queued = request;

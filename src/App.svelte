@@ -6,11 +6,17 @@
   import ThemeToggle from '$lib/components/ThemeToggle.svelte'
   import SettingsDialog from '$lib/components/SettingsDialog.svelte'
   import { session } from './state/session.svelte.ts'
+  import { onMount } from 'svelte'
+  import { PAYMENT_FAILURE } from '../website/screenshots/documents.ts'
   import { onShortcut } from '$lib/shortcuts.ts'
 
   const modifier = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl'
   // The desktop window and its menu already name the app, so the header drops the wordmark.
   const desktop = import.meta.env.MODE === 'desktop'
+  const demo = import.meta.env.MODE === 'demo'
+  onMount(() => {
+    if (demo) session.setInput(PAYMENT_FAILURE, true)
+  })
   const scanning = $derived(session.stage === 'working' || session.stage === 'loading-model')
 </script>
 
@@ -30,10 +36,13 @@
       </span>
       <span class="hidden h-5 w-px bg-border sm:block"></span>
       <SettingsDialog />
-      <ThemeToggle />
+      {#if !demo}<ThemeToggle />{/if}
     </div>
   </header>
 
+  {#if demo && window === window.top}
+    <p class="mb-3 text-sm">Lightweight demo. Newmean Small may miss sensitive data the desktop app detects. Review before sharing.</p>
+  {/if}
   <main class="grid min-h-0 flex-1 gap-3 md:grid-cols-2 md:gap-4">
     <InputPane />
     <OutputPane />

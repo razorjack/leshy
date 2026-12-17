@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vp build",
+    "demo:build": "vp build --mode demo --base /demo/ --outDir website/public/demo && node scripts/demo-assets.ts",
     "preview": "vp preview",
     "test": "vp test",
     "check": "vp check && svelte-check --tsconfig ./tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.electron.json --noEmit",
