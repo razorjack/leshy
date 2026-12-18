@@ -770,3 +770,60 @@ for rev in b4c00ea ffb507e; do
   done
 done
 ```
+
+## A field rule can improve both spellings while widening the gap between them
+
+A detector that knows every generated first name can appear to solve a
+layout. To test that risk, we reused the [one-letter perturbation](#the-benchmark-and-detector-share-a-source-of-given-names)
+in six audit messages. We held the surname, case, layout and offsets
+fixed within each pair. The 192 names, three case styles and six layouts
+yielded 3,456 pairs. We also substituted 32 technical roles in the same
+styles and layouts for 576 clean controls.
+
+| Backend and engine                  | Listed whole | Altered whole | Altered with original predictions | Listed unsafe | Altered unsafe | Alarms |
+| ----------------------------------- | -----------: | ------------: | --------------------------------: | ------------: | -------------: | -----: |
+| Demo before, `b6743fd`              |        1,040 |         1,178 |                             1,040 |         1,111 |          1,253 |    118 |
+| Demo with actor rule, `b3b27c6`     |           22 |           994 |                               875 |            22 |          1,059 |    141 |
+| Demo with log boundaries, `3bf643a` |           14 |           616 |                               532 |            14 |            669 |    118 |
+| Desktop before                      |            5 |             3 |                                 5 |            95 |            117 |    267 |
+| Desktop with actor rule             |            0 |             3 |                                 4 |             4 |            111 |    272 |
+| Desktop with log boundaries         |            0 |             0 |                                 1 |             2 |             33 |    267 |
+
+The first change cut demo whole misses for **both** spellings. Yet the
+gap between them rose from 138 to 972. With the original predictions
+replayed on the altered spelling, 853 pairs changed from at least
+partial coverage to wholly visible and none changed in reverse. This
+contrast holds prediction spans, types and confidence fixed. It includes
+any downstream effect of changing one letter. It does not isolate a
+single lookup.
+
+The second change allowed unfamiliar names in explicitly delimited
+log entries and withheld field hints for ambiguous technical roles.
+On the demo, the altered spelling in `INFO job=4 processed by … | result=ok`
+went from 190 whole misses to zero, while bare `processed by …` stayed
+at 175 of 576. On desktop, both spellings reached zero whole misses,
+but the altered set still left identifying characters visible in 33
+documents. Whole misses alone would conceal that difference.
+
+The [data](audit-spellings.csv) include rules alone and both directions
+of the paired comparisons. These are development results. We inspected
+the first two runs before revising the rule. The perturbations are
+synthetic, the same names recur, and the 32 controls do not establish
+general precision. A further test could draw independent real-word
+spellings and isolate the dictionary by withholding entries at lookup
+time while leaving input text unchanged.
+
+Reproduce with the [shipping setup](shipping.md). Control counts by
+case are blank because the runner groups controls by layout only.
+
+```sh
+for rev in b6743fd b3b27c6 3bf643a; do
+  dir=".benchmark/actors-$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+  git archive 81d7250 scripts tests/fixtures | tar -xf - -C "$dir"
+  for model in desktop demo rules; do
+    LESHY_RUN="actors-$rev-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/spelling-score.ts" "$model" audit
+  done
+done
+```
