@@ -7,17 +7,24 @@ import { resolveConfig } from "../src/core/config.ts";
 import { scrub } from "../src/core/engine.ts";
 import type { ScrubResult } from "../src/core/types.ts";
 import type { WorkerResponse } from "../src/worker/protocol.ts";
+import { validation } from "../scripts/race/corpus.ts";
 import { debugCorpus } from "../scripts/benchmark/v1/debug.ts";
 import { record, report as benchmark } from "../scripts/benchmark/score.ts";
 import { digest, report, score } from "../scripts/climb/score.ts";
 import { predict, restore } from "../scripts/climb/evaluate.ts";
 import { loadShipping } from "../scripts/studies/shipping.ts";
 
-const clearCache = process.argv[3] === "--forget";
-const rows = debugCorpus();
+const options = process.argv.slice(3);
+if (options.some((arg) => arg !== "--forget" && arg !== "--validation"))
+  throw new Error("Expected --forget or --validation");
+const clearCache = options.includes("--forget");
+const fresh = options.includes("--validation") ? undefined : debugCorpus();
+const rows = fresh ?? validation();
 const corpus = digest(rows);
-if (corpus !== "c644caca7607c648ab6c56b1cd5ea0bd1a63b2ab4d7f9b971f7c40bbb4e03244")
-  throw new Error("Edition one corpus changed");
+const expected = fresh
+  ? "c644caca7607c648ab6c56b1cd5ea0bd1a63b2ab4d7f9b971f7c40bbb4e03244"
+  : "2866289bad6a2beaefa23b4e8ffb9a924e44dd1ce340a5914a8d34ea251a2558";
+if (corpus !== expected) throw new Error("Corpus changed");
 
 const scan = async (page: Page, directory: string) => {
   const files = readdirSync(directory + "/assets").filter((file) =>
@@ -130,10 +137,14 @@ const summarize = (results: ScrubResult[]) => {
   const audit = report();
   for (const [index, row] of rows.entries()) {
     const result = results[index]!;
-    record(edition, row, spans(result));
+    if (fresh) record(edition, fresh[index]!, spans(result));
     score(audit, row, result);
   }
-  return { outputs: digest(results.map(digest)), edition: edition.overall, audit: audit.counts };
+  return {
+    outputs: digest(results.map(digest)),
+    edition: fresh ? edition.overall : undefined,
+    audit: audit.counts,
+  };
 };
 
 const changes = (before: ScrubResult[], after: ScrubResult[]) => {
@@ -141,9 +152,12 @@ const changes = (before: ScrubResult[], after: ScrubResult[]) => {
     const row = rows[index]!;
     const audit = report();
     score(audit, row, result);
-    const full = row.gold.map(
-      (mark) => record(benchmark(), { ...row, gold: [mark] }, spans(result)).full,
-    );
+    if (audit.counts.violations) throw new Error("Invalid output at " + index);
+    const full = row.gold.map((mark) => {
+      const single = report();
+      score(single, { ...row, gold: [mark] }, result);
+      return Number(single.counts.uncovered === 0);
+    });
     return { full, ...audit.counts };
   };
   const counts = {
