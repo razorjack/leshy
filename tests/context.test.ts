@@ -420,3 +420,21 @@ it("recognizes bounded audit log actors without turning ordinary prose into name
     expect(await matches(sentence)).toEqual([]);
   }
 });
+
+it("uses a bracketed company to delimit contact requests", async () => {
+  for (const prefix of ["Can you reach ", "Bitte kontaktieren Sie ", "Skontaktuj się z "]) {
+    expect(await matches(prefix + "şaï  lãm (Sierra, Leone and Dale) now")).toEqual([
+      "şaï  lãm",
+      "Sierra, Leone and Dale",
+    ]);
+  }
+  expect(await matches('Call "aya khan" [Hirsch GmbH].')).toEqual(["aya khan", "Hirsch GmbH"]);
+  expect(await matches("Contact Technical Support (Skylark Ltd.)")).toEqual(["Skylark Ltd."]);
+  for (const text of [
+    "Cannot reach the server (timeout)",
+    "Call Get Version [Read Only]",
+    "Please contact the team (Research and Development)",
+    "Message Import Handler (Access Group)",
+  ])
+    expect(await matches(text)).toEqual([]);
+});

@@ -504,3 +504,11 @@ it("preserves complete processing roles without exempting company or person name
     expect(await scrubbed(input, "org", name)).not.toContain(name);
   }
 });
+
+it("keeps the delimiters around an affiliation when a prediction crosses them", async () => {
+  const input = "Kontakt z Amira Vega (Góra SKA)";
+  const output = await scrubbed(input, "org", "Góra SKA)");
+  expect(output).toMatch(/^Kontakt z .+ \(.+\)$/);
+  expect(output).not.toContain("Vega");
+  expect(output).not.toContain("Góra");
+});

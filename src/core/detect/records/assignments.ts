@@ -42,20 +42,42 @@ const scanProcessors = (input: string, records: Records) => {
 };
 
 const AFFILIATION = /^[ \t]+(?:\[([^\]\r\n]{3,160})\]|\(([^)\r\n]{3,160})\))/du;
+const CONTACT =
+  /(?<![\p{L}\d_])(?:contact|reach|notify|call|message|speak (?:to|with)|get in touch with|kontaktiere(?:n Sie)?|kontakt z|skontaktuj się z)[ \t]+/giu;
 const MAIL_DESTINATION =
   /<[^<>\s@]+@[^<>\s@]+>[ \t]*(?:→|->|⇒)[ \t]*(["'])([^\r\n"]{3,160}?)\1(?=[ \t]*(?:$|[\r\n,;]))/dgu;
 
 const affiliatedCompany = (input: string, records: Records, offset: number) => {
   const match = AFFILIATION.exec(input.slice(offset, offset + 180));
-  if (!match) return;
+  if (!match) return false;
   const index = match[1] ? 1 : 2;
   const text = match[index]!;
-  if (isAffiliation(text))
-    records.fields.push(field("company", text, offset + match.indices![index]![0]));
+  if (!isAffiliation(text)) return false;
+  const start = offset + match.indices![index]![0];
+  const end = start + text.length;
+  records.syntax.push({ start: start - 1, end: start }, { start: end, end: end + 1 });
+  records.fields.push(field("company", text, start));
+  return true;
+};
+
+// "Reach the server (timeout)" is also a contact-shaped phrase.
+// Require independent evidence for the bracketed organization.
+const scanContactRequests = (input: string, records: Records) => {
+  for (const match of input.matchAll(CONTACT)) {
+    const offset = match.index + match[0].length;
+    const recipient = RECIPIENT.exec(input.slice(offset, offset + 240));
+    if (!recipient || !affiliatedCompany(input, records, offset + recipient[0].length)) continue;
+    const text = recipient[2]!;
+    if (NON_PERSON.test(text) || isTechnicalLabel(text)) continue;
+    const start = offset + recipient.indices![2]![0];
+    records.syntax.push({ start: match.index, end: start });
+    records.fields.push(field("full_name", text, start));
+  }
 };
 
 export const scanAssignments = (input: string, records: Records) => {
   scanProcessors(input, records);
+  scanContactRequests(input, records);
   for (const target of input.matchAll(MAIL_DESTINATION)) {
     const text = target[2]!;
     if (isAffiliation(text)) records.fields.push(field("company", text, target.indices![2]![0]));
