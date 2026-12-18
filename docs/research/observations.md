@@ -659,3 +659,114 @@ for model in desktop demo rules; do
   LESHY_RUN="neighbors-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/neighbor-score.ts" "$model"
 done
 ```
+
+## A prefix edit can expose one name while hiding another
+
+At `4764296` we changed the first word of each of 3,840 synthetic logs
+from `INFO` to `iNFO` or `+INFO`. Each edit had the same original for
+comparison. There were 3,072 logs with one marked value and 768 clean
+logs. Each of 48 sets of values appeared at 16 positions. We disabled
+no production behavior and checked that none of the inputs were compacted.
+
+| Desktop, GLiNER X-Small                  | Original | Change case | Insert plus |
+| ---------------------------------------- | -------: | ----------: | ----------: |
+| Marked values wholly visible             |       43 |          42 |          41 |
+| Newly wholly visible                     |          |           6 |          11 |
+| No longer wholly visible                 |          |           7 |          13 |
+| Logs with identifying characters visible |      117 |         114 |         114 |
+| Newly unsafe logs                        |          |          14 |          24 |
+| Newly safe logs                          |          |          17 |          27 |
+| Clean logs changed                       |      728 |         753 |         731 |
+
+Both edits reduced the unsafe count by three. Looking only at that
+difference would miss 38 transitions from fully covered to exposed
+across the two comparisons. Lowercase names accounted for 14 of 14 and
+21 of 24 respectively. None of the same names in their original case
+had identifying characters visible in any of the three runs. A transition
+to wholly visible can start with partial exposure, so the two kinds
+of loss should not be added.
+
+The test used one window cache per triple, in the order original,
+case change, insertion. The case change reused 3,840 windows in total.
+The insertion shifted the word positions and reused none. **All 7,680
+edited results matched independent uncached runs**, including semantic
+spans, scores and final replacements. Cache reuse does not explain the
+changes we saw. Shifting window boundaries is also unnecessary for some
+changes to occur. We did not isolate tokenization from contextual scoring.
+
+The [position breakdown](window-edits.csv) uses the original zero-based
+word index. Each position has 192 marked and 48 clean logs. Inserting a
+word moves the target from 209 to 210 into the overlap, or from 249 to
+250 out of the first window. Losses also occurred away from those
+boundaries. Positions share text, names and templates. The small number
+of losses cannot establish which positions are riskiest. The controls
+use ambiguous labels such as `Remote Scheduler` after phrases also used
+for people. The clean count includes changes anywhere in the log.
+
+Reproduce with the [shipping setup](shipping.md). The last column
+contains the run digest over all triples, repeated for each group.
+
+```sh
+dir=.benchmark/window-4764296
+mkdir -p "$dir"
+git archive 4764296 src/core leshy.config.ts | tar -xf - -C "$dir"
+git archive d423ad5 scripts tests/fixtures | tar -xf - -C "$dir"
+LESHY_RUN=window-score-16 LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/window-score.ts" 16
+```
+
+## Outer syntax and span coverage can both miss a broken encoded value
+
+We wrote the same synthetic field in eleven representations, including
+a form body inside JSON and a JSON string containing another JSON
+document with Unicode escapes. The [probe](../../scripts/studies/encodings.ts)
+checks the exact bytes around the field, decodes the replacement through
+the expected layers and compares it with the replacement in ordinary
+JSON under the same salt. We also ran the usual integrity checks.
+
+| Engine and backend | Unchanged sensitive values | Damaged records | Exact spans | Different pseudonyms / comparable pairs | Changed controls |
+| ------------------ | -------------------------: | --------------: | ----------: | --------------------------------------: | ---------------: |
+| `b4c00ea` desktop  |                         57 |              43 |       3,011 |                             287 / 2,723 |              177 |
+| `b4c00ea` demo     |                        113 |               0 |       3,010 |                             286 / 2,722 |               91 |
+| `b4c00ea` rules    |                        144 |               0 |       2,985 |                             261 / 2,697 |                0 |
+| `ffb507e` desktop  |                          0 |               0 |       3,168 |                               0 / 2,880 |               74 |
+| `ffb507e` demo     |                          0 |               0 |       3,168 |                               0 / 2,880 |               39 |
+| `ffb507e` rules    |                          0 |               0 |       3,168 |                               0 / 2,880 |                0 |
+
+All six runs had zero standard integrity violations. In the first desktop
+run, 43 of 3,960 records failed the additional checks. A partial match
+starting inside `%22Northgate` can consume the digits of the encoded
+quote and strand a percent sign. Replacing part of an escaped Unicode
+sequence can leave the outer JSON parseable while the inner string no
+longer decodes. A separate failure affected even exact matches. Form
+spaces written as `+` could enter the derivation key literally. All 261
+pseudonym disagreements in the first rules run occurred in the two form
+layouts. In those layouts the rules also left all 144 reviewer values
+unchanged.
+
+The changes in `4cd03ad` and `ffb507e` interpret form spaces within
+parameter boundaries and respect encoded character boundaries. Existing
+form pseudonyms can change as a result. A literal plus in form data
+should be written as `%2B`. The [full results](encodings.csv) separate
+formats and field types. An exact span is a single replacement with the
+expected type and offsets. A comparable pair also requires both values
+to decode and the JSON reference to have an exact span. Damage counts
+include all records, including the 792 controls. The columns overlap.
+
+These are development regressions using 24 names in three case styles,
+two person keys, 12 repeated companies, tagged email addresses and 24
+technical labels. We used the failures to design the fixes. The results
+do not establish general support for arbitrary nesting or mixed encodings.
+The decoder checks the expected representations here and is not a
+general-purpose validator. Reproduce with the [shipping setup](shipping.md).
+
+```sh
+for rev in b4c00ea ffb507e; do
+  dir=".benchmark/encoding-$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+  git archive a7a9af7 scripts tests/fixtures | tar -xf - -C "$dir"
+  for model in desktop demo rules; do
+    LESHY_RUN="encoding-$rev-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/encoding-score.ts" "$model"
+  done
+done
+```
