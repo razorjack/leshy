@@ -1,5 +1,5 @@
 import { isGivenName } from "../../generate/givenNames.ts";
-import { hasLegalForm, isBusinessName } from "../companies.ts";
+import { hasLegalForm, isAffiliation, isBusinessName } from "../companies.ts";
 import { isEverydayWord } from "../everydayWords.ts";
 import { field } from "../keyContext.ts";
 import { isTechnicalLabel } from "../names.ts";
@@ -19,7 +19,37 @@ const knownPerson = (text: string) => {
   return !isEverydayWord(given) && isGivenName(given);
 };
 
+// Slashes and arrows separate parties only when delimited as values.
+// Detect each name independently. A nearby person does not establish
+// that an arbitrary setting or label is a company.
+const TRANSITION = /(?<![ \t])[ \t]+(?:→|↔|⇒|->|\/)[ \t]+/g;
+const LEFT = /(?:^|[\r\n:=|;"(\]])[ \t]*(\p{L}[\p{L}\p{M}\d ’'&.,-]{1,159})$/du;
+const RIGHT = /^(\p{L}[\p{L}\p{M}\d ’'&.,-]{1,159}?)(?=[ \t]*(?:$|["\r\n|;)\](]))/du;
+
+const transitionParty = (text: string, start: number, other: string, records: Records) => {
+  if (isInterfaceLabel(text)) return;
+  const company = hasLegalForm(text) || (isAffiliation(text) && knownPerson(other));
+  if (!company && !knownPerson(text)) return;
+  records.fields.push(field(company ? "company" : "full_name", text, start));
+};
+
+const transitions = (input: string, records: Records) => {
+  for (const match of input.matchAll(TRANSITION)) {
+    const before = input.slice(Math.max(0, match.index - 180), match.index);
+    const after = match.index + match[0].length;
+    const left = LEFT.exec(before)?.[1];
+    const right = RIGHT.exec(input.slice(after, after + 180))?.[1];
+    if (!left || !right) continue;
+    // A one-word environment or branch after a slash is weak evidence.
+    if (!/[ \t]/.test(left) && !isAffiliation(left)) continue;
+    if (!/[ \t]/.test(right) && !isAffiliation(right)) continue;
+    transitionParty(left, match.index - left.length, right, records);
+    transitionParty(right, after, left, records);
+  }
+};
+
 export const scanLiterals = (input: string, records: Records) => {
+  transitions(input, records);
   for (const match of input.matchAll(LITERAL)) {
     const raw = match[2]!;
     const text = raw.replace(/\\'|''/g, "'");

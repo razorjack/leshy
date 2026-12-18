@@ -125,3 +125,22 @@ it("still redacts real mailbox logins and preserves prepositions", async () => {
   expect(await matches("from_west <x@demo.test>")).toEqual(["from_west", "x@demo.test"]);
   expect(await matches("username=from")).toEqual(["from"]);
 });
+
+it("recognizes transition parties and keeps technical settings separate", async () => {
+  for (const arrow of [" / ", " → ", " -> ", " ↔ "]) {
+    const row = '📎 description="alice hart' + arrow + 'Lake - Benoit"';
+    expect(await matches(row)).toEqual(["alice hart", "Lake - Benoit"]);
+    expect((await scrub(row, { config })).output).toContain(arrow);
+    expect(await matches("Grove AG" + arrow + "elisabeth müller")).toEqual([
+      "Grove AG",
+      "elisabeth müller",
+    ]);
+    expect(await matches("Grove AG" + arrow + "Upload Queue")).toEqual(["Grove AG"]);
+    expect(await matches("Save Draft" + arrow + "Research and Development")).toEqual([]);
+  }
+});
+
+it("does not treat a bare environment after a slash as a party", async () => {
+  expect(await matches("Fenna Grove / dev")).toEqual([]);
+  expect(await matches("Alice Reed / Fuchs-Silva")).toEqual(["Alice Reed", "Fuchs-Silva"]);
+});

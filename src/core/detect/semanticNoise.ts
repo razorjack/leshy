@@ -177,6 +177,14 @@ export const filterSemantic = (
 /** `Żaneta Grudzień`, `Krystian Żurawski, Koper s.c.` */
 const BESIDE = /^,? $/;
 
+// A typed party can corroborate an adjacent weak prediction without
+// absorbing the slash into one larger replacement.
+export const separateParties = (left: Span, right: Span, gap: string) =>
+  (left.type === "org" || left.type === "person") &&
+  left.type === right.type &&
+  (left.source === "key-context" || right.source === "key-context") &&
+  /^[ \t]+\/[ \t]+$/.test(gap);
+
 /**
  * Drops model guesses too weak to stand alone. A confident span right beside
  * one shows that the text is about a person or a place there, so it stays.
@@ -190,13 +198,16 @@ export const dropWeakGuesses = (spans: Span[], input: string, detectors: Detecto
   const isWeak = (span: Span): boolean =>
     span.source === "semantic" && span.score < (cutoffs.get(span.detector) ?? 0);
 
+  const beside = (left: Span, right: Span) => {
+    const gap = input.slice(left.end, right.start);
+    return BESIDE.test(gap) || separateParties(left, right, gap);
+  };
   return spans.filter((span, index) => {
     if (!isWeak(span)) return true;
     if (span.type === "org" && hasLegalForm(span.text)) return true;
     const previous = spans[index - 1];
     const next = spans[index + 1];
-    if (previous && !isWeak(previous) && BESIDE.test(input.slice(previous.end, span.start)))
-      return true;
-    return next !== undefined && !isWeak(next) && BESIDE.test(input.slice(span.end, next.start));
+    if (previous && !isWeak(previous) && beside(previous, span)) return true;
+    return next !== undefined && !isWeak(next) && beside(span, next);
   });
 };

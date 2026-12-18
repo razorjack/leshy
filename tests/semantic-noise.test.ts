@@ -415,3 +415,18 @@ it("retains paired menu actions even when a prediction crosses their delimiter",
   const input = "option: System Health [Import - Export]";
   expect(await scrubbed(input, "org", "System Health [Import")).toBe(input);
 });
+
+it("keeps a weak name and the exact slash beside a typed company", async () => {
+  const input = 'label="hira nawaz / Talar S.L."';
+  const semantic = async () =>
+    (await tagging("org", "hira nawaz", "Talar S.L.")(input)).map((span, index) => ({
+      ...span,
+      score: index ? 0.8 : 0.39,
+    }));
+  const result = await scrub(input, { config, semantic });
+  expect(result.replacements.map((span) => input.slice(span.sourceStart, span.sourceEnd))).toEqual([
+    "hira nawaz",
+    "Talar S.L.",
+  ]);
+  expect(result.output).toContain(" / ");
+});

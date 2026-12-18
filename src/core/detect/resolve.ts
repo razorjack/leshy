@@ -4,7 +4,7 @@ import { scanKeyValues, type KeyValue } from "./keyContext.ts";
 import { nameVariants } from "./names.ts";
 import { findVariants } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
-import { dropWeakGuesses, filterSemantic } from "./semanticNoise.ts";
+import { dropWeakGuesses, filterSemantic, separateParties } from "./semanticNoise.ts";
 import { nameTokens } from "../generate/derive.ts";
 import { isGivenName } from "../generate/givenNames.ts";
 
@@ -65,7 +65,8 @@ const mergeAdjacent = (spans: Span[], input: string): Span[] => {
       previous !== undefined &&
       FRAGMENTED.has(span.type) &&
       span.start >= previous.end &&
-      GLUE.test(input.slice(previous.end, span.start));
+      GLUE.test(input.slice(previous.end, span.start)) &&
+      !separateParties(previous, span, input.slice(previous.end, span.start));
 
     if (
       previous &&
