@@ -85,7 +85,9 @@ const generateFake = async ({
   seedCache,
 }: GenerateFakeOptions): Promise<string> => {
   const form = usesFormSpaces(input, span);
-  const original = decodedValue(form ? span.text.replaceAll("+", " ") : span.text);
+  const decoded = decodedValue(form ? span.text.replaceAll("+", " ") : span.text);
+  // Address locale markers need the same canonical spelling as the seed.
+  const original = span.type === "address" ? decoded.normalize("NFC") : decoded;
   const numeric =
     NUMBER.test(span.text) &&
     /[:[,]\s*$/.test(input.slice(Math.max(0, span.start - 64), span.start));

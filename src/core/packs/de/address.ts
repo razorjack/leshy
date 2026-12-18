@@ -12,6 +12,6 @@ export const address: StructuralDetector = {
   kind: "structural",
   enabled: true,
   match:
-    /(?<!\p{L})(?:(?:(?:In der|An der|Auf dem|Am) )?\p{Lu}[\p{L}-]{0,40}(?: \p{Lu}[\p{L}-]{0,40})?\.? \d{1,4}[a-zA-Z]?,?\s+\d{5} \p{Lu}[\p{L}-]{0,40}(?: (?:am |an der )?\p{Lu}[\p{L}-]{0,40}){0,3}|\p{Lu}[\p{L}-]{0,40} ?(?:[Ss]tra(?:ß|ss)e|[Ss]tr\.|[Ww]eg|[Aa]llee|[Pp]latz|[Gg]asse) \d{1,4}[a-zA-Z]?)/gu,
+    /(?<![\p{L}\p{M}])(?:(?:(?:In der|An der|Auf dem|Am) )?\p{Lu}[\p{L}\p{M}-]{0,40}(?: \p{Lu}[\p{L}\p{M}-]{0,40})?\.? \d{1,4}[a-zA-Z]?,?\s+\d{5} \p{Lu}[\p{L}\p{M}-]{0,40}(?: (?:am |an der )?\p{Lu}[\p{L}\p{M}-]{0,40}){0,3}|\p{Lu}[\p{L}\p{M}-]{0,40} ?(?:[Ss]tra(?:ß|ss)e|[Ss]tr\.|[Ww]eg|[Aa]llee|[Pp]latz|[Gg]asse) \d{1,4}[a-zA-Z]?)/gu,
   generate: generators.address,
 };

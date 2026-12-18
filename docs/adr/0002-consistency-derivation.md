@@ -57,6 +57,15 @@ then tries a deterministic numeric or `redacted_` placeholder. If that also
 fails, the scan fails. Retrying changes the linked seed too. A collision can
 therefore break a name/email link or change a replacement between documents.
 
+### Canonically equivalent addresses
+
+The engine passes full addresses to generation in NFC after decoding.
+The seed already used NFC, but automatic locale selection read the
+original spelling. A decomposed umlaut could select English instead of
+German and produce a different address from the same seed. Existing
+pseudonyms can change for decomposed addresses with automatic locale
+selection. Source offsets still refer to the unmodified input.
+
 ### Form-encoded values
 
 For names, companies and address fields in query strings, Leshy reads
