@@ -124,3 +124,25 @@ it("does not spread a doubtful guess on an ordinary word", async () => {
   const { output } = await scrub(input, { config, semantic: () => Promise.resolve([span]) });
   expect(output).toMatch(/, warehouse closed$/);
 });
+
+describe("semantic predictions at JSON escape boundaries", () => {
+  it("keeps the neighboring escaped newline and tab intact", async () => {
+    const input = JSON.stringify({ message: "log\nÉtienne Blanc\tok" });
+    const output = await scrubbed(input, "person", "nÉtienne Blanc\\");
+    expect(JSON.parse(output).message).toMatch(/^log\n[^\t]+\tok$/);
+    expect(output).not.toContain("Blanc");
+  });
+  it("includes the full encoded character in a name", async () => {
+    const input = '{"message":"\\u00c9tienne Blanc"}';
+    const output = await scrubbed(input, "person", "c9tienne Blanc");
+    expect(JSON.parse(output).message).not.toContain("Blanc");
+    expect(output).not.toContain("\\u00");
+  });
+  it("does not mistake the letter after a literal backslash for an escape", async () => {
+    const input = JSON.stringify({ note: "log\\nora weber" });
+    const output = await scrubbed(input, "person", "nora weber");
+    expect(JSON.parse(output).note).toMatch(/^log\\/);
+    expect(JSON.parse(output).note).not.toMatch(/^log\\nora/);
+    expect(output).not.toContain("weber");
+  });
+});

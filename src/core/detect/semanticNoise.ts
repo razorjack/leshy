@@ -17,6 +17,31 @@ const syntaxRanges = (input: string, recordSyntax: Range[]): Range[] => {
   return sortMerged([...recordSyntax, ...frameRanges(input), ...matches]);
 };
 
+// A token can start at the n of a JSON newline or end at the backslash.
+// Keep delimiters intact and include the full character for Unicode escapes.
+const alignEscapes = (spans: Span[], input: string): Span[] => {
+  if (!input.includes("\\") || !/^\s*[[{"]/.test(input)) return spans;
+  const starts = new Map<number, number>();
+  const ends = new Map<number, number>();
+  for (const escape of input.matchAll(/\\(?:["\\/bfnrt]|u[\da-fA-F]{4})/g)) {
+    const left = escape.index;
+    const right = left + escape[0].length;
+    const unicode = escape[0].length === 6;
+    for (let offset = left + 1; offset < right; offset++) {
+      starts.set(offset, unicode ? left : right);
+      ends.set(offset, unicode ? right : left);
+    }
+  }
+  if (!starts.size) return spans;
+  return spans.flatMap((span) => {
+    const start = starts.get(span.start) ?? span.start;
+    const end = ends.get(span.end) ?? span.end;
+    if (start >= end) return [];
+    if (start === span.start && end === span.end) return [span];
+    return [{ ...span, start, end, text: input.slice(start, end) }];
+  });
+};
+
 /**
  * The model ignores line breaks and tabs, so it can join the last header of a
  * CSV to the first cell of the next row. One span per cell keeps them apart.
@@ -117,7 +142,7 @@ export const filterSemantic = (
   const speakers = structural.filter((span) => span.detector === "speaker");
   const syntax = syntaxRanges(input, recordSyntax);
 
-  return semantic
+  return alignEscapes(semantic, input)
     .flatMap((span) => splitCells(span, input))
     .flatMap((span) => cutAtSpeaker(span, speakers))
     .flatMap((span) => trimSyntax(span, syntax, input))
