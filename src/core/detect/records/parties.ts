@@ -1,4 +1,4 @@
-import { isAffiliation, isCompoundCompany } from "../companies.ts";
+import { hasLegalForm, isAffiliation, isCompoundCompany } from "../companies.ts";
 import { field } from "../keyContext.ts";
 import { isPersonalName } from "../names.ts";
 import { isInterfaceLabel } from "../operational.ts";
@@ -39,7 +39,24 @@ const companyAt = (input: string, start: number) => {
   return text;
 };
 
+// Labels and service names can legitimately contain a comparison or
+// team name. Require a legal form, a partnership list or a family firm.
+const LISTED =
+  /(?:^[ \t]*(?:[-*•↳└]|->)[ \t]+|(?<![\p{L}\d_.-])(?:label|provider|service|peer\.service|display_name|account|client|customer)[ \t]*[:=][ \t]*)(\p{Lu}[\p{L}\p{M}’'&.,\d \t-]{1,159}?)(?=[ \t]*(?:$|[;|]))/dgimu;
+const FAMILY = / (?:and|&) (?:Sons|Daughters|Partners|Associates)$/u;
+
+const listedCompanies = (input: string, records: Records) => {
+  for (const match of input.matchAll(LISTED)) {
+    const text = match[1]!;
+    if (!/^\p{Lu}/u.test(text)) continue;
+    if (!hasLegalForm(text) && !(text.includes(", ") || FAMILY.test(text))) continue;
+    if (!isAffiliation(text)) continue;
+    records.fields.push(field("company", text, match.indices![1]![0]));
+  }
+};
+
 export const scanParties = (input: string, records: Records) => {
+  listedCompanies(input, records);
   for (const match of input.matchAll(MESSAGE)) {
     addSubject(input, records, match.index);
     records.syntax.push({ start: match.index, end: match.index + match[0].length });

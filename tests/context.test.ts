@@ -532,3 +532,24 @@ it("recognizes participants in correspondence and dispute notices", async () => 
   ]);
   expect(await matches("Customer Support reported a problem with High-Contrast.")).toEqual([]);
 });
+
+it("recognizes strongly marked businesses in unquoted lists and service labels", async () => {
+  for (const [prefix, name] of [
+    ["  • ", "Mora and Sons"],
+    ["service: ", "Verde SLU GmbH"],
+    ["- label: ", "Bąk s.c."],
+    ["otel.peer=web peer.service=", "Lake, Neal and Brown"],
+  ] as const) {
+    expect(await matches(prefix + name + "\r\nstatus=ok")).toEqual([name]);
+  }
+  for (const line of [
+    "- Read and Write",
+    "- North - South",
+    "label: Update Group",
+    "  ↳ Trace Viewer",
+    "service=sync-engine",
+    "account: SALES 12 KG",
+  ]) {
+    expect(await matches(line)).toEqual([]);
+  }
+});
