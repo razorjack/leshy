@@ -55,6 +55,18 @@ If Electron reports that `BrowserWindow` isn't exported, check whether your
 terminal set `ELECTRON_RUN_AS_NODE`. In a POSIX shell, run
 `unset ELECTRON_RUN_AS_NODE` and try again.
 
+## Build release installers
+
+The [desktop workflow](../.github/workflows/release.yml) runs on version tags.
+Use the label shown in desktop Settings. For example, package version `0.9.0`
+uses tag `v0.9`, and `0.9.1` uses `v0.9.1`. Update the root package and
+lockfile together with `npm version <version> --no-git-tag-version`.
+
+The workflow checks the tag and runs the test suite before packaging the
+Apple silicon DMG, Windows x64 NSIS installer and Linux x64 AppImage. Each
+runner tests the unpacked application with Playwright and uploads its installer
+as a workflow artifact for seven days. Publishing a GitHub release is separate.
+
 ## Test the renderer
 
 The Node spike can't detect failures specific to a browser or Electron.
