@@ -660,6 +660,22 @@ for model in desktop demo rules; do
 done
 ```
 
+### Replaying neighboring labels after the engine changes
+
+At `3f3e7aa` both pipelines changed fewer settings in this development
+set than at `186a27f`. The direction of the neighbor effect persisted.
+Desktop changed 572 settings beside a UI label and 707 beside a name,
+a net increase of 135. The increase appeared in all 16 layouts. The demo
+changed 149 and 99, a net decrease of 50. Fourteen layouts showed a
+decrease and two tied. Each comparison uses 1,536 pairs.
+
+This result does not predict the direction of change for technical
+phrases in general. On the [separate transfer set](transfer.md) the two
+pipelines changed more controls in mixed documents than the starting
+engine. The settings here were part of development, and the sets use
+different vocabulary, layouts and starting revisions. To reproduce
+the updated [rows](neighbors.csv), use `rev=3f3e7aa` above.
+
 ## A prefix edit can expose one name while hiding another
 
 At `4764296` we changed the first word of each of 3,840 synthetic logs
@@ -714,6 +730,21 @@ git archive d423ad5 scripts tests/fixtures | tar -xf - -C "$dir"
 LESHY_RUN=window-score-16 LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/window-score.ts" 16
 ```
 
+### Replaying the same edits after the log changes
+
+Using engine `7d5981d` with the same runner, none of the 3,072 marked
+logs retained identifying characters and none of the 768 clean logs
+changed, in any of the three variants. All 7,680 cache comparisons
+again matched. See both revisions in [the results](window-edits.csv).
+To reproduce, substitute `7d5981d` for `4764296` in the previous commands.
+
+This is a development check. We used the original logs at four positions
+(50, 209, 249 and 300) to work on telemetry, processing roles, names and
+billing entities. The rest share the same targets, prompts and filler.
+In particular, every generated first name in this sample passed a
+name-list check. The [actor spelling experiment](#a-field-rule-can-improve-both-spellings-while-widening-the-gap-between-them)
+shows why this set is insufficient to evaluate unfamiliar names.
+
 ## Outer syntax and span coverage can both miss a broken encoded value
 
 We wrote the same synthetic field in eleven representations, including
@@ -752,6 +783,9 @@ expected type and offsets. A comparable pair also requires both values
 to decode and the JSON reference to have an exact span. Damage counts
 include all records, including the 792 controls. The columns overlap.
 
+A fresh rerun at `3f3e7aa` reproduced the aggregate counts above for
+`ffb507e` across all three backends.
+
 These are development regressions using 24 names in three case styles,
 two person keys, 12 repeated companies, tagged email addresses and 24
 technical labels. We used the failures to design the fixes. The results
@@ -760,7 +794,7 @@ The decoder checks the expected representations here and is not a
 general-purpose validator. Reproduce with the [shipping setup](shipping.md).
 
 ```sh
-for rev in b4c00ea ffb507e; do
+for rev in b4c00ea ffb507e 3f3e7aa; do
   dir=".benchmark/encoding-$rev"
   mkdir -p "$dir"
   git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
