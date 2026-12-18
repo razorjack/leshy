@@ -43,17 +43,27 @@ const alignEscapes = (spans: Span[], input: string): Span[] => {
   });
 };
 
-/**
- * The model ignores line breaks and tabs, so it can join the last header of a
- * CSV to the first cell of the next row. One span per cell keeps them apart.
- */
+// Model spans can cross table cells and transition arrows. Keep both
+// values at the original score, without replacing the transition itself.
+const CELL_BREAK = /[\r\n\t→←↔⇒⇐⟶]|<[-=]>|<-|->/g;
+
 const splitCells = (span: Span, input: string): Span[] => {
-  if (!/[\r\n\t]/.test(span.text)) return [span];
-  return Array.from(span.text.matchAll(/[^\r\n\t]+/g), (cell) => {
-    const start = span.start + cell.index;
-    const end = start + cell[0].length;
-    return { ...span, start, end, text: input.slice(start, end) };
-  });
+  const values: Span[] = [];
+  let offset = 0;
+  const append = (end: number) => {
+    const raw = input.slice(span.start + offset, span.start + end);
+    const text = raw.trim();
+    if (!text) return;
+    const start = span.start + offset + raw.indexOf(text);
+    values.push({ ...span, start, end: start + text.length, text });
+  };
+  for (const separator of span.text.matchAll(CELL_BREAK)) {
+    append(separator.index);
+    offset = separator.index + separator[0].length;
+  }
+  if (!offset) return [span];
+  append(span.text.length);
+  return values;
 };
 
 /** A cut next to syntax leaves its quotes and separators on the value. */

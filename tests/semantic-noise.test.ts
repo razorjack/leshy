@@ -371,3 +371,15 @@ it("retains a weak company match when a spurious adjacent person stops corrobora
   expect(result.output).not.toContain("Mica");
   expect(result.output).not.toContain("Yara");
 });
+
+it("keeps transitions between values even when the model tags both at once", async () => {
+  for (const arrow of [" → ", " <- ", " ↔ ", " -> ", " ⇒ ", "->", " <=> "]) {
+    const text = "Mica s.r.o." + arrow + "Sia Yoon";
+    const input = "🔧 " + text;
+    const result = await scrub(input, { config, semantic: tagging("org", text) });
+    expect(result.output).toContain(arrow);
+    expect(
+      result.replacements.map((span) => input.slice(span.sourceStart, span.sourceEnd)),
+    ).toEqual(["Mica s.r.o.", "Sia Yoon"]);
+  }
+});
