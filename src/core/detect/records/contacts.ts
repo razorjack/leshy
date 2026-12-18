@@ -1,4 +1,4 @@
-import { isBusinessName, isCompoundCompany } from "../companies.ts";
+import { isAffiliation } from "../companies.ts";
 import { isInterfaceLabel } from "../operational.ts";
 import { isDisplayName, isTechnicalLabel } from "../names.ts";
 import { field } from "../keyContext.ts";
@@ -128,8 +128,7 @@ const contactCards = (input: string, records: Records) => {
   for (const pattern of [SIGNATURE, CONTACT_ROW]) {
     for (const match of input.matchAll(pattern)) {
       const company = match[2]!.trimEnd();
-      if (isInterfaceLabel(company) || !(isBusinessName(company) || isCompoundCompany(company)))
-        continue;
+      if (!isAffiliation(company)) continue;
       records.fields.push(field("company", company, match.indices![2]![0]));
       const text = match[1]!.trimEnd();
       if (

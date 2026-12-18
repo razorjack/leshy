@@ -28,7 +28,7 @@ const LOGIN_PATTERNS = [
   // shell prompt: `maya@laptop ~ %`, `maya@web-1:/srv$`
   /^\[?([a-z_][\w.-]*)@[\w.-]+(?::| )(?:~|\/)\S*\]? ?[%$#](?: |$)/dgm,
   // mailbox written with a login: `maya_b <maya@...>`
-  /(?<![\w.@/-])([a-z][\w.-]{2,40}) <[^\s<>@]+@[^\s<>@]+>/dg,
+  /(?<![\w.@/-])(?!(?:from|email|contact|via) )([a-z][\w.-]{2,40}) <[^\s<>@]+@[^\s<>@]+>/dg,
   // chat export: `[10:24] maya_b: hi`
   /^\[\d{1,2}:\d{2}\] ([a-z][\w.-]{2,}): /dgm,
   /(?:assigned to|reviewed by|mentioned by|requested by|thanks|cc|ping|hi|hey|author|reviewer):? @([A-Za-z][\w-]{2,})(?![\w/.])/dgi,

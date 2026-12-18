@@ -1,4 +1,4 @@
-import { hasLegalForm } from "../companies.ts";
+import { hasLegalForm, isAffiliation } from "../companies.ts";
 import { field } from "../keyContext.ts";
 import { isTechnicalLabel } from "../names.ts";
 import { isOperationalLabel } from "../operational.ts";
@@ -13,7 +13,24 @@ const RECIPIENT =
 const NON_PERSON =
   /^(?:the|all|any|need|please|will be|must|user|yourself|this|that|my|our|your|another|next|new|each|some|no|default|current|same|different|existing|other|multiple)[ \t]|[ \t]and[ \t]|\b(?:queue|sprint|environment|project|rotation|cluster|host|pool|users?|server|account|teams?|region|workflows?|automatically|today|yesterday|tomorrow)$/i;
 
+const AFFILIATION = /^[ \t]+(?:\[([^\]\r\n]{3,160})\]|\(([^)\r\n]{3,160})\))/du;
+const MAIL_DESTINATION =
+  /<[^<>\s@]+@[^<>\s@]+>[ \t]*(?:→|->|⇒)[ \t]*(["'])([^\r\n"]{3,160}?)\1(?=[ \t]*(?:$|[\r\n,;]))/dgu;
+
+const affiliatedCompany = (input: string, records: Records, offset: number) => {
+  const match = AFFILIATION.exec(input.slice(offset, offset + 180));
+  if (!match) return;
+  const index = match[1] ? 1 : 2;
+  const text = match[index]!;
+  if (isAffiliation(text))
+    records.fields.push(field("company", text, offset + match.indices![index]![0]));
+};
+
 export const scanAssignments = (input: string, records: Records) => {
+  for (const target of input.matchAll(MAIL_DESTINATION)) {
+    const text = target[2]!;
+    if (isAffiliation(text)) records.fields.push(field("company", text, target.indices![2]![0]));
+  }
   for (const match of input.matchAll(ASSIGNMENT)) {
     const offset = match.index + match[0].length;
     const recipient = RECIPIENT.exec(input.slice(offset, offset + 240));
@@ -29,5 +46,6 @@ export const scanAssignments = (input: string, records: Records) => {
     if (!company && (isTechnicalLabel(text) || NON_PERSON.test(text))) continue;
     records.syntax.push({ start: match.index, end: start });
     records.fields.push(field(company ? "company" : "full_name", text, start));
+    if (!company) affiliatedCompany(input, records, offset + recipient[0].length);
   }
 };

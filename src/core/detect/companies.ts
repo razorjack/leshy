@@ -1,3 +1,4 @@
+import { isInterfaceLabel } from "./operational.ts";
 import { locales, LOCALES } from "../generate/locales.ts";
 
 // Short undotted suffixes such as AG and SE are also words in other
@@ -51,3 +52,15 @@ export const isCompoundCompany = (value: string) => COMPOUND.test(value) && !TEC
 
 export const isTradingCompany = (value: string, key: string) =>
   isBusinessName(value) || (/^(?:buyer|seller)$/i.test(key) && isCompoundCompany(value));
+
+// Two words joined by "and" also describe departments and menu items.
+// In an affiliation prefer an explicit list or a family-firm suffix.
+const CATEGORY = /^(?:North|East|South|West) - (?:North|East|South|West)$/i;
+const PAIRED_LABEL = /^[^,]+ and (?!(?:Sons|Daughters|Partners|Associates|Company|Co)$)/i;
+
+export const isAffiliation = (text: string) =>
+  hasLegalForm(text) ||
+  ((isBusinessName(text) || isCompoundCompany(text)) &&
+    !isInterfaceLabel(text) &&
+    !CATEGORY.test(text) &&
+    !PAIRED_LABEL.test(text));

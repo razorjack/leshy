@@ -89,3 +89,39 @@ it("starts a signature on the right line when another line resembles a name", as
     expect(await matches(row)).toEqual(["ngọc hà", "Varda GmbH", "info@demo.test"]);
   }
 });
+
+it("keeps affiliations separate from the person or mailbox that precedes them", async () => {
+  for (const org of [
+    "Arendt-Kühn",
+    "Mendes - Liu",
+    "Aster and Sons",
+    "Marín GmbH",
+    "Dahl, Finn and O'Brian",
+  ]) {
+    expect(await matches('Delegated to "ina xu" [' + org + "]")).toEqual(["ina xu", org]);
+    expect(await matches("Assigned to Hira Khan (" + org + ")")).toEqual(["Hira Khan", org]);
+    expect(await matches('from <info@demo.test> → "' + org + '"')).toEqual(["info@demo.test", org]);
+  }
+});
+
+it("leaves regions, groups and actions after a handoff intact", async () => {
+  for (const label of [
+    "DE",
+    "EU-West",
+    "Read-Only",
+    "Read - Write",
+    "User Group",
+    "Research and Development",
+    "Admin Console",
+    "Import - Export",
+  ]) {
+    expect(await matches("Assigned to Hira Khan [" + label + "]")).toEqual(["Hira Khan"]);
+    expect(await matches('<info@demo.test> -> "' + label + '"')).toEqual(["info@demo.test"]);
+  }
+});
+
+it("still redacts real mailbox logins and preserves prepositions", async () => {
+  expect(await matches("forward from <x@demo.test>")).toEqual(["x@demo.test"]);
+  expect(await matches("from_west <x@demo.test>")).toEqual(["from_west", "x@demo.test"]);
+  expect(await matches("username=from")).toEqual(["from"]);
+});
