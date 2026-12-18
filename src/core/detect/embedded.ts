@@ -107,6 +107,29 @@ const nestedFields = (pairs: KeyValue[]): KeyValue[] => {
   return nested;
 };
 
+// Decoding the document turns the opening quote of the first inner
+// value into a closing quote for the outer field. Scan the isolated
+// payload too, with boundaries taken from the original serialization.
+const quotedPayloads = (pairs: KeyValue[], detectors: Detector[]) => {
+  const spans: Span[] = [];
+  for (const pair of pairs) {
+    if (!pair.quoted || !pair.value.includes('\\"') || !/[:=]/.test(pair.value)) continue;
+    const { text, offsets } = decode(pair.value);
+    if (!offsets) continue;
+    for (const hit of detectByKey(text, detectors, scanKeyValues(text))) {
+      const start = offsets[hit.start]!;
+      const end = offsets[hit.end]!;
+      spans.push({
+        ...hit,
+        start: pair.valueStart + start,
+        end: pair.valueStart + end,
+        text: pair.value.slice(start, end),
+      });
+    }
+  }
+  return spans;
+};
+
 // Form separators belong to the wire format. Decode a value only after
 // finding its end, so %26 inside a company cannot become a second field.
 const PARAMETER =
@@ -181,6 +204,7 @@ export const detectEmbedded = (
       syntax: [],
     };
 
+  spans.push(...quotedPayloads(pairs, detectors));
   const fields = [...scanKeyValues(text), ...scanRecords(text, detectors, "decoded").fields];
   const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields)]);
   const hits = [...detectStructural(text, detectors), ...keyed];
