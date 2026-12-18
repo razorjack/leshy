@@ -383,3 +383,35 @@ it("keeps transitions between values even when the model tags both at once", asy
     ).toEqual(["Mica s.r.o.", "Sia Yoon"]);
   }
 });
+
+it("recognizes complete interface labels in ambiguous slots and keeps adjacent names covered", async () => {
+  for (const [label, part] of [
+    ["Delete Account", "Account"],
+    ["Browser Settings", "Browser"],
+    ["Display Width", "Display"],
+    ["Open Window", "Window"],
+  ] as const) {
+    const row = 'change("' + label + '", "An Mei")';
+    const result = await scrubbed(row, "person", part, "An Mei");
+    expect(result).toContain(label);
+    expect(result).not.toContain("An Mei");
+    const company = label + " Ventures";
+    expect(await scrubbed('change("' + company + '")', "org", company)).not.toContain(company);
+    expect(await scrubbed('company="' + label + '"', "org", label)).not.toContain(label);
+  }
+});
+
+it("does not suppress a command inside a larger slash-separated field", async () => {
+  const input = 'label="hira nawaz / Run Tests"';
+  const semantic = async () =>
+    (await tagging("org", "hira nawaz", "Run Tests")(input)).map((span, index) => ({
+      ...span,
+      score: index ? 0.8 : 0.43,
+    }));
+  expect((await scrub(input, { config, semantic })).output).not.toContain("hira nawaz");
+});
+
+it("retains paired menu actions even when a prediction crosses their delimiter", async () => {
+  const input = "option: System Health [Import - Export]";
+  expect(await scrubbed(input, "org", "System Health [Import")).toBe(input);
+});

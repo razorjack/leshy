@@ -41,11 +41,33 @@ export const isRoleLabel = (key: string, value: string) =>
 const LABEL =
   /(?:\b(?:assignee|reviewer|approver|actor|owner|author|sender|recipient|level|status)["']?[ \t]*[:=][ \t]*|[(,][ \t]*(?=["'])|<)(["']?)([a-z][a-z -]{1,62}?)\1(?=[ \t]*(?:[,;>)}\]\r\n]|$)|[ \t]+[\w.-]+=)/dgi;
 
+// Menu captions and settings in dumps and quoted arguments. Require
+// both parts of the phrase and a complete value, including when the
+// model tags only one word of a label.
+const ACTION =
+  /^(?:add|cancel|change|clear|close|copy|create|delete|edit|enable|disable|export|import|load|manage|new|open|refresh|reload|remove|reset|restore|run|save|select|set|show|update|view) (?:account|branch|cache|changes|data|details|document|draft|file|filter|folder|history|layout|logs?|menu|owner|page|preferences|profile|project|record|report|session|settings|tab|task|tests?|theme|user|view|window)$/i;
+const SETTING =
+  /^(?:account|admin|application|background|billing|browser|button|cache|connection|current|custom|dark|database|debug|default|destination|disk|display|email|error|file|font|footer|header|home|light|local|login|main|memory|network|page|password|profile|remote|request|scroll|security|server|session|source|storage|system|text|trace|user|window) (?:access|address|branch|color|console|details|directory|file|folder|format|group|health|height|history|icon|layout|level|limit|mode|name|options|page|panel|path|permissions|preferences|profile|properties|screen|session|settings|size|speed|state|status|style|theme|timeout|type|usage|view|width)$/i;
+const PAIRED_ACTIONS =
+  /^(?:add|allow|copy|cut|enable|expand|export|import|load|open|read|save|show|start|undo|zoom) (?:and|or|-|&) (?:close|collapse|deny|disable|export|hide|import|paste|redo|remove|restore|save|stop|write)$/i;
+const MODE =
+  /^(?:read only|read write|auto (?:save|refresh|update|reload|sync|login)|(?:offline|online|debug|development|production|safe|test|maintenance|silent) mode|(?:sync|logging|cache|notifications) (?:enabled|disabled))$/i;
+const VALUE =
+  /(?:^|[\r\n,;:=|[(>→"'])[ \t]*([a-z][a-z &-]{2,62}?)(?=[ \t]*(?:$|[\r\n,;|)\][("'<→]|->))/dgim;
+
+export const isInterfaceLabel = (text: string) =>
+  ACTION.test(text) || SETTING.test(text) || PAIRED_ACTIONS.test(text) || MODE.test(text);
+
 export const operationalRanges = (input: string): Range[] => {
   const ranges = [];
   for (const match of input.matchAll(LABEL)) {
     if (!isOperationalLabel(match[2]!)) continue;
     const [start, end] = match.indices![2]!;
+    ranges.push({ start, end });
+  }
+  for (const match of input.matchAll(VALUE)) {
+    if (!isInterfaceLabel(match[1]!)) continue;
+    const [start, end] = match.indices![1]!;
     ranges.push({ start, end });
   }
   return ranges;
