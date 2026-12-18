@@ -14,6 +14,23 @@ const TECHNICAL_END =
   /\b(?:size|status|team|time|title|support|group|service|version|agent|manager|account|request|response|connection|error|failure|inquiries|department|desk|resources|hours|bot|office|help|center|sales|notifications)$/i;
 export const isTechnicalLabel = (text: string) => TECHNICAL_END.test(text);
 
+const MAIL_ACTION =
+  /^(?:email|e-mail|write|mail|message|send|contact|click|reach|open|help|support|request|reply|notify|read|view|more|kontakt|schreiben|napisz|wyślij)\b/iu;
+
+export const isMailName = (text: string) =>
+  isDisplayName(text) && !MAIL_ACTION.test(text) && !isTechnicalLabel(text);
+
+const MAIL_INSTRUCTION =
+  /\b(Contact|Kontakt|Notify|Email) ([\p{L}\p{M}’'. -]{3,110}?)[ \t]+<[^<>\s@]+@[^<>\s@]+>/dgu;
+
+export const mailInstructions = (input: string) =>
+  Array.from(input.matchAll(MAIL_INSTRUCTION)).flatMap((match) => {
+    const text = match[2]!;
+    if (!isMailName(text)) return [];
+    const [start, end] = match.indices![2]!;
+    return [{ action: match.index, start, end, text }];
+  });
+
 export const isSpeaker = (span: Span, input: string): boolean => {
   if (span.type !== "person" || !FULL_NAME.test(span.text)) return false;
   if (!/^:\s/.test(input.slice(span.end, span.end + 2))) return false;

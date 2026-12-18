@@ -273,3 +273,12 @@ describe("protocol tokens and enum fields", () => {
     expect(await scrubbed(input, "org", text)).not.toContain(text);
   });
 });
+
+it("keeps a mailbox instruction outside the model and structural spans", async () => {
+  for (const name of ["Luiza Flores", "sanam  patel", "ELENA ORTIZ"]) {
+    const input = "Error: Contact " + name + " <a@example.test>";
+    const output = await scrubbed(input, "person", "Contact " + name);
+    expect(output).toMatch(/^Error: Contact [^<>]+ <[^>]+>$/);
+    expect(output).not.toContain(name);
+  }
+});

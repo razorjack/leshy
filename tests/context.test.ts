@@ -126,3 +126,43 @@ it("still reads the name column when the first row starts with a role", async ()
   const input = '[["name","status"],["Doctor","active"],["Anna","active"]]';
   expect(await matches(input)).toContain("Anna");
 });
+
+it("protects a quoted mailbox display and a Markdown link label at their original offsets", async () => {
+  const input =
+    '🚲 relay: " nguyễn  an " <a@example.test> or [alice  o’neil](mailto:alice@example.test?subject=info)';
+  expect(await matches(input)).toEqual([
+    "nguyễn  an",
+    "a@example.test",
+    "alice  o’neil",
+    "alice@example.test",
+  ]);
+  const { output } = await scrub(input, { config });
+  expect(output).toMatch(/relay: " [^"]+ " <[^>]+> or \[[^\]]+\]\(mailto:[^?]+\?subject=info\)/);
+});
+
+it("keeps generic actions and unrelated link labels", async () => {
+  for (const label of [
+    "Send feedback",
+    "Reply now",
+    "Service Desk",
+    "Technical Support",
+    "View profile",
+  ]) {
+    expect(await matches("[" + label + "](mailto:a@example.test)")).toEqual(["a@example.test"]);
+    expect(await matches('"' + label + '" <a@example.test>')).toEqual(["a@example.test"]);
+  }
+  expect(await matches("[Anna Rivera](https://demo.test)")).toEqual([]);
+});
+
+it("keeps a standalone Kontakt prompt and covers the personal label that follows", async () => {
+  for (const name of ["Klara Łęcka", "jörg  de witt", "MARÍA O’NEIL"]) {
+    expect(await matches("Kontakt " + name + " <a@example.test>")).toEqual([
+      name,
+      "a@example.test",
+    ]);
+  }
+  expect(await matches("Kontaktova Müller <a@example.test>")).toEqual([
+    "Kontaktova Müller",
+    "a@example.test",
+  ]);
+});

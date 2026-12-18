@@ -1,4 +1,5 @@
-import { isDisplayName, isTechnicalLabel } from "../names.ts";
+import { isGivenName } from "../../generate/givenNames.ts";
+import { isMailName, mailInstructions } from "../names.ts";
 import { field, isBareLiteral, scanKeyValues, type KeyValue } from "../keyContext.ts";
 import { addRow } from "./tables.ts";
 import type { Cell, IsField, Records } from "./types.ts";
@@ -24,6 +25,23 @@ const NAMING_TAG =
   /^(?:input|select|textarea|button|form|meta|param|property|field|attribute|setting|slot|iframe|arg|env|var|testcase|testsuite|metric|string)$/i;
 const OPEN_TAG = /<([\w:-]+)(\s[^<>]*?)\/?>([^<>]*)/dg;
 
+const MAILBOX = /"([^"\r\n]{3,110})"[ \t]*<[^<>\s@]+@[^<>\s@]+>/dg;
+const MAIL_LINK = /\[([^[\]\r\n]{3,110})\]\(mailto:[^()\s?@]+@[^()\s?@]+/dgi;
+
+const mailLabels = (input: string, records: Records) => {
+  for (const { action, start } of mailInstructions(input))
+    records.syntax.push({ start: action, end: start });
+  for (const match of input.matchAll(MAILBOX)) {
+    if (isMailName(match[1]!.trim()))
+      addTrimmed(records, "full_name", match[1]!, match.indices![1]![0]);
+  }
+  for (const match of input.matchAll(MAIL_LINK)) {
+    const text = match[1]!.trim();
+    if (isMailName(text) && isGivenName(text.split(/[ \t]/)[0]!.normalize("NFC")))
+      addTrimmed(records, "full_name", match[1]!, match.indices![1]![0]);
+  }
+};
+
 // Links often repeat a person's name in the tooltip or accessible label.
 // A mail target alone is also common on generic actions such as "Contact us".
 const mailContact = (tag: RegExpExecArray, attributes: KeyValue[], records: Records) => {
@@ -34,14 +52,7 @@ const mailContact = (tag: RegExpExecArray, attributes: KeyValue[], records: Reco
   )
     return;
   const text = tag[3]!.trim();
-  if (!isDisplayName(text)) return;
-  if (
-    /^(?:email|e-mail|write|mail|message|send|contact|click|reach|open|help|support|request|kontakt|schreiben|napisz|wyślij)\b/iu.test(
-      text,
-    )
-  )
-    return;
-  if (isTechnicalLabel(text)) return;
+  if (!isMailName(text)) return;
   const labels = attributes.filter(
     (pair) => /^(?:title|aria-label)$/i.test(pair.key) && pair.value.trim() === text,
   );
@@ -161,6 +172,7 @@ export const scanMarkup = (input: string, records: Records, isField: IsField): v
     adjacentTags(input, records, isField);
     htmlTables(input, records, isField);
   }
+  if (input.includes("@")) mailLabels(input, records);
   multipart(input, records);
   yamlBlocks(input, records);
   yamlLists(input, records);

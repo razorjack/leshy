@@ -1,5 +1,6 @@
 import type { CustomDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
+import { mailInstructions } from "../names.ts";
 import { captures } from "./captures.ts";
 
 // Starting only at a word boundary keeps long encoded runs linear.
@@ -13,7 +14,10 @@ const HEADING = String.raw`(?:(?:HTTP|RPC|Database|Network|Server|Client|Connect
 
 const PATTERNS = [
   // `Maya Bennett <maya@...>` in headers, commits and trailers
-  new RegExp(String.raw`(${FULL_NAME})"? <[^\s<>@]+@[^\s<>@]+>`, "dgu"),
+  new RegExp(
+    String.raw`(?:\b(?:Contact|Kontakt|Email|Notify) )?(?!(?:Service Desk|Customer Support|Technical Support)"? <)(${FULL_NAME})"? <[^\s<>@]+@[^\s<>@]+>`,
+    "dgu",
+  ),
   /^(?:Author|Commit|Committer|Signed-off-by|Co-authored-by|Reviewed-by|Acked-by|Tested-by|Reported-by): ?([^<\n]{2,60}?) </dgim,
   // git blame and quoted replies
   new RegExp(String.raw`^\^?[\da-f]{7,40} (?:\S+ +)?\((${NAME}) +\d{4}-\d\d-\d\d `, "dgmu"),
@@ -42,6 +46,6 @@ export const statedPerson: CustomDetector = {
   type: "person",
   kind: "custom",
   enabled: true,
-  match: (input) => captures(input, PATTERNS),
+  match: (input) => [...captures(input, PATTERNS), ...mailInstructions(input)],
   generate: generators.person,
 };
