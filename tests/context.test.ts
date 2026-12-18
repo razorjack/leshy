@@ -268,3 +268,17 @@ it("treats quoted and escaped separators as data in directory attributes", async
   }
   expect(await matches('dn: o="",dc=local')).toEqual([]);
 });
+
+it("distinguishes operational roles from explicitly identified people and companies", async () => {
+  for (const label of [
+    "Product Owner",
+    "Billing Team",
+    "Server Failure",
+    "Release Operator",
+    "No Approver",
+  ]) {
+    expect(await matches('reviewer="' + label + '"')).toEqual([]);
+    expect(await matches('full_name="' + label + '"')).toEqual([label]);
+    expect(await matches('company="' + label + '"')).toEqual([label]);
+  }
+});

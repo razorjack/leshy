@@ -1,3 +1,4 @@
+import { isOperationalLabel } from "./operational.ts";
 import type { Span } from "../types.ts";
 import { normalise } from "../generate/derive.ts";
 
@@ -12,7 +13,8 @@ export const isDisplayName = (text: string) =>
 // Several common job and measurement terms are also given names.
 const TECHNICAL_END =
   /\b(?:size|status|team|time|title|support|group|service|version|agent|manager|account|request|response|connection|error|failure|inquiries|department|desk|resources|hours|bot|office|help|center|sales|notifications)$/i;
-export const isTechnicalLabel = (text: string) => TECHNICAL_END.test(text);
+export const isTechnicalLabel = (text: string) =>
+  TECHNICAL_END.test(text) || isOperationalLabel(text);
 
 const MAIL_ACTION =
   /^(?:email|e-mail|write|mail|message|send|contact|click|reach|open|help|support|request|reply|notify|read|view|more|kontakt|schreiben|napisz|wyślij)\b/iu;

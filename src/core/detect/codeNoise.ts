@@ -1,3 +1,4 @@
+import { COMPONENT, operationalRanges } from "./operational.ts";
 import type { Span } from "../types.ts";
 import type { Range } from "./ranges.ts";
 
@@ -69,6 +70,7 @@ const enumRanges = (input: string): Range[] => {
 
 export const frameRanges = (input: string): Range[] => [
   ...componentRanges(input),
+  ...operationalRanges(input),
   ...enumRanges(input),
   ...FRAMES.flatMap((frame) =>
     Array.from(input.matchAll(frame), (match) => ({
@@ -152,8 +154,6 @@ const neighbourhood = (input: string, { start, end }: Range): string => {
 
 // Component and personal display names share a field. Require a technical
 // noun phrase and evidence that the field belongs to program metadata.
-const COMPONENT =
-  /\b(?:application|background|build|cache|cluster|connection|database|debug|deployment|event|feature|file|http|job|message|network|process|query|request|resource|service|session|storage|system|traffic|access|audit|auth|error|memory|queue|task|thread|worker) (?:agent|broker|buffer|cache|client|config|console|controller|daemon|dispatcher|engine|filter|flag|gateway|handler|history|index|listener|loader|log|logger|manager|monitor|panel|pool|processor|queue|report|router|runner|scheduler|server|service|settings|status|store|task|toggle|tracker|viewer|worker)\b/gi;
 const DISPLAY_KEY = /^display_?name$/i;
 const UI_TYPE =
   /"(?:kind|type)"\s*:\s*"(?:button|component|dialog|input|menu|module|panel|view|widget)"/i;

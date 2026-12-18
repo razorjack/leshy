@@ -292,3 +292,13 @@ it("retains a lowercase name beside a bracketed speaker, even in one prediction"
     expect(output).toMatch(/^<[^>]+> [^<>]+ activated\n<bot> Okay\.$/);
   }
 });
+
+it("recognizes complete technical labels in code without hiding adjacent data", async () => {
+  const input = 'create("Deployment Operator", "Priya Singh", "Request Failed")';
+  const output = await scrubbed(input, "org", "Deployment", "Priya Singh", "Request Failed");
+  expect(output).toMatch(/^create\("Deployment Operator", "[^"]+", "Request Failed"\)$/);
+  expect(output).not.toContain("Priya");
+  for (const value of ["Network Error Ltd", "Server Manager Tools"]) {
+    expect(await scrubbed('process("' + value + '")', "org", value)).not.toContain(value);
+  }
+});
