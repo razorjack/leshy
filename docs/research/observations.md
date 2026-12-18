@@ -927,3 +927,74 @@ sensitivity to exclusion. The [counts](transfer-pairs.csv) and
 synthetic messages. They do not estimate the frequency of these formats
 in real workloads. The [reproduction procedure](transfer.md#reproduction)
 keeps the original and revised model settings fixed.
+
+## Canonical Unicode equivalence matters twice for address redaction
+
+Two visually identical addresses can differ in the number of code
+points. In NFD, for instance, the umlaut in `München` is a separate
+combining mark. We compared each NFC input with its NFD equivalent.
+We changed no other part of the text. Each pair was scrubbed in separate
+documents under the same salt.
+
+The [generator](../../scripts/studies/address-pairs.ts) selects 1,024
+German and 1,024 Polish synthetic addresses whose Unicode forms differ.
+We also constructed 1,024 US-style examples from 16 accented street names,
+eight street suffixes and eight ASCII city names. Each appeared alone
+after a parcel symbol and under an explicit JSON address key. That yields
+6,144 pairs. The corpus deliberately enriches for decomposable letters.
+Many examples share words and the postal combinations are synthetic.
+
+| Backend and engine | NFC unsafe | NFD unsafe | Newly unsafe in NFD | Newly safe in NFD | Different replacements / both exact |
+| ------------------ | ---------: | ---------: | ------------------: | ----------------: | ----------------------------------: |
+| Desktop before     |         16 |      2,231 |               2,217 |                 2 |                       1,233 / 3,348 |
+| Desktop after      |         16 |         17 |                   3 |                 2 |                           0 / 6,116 |
+| Demo before        |         13 |        605 |                 592 |                 0 |                       1,747 / 4,945 |
+| Demo after         |         13 |         13 |                   0 |                 0 |                           0 / 6,124 |
+| Rules before       |         32 |      3,039 |               3,007 |                 0 |                       1,081 / 3,071 |
+| Rules after        |         32 |         32 |                   0 |                 0 |                           0 / 6,112 |
+
+**Detection.** All coverage losses were in the unkeyed inputs. At
+`8a54d67` the address patterns could break at a combining mark. At
+`be95762` they allow combining marks without normalizing the source
+or moving offsets. Each backend's prediction digest was identical
+between engine revisions. This comparison does not imply identical
+model predictions across the two Unicode forms. Five desktop pairs
+still changed safety status, in opposite directions, even though the
+net difference was only one.
+
+**Generation.** Even when both addresses had an exact replacement,
+the pseudonyms could differ. Derivation already used a normalized seed.
+Automatic locale selection still inspected the original spelling. For
+889 of 1,024 keyed German pairs the original locale function selected
+German for NFC and English for NFD. On the demo and with rules alone,
+all 889 produced different fakes. Desktop had exact spans on both sides
+of 974 pairs. Of these, 841 changed locale and produced different fakes.
+The revised engine supplies NFC to both operations.
+The [full data](address-pairs.csv) count exact matches by type and source
+bounds. The column `rawLocaleChanges` compares the original strings
+using the locale function directly, even on the revised engine.
+
+**Consistency does not guarantee locale accuracy.** Among the constructed
+US-style keyed pairs, 192 selected Polish for NFC and English for NFD
+when passed directly to the locale function. The revised engine therefore
+consistently selects Polish for those street names. The US set uses a
+small repeated vocabulary. The fraction does not estimate how often
+a real US address receives the wrong locale. A follow-up should compare
+postcode and state evidence against isolated letter markers across
+countries.
+
+Reproduce with the [shipping setup](shipping.md). To check which raw
+locales changed, take each keyed pair from `addressPairs()`, slice each
+input at its own gold offsets and call `localeFor` on the two slices.
+
+```sh
+for rev in 8a54d67 be95762; do
+  dir=".benchmark/address-$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+  git archive 0f05d01 scripts tests/fixtures | tar -xf - -C "$dir"
+  for model in rules demo desktop; do
+    LESHY_RUN="address-$rev-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/address-score.ts" "$model"
+  done
+done
+```
