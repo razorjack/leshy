@@ -1,17 +1,19 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { _electron, expect, test, type Page } from "@playwright/test";
+import { versionLabel } from "../src/lib/version.ts";
 
 const executable = process.env["LESHY_EXECUTABLE"];
 
-const checkTitleBar = async (page: Page): Promise<void> => {
+const checkTitleBar = async (page: Page, version: string): Promise<void> => {
   const header = page.getByRole("banner", { includeHidden: true });
   await expect(header).toHaveCSS("app-region", "drag");
   const settings = header.getByRole("button", { name: "Settings" });
   await expect(settings).toHaveCSS("app-region", "no-drag");
   await expect(header.getByRole("group", { name: "Theme" })).toHaveCSS("app-region", "no-drag");
   await settings.click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Settings" });
+  await expect(dialog.getByText(`Leshy ${versionLabel(version)}`, { exact: true })).toBeVisible();
   await expect(header).toHaveCSS("app-region", "no-drag");
   await page.keyboard.press("Escape");
   await expect(header).toHaveCSS("app-region", "drag");
@@ -104,21 +106,22 @@ const checkFileSwitch = async (page: Page) => {
 if (executable) {
   test("Electron scrubs pasted text and a CRLF log", async ({}, testInfo) => {
     const profile = testInfo.outputPath("profile");
+    // A covered runner window may never paint the first frame that Chromium waits for before input.
+    const args = [`--user-data-dir=${profile}`, "--use-mock-keychain", "--allow-pre-commit-input"];
+    if (executable === "local") args.unshift(".");
     const app = await _electron.launch({
       executablePath:
         executable === "local"
           ? createRequire(import.meta.url)("electron")
           : path.resolve(executable),
-      args:
-        executable === "local"
-          ? [".", `--user-data-dir=${profile}`]
-          : [`--user-data-dir=${profile}`],
+      args,
+      timeout: 30_000,
     });
     try {
-      const page = await app.firstWindow();
+      const page = await app.firstWindow({ timeout: 15_000 });
       await expect(page).toHaveURL("app://leshy/");
       expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
-      await checkTitleBar(page);
+      await checkTitleBar(page, await app.evaluate(({ app }) => app.getVersion()));
       await reviewSelection(page);
       await checkScrub(page);
       await checkFileSwitch(page);

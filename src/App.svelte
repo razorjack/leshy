@@ -7,7 +7,7 @@
   import SettingsDialog from '$lib/components/SettingsDialog.svelte'
   import { session } from './state/session.svelte.ts'
   import { onMount } from 'svelte'
-  import { PAYMENT_FAILURE } from '../website/screenshots/documents.ts'
+  import { PAYMENT_FAILURE } from '$lib/demo.ts'
   import { onShortcut } from '$lib/shortcuts.ts'
 
   const modifier = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl'

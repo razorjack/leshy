@@ -3,6 +3,7 @@
   import { SlidersHorizontal } from '@lucide/svelte'
   import userConfig from '../../../leshy.config.ts'
   import { session } from '../../state/session.svelte.ts'
+  import { appVersion } from '../version.ts'
   import { randomSalt } from '../salt.ts'
   import { settingsDialog } from '../commands.svelte.ts'
   import { resolveConfig, fakeTypes } from '../../core/config.ts'
@@ -13,6 +14,7 @@
   import * as Dialog from './ui/dialog/index.ts'
   import { Switch } from './ui/switch/index.ts'
 
+  const desktop = import.meta.env.MODE === 'desktop'
   const demo = import.meta.env.MODE === 'demo'
   const SETTINGS_KEY = 'leshy-settings'
   // Pre-v1 storage: overrides and salt under two keys. Read once, then dropped.
@@ -258,10 +260,17 @@
   </Dialog.Trigger>
   <Dialog.Content class="max-h-[85svh] overflow-auto rounded-xl p-6 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] sm:max-w-lg">
     <Dialog.Header>
-      <Dialog.Title class="text-xl font-semibold tracking-tight">Settings</Dialog.Title>
+      <div class="flex items-baseline gap-3">
+        <Dialog.Title class="text-xl font-semibold tracking-tight">Settings</Dialog.Title>
+        {#if desktop}
+          <span class="text-sm text-muted-foreground">Leshy {appVersion}</span>
+        {/if}
+      </div>
       <Dialog.Description>
         {#if demo}
           Settings reset when you close the demo.
+        {:else if desktop}
+          Everything runs locally. Toggles, rules and salt stay on this device.
         {:else}
           Everything runs locally. Toggles, rules and salt are stored only in this browser.
         {/if}

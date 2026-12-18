@@ -1,6 +1,6 @@
 # Leshy on Windows
 
-For an installed copy, use the `Leshy Setup <version>.exe` installer from
+For an installed copy, use the `Leshy-<tag>-windows-x64.exe` installer from
 [GitHub releases](https://github.com/razorjack/leshy/releases/latest). It
 installs for the current user under `%LOCALAPPDATA%\Programs\leshy` and adds
 a Start menu shortcut. The model is included. You can run offline without
