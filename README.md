@@ -16,7 +16,7 @@ or in your browser. Use it before you paste a log into an LLM or attach a
 production example to a bug report.
 
 [Desktop releases](https://github.com/razorjack/leshy/releases/latest) ·
-[Run locally](#run-locally) · [Windows setup](docs/windows.md)
+[macOS setup](#open-leshy-on-macos) · [Windows setup](docs/windows.md) · [Run locally](#run-locally)
 
 ![Leshy showing the original order event beside the scrubbed text in light and dark themes](assets/screenshots/leshy-scrubbing-demo.png)
 
@@ -108,6 +108,24 @@ the salt to generate consistent replacements across sessions without saving a
 list of originals. Keep the salt private. Anyone with it can test guesses against
 your output. Choose **New salt** to change the replacements. For a one-off
 redaction, use **Redact all matches** so the value stays out of saved rules.
+
+## Open Leshy on macOS
+
+On an Apple silicon Mac, download the `.dmg` from the
+[latest release](https://github.com/razorjack/leshy/releases/latest).
+Open the disk image, drag **Leshy** into **Applications**, then open it from there.
+
+Apple hasn't notarized Leshy. If macOS says it can't verify the app, follow
+[Apple's instructions](https://support.apple.com/en-us/102445) only if you
+trust the download.
+
+1. Click **Done** in the warning.
+2. Go to **System Settings → Privacy & Security** and scroll to **Security**.
+3. Find **Leshy**, click **Open Anyway** and confirm when prompted.
+
+[Apple makes this option available for about an hour](https://support.apple.com/guide/mac-help/mh40616/mac)
+after you try to open the app. If macOS reports damage or malware, stop and
+discard the download.
 
 ## Run locally
 
