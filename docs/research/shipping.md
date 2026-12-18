@@ -8,6 +8,63 @@ These are accuracy measurements in Node with native CPU inference.
 They do not measure interactive speed, renderer behavior or the prevalence
 of these problems in user documents.
 
+## December 18 comparison
+
+The candidate `3f3e7aa` improves coverage on the published benchmark and
+the main validation set. It also changes more technical text on the
+[separate transfer check](transfer.md). That precision cost is the main
+reason to test more controls before a release. Neither model default
+changed.
+
+| Main validation, 2,505 documents           | Desktop start | Desktop candidate | Demo start | Demo candidate |
+| ------------------------------------------ | ------------: | ----------------: | ---------: | -------------: |
+| Whole misses out of 4,077 marks            |           213 |                91 |        811 |            570 |
+| Documents with identifying characters left |           273 |               139 |        955 |            727 |
+| Identifying characters left                |         3,115 |             1,329 |     13,688 |         10,102 |
+| Clean documents changed out of 612         |           223 |               158 |        257 |            191 |
+| Excess UTF-16 units replaced               |         4,526 |             3,584 |      3,138 |          2,669 |
+
+We used validation repeatedly. On 9,216 separate, deliberately difficult
+transfer documents, both pipelines still had fewer whole misses. Clean
+alarms increased by 163 on desktop and 208 in the demo among 2,304 controls.
+Many were role labels in slots that can hold people. Both comparisons
+matter because their controls exercise different failure modes.
+
+We reran both models and rules with fresh inference where applicable.
+Every final output digest and score matched the cached replay on the
+main, context, neighbor and encoding sets. Aggregate prediction digests
+on the main sets were also identical between the starting engine and
+the candidate. The cache supported development decisions only. The
+[long-log](observations.md#replaying-the-same-edits-after-the-log-changes)
+and [actor](observations.md#a-field-rule-can-improve-both-spellings-while-widening-the-gap-between-them)
+studies identify their own checkpoints.
+
+## Checking the first website benchmark
+
+We ran the [edition one scorer](../../scripts/benchmark/score.ts) on the
+original and fresh test sets using the shipping settings. The starting
+engine reproduced **every published shipping count** on the 600-document
+fresh set. This comparison leaves [edition one](../evaluation/v1/README.md)
+unchanged. We did not recalibrate cutoffs or compare all eleven models.
+
+| Fresh set, 810 marks                       | Desktop start | Desktop candidate | Demo start | Demo candidate |
+| ------------------------------------------ | ------------: | ----------------: | ---------: | -------------: |
+| Fully covered                              |           739 |               775 |        661 |            696 |
+| Partially covered                          |            70 |                35 |         56 |             33 |
+| Untouched                                  |             1 |                 0 |         93 |             81 |
+| Correct type and exact bounds              |           614 |               658 |        602 |            642 |
+| Clean documents changed out of 180         |            96 |                96 |         60 |             60 |
+| Documents with any uncovered part          |            71 |                35 |        143 |            109 |
+| Documents with identifying characters left |            12 |                 1 |        140 |            109 |
+
+The last row comes from the current privacy scorer. Edition one counts
+every uncovered code unit, including separators. One desktop document
+still had identifying characters visible even though no marked value
+was entirely untouched. On the 1,920-document original set, desktop
+coverage held steady at 2,674 of 2,760 fully covered marks. Demo coverage
+increased from 2,522 to 2,557. The [full comparison](edition-one.csv)
+includes both scoring conventions and the rules-only reference.
+
 ## What the counts mean
 
 - `whole` counts marked occurrences with all their identifying characters
@@ -75,6 +132,15 @@ validation controls.
   Combining predictions from multiple representative lines remains an
   experiment because of its false alarms.
 
+Additional changes through `3f3e7aa` recognize relationships between
+people and companies, respect delimiters around names and service labels,
+and retain log metadata inside broad model spans. The engine inspects
+quoted fields within serialized messages before their boundaries are
+lost. Existing replacements can change for [form spaces and decomposed
+addresses](../adr/0002-consistency-derivation.md#canonically-equivalent-addresses).
+The address detectors retain source offsets even when a combining mark
+takes an extra code unit.
+
 ## Reproduction
 
 Use the repository's pinned Node version, installed dependencies, desktop
@@ -86,11 +152,11 @@ use the same scoring code for both engines. The staged source directories
 are disposable and contain no user data.
 
 ```sh
-for rev in 86b61df 4ec805f; do
+for rev in 86b61df 4ec805f 3f3e7aa; do
   dir=".benchmark/shipping-$rev"
   mkdir -p "$dir"
   git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
-  git archive HEAD scripts tests/fixtures | tar -xf - -C "$dir"
+  git archive 3f3e7aa scripts tests/fixtures | tar -xf - -C "$dir"
   for model in desktop demo rules; do
     for suite in main contexts; do
       LESHY_RUN="shipping-$rev-$model-$suite" LESHY_LOAD=unknown \
@@ -99,3 +165,21 @@ for rev in 86b61df 4ec805f; do
   done
 done
 ```
+
+To reproduce [the historical comparison](edition-one.csv), use the same
+two staged endpoint directories. The runner checks the corpus hashes
+before scoring. Its output goes to standard output. The original published
+files stay in place.
+
+```sh
+for rev in 86b61df 3f3e7aa; do
+  for model in desktop demo rules; do
+    LESHY_RUN="edition-$rev-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts ".benchmark/shipping-$rev/scripts/studies/edition-one.ts" "$model"
+  done
+done
+```
+
+All timings from this session are provisional. Several CPU runs
+overlapped and the recorder also observed high system load. The local
+conditions index and raw samples are kept under `.benchmark/timings/`.
+For speed comparisons, use the [quiet rerun protocol](timing.md).
