@@ -61,7 +61,7 @@ const speakersIn = (block: Turn[]): Turn[] => {
 const FULL_TURN =
   /(?:^|["'])[ \t]*(?:\p{Extended_Pictographic}\uFE0F?[ \t]+)?(\[?\d{1,2}:\d\d(?::\d\d)?\]?[ \t]+)?((\p{L}[\p{L}\p{M}'’-]{1,35})(?:[ \t]+\p{L}[\p{L}\p{M}'’-]{1,40}){1,3}):[ \t]+(?=\S)/dgmu;
 const REPLY =
-  /^[^\r\n]*\r?\n\[?\d\d?:\d\d(?::\d\d)?\]?[ \t]+(?:support|agent|operator|customer|user|assistant|moderator|konsultant|klient|kunde|berater):[ \t]/iu;
+  /^[^\r\n]*\r?\n[ \t]*(?:\[?\d\d?:\d\d(?::\d\d)?\]?[ \t]+)?(?:support|agent|operator|customer|user|assistant|moderator|konsultant|klient|kunde|berater):[ \t]/iu;
 
 const fullSpeakers = (input: string): Hit[] => {
   const turns: Hit[] = [];
@@ -69,11 +69,11 @@ const fullSpeakers = (input: string): Hit[] => {
     const clock = match[1];
     const text = match[2]!;
     const first = match[3]!.normalize("NFC");
-    if (isEverydayWord(first) || FIELD_WORD.test(first) || isTechnicalLabel(text)) continue;
+    if (FIELD_WORD.test(first) || isTechnicalLabel(text)) continue;
     const message = match.index + match[0].length;
     const following = input.slice(message, message + 512);
     if (!clock && !/^[^\r\n]{1,200}[!?](?:\s|["']|$)/u.test(following)) continue;
-    if (!isGivenName(first) && !(clock && REPLY.test(following))) continue;
+    if (!REPLY.test(following) && (isEverydayWord(first) || !isGivenName(first))) continue;
     const [start, end] = match.indices![2]!;
     turns.push({ start, end, text });
   }

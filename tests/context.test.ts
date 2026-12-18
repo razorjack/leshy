@@ -297,3 +297,19 @@ it("does not claim the first word of a system role as a login", async () => {
   expect(await matches("assignee=build.ops owner=klein_42")).toEqual(["build.ops", "klein_42"]);
   expect(await matches("username=unassigned")).toEqual(["unassigned"]);
 });
+
+it("uses a reply to recognize an unfamiliar multi-word speaker", async () => {
+  for (const name of ["Nōqira Diguil", "Will Frost", "سلمى بدر", "山田 花子", "mītu sinā"]) {
+    expect(await matches(name + ": Retry?\r\n  Support: OK")).toEqual([name]);
+  }
+});
+
+it("requires conversational evidence when a label precedes a role", async () => {
+  for (const text of [
+    "Service Unavailable: retry?\nUser: TBC",
+    "Task Runner: enabled\nOperator: online",
+    "Request Time: valid?\nAgent: ready",
+    "Task Runner: retry?\nStatus: OK",
+  ])
+    expect((await scrub(text, { config })).output.split("\n")[0]).toBe(text.split("\n")[0]);
+});
