@@ -1,3 +1,4 @@
+import { isDisplayName, isTechnicalLabel } from "../names.ts";
 import { field, isBareLiteral, scanKeyValues, type KeyValue } from "../keyContext.ts";
 import { addRow } from "./tables.ts";
 import type { Cell, IsField, Records } from "./types.ts";
@@ -33,19 +34,14 @@ const mailContact = (tag: RegExpExecArray, attributes: KeyValue[], records: Reco
   )
     return;
   const text = tag[3]!.trim();
-  if (!/^\p{L}[\p{L}\p{M}’'.-]*(?:[ \t]+\p{L}[\p{L}\p{M}’'.-]*){1,4}$/u.test(text)) return;
+  if (!isDisplayName(text)) return;
   if (
     /^(?:email|e-mail|write|mail|message|send|contact|click|reach|open|help|support|request|kontakt|schreiben|napisz|wyślij)\b/iu.test(
       text,
     )
   )
     return;
-  if (
-    /\b(?:team|support|desk|service|group|office|department|center|sales|help|inquiries|notifications)$/i.test(
-      text,
-    )
-  )
-    return;
+  if (isTechnicalLabel(text)) return;
   const labels = attributes.filter(
     (pair) => /^(?:title|aria-label)$/i.test(pair.key) && pair.value.trim() === text,
   );

@@ -1,3 +1,6 @@
+import { isDisplayName, isTechnicalLabel } from "../names.ts";
+import { isGivenName } from "../../generate/givenNames.ts";
+import { isEverydayWord } from "../everydayWords.ts";
 import type { SemanticDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
 
@@ -10,6 +13,20 @@ const ROLE_KEY =
 
 const FULL_NAME = /^\p{Lu}[\p{L}\p{M}'’.-]*(?:[ \u00a0]\p{Lu}[\p{L}\p{M}'’.-]*){1,3}$/u;
 
+const PERSONAL_ROLE =
+  /^(?:contact(?:_person)?|patient|employee|signatory|guest|beneficiary|attendee|passenger|physician)$/i;
+const PLACEHOLDER =
+  /^(?:not (?:available|assigned|specified|applicable|provided|set)|all users|on call|no one|automatic reply|do not reply|round robin)$/i;
+
+const acceptsRole = (value: string, key: string) => {
+  if (PLACEHOLDER.test(value.replace(/[ \t]+/g, " "))) return false;
+  if (FULL_NAME.test(value)) return true;
+  if (!isDisplayName(value) || isTechnicalLabel(value)) return false;
+  if (PERSONAL_ROLE.test(key)) return true;
+  const first = value.split(/[ \t]/)[0]!.normalize("NFC");
+  return isGivenName(first) && !isEverydayWord(first);
+};
+
 export const person: SemanticDetector = {
   id: "person",
   label: "Person name",
@@ -18,6 +35,6 @@ export const person: SemanticDetector = {
   enabled: true,
   labels: ["person"],
   keys: new RegExp(`${NAME_KEY.source}|${ROLE_KEY.source}`, "i"),
-  accepts: (value, key) => !ROLE_KEY.test(key) || NAME_KEY.test(key) || FULL_NAME.test(value),
+  accepts: (value, key) => !ROLE_KEY.test(key) || NAME_KEY.test(key) || acceptsRole(value, key),
   generate: generators.person,
 };

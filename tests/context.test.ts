@@ -59,3 +59,34 @@ it("keeps multiword headings and support labels out of the conversation", async 
     "09:30 Connection Error: Retry!\n09:31 Support: Reconnecting\nElisabeth Weber: active\n[11:11] Customer Support: All clear!";
   expect(await matches(log)).toEqual([]);
 });
+
+it("recognizes lower-case role values in quoted fields and table cells", async () => {
+  const record = JSON.stringify({ contact: "thanh  phan", reviewer: "elisabeth   ziegler" });
+  expect(await matches(record)).toEqual(["thanh  phan", "elisabeth   ziegler"]);
+  const table = "row\tcontact\tstate\n78\trūta  žukauskaitė\tok";
+  expect(await matches(table)).toEqual(["rūta  žukauskaitė"]);
+});
+it("keeps departmental mail labels, technical roles and unrelated values", async () => {
+  const input = JSON.stringify({
+    contact: "service desk",
+    owner: "release branch",
+    client: "mobile application",
+    sender: "support team",
+  });
+  expect(await matches(input)).toEqual([]);
+});
+
+it("distinguishes unassigned roles from the same words under an explicit name key", async () => {
+  for (const value of [
+    "not  assigned",
+    "not provided",
+    "all users",
+    "on call",
+    "no one",
+    "Automatic Reply",
+  ]) {
+    const row = JSON.stringify({ contact: value });
+    expect(await matches(row)).toEqual([]);
+  }
+  expect(await matches('{"full_name":"No One"}')).toEqual(["No One"]);
+});

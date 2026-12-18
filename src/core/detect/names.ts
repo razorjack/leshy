@@ -5,6 +5,15 @@ const FULL_NAME = /^\p{L}[\p{L}\p{M}'\u2019-]*(?:[ \t]+\p{L}[\p{L}\p{M}'\u2019-]
 const PART = /[\p{L}\p{M}\p{N}_]+(?:['\u2019-][\p{L}\p{M}\p{N}_]+)*/gu;
 const CLOCK = /(?:^|\s)\[?\d\d?:\d\d(?::\d\d)?\]?[ \t]+$/;
 
+/** Name-shaped text in a field that already identifies a person. */
+export const isDisplayName = (text: string) =>
+  /^\p{L}[\p{L}\p{M}’'.-]*(?:[ \t]+\p{L}[\p{L}\p{M}’'.-]*){1,4}$/u.test(text);
+
+// Several common job and measurement terms are also given names.
+const TECHNICAL_END =
+  /\b(?:size|status|team|time|title|support|group|service|version|agent|manager|account|request|response|connection|error|failure|inquiries|department|desk|resources|hours|bot|office|help|center|sales|notifications)$/i;
+export const isTechnicalLabel = (text: string) => TECHNICAL_END.test(text);
+
 export const isSpeaker = (span: Span, input: string): boolean => {
   if (span.type !== "person" || !FULL_NAME.test(span.text)) return false;
   if (!/^:\s/.test(input.slice(span.end, span.end + 2))) return false;

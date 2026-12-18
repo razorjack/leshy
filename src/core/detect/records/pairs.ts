@@ -1,3 +1,4 @@
+import { isDisplayName } from "../names.ts";
 import { field, scanKeyValues, type KeyValue } from "../keyContext.ts";
 import type { IsField, Records } from "./types.ts";
 
@@ -94,8 +95,7 @@ const displayNames = (input: string, records: Records): void => {
     const offset = record.index + record[0].length - body.length - 1;
     for (const pair of scanKeyValues(body)) {
       if (!pair.quoted || !/^display$/i.test(pair.key)) continue;
-      if (!/^\p{L}[\p{L}\p{M}’'.-]*(?:[ \t]+\p{L}[\p{L}\p{M}’'.-]*){1,4}$/u.test(pair.value))
-        continue;
+      if (!isDisplayName(pair.value)) continue;
       records.fields.push(field("full_name", pair.value, offset + pair.valueStart));
     }
   }
