@@ -1,6 +1,6 @@
 import { hasLegalForm, isAffiliation } from "../companies.ts";
 import { field } from "../keyContext.ts";
-import { isTechnicalLabel } from "../names.ts";
+import { isKnownPerson, isTechnicalLabel } from "../names.ts";
 import { isOperationalLabel } from "../operational.ts";
 import type { Records } from "./types.ts";
 
@@ -26,8 +26,18 @@ const scanProcessors = (input: string, records: Records) => {
     const recipient = RECIPIENT.exec(input.slice(offset, offset + 240));
     if (!recipient) continue;
     const text = recipient[2]!;
-    if (!isOperationalLabel(text) && !PROCESS.test(text)) continue;
-    records.syntax.push({ start: match.index, end: offset + recipient[0].length });
+    if (isOperationalLabel(text) || PROCESS.test(text)) {
+      records.syntax.push({ start: match.index, end: offset + recipient[0].length });
+      continue;
+    }
+    // "Created by copying files" also fits this grammar. In free prose
+    // require additional evidence for an unquoted name.
+    const business = hasLegalForm(text);
+    if (!business && (NON_PERSON.test(text) || isTechnicalLabel(text))) continue;
+    if (!business && !recipient[1] && !isKnownPerson(text)) continue;
+    const start = offset + recipient.indices![2]![0];
+    records.syntax.push({ start: match.index, end: start });
+    records.fields.push(field(business ? "company" : "full_name", text, start));
   }
 };
 

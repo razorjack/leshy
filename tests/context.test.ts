@@ -399,3 +399,24 @@ it("limits hyphenated trade names to explicit business contexts", async () => {
   disabled.detectors = disabled.detectors.filter((detector) => detector.type !== "org");
   expect((await scrub(row, { config: disabled })).output).toContain("König-Dürr");
 });
+
+it("recognizes bounded audit log actors without turning ordinary prose into names", async () => {
+  for (const [prefix, name] of [
+    ["approved by ", "maria  castell"],
+    ["verarbeitet von ", "paulina knoll"],
+    ["przetworzone przez ", "karolina klos"],
+    ["submitted by ", "Sommerfeld AG"],
+  ] as const) {
+    expect(await matches("event: " + prefix + name + " | outcome=OK")).toEqual([name]);
+  }
+  expect(await matches('processed by "tali  zemir"')).toEqual(["tali  zemir"]);
+  for (const sentence of [
+    "created by copying files",
+    "handled by the host.",
+    "processed by bank transfer",
+    "submitted by regular mail",
+    "created by a different user",
+  ]) {
+    expect(await matches(sentence)).toEqual([]);
+  }
+});

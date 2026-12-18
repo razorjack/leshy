@@ -1,3 +1,5 @@
+import { isGivenName } from "../generate/givenNames.ts";
+import { isEverydayWord } from "./everydayWords.ts";
 import { isOperationalLabel } from "./operational.ts";
 import type { Span } from "../types.ts";
 import { normalise } from "../generate/derive.ts";
@@ -15,6 +17,14 @@ const TECHNICAL_END =
   /\b(?:size|status|team|time|title|support|group|service|version|agent|manager|account|request|response|connection|error|failure|inquiries|department|desk|resources|hours|bot|office|help|center|sales|notifications)$/i;
 export const isTechnicalLabel = (text: string) =>
   TECHNICAL_END.test(text) || isOperationalLabel(text);
+
+const PERSONAL =
+  /^\p{L}[\p{L}\p{M}'’-]+(?:[ \t]+(?:da|de|del|der|di|el|la|van|von|bin|al)){0,2}[ \t]+\p{L}[\p{L}\p{M}'’-]+$/iu;
+export const isKnownPerson = (text: string) => {
+  if (!PERSONAL.test(text) || isTechnicalLabel(text)) return false;
+  const given = text.split(/[ \t]/)[0]!.normalize("NFC");
+  return !isEverydayWord(given) && isGivenName(given);
+};
 
 const MAIL_ACTION =
   /^(?:email|e-mail|write|mail|message|send|contact|click|reach|open|help|support|request|reply|notify|read|view|more|kontakt|schreiben|napisz|wyślij)\b/iu;
