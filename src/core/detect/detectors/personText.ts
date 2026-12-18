@@ -1,5 +1,6 @@
 import type { CustomDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
+import { isOperationalLabel } from "../operational.ts";
 import { mailInstructions } from "../names.ts";
 import { captures } from "./captures.ts";
 
@@ -12,13 +13,16 @@ const TITLE = String.raw`(?:Mr|Mrs|Ms|Miss|Mx|Dr|Prof|Mme|Mlle|Herrn?|Frau|Pana?
 
 const HEADING = String.raw`(?:(?:HTTP|RPC|Database|Network|Server|Client|Connection) (?:Request|Response|Connection|Error|Status|Failure)|Customer Support|Service Desk)`;
 
-const PATTERNS = [
+const MAIL_NAMES = [
   // `Maya Bennett <maya@...>` in headers, commits and trailers
   new RegExp(
-    String.raw`(?:\b(?:Contact|Kontakt|Email|Notify) )?(?!(?:Service Desk|Customer Support|Technical Support)"? <)(${FULL_NAME})"? <[^\s<>@]+@[^\s<>@]+>`,
+    String.raw`(?:\b(?:Contact|Kontakt|Email|Notify) )?(${FULL_NAME})"? <[^\s<>@]+@[^\s<>@]+>`,
     "dgu",
   ),
   /^(?:Author|Commit|Committer|Signed-off-by|Co-authored-by|Reviewed-by|Acked-by|Tested-by|Reported-by): ?([^<\n]{2,60}?) </dgim,
+];
+
+const PATTERNS = [
   // git blame and quoted replies
   new RegExp(String.raw`^\^?[\da-f]{7,40} (?:\S+ +)?\((${NAME}) +\d{4}-\d\d-\d\d `, "dgmu"),
   new RegExp(String.raw`^>* ?On .{6,50}[,\d] (${NAME}) wrote:`, "dgmu"),
@@ -46,6 +50,10 @@ export const statedPerson: CustomDetector = {
   type: "person",
   kind: "custom",
   enabled: true,
-  match: (input) => [...captures(input, PATTERNS), ...mailInstructions(input)],
+  match: (input) => [
+    ...captures(input, MAIL_NAMES).filter(({ text }) => !isOperationalLabel(text)),
+    ...captures(input, PATTERNS),
+    ...mailInstructions(input),
+  ],
   generate: generators.person,
 };

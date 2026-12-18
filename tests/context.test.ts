@@ -313,3 +313,19 @@ it("requires conversational evidence when a label precedes a role", async () => 
   ])
     expect((await scrub(text, { config })).output.split("\n")[0]).toBe(text.split("\n")[0]);
 });
+
+it("reads personal mail link labels without a given-name lookup", async () => {
+  for (const name of ["hà trương".normalize("NFD"), "جنى طارق", "李 小梅", "SABINE VON AUE"]) {
+    const row = "📨 [  " + name + " ](mailto:x@demo.test?subject=info)";
+    expect(await matches(row)).toEqual([name, "x@demo.test"]);
+  }
+  for (const label of [
+    "Get in touch",
+    "Report an issue",
+    "Talk to us",
+    "Join our list",
+    "Ask a question",
+  ]) {
+    expect(await matches("[" + label + "](mailto:x@demo.test)")).toEqual(["x@demo.test"]);
+  }
+});

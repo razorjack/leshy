@@ -1,4 +1,4 @@
-import { isGivenName } from "../../generate/givenNames.ts";
+import { isOperationalLabel } from "../operational.ts";
 import { isMailName, mailInstructions } from "../names.ts";
 import { field, isBareLiteral, scanKeyValues, type KeyValue } from "../keyContext.ts";
 import { addRow } from "./tables.ts";
@@ -28,17 +28,20 @@ const OPEN_TAG = /<([\w:-]+)(\s[^<>]*?)\/?>([^<>]*)/dg;
 const MAILBOX = /"([^"\r\n]{3,110})"[ \t]*<[^<>\s@]+@[^<>\s@]+>/dg;
 const MAIL_LINK = /\[([^[\]\r\n]{3,110})\]\(mailto:[^()\s?@]+@[^()\s?@]+/dgi;
 
+const LINK_ACTION =
+  /^(?:get|talk|join|ask|report|submit|apply|subscribe|unsubscribe|drop|file|leave|give)\b/i;
+
 const mailLabels = (input: string, records: Records) => {
   for (const { action, start } of mailInstructions(input))
     records.syntax.push({ start: action, end: start });
-  for (const match of input.matchAll(MAILBOX)) {
-    if (isMailName(match[1]!.trim()))
-      addTrimmed(records, "full_name", match[1]!, match.indices![1]![0]);
-  }
-  for (const match of input.matchAll(MAIL_LINK)) {
-    const text = match[1]!.trim();
-    if (isMailName(text) && isGivenName(text.split(/[ \t]/)[0]!.normalize("NFC")))
-      addTrimmed(records, "full_name", match[1]!, match.indices![1]![0]);
+  for (const pattern of [MAILBOX, MAIL_LINK]) {
+    for (const match of input.matchAll(pattern)) {
+      const text = match[1]!.trim();
+      const [start, end] = match.indices![1]!;
+      if (pattern === MAIL_LINK && LINK_ACTION.test(text)) continue;
+      if (isMailName(text)) addTrimmed(records, "full_name", match[1]!, start);
+      else if (isOperationalLabel(text)) records.syntax.push({ start, end });
+    }
   }
 };
 

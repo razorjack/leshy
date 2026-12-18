@@ -309,3 +309,14 @@ it("keeps the whole system label when a model picks out a token from a table cel
   expect(output).toContain("21,Engineering Manager,");
   expect(output).not.toContain("Glass");
 });
+
+it("keeps operational mail labels without hiding a personal name or the address", async () => {
+  for (const row of ['"Release Manager" <x@demo.test>', "[Release Manager](mailto:x@demo.test)"]) {
+    const output = await scrubbed(row, "person", "Release");
+    expect(output).toContain("Release Manager");
+    expect(output).not.toContain("x@demo.test");
+    expect(
+      await scrubbed(row.replace("Release Manager", "Mei Tang"), "person", "Mei"),
+    ).not.toContain("Tang");
+  }
+});
