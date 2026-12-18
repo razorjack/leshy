@@ -1,6 +1,7 @@
 import type { Detector, Span } from "../types.ts";
 import { TIMESTAMP } from "../preserve.ts";
 import { frameRanges, isCodeName } from "./codeNoise.ts";
+import { hasLegalForm } from "./companies.ts";
 import { isSpeaker } from "./names.ts";
 import { isGivenName } from "../generate/givenNames.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
@@ -181,6 +182,7 @@ export const dropWeakGuesses = (spans: Span[], input: string, detectors: Detecto
 
   return spans.filter((span, index) => {
     if (!isWeak(span)) return true;
+    if (span.type === "org" && hasLegalForm(span.text)) return true;
     const previous = spans[index - 1];
     const next = spans[index + 1];
     if (previous && !isWeak(previous) && BESIDE.test(input.slice(previous.end, span.start)))

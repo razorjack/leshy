@@ -320,3 +320,31 @@ it("keeps operational mail labels without hiding a personal name or the address"
     ).not.toContain("Tang");
   }
 });
+
+it("corroborates a weak organization prediction with its legal form", async () => {
+  const redact = async (input: string) => {
+    const semantic = async () =>
+      (await tagging("org", input)(input)).map((span) => ({ ...span, score: 0.35 }));
+    return (await scrub(input, { config, semantic })).output;
+  };
+  for (const company of [
+    "Selva GmbH & Co. KG.",
+    "Brisa S.L.",
+    "Lune SARL",
+    "Torf Sp. z o.o.",
+    "Sol AG",
+  ]) {
+    expect(await redact(company)).not.toContain(company.split(" ")[0]);
+  }
+  for (const phrase of [
+    "Trace",
+    "Job kg",
+    "Buffer 128 KB",
+    "Load 20 KG",
+    "Algo se",
+    "lib.so",
+    "Runtime Configuration",
+  ]) {
+    expect(await redact(phrase)).toBe(phrase);
+  }
+});
