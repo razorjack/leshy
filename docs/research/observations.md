@@ -338,6 +338,10 @@ measurements do not isolate the cost of the new rules. They also exclude
 model startup, the renderer and interactive caching. Recheck with the
 packaged application before choosing a desktop model.
 
+These timings are provisional. We did not record continuous machine load
+or the exact overlap with other jobs. The [timing protocol](timing.md)
+describes how to repeat this comparison.
+
 We repeated the union after seeing a cluster of slow inputs. Its 99th
 percentile went from 55.58 ms to 236.34 ms to 381.79 ms across three
 passes. The third median was 36.30 ms. Of the 151 inputs taking more than

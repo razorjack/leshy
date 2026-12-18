@@ -67,6 +67,10 @@ explanations. Use synthetic examples only and respect evaluation splits.
 Keep the notebook public and versioned with the project. Publishing a website
 article from these notes requires a separate decision.
 
+Follow the [timing protocol](docs/research/timing.md) for performance measurements.
+Keep enough information to rerun timings separately from accuracy experiments.
+Use quiet reruns for published speed claims and model selection.
+
 ## Verification
 
 Use the Node version in [.node-version](.node-version) and `npm ci` at the root.
