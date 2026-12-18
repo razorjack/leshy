@@ -21,6 +21,65 @@ const layouts = [
   ["wrapped", "Error: cannot delegate (@)\n  at batch.queue (app.js:42:8)"],
 ] as const;
 
+const audit = [
+  ["bare", "processed by @"],
+  ["quoted", 'processed by "@"'],
+  ["approved", "Request approved by @."],
+  ["event", "INFO job=4 processed by @ | result=ok"],
+  ["german", "INFO erfasst von @\nstatus=ok"],
+  ["polish", "Dane przetworzone przez @."],
+] as const;
+
+const agents = [
+  "Web Server",
+  "Order Service",
+  "CI Runner",
+  "Log Shipper",
+  "Event Consumer",
+  "Metrics Aggregator",
+  "Application Gateway",
+  "Audit Collector",
+  "Mail Daemon",
+  "Customer Portal",
+  "Backup Scheduler",
+  "Automation User",
+  "Webhook Dispatcher",
+  "Build Process",
+  "Crawler Bot",
+  "Security Review",
+  "Service Desk",
+  "HR Department",
+  "Default Administrator",
+  "External Tool",
+  "API Client",
+  "Database Trigger",
+  "Central Office",
+  "Mobile App",
+  "Policy Engine",
+  "HTTP Proxy",
+  "Root Account",
+  "Queue Worker",
+  "Generic Handler",
+  "Payment Processor",
+  "Help Desk",
+  "Import Pipeline",
+];
+
+export const auditControls = () => {
+  const cases: Case[] = [];
+  for (const [format, template] of audit) {
+    for (const agent of agents.flatMap(spellings)) {
+      cases.push({
+        id: "agent/" + cases.length,
+        format,
+        input: template.replace("@", agent),
+        gold: [],
+      });
+    }
+  }
+  return cases;
+};
+
 const alter = (given: string, seed: number) => {
   // Replace one internal letter. Preserve length and all span coordinates.
   for (let attempt = 0; attempt < 26; attempt++) {
@@ -54,7 +113,7 @@ const names = () => {
 
 const spellings = (text: string) => [text, text.toLowerCase(), text.toUpperCase()];
 
-export function* spellingPairs(): Generator<[Case, Case], void> {
+export function* spellingPairs(suite: "main" | "audit" = "main"): Generator<[Case, Case], void> {
   let index = 0;
   for (const { known, altered, locale } of names()) {
     const variants = spellings(altered);
@@ -66,7 +125,7 @@ export function* spellingPairs(): Generator<[Case, Case], void> {
         !isGivenName(name.split(" ")[0]!)
       )
         throw new Error("Unmatched case conversion");
-      for (const [format, template] of layouts) {
+      for (const [format, template] of suite === "main" ? layouts : audit) {
         const id = [locale, style, format, index++].join("/");
         const start = template.indexOf("@");
         const gold = [{ start, end: start + name.length, type: "person" }];

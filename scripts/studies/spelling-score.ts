@@ -4,9 +4,11 @@ import type { Case } from "../climb/data.ts";
 import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
 import { loadShipping } from "./shipping.ts";
-import { spellingPairs } from "./spellings.ts";
+import { auditControls, spellingPairs } from "./spellings.ts";
 
 const backend = process.argv[2] ?? "";
+const suite = process.argv[3] ?? "main";
+if (suite !== "main" && suite !== "audit") throw new Error("Choose main or audit");
 const infer = await loadShipping(backend);
 const config = resolveConfig();
 const assess = async (example: Case, predictions: Prediction[]) => {
@@ -35,7 +37,7 @@ const counters = () => ({
 });
 const totals = new Map<string, ReturnType<typeof counters>>();
 const hashes = [];
-for (const [a, b] of spellingPairs()) {
+for (const [a, b] of spellingPairs(suite)) {
   const original = await predict(a.input, infer);
   const changed = await predict(b.input, infer);
   if (!original || !changed) throw new Error("Missing predictions in " + a.id);
@@ -62,6 +64,27 @@ for (const [a, b] of spellingPairs()) {
   }
   if (hashes.length % 1500 === 0) console.error(backend, hashes.length, "pairs");
 }
+
+const assessControls = async () => {
+  const summary = report();
+  const byLayout = new Map<string, number>();
+  const outputs = [];
+  for (const row of auditControls()) {
+    const result = await scrub(row.input, { config, semantic: infer });
+    score(summary, row, result);
+    outputs.push(digest(result));
+    byLayout.set(
+      row.format,
+      (byLayout.get(row.format) ?? 0) + Number(result.replacements.length > 0),
+    );
+  }
+  return { counts: summary.counts, alarms: Object.fromEntries(byLayout), outputs: digest(outputs) };
+};
+const controls = suite === "audit" ? await assessControls() : undefined;
 console.log(
-  JSON.stringify({ backend, hash: digest(hashes), results: Object.fromEntries(totals) }, null, 2),
+  JSON.stringify(
+    { backend, hash: digest(hashes), results: Object.fromEntries(totals), controls },
+    null,
+    2,
+  ),
 );
