@@ -580,3 +580,24 @@ for model in desktop demo rules; do
   LESHY_RUN="spell-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/spelling-score.ts" "$model"
 done
 ```
+
+### Repeating the spelling experiment after the field and chat fixes
+
+At `4ec805f` the same 9,216 pairs produced **zero** whole-coverage
+transitions in either direction with fixed predictions in all three
+pipelines. Previously there had been 169 losses on desktop, 491 in the
+demo and 940 with rules alone. The extra context in reviewer fields,
+author columns and adjacent support replies let the engine cover names
+without relying on a given-name match.
+
+With fresh predictions the desktop pipeline still lost coverage on 109
+pairs and gained it on 35. Whole misses went from 173 for listed names
+to 247 for altered names. The demo lost coverage on 262 pairs and gained
+it on 66, with 1,056 and 1,252 whole misses respectively. Equal totals
+would not by themselves establish stability. The paired transitions tell
+us whether the affected examples are the same.
+
+This is a rerun of the diagnostic used to choose the fixes. It does not
+establish invariance to other edits, names or contexts. Repeat the command
+above with `rev=4ec805f`. The [shipping results](shipping.md) include
+separate technical-label controls that caught a false-alarm regression.
