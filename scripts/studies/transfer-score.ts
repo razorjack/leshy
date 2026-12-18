@@ -4,7 +4,7 @@ import { scrub } from "../../src/core/engine.ts";
 import { predict, restore } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
 import { loadShipping } from "./shipping.ts";
-import { transferCases } from "./transfer.ts";
+import { eventCounts, transferCases } from "./transfer.ts";
 
 const cases = transferCases();
 const corpus = digest(cases);
@@ -17,6 +17,7 @@ const predictions: string[] = [];
 const summary = report();
 const layouts = new Map<string, ReturnType<typeof report>>();
 const events = {
+  invalid: [] as string[],
   whole: [] as string[],
   unsafe: [] as string[],
   clean: [] as string[],
@@ -35,11 +36,16 @@ for (const row of cases) {
   outputs.push(hash);
   const previous = summary.counts.unsafeDocuments;
   const first = summary.issues.length;
-  score(summary, row, result, hash === digest(await run()));
-  if (summary.counts.violations) throw new Error("Invalid output on " + id);
+  const stable = hash === digest(await run());
+  const violations = summary.counts.violations;
+  score(summary, row, result, stable);
   const group = layouts.get(format) ?? report();
-  score(group, row, result);
+  score(group, row, result, stable);
   layouts.set(format, group);
+  if (summary.counts.violations !== violations) {
+    events.invalid.push(digest(id));
+    continue;
+  }
   for (const { kind, index } of summary.issues.slice(first))
     if (kind === "whole") events.whole.push(digest([id, index]));
   if (previous !== summary.counts.unsafeDocuments) events.unsafe.push(digest(id));
@@ -53,19 +59,29 @@ for (const row of cases) {
 
 const compare = (file: string) => {
   const prior = JSON.parse(readFileSync(file, "utf8"));
-  if (prior.corpus !== corpus || prior.backend !== backend || prior.counts.violations)
+  if (prior.corpus !== corpus || prior.backend !== backend || !prior.events)
     throw new Error("Incompatible reference run");
-  const transitions = (key: EventType) => {
+  const reference = (key: EventType): string[] => {
     const values: unknown = prior.events[key];
     if (!Array.isArray(values) || !values.every((value) => typeof value === "string"))
       throw new Error("Invalid reference events");
-    const before = new Set(values);
-    const after = new Set(events[key]);
-    const added = events[key].filter((value) => !before.has(value)).length;
-    const removed = values.filter((value) => !after.has(value)).length;
-    return { before: before.size, after: after.size, added, removed };
+    return values;
   };
+  const failed = reference("invalid");
+  const exclude = new Set([...failed, ...events.invalid]);
+  const paired = cases.filter(({ id }) => !exclude.has(digest(id)));
+  // A whole miss is keyed by occurrence. Exclude both occurrences
+  // when either engine produced an invalid document.
+  for (const { id, gold } of cases) {
+    if (exclude.has(digest(id))) gold.forEach((_, i) => exclude.add(digest([id, i])));
+  }
+  const transitions = (key: EventType) => eventCounts(reference(key), events[key], exclude);
   return {
+    invalid: eventCounts(failed, events.invalid, new Set()),
+    documents: paired.length,
+    occurrences: paired.reduce((sum, row) => sum + row.gold.length, 0),
+    cleanDocuments: paired.filter((row) => row.gold.length === 0).length,
+    mixedDocuments: paired.filter((row) => row.gold.length === 1).length,
     whole: transitions("whole"),
     unsafe: transitions("unsafe"),
     clean: transitions("clean"),

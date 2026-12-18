@@ -132,3 +132,15 @@ export const transferCases = () => {
   }
   return rows;
 };
+
+export const eventCounts = (before: string[], after: string[], exclude: Set<string>) => {
+  const valid = (value: string) => !exclude.has(value);
+  const a = new Set(before.filter(valid));
+  const b = new Set(after.filter(valid));
+  return {
+    before: a.size,
+    after: b.size,
+    added: [...b].filter((value) => !a.has(value)).length,
+    removed: [...a].filter((value) => !b.has(value)).length,
+  };
+};

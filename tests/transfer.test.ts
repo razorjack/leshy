@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { transferCases } from "../scripts/studies/transfer.ts";
+import { eventCounts, transferCases } from "../scripts/studies/transfer.ts";
 import { development, validation } from "../scripts/race/corpus.ts";
 import { contextProbes } from "../scripts/studies/contexts.ts";
 import { neighborProbes } from "../scripts/studies/neighbors.ts";
@@ -41,4 +41,13 @@ it("rotates the two labeled slots independently and keeps the surrounding text f
     const both = values[0]!;
     expect(values).toEqual([both, { person: both.person }, { org: both.org }, {}]);
   }
+});
+
+it("excludes unscorable pairs before measuring changes in both directions", () => {
+  expect(eventCounts(["a", "b", "c", "d"], ["b", "e", "f"], new Set(["c", "e"]))).toEqual({
+    before: 3,
+    after: 2,
+    added: 1,
+    removed: 2,
+  });
 });
