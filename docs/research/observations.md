@@ -601,3 +601,61 @@ This is a rerun of the diagnostic used to choose the fixes. It does not
 establish invariance to other edits, names or contexts. Repeat the command
 above with `rev=4ec805f`. The [shipping results](shipping.md) include
 separate technical-label controls that caught a false-alarm regression.
+
+## A technical label can change more often in a mixed document
+
+Changing one nearby string from an interface label to a person's name
+increased desktop replacements of the **unchanged setting** in all 16
+layouts at `186a27f`. The demo changed the setting less often in 13
+layouts and more often in three. A test set of entirely clean documents
+cannot measure this effect.
+
+We crossed two substitutions in [6,144 documents](../../scripts/studies/neighbors.ts).
+One slot held a person or a UI label, the other a company or a setting.
+We varied the first slot's case and used 32 groups of four literals.
+The slots shared a layout, including calls, arrays, nested objects,
+transitions, adjacent fields and separate statements. In one quartet,
+`store.put("Auto Save", "Scroll Speed", false)` became
+`store.put("Auto Save", "Pia Guo", false)`. The setting stayed fixed.
+
+Each row below follows the setting in 1,536 matched pairs. A hit means
+a model span or a final replacement touched **any** of its characters,
+regardless of type. We count the two directions separately.
+
+| Pipeline and stage   | Beside UI label | Beside person | Newly touched | No longer touched |
+| -------------------- | --------------: | ------------: | ------------: | ----------------: |
+| Desktop predictions  |           1,165 |         1,335 |           197 |                27 |
+| Desktop replacements |             847 |         1,100 |           291 |                38 |
+| Demo predictions     |             332 |           329 |            69 |                72 |
+| Demo replacements    |             328 |           283 |            55 |               100 |
+
+The net difference on desktop rose from 170 before resolution to 253
+afterwards. In the demo it changed from −3 to −45. These are counts at
+two stages, not an attribution to any one rule. The [full results](neighbors.csv)
+include the reverse substitution. Replacing a setting with a company
+increased replacements of the neighboring UI label from 631 to 847
+on desktop and from 659 to 687 in the demo. Rules alone showed no
+transitions. On this sample they also missed most sensitive occurrences.
+
+The sample deliberately combines names with ambiguous title-case phrases.
+The same literals recur across layouts, and some names have identical case
+variants. The slots differ in vocabulary and formatting. Neither the rates
+nor the contrast between slots estimates behavior on user data. The
+prediction stage includes adapter decoding and thresholds. It does not
+measure raw logits. For a transfer test, rotate unseen labels through both
+slots and sample independent names for each layout.
+
+For reproduction, use the [shipping setup](shipping.md) with the archived
+engine and run the paired scorer. The output includes digests of the
+annotated cases and the per-document prediction and output digests.
+
+```sh
+rev=186a27f
+dir=".benchmark/neighbors-$rev"
+mkdir -p "$dir"
+git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+git archive HEAD scripts tests/fixtures | tar -xf - -C "$dir"
+for model in desktop demo rules; do
+  LESHY_RUN="neighbors-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/neighbor-score.ts" "$model"
+done
+```

@@ -39,7 +39,12 @@ const measure = async ({ example, first, second }: (typeof samples)[number]) => 
     result.replacements.some(
       ({ sourceStart, sourceEnd }) => sourceStart < end && start < sourceEnd,
     );
-  return { first: touched(first), second: touched(second) };
+  const predicted = ({ start, end }: typeof first) =>
+    entries.some((entry) => entry.start < end && start < entry.end);
+  return {
+    predicted: { first: predicted(first), second: predicted(second) },
+    replaced: { first: touched(first), second: touched(second) },
+  };
 };
 
 for (let i = 0; i < samples.length; i += 4) {
@@ -47,11 +52,14 @@ for (let i = 0; i < samples.length; i += 4) {
   const person = await measure(samples[i + 1]!);
   const org = await measure(samples[i + 2]!);
   const neither = await measure(samples[i + 3]!);
-  for (const key of ["all", samples[i]!.example.format]) {
-    compare(key + "/person", person.first, both.first);
-    compare(key + "/org", org.second, both.second);
-    compare(key + "/label", neither.first, org.first);
-    compare(key + "/setting", neither.second, person.second);
+  for (const stage of ["predicted", "replaced"] as const) {
+    for (const layout of ["all", samples[i]!.example.format]) {
+      const key = stage + "/" + layout + "/";
+      compare(key + "person", person[stage].first, both[stage].first);
+      compare(key + "org", org[stage].second, both[stage].second);
+      compare(key + "label", neither[stage].first, org[stage].first);
+      compare(key + "setting", neither[stage].second, person[stage].second);
+    }
   }
 }
 console.log(
