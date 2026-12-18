@@ -461,3 +461,32 @@ it("recognizes complete invoice counterparties and stops before the next sentenc
   expect(await matches("Bill to: User Group\nPayment to Access Group")).toEqual([]);
   expect(await matches("Invoice for installation. Call North LLC")).toEqual([]);
 });
+
+it("uses employment context only when there is separate evidence for a company", async () => {
+  for (const [prefix, name, link, company] of [
+    ["[case 28] ", "emilía duarte", "works at", "Byrd - Vega"],
+    ["", "Banu  Aktaş", "arbeitet für", "Esche GmbH"],
+    ["🧭 | ", "ivo van loy", "pracuje dla", "Migdał SKA"],
+  ] as const) {
+    expect(await matches(prefix + name + " " + link + " " + company + ".")).toEqual([
+      name,
+      company,
+    ]);
+  }
+  expect(await matches("This fix works for Arden LLC.")).toEqual(["Arden LLC"]);
+  expect(await matches("Debug Mode works for Mint Inc.")).toEqual(["Mint Inc"]);
+  for (const input of [
+    "Local Agent works for User Group",
+    "The patch works for Read - Write",
+    "sync works for all users",
+  ]) {
+    expect(await matches(input)).toEqual([]);
+  }
+});
+
+it("retains the last dot of an abbreviated legal form inside the replacement", async () => {
+  for (const name of ["Klon S.A.", "Bor Sp. p.", "Sonnen e.V.", "Trzcina Sp. z o.o."]) {
+    expect(await matches("Bill to: " + name + "\nTotal: pending")).toEqual([name]);
+    expect(await matches("Eva Rey works at " + name + ".")).toEqual(["Eva Rey", name]);
+  }
+});

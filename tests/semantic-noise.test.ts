@@ -517,3 +517,11 @@ it("does not suppress model evidence for an unfamiliar actor that ends with a jo
   const input = "INFO submitted by Corina Runner";
   expect(await scrubbed(input, "person", "Corina Runner")).not.toContain("Runner");
 });
+
+it("retains sentence punctuation after a model-tagged employer", async () => {
+  const input = "Ewa Kurek pracuje w Sosna Group. Done.";
+  const output = await scrubbed(input, "org", "Sosna Group.");
+  expect(output).toMatch(/ pracuje w .+\. Done\.$/);
+  expect(output).not.toContain("Sosna");
+  expect(output).not.toContain("Kurek");
+});

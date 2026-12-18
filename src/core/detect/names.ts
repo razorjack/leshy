@@ -20,8 +20,10 @@ export const isTechnicalLabel = (text: string) =>
 
 const PERSONAL =
   /^\p{L}[\p{L}\p{M}'’-]+(?:[ \t]+(?:da|de|del|der|di|el|la|van|von|bin|al)){0,2}[ \t]+\p{L}[\p{L}\p{M}'’-]+$/iu;
+export const isPersonalName = (text: string) => PERSONAL.test(text) && !isTechnicalLabel(text);
+
 export const isKnownPerson = (text: string) => {
-  if (!PERSONAL.test(text) || isTechnicalLabel(text)) return false;
+  if (!isPersonalName(text)) return false;
   const given = text.split(/[ \t]/)[0]!.normalize("NFC");
   return !isEverydayWord(given) && isGivenName(given);
 };
