@@ -19,6 +19,28 @@ const checkTitleBar = async (page: Page, version: string): Promise<void> => {
   await expect(header).toHaveCSS("app-region", "drag");
 };
 
+const checkEquivalentValues = async (page: Page): Promise<void> => {
+  const address = "Mühlenstraße 52, 50667 Köln";
+  const record = {
+    tag: "📦",
+    reviewer: "Søren Lund",
+    body: "reviewer=S%C3%B8ren+Lund&state=ok",
+    from: { address },
+    to: { address: address.normalize("NFD") },
+    ok: true,
+  };
+  await page.locator("textarea").fill(JSON.stringify(record));
+  const output = page.locator("section:has-text('Scrubbed') .whitespace-pre-wrap");
+  await expect(output).toContainText("📦");
+  const text = (await output.textContent()) ?? "";
+  const { reviewer, from }: typeof record = JSON.parse(text);
+  expect(reviewer).toBeTruthy();
+  expect(from.address).toBeTruthy();
+  expect(text.normalize("NFC")).not.toMatch(/Søren|Lund|Mühlenstraße|50667|Köln/);
+  const body = new URLSearchParams({ reviewer, state: "ok" }).toString();
+  expect(text).toBe(JSON.stringify({ ...record, reviewer, body, from, to: from }));
+};
+
 const checkScrub = async (page: Page): Promise<void> => {
   await page
     .locator("textarea")
@@ -32,6 +54,8 @@ const checkScrub = async (page: Page): Promise<void> => {
   await expect(output).toContainText(/@[a-z0-9-]+\.example/);
   await expect(output).not.toContainText("jan.kowalski@gmail.com");
   await expect(output).not.toContainText("44051401359");
+
+  await checkEquivalentValues(page);
 
   // Only the model can find these names. An initialized GPU session can still
   // return no detections, which the keyed sample above cannot catch.
