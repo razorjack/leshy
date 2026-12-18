@@ -181,6 +181,33 @@ if (!executable) {
     await reviewSelection(page);
   });
 
+  test("a cached model scrubs fresh input after an offline reload", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    await page.reload();
+    await expect
+      .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
+      .toBe(true);
+    await page.locator("textarea").fill('{"reviewer":"Ava Emery","state":"first"}');
+    const output = page.locator("section:has-text('Scrubbed') .whitespace-pre-wrap");
+    await expect(output).toContainText('"state":"first"', { timeout: 45_000 });
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    // Workbox can finish caching the last response after the worker posts its result.
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const cache = await caches.open("leshy-models");
+          return (await cache.keys()).length;
+        }),
+      )
+      .toBeGreaterThanOrEqual(3);
+    await page.context().setOffline(true);
+    await page.reload();
+    await checkScrub(page);
+  });
+
   test.describe("offline first use", () => {
     test.use({ serviceWorkers: "block" });
     test("model failure requires review before copying or saving", async ({ page }) => {
