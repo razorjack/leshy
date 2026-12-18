@@ -1,6 +1,6 @@
 import type { Detector } from "../../types.ts";
 import { detectorForField, field } from "../keyContext.ts";
-import { scanContacts } from "./contacts.ts";
+import { scanContacts, scanDirectory } from "./contacts.ts";
 import { scanMarkup } from "./markup.ts";
 import { scanPairs } from "./pairs.ts";
 import { scanSql } from "./sql.ts";
@@ -41,7 +41,11 @@ const fieldTest = (detectors: Detector[]): IsField => {
   };
 };
 
-export const scanRecords = (input: string, detectors: Detector[]): Records => {
+export const scanRecords = (
+  input: string,
+  detectors: Detector[],
+  source: "raw" | "decoded" = "raw",
+): Records => {
   const records: Records = { fields: [], syntax: [], labels: [] };
   const isField = fieldTest(detectors);
   scanTables(input, records, isField);
@@ -49,6 +53,9 @@ export const scanRecords = (input: string, detectors: Detector[]): Records => {
   scanPairs(input, records, isField);
   scanMarkup(input, records, isField);
   scanContacts(input, records);
+  // LDAP owns its escapes. Decoding a literal backslash twice can turn
+  // an attribute separator into part of the preceding name.
+  if (source === "raw") scanDirectory(input, records);
   paths(input, records);
   speakers(input, records);
   return records;

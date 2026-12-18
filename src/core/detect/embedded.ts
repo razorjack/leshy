@@ -110,7 +110,7 @@ export const detectEmbedded = (input: string, detectors: Detector[], pairs: KeyV
   const { text, offsets } = decode(input);
   if (!offsets) return detectByKey(input, detectors, nestedFields(pairs));
 
-  const fields = [...scanKeyValues(text), ...scanRecords(text, detectors).fields];
+  const fields = [...scanKeyValues(text), ...scanRecords(text, detectors, "decoded").fields];
   const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields)]);
   const hits = [...detectStructural(text, detectors), ...keyed];
   const spans: Span[] = [];

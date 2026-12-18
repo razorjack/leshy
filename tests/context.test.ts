@@ -241,3 +241,30 @@ it("does not exclude actual surnames that are also technical terms", async () =>
     expect(await matches('assignee="' + name + '"')).toEqual([name]);
   }
 });
+
+it("recognizes directory names without splitting company punctuation", async () => {
+  for (const name of ["maia  nieminen", "Gómez\\, León", "王 小明"]) {
+    const row =
+      "dn: cn=" + name + ",o=Jasper, Silva & Co.,ou=People,dc=example,dc=test\r\nstatus: ok";
+    expect(await matches(row)).toEqual([name, "Jasper, Silva & Co."]);
+    const output = (await scrub(row, { config })).output;
+    expect(output).toMatch(/^dn: cn=.+,o=.+,ou=People,dc=example,dc=test\r\nstatus: ok$/);
+  }
+});
+it("keeps directory components and certificate hosts outside name spans", async () => {
+  expect(await matches("DN: cn=build agent,ou=QA,dc=local")).toEqual([]);
+  expect(await matches("dn: cn=build-host,ou=Tools,dc=local")).toEqual([]);
+  expect(await matches("subject=CN=localhost,O=test")).toEqual([]);
+  expect(await matches('dn: cn="mei chen"+o="Mica Labs",dc=test')).toEqual([
+    "mei chen",
+    "Mica Labs",
+  ]);
+});
+
+it("treats quoted and escaped separators as data in directory attributes", async () => {
+  for (const org of ['"Nero,dc=fiction"', "Rose\\,ou=Music", "Cove\\\\"]) {
+    const row = 'dn: cn="",o=' + org + ",dc=local";
+    expect(await matches(row)).toEqual([org.replaceAll('"', "")]);
+  }
+  expect(await matches('dn: o="",dc=local')).toEqual([]);
+});

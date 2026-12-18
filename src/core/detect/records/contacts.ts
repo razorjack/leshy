@@ -1,3 +1,4 @@
+import { isDisplayName, isTechnicalLabel } from "../names.ts";
 import { field } from "../keyContext.ts";
 import type { Records } from "./types.ts";
 
@@ -48,6 +49,35 @@ const vcards = (input: string, records: Records): void => {
 // A certificate subject uses CN for a host, so only a multi-word name counts.
 const COMMON_NAME =
   /(?<![\p{L}\d_])CN=("?)(\p{Lu}[\p{L}\p{M}'’.-]*(?: \p{Lu}[\p{L}\p{M}'’.-]*){1,3})\1(?=[;:,+/\r\n]|$)/dgu;
+
+// Distinguish an LDAP attribute separator from an escaped comma or a
+// comma in an organization name in a loosely printed directory entry.
+const DIRECTORY = /^[ \t]*dn:[ \t]*([a-z][\w-]*[ \t]*=[^\r\n]+)/dgim;
+const ATTRIBUTE = /\\.|"(?:[^"\\]|\\.)*"|(?:^|[,;+])[ \t]*([a-z][\w-]*)[ \t]*=[ \t]*/gi;
+
+export const scanDirectory = (input: string, records: Records) => {
+  for (const entry of input.matchAll(DIRECTORY)) {
+    const row = entry[1]!;
+    const offset = entry.indices![1]![0];
+    const attributes = Array.from(row.matchAll(ATTRIBUTE)).filter(
+      (match) => match[1] !== undefined,
+    );
+    for (const [index, match] of attributes.entries()) {
+      const key = match[1]!.toLowerCase();
+      if (key !== "cn" && key !== "o") continue;
+      const start = match.index + match[0].length;
+      const value = row.slice(start, attributes[index + 1]?.index).trimEnd();
+      const quoted = value.startsWith('"') && value.endsWith('"');
+      const text = quoted ? value.slice(1, -1) : value;
+      if (!text) continue;
+      const name = text.replace(/\\(?:,|2c)/gi, " ");
+      if (key === "cn" && (!isDisplayName(name) || isTechnicalLabel(name))) continue;
+      records.fields.push(
+        field(key === "cn" ? "full_name" : "company", text, offset + start + Number(quoted)),
+      );
+    }
+  }
+};
 
 const HL7_FIELDS: Record<string, Record<number, string>> = {
   PID: {
