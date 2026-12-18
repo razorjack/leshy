@@ -329,3 +329,40 @@ it("reads personal mail link labels without a given-name lookup", async () => {
     expect(await matches("[" + label + "](mailto:x@demo.test)")).toEqual(["x@demo.test"]);
   }
 });
+
+it("captures a complete recipient while preserving handoff punctuation and context", async () => {
+  for (const row of [
+    'Delegated to "mei li".',
+    "Reassigned to mei li [priority: low]",
+    "Przypisano do mei li.",
+    "Neu zugewiesen an: mei li",
+    "Ticket was transferred to mei li!",
+    "📥 Case escalated to mei li\r\nState: OK",
+    "on-call: mei li",
+    "on-call=mei li",
+    "Assigned to mei li by automation.",
+  ]) {
+    expect(await matches(row)).toEqual(["mei li"]);
+    const result = await scrub(row, { config });
+    expect(result.output).toBe(row.replace("mei li", result.replacements[0]!.fake));
+  }
+  expect(await matches("Assigned to An Đặng.")).toEqual(["An Đặng"]);
+  expect(await matches("Assigned to Can Öz.")).toEqual(["Can Öz"]);
+  expect(await matches("Assigned to أشرف بدر.")).toEqual(["أشرف بدر"]);
+  expect(await matches("Assigned to Li O’Shea.")).toEqual(["Li O’Shea"]);
+});
+
+it("leaves assignment targets that describe systems and schedules intact", async () => {
+  for (const row of [
+    "Assigned to the main queue.",
+    "Reassigned to next sprint.",
+    "Case transferred to Customer Support.",
+    "Assigned to a different project",
+    "on-call: Round Robin",
+    "On Call: Need a copy?\nSupport: Yes",
+    "Data transferred to Local Storage",
+    "Job reassigned to background worker.",
+    "Delegated to System Administrator.",
+  ])
+    expect(await matches(row)).toEqual([]);
+});

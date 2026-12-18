@@ -1,6 +1,7 @@
 import type { Detector } from "../../types.ts";
 import { isRoleLabel } from "../operational.ts";
 import { detectorForField, field } from "../keyContext.ts";
+import { scanAssignments } from "./assignments.ts";
 import { scanContacts, scanDirectory } from "./contacts.ts";
 import { scanMarkup } from "./markup.ts";
 import { scanPairs } from "./pairs.ts";
@@ -54,6 +55,7 @@ export const scanRecords = (
   scanPairs(input, records, isField);
   scanMarkup(input, records, isField);
   scanContacts(input, records);
+  scanAssignments(input, records);
   // LDAP owns its escapes. Decoding a literal backslash twice can turn
   // an attribute separator into part of the preceding name.
   if (source === "raw") scanDirectory(input, records);

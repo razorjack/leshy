@@ -348,3 +348,26 @@ it("corroborates a weak organization prediction with its legal form", async () =
     expect(await redact(phrase)).toBe(phrase);
   }
 });
+
+it("recognizes complete operational destinations within a handoff", async () => {
+  const text = "Case transferred to Release Manager.";
+  expect(await scrubbed(text, "person", "Release")).toBe(text);
+  expect(await scrubbed("Case transferred to Mei Li.", "person", "transferred to Mei")).toMatch(
+    /^Case transferred to [^.]+\.$/,
+  );
+});
+
+it("retains a weak company match when a spurious adjacent person stops corroborating it", async () => {
+  const input = "Mica GmbH & Co. KG. Neu zugewiesen an Yara Linn.";
+  const semantic = async () => [
+    ...(await tagging("org", "Mica GmbH & Co. KG.")(input)).map((span) => ({
+      ...span,
+      score: 0.43,
+    })),
+    ...(await tagging("person", "Neu")(input)),
+  ];
+  const result = await scrub(input, { config, semantic });
+  expect(result.output).toContain("Neu zugewiesen an");
+  expect(result.output).not.toContain("Mica");
+  expect(result.output).not.toContain("Yara");
+});
