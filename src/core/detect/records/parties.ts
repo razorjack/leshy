@@ -1,4 +1,4 @@
-import { isAffiliation } from "../companies.ts";
+import { isAffiliation, isCompoundCompany } from "../companies.ts";
 import { field } from "../keyContext.ts";
 import { isPersonalName } from "../names.ts";
 import { isInterfaceLabel } from "../operational.ts";
@@ -8,10 +8,14 @@ const BILLING =
   /(?<![\p{L}\d_])(?:bill(?:ed)? to|invoiced to|invoice (?:for|to)|issued to|payment (?:from|to)|rechnung (?:an|für)|faktura dla|wystawiono dla)(?:[ \t]*:[ \t]*|[ \t]+)/giu;
 const EMPLOYMENT =
   /(?<![\p{L}\d_])(?:works (?:at|for)|is employed by|arbeitet (?:bei|für)|ist angestellt bei|pracuje (?:w|dla))[ \t]+/giu;
+const DISPUTE =
+  /(?<![\p{L}\d_])(?:(?:filed|raised|opened) (?:a )?(?:dispute|claim|complaint) (?:with|against)|(?:reports|reported) (?:a )?problem with|meldet ein Problem mit|zgłasza problem z)[ \t]+/giu;
+const MESSAGE =
+  /(?<![\p{L}\d_])(?:sent (?:an? )?(?:e-?mail|message|reply|request) to|(?:wrote|replied) to|schreibt an|antwortet an|wysyła wiadomość do|pisze do)[ \t]+(?=<?[^\s<>@]+@[^\s<>@]+\.)/giu;
 const SUBJECT = /(?:^|[\r\n|>\]":])[ \t]*([\p{L}\p{M}'’ -]{3,110}?)[ \t]+$/du;
 const ARTICLE = /^(?:a|an|the|this|that|my|our|your|every|each|new|all|no|it|we|any) /i;
 
-const employee = (input: string, records: Records, end: number) => {
+const addSubject = (input: string, records: Records, end: number) => {
   const offset = Math.max(0, end - 160);
   const match = SUBJECT.exec(input.slice(offset, end));
   const person = match?.[1];
@@ -36,12 +40,18 @@ const companyAt = (input: string, start: number) => {
 };
 
 export const scanParties = (input: string, records: Records) => {
-  for (const context of [EMPLOYMENT, BILLING]) {
+  for (const match of input.matchAll(MESSAGE)) {
+    addSubject(input, records, match.index);
+    records.syntax.push({ start: match.index, end: match.index + match[0].length });
+  }
+  for (const context of [EMPLOYMENT, BILLING, DISPUTE]) {
     for (const match of input.matchAll(context)) {
       const start = match.index + match[0].length;
       const company = companyAt(input, start);
       if (!company) continue;
-      if (context === EMPLOYMENT) employee(input, records, match.index);
+      // A problem report can name a feature like "High-Contrast".
+      if (context === DISPUTE && isCompoundCompany(company)) continue;
+      if (context !== BILLING) addSubject(input, records, match.index);
       records.syntax.push({ start: match.index, end: start });
       const end = start + company.length;
       if (input[end] === ".") records.syntax.push({ start: end, end: end + 1 });

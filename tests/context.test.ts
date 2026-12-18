@@ -514,3 +514,21 @@ it("requires company evidence in tenant, team and partner fields", async () => {
     expect(await matches('team="' + name + '"')).toEqual([]);
   }
 });
+
+it("recognizes participants in correspondence and dispute notices", async () => {
+  for (const verb of ["replied to", "sent an email to", "schreibt an", "pisze do"]) {
+    expect(await matches("> naya  terzi " + verb + " help@example.test: OK")).toEqual([
+      "naya  terzi",
+      "help@example.test",
+    ]);
+  }
+  expect(await matches("Anya de Vries filed a complaint against Miro AG.")).toEqual([
+    "Anya de Vries",
+    "Miro AG",
+  ]);
+  expect(await matches("This script wrote to log file")).toEqual([]);
+  expect(await matches("Backup Service sent a message to desk@example.test")).toEqual([
+    "desk@example.test",
+  ]);
+  expect(await matches("Customer Support reported a problem with High-Contrast.")).toEqual([]);
+});
