@@ -65,3 +65,13 @@ export const isAffiliation = (text: string) =>
     !isInterfaceLabel(text) &&
     !CATEGORY.test(text) &&
     !PAIRED_LABEL.test(text));
+
+// These keys also hold slugs, team names and environment labels.
+// A hyphenated word by itself supplies too little evidence here.
+export const AFFILIATION_KEY =
+  /^(?:x[-_])?(?:tenant|partner|team|reseller|distributor)(?:[-_]?name)?$/i;
+export const isAffiliatedBusiness = (text: string, key: string) => {
+  if (hasLegalForm(text)) return true;
+  if (/team/i.test(key) && !text.includes(",")) return false;
+  return !isCompoundCompany(text) && isAffiliation(text);
+};

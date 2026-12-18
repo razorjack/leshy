@@ -490,3 +490,27 @@ it("retains the last dot of an abbreviated legal form inside the replacement", a
     expect(await matches("Eva Rey works at " + name + ".")).toEqual(["Eva Rey", name]);
   }
 });
+
+it("requires company evidence in tenant, team and partner fields", async () => {
+  for (const [prefix, name, suffix] of [
+    ["X-Tenant: ", "Morrow Group", "\r\nX-Version: 2"],
+    ['partner="', "Adler - Rauch", '" ready=true'],
+    ['{"team":"', "Finch, Arno and Vale", '"}'],
+    ["reseller: ", "Klar GmbH", "\nstatus: active"],
+  ] as const) {
+    expect(await matches(prefix + name + suffix)).toEqual([name]);
+  }
+  for (const name of [
+    "Frontend",
+    "demo-eu",
+    "Admin-Console",
+    "Customer Service",
+    "Release Group",
+    "Security Group",
+    "Research and Development",
+    "North - West",
+    "Read - Write",
+  ]) {
+    expect(await matches('team="' + name + '"')).toEqual([]);
+  }
+});

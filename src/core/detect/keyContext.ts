@@ -1,3 +1,4 @@
+import { AFFILIATION_KEY } from "./companies.ts";
 import { isRoleLabel } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
 import { isTechnicalName } from "./codeNoise.ts";
@@ -189,9 +190,14 @@ export const detectByKey = (
 
   for (const scanned of keyValues) {
     if (!scanned.quoted && BARE_LITERAL.test(scanned.value)) continue;
-    const candidate = completePersonField(input, scanned);
+    const candidate = AFFILIATION_KEY.test(scanned.key)
+      ? extendValue(input, scanned, "org")
+      : completePersonField(input, scanned);
     const complete = candidate !== scanned ? detectorForField(candidate, detectors) : undefined;
-    const detector = complete?.type === "person" ? complete : detectorForField(scanned, detectors);
+    const detector =
+      complete?.type === "person" || complete?.type === "org"
+        ? complete
+        : detectorForField(scanned, detectors);
     if (!detector) continue;
     // A login detector can otherwise claim just "build" in "build agent".
     if (detector.id === "username" && isRoleLabel(candidate.key, candidate.value)) continue;

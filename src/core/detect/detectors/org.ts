@@ -1,4 +1,9 @@
-import { TRADING_PARTY, isTradingCompany } from "../companies.ts";
+import {
+  AFFILIATION_KEY,
+  isAffiliatedBusiness,
+  TRADING_PARTY,
+  isTradingCompany,
+} from "../companies.ts";
 import type { SemanticDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
 
@@ -11,7 +16,13 @@ export const org: SemanticDetector = {
   kind: "semantic",
   enabled: true,
   labels: ["organization"],
-  keys: new RegExp(COMPANY_KEY.source + "|" + TRADING_PARTY.source, "i"),
-  accepts: (value, key) => !TRADING_PARTY.test(key) || isTradingCompany(value, key),
+  keys: new RegExp(
+    [COMPANY_KEY, TRADING_PARTY, AFFILIATION_KEY].map((key) => key.source).join("|"),
+    "i",
+  ),
+  accepts: (value, key) => {
+    if (AFFILIATION_KEY.test(key)) return isAffiliatedBusiness(value, key);
+    return !TRADING_PARTY.test(key) || isTradingCompany(value, key);
+  },
   generate: generators.org,
 };
