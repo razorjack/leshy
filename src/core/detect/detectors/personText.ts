@@ -9,6 +9,8 @@ const NAME = String.raw`(?:${WORD}|${INITIAL})(?:[ \u00a0](?:(?:van|von|de|der|d
 const FULL_NAME = String.raw`(?:${WORD}|${INITIAL})(?:[ \u00a0](?:(?:van|von|de|der|den|da|di|del|la|el|bin) )*(?:${WORD}|${INITIAL})){1,3}`;
 const TITLE = String.raw`(?:Mr|Mrs|Ms|Miss|Mx|Dr|Prof|Mme|Mlle|Herrn?|Frau|Pana?|Pani|Panią|Señora?|Sra?|Signora?|Sig)`;
 
+const HEADING = String.raw`(?:(?:HTTP|RPC|Database|Network|Server|Client|Connection) (?:Request|Response|Connection|Error|Status|Failure)|Customer Support|Service Desk)`;
+
 const PATTERNS = [
   // `Maya Bennett <maya@...>` in headers, commits and trailers
   new RegExp(String.raw`(${FULL_NAME})"? <[^\s<>@]+@[^\s<>@]+>`, "dgu"),
@@ -30,7 +32,7 @@ const PATTERNS = [
     "dgu",
   ),
   // chat transcript with clock times
-  new RegExp(String.raw`^\[?\d{1,2}:\d{2}(?::\d{2})?\]? (${FULL_NAME}): `, "dgmu"),
+  new RegExp(String.raw`^\[?\d{1,2}:\d{2}(?::\d{2})?\]? (?!${HEADING}: )(${FULL_NAME}): `, "dgmu"),
 ];
 
 /** Names introduced by a title, a greeting, a mail header or a commit trailer. */

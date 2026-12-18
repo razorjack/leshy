@@ -48,3 +48,14 @@ it("keeps ordinary actions and unrelated links even when their labels repeat", a
   }
   expect(await matches('<a href="/news" title="Recent updates">Recent updates</a>')).toEqual([]);
 });
+
+it("recognizes full names introducing a chat message despite irregular case and spacing", async () => {
+  const chat = "🔧 elisabeth   weber: Ready?\r\n[15:28] bảo ngô: OK.\r\n15:29 Support: Thanks.";
+  expect(await matches(chat)).toEqual(["elisabeth   weber", "bảo ngô"]);
+  expect(await matches('{"body":"ELISABETH WEBER: Are we done?"}')).toEqual(["ELISABETH WEBER"]);
+});
+it("keeps multiword headings and support labels out of the conversation", async () => {
+  const log =
+    "09:30 Connection Error: Retry!\n09:31 Support: Reconnecting\nElisabeth Weber: active\n[11:11] Customer Support: All clear!";
+  expect(await matches(log)).toEqual([]);
+});

@@ -199,7 +199,11 @@ it("recognizes multi-word chat speakers while preserving timestamps and technica
   expect(result.output).not.toContain("O’NEIL");
   expect(result.output.startsWith("[11:32] ")).toBe(true);
   expect(result.output.endsWith(input.slice(input.indexOf(": ready")))).toBe(true);
-  expect((await scrub(input, { config: policy("gliner-x-small").config })).output).toBe(input);
+  const desktop = await scrub(input, { config: policy("gliner-x-small").config });
+  expect(desktop.output).toBe(result.output);
+  expect(desktop.replacements).toHaveLength(1);
+  expect(desktop.replacements[0]?.sourceStart).toBe(input.indexOf("ANNA"));
+  expect(desktop.replacements[0]?.sourceEnd).toBe(input.indexOf(": ready"));
 });
 
 it("requires conversational evidence for labels that start with a possible first name", async () => {

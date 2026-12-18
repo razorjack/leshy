@@ -55,13 +55,43 @@ const speakersIn = (block: Turn[]): Turn[] => {
   return block;
 };
 
-/** A first name that opens a chat line. The model drops these as field names. */
+// Multi-word log headings resemble speakers. Require conversational
+// punctuation or a clock and corroborate unfamiliar names with another turn.
+const FULL_TURN =
+  /(?:^|["'])[ \t]*(?:\p{Extended_Pictographic}\uFE0F?[ \t]+)?(\[?\d{1,2}:\d\d(?::\d\d)?\]?[ \t]+)?((\p{L}[\p{L}\p{M}'’-]{1,35})(?:[ \t]+\p{L}[\p{L}\p{M}'’-]{1,40}){1,3}):[ \t]+(?=\S)/dgmu;
+const TECHNICAL_END =
+  /\b(?:size|status|team|time|title|support|group|service|version|agent|manager|account|request|response|connection|error|failure|inquiries|department|desk|resources|hours)$/i;
+const REPLY =
+  /^[^\r\n]*\r?\n\[?\d\d?:\d\d(?::\d\d)?\]?[ \t]+(?:support|agent|operator|customer|user|assistant|moderator|konsultant|klient|kunde|berater):[ \t]/iu;
+
+const fullSpeakers = (input: string): Hit[] => {
+  const turns: Hit[] = [];
+  for (const match of input.matchAll(FULL_TURN)) {
+    const clock = match[1];
+    const text = match[2]!;
+    const first = match[3]!.normalize("NFC");
+    if (isEverydayWord(first) || FIELD_WORD.test(first) || TECHNICAL_END.test(text)) continue;
+    const message = match.index + match[0].length;
+    const following = input.slice(message, message + 512);
+    if (!clock && !/^[^\r\n]{1,200}[!?](?:\s|["']|$)/u.test(following)) continue;
+    if (!isGivenName(first) && !(clock && REPLY.test(following))) continue;
+    const [start, end] = match.indices![2]!;
+    turns.push({ start, end, text });
+  }
+  return turns;
+};
+
+/** A name that opens a chat line. The model drops these as field names. */
 export const speaker: CustomDetector = {
   id: "speaker",
   label: "Person name in a chat",
   type: "person",
   kind: "custom",
   enabled: true,
-  match: (input) => conversations(findTurns(input)).flatMap(speakersIn),
+  heuristic: true,
+  match: (input) => [
+    ...conversations(findTurns(input)).flatMap(speakersIn),
+    ...fullSpeakers(input),
+  ],
   generate: generators.person,
 };
