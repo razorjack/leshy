@@ -81,9 +81,13 @@ jobs:
           test -s "release/$INSTALLER"
       - name: Install the Electron test driver
         run: npm install --no-save @playwright/test@1.63.0
-      - name: Test the packaged app
-        if: runner.os != 'Linux'
+      - name: Test the packaged app on macOS
+        if: runner.os == 'macOS'
         run: npm run test:e2e
+      - name: Test the packaged app on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: npm.cmd run test:e2e
       - name: Test the packaged app under Xvfb
         if: runner.os == 'Linux'
         run: |

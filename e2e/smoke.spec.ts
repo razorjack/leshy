@@ -106,18 +106,19 @@ const checkFileSwitch = async (page: Page) => {
 if (executable) {
   test("Electron scrubs pasted text and a CRLF log", async ({}, testInfo) => {
     const profile = testInfo.outputPath("profile");
+    // A covered runner window may never paint the first frame that Chromium waits for before input.
+    const args = [`--user-data-dir=${profile}`, "--use-mock-keychain", "--allow-pre-commit-input"];
+    if (executable === "local") args.unshift(".");
     const app = await _electron.launch({
       executablePath:
         executable === "local"
           ? createRequire(import.meta.url)("electron")
           : path.resolve(executable),
-      args:
-        executable === "local"
-          ? [".", `--user-data-dir=${profile}`]
-          : [`--user-data-dir=${profile}`],
+      args,
+      timeout: 30_000,
     });
     try {
-      const page = await app.firstWindow();
+      const page = await app.firstWindow({ timeout: 15_000 });
       await expect(page).toHaveURL("app://leshy/");
       expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
       await checkTitleBar(page, await app.evaluate(({ app }) => app.getVersion()));
