@@ -34,8 +34,8 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
   const structuralSpans = detectStructural(input, detectors);
   const keySpans = detectByKey(input, detectors, keyValues);
   const semanticSpans = context.semantic ? await context.semantic(input) : [];
-  const embeddedSpans = detectEmbedded(input, detectors, keyValues);
-  const detectedSpans = [...structuralSpans, ...embeddedSpans, ...keySpans, ...semanticSpans];
+  const embedded = detectEmbedded(input, detectors, keyValues, semanticSpans);
+  const detectedSpans = [...structuralSpans, ...embedded.spans, ...keySpans, ...embedded.semantic];
 
   const spans = resolve(
     detectedSpans,
@@ -44,7 +44,7 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
     context.config.preserve,
     keyValues,
     context.config.keep,
-    [...records.syntax, ...records.labels],
+    [...records.syntax, ...records.labels, ...embedded.syntax],
   );
   return applySelections(input, spans, context.config.redact);
 };

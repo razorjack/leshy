@@ -1,3 +1,4 @@
+import { captionRanges } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
 import { detectByKey, scanKeyValues, field, type KeyValue } from "./keyContext.ts";
 import { scanRecords } from "./records/index.ts";
@@ -135,10 +136,50 @@ export const usesFormSpaces = (input: string, span: Span) => {
   return /[?&][\w.[\]-]+=$/.test(before) || input[span.end] === "&" || span.type === "person";
 };
 
-export const detectEmbedded = (input: string, detectors: Detector[], pairs: KeyValue[]): Span[] => {
+// Model tokens can start inside a percent triplet or a nested Unicode
+// escape. Map only boundaries the model used. Include the whole decoded
+// letter, but leave a neighboring quote or separator outside the span.
+const alignEncoded = (input: string, semantic: Span[], text: string, offsets: number[]): Span[] => {
+  if (!semantic.length) return semantic;
+  const boundaries = new Set(semantic.flatMap((span) => [span.start, span.end]));
+  const starts = new Map<number, number>();
+  const ends = new Map<number, number>();
+  let index = 0;
+  for (const char of text) {
+    const left = offsets[index]!;
+    index += char.length;
+    const right = offsets[index]!;
+    if (right - left <= char.length) continue;
+    const include = /[\p{L}\p{M}\p{N}]/u.test(char);
+    for (let i = left + 1; i < right; i++) {
+      if (!boundaries.has(i)) continue;
+      starts.set(i, include ? left : right);
+      ends.set(i, include ? right : left);
+    }
+  }
+  return semantic.flatMap((span) => {
+    const start = starts.get(span.start) ?? span.start;
+    const end = ends.get(span.end) ?? span.end;
+    if (start >= end) return [];
+    if (start === span.start && end === span.end) return [span];
+    return [{ ...span, start, end, text: input.slice(start, end) }];
+  });
+};
+
+export const detectEmbedded = (
+  input: string,
+  detectors: Detector[],
+  pairs: KeyValue[],
+  semantic: Span[],
+) => {
   const spans = formFields(input, detectors);
   const { text, offsets } = decode(input);
-  if (!offsets) return [...spans, ...detectByKey(input, detectors, nestedFields(pairs))];
+  if (!offsets)
+    return {
+      spans: [...spans, ...detectByKey(input, detectors, nestedFields(pairs))],
+      semantic,
+      syntax: [],
+    };
 
   const fields = [...scanKeyValues(text), ...scanRecords(text, detectors, "decoded").fields];
   const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields)]);
@@ -150,7 +191,11 @@ export const detectEmbedded = (input: string, detectors: Detector[], pairs: KeyV
     if (hit.source === "structural" && end - start === hit.text.length) continue;
     spans.push({ ...hit, start, end, text: input.slice(start, end) });
   }
-  return spans;
+  const syntax = captionRanges(text).map(({ start, end }) => ({
+    start: offsets[start]!,
+    end: offsets[end]!,
+  }));
+  return { spans, semantic: alignEncoded(input, semantic, text, offsets), syntax };
 };
 
 export const decodedValue = (source: string): string => decode(source).text;

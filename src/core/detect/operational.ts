@@ -58,8 +58,22 @@ const VALUE =
 export const isInterfaceLabel = (text: string) =>
   ACTION.test(text) || SETTING.test(text) || PAIRED_ACTIONS.test(text) || MODE.test(text);
 
-export const operationalRanges = (input: string): Range[] => {
+const CAPTION =
+  /(?<![\w.-])(?:label|caption|component|menu|placeholder)["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z +&-]{1,62}?)\1(?=[ \t]*(?:$|[&;,)}\]\r\n"'\\]))/dgi;
+
+export const captionRanges = (input: string): Range[] => {
   const ranges = [];
+  for (const match of input.matchAll(CAPTION)) {
+    const value = match[2]!.replaceAll("+", " ");
+    if (!isOperationalLabel(value) && !isInterfaceLabel(value)) continue;
+    const [start, end] = match.indices![2]!;
+    ranges.push({ start, end });
+  }
+  return ranges;
+};
+
+export const operationalRanges = (input: string): Range[] => {
+  const ranges = captionRanges(input);
   for (const match of input.matchAll(LABEL)) {
     if (!isOperationalLabel(match[2]!)) continue;
     const [start, end] = match.indices![2]!;

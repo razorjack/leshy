@@ -430,3 +430,42 @@ it("keeps a weak name and the exact slash beside a typed company", async () => {
   ]);
   expect(result.output).toContain(" / ");
 });
+
+it("aligns model boundaries using the final transport decoder offsets", async () => {
+  const json = encodeURIComponent(JSON.stringify({ company: "Oak LLC", enabled: true }));
+  const output = await scrubbed(json, "org", "22Oak", "20LLC");
+  expect(JSON.parse(decodeURIComponent(output)).company).not.toContain("Oak");
+  expect(output).toMatch(/%22company%22%3A%22[^"]+%22%2C%22enabled/);
+  for (const space of ["%20", "%2520"]) {
+    const query = "label=Arun" + space + "Bell&mode=view";
+    const result = await scrubbed(query, "person", "Arun", space.slice(1) + "Bell");
+    expect(result).toContain(space);
+    expect(() => decodeURIComponent(result)).not.toThrow();
+  }
+});
+
+it("keeps nested JSON and encoded multibyte names decodable after partial model tags", async () => {
+  const text = JSON.stringify({ body: '{"note":"\\u00c9mile"}' });
+  const output = await scrubbed(text, "person", "u00c9mile");
+  expect(JSON.parse(JSON.parse(output).body).note).not.toContain("mile");
+  const encoded = "note=%C3%89mile&ok=1";
+  const value = await scrubbed(encoded, "person", "89mile");
+  expect(decodeURIComponent(value)).not.toContain("Émile");
+  expect(value).toMatch(/^note=[^&]+&ok=1$/);
+});
+
+it("maps complete decoded captions back to source ranges without suppressing adjacent customer data", async () => {
+  const nested = JSON.stringify({ body: '{"label":"\\u004a\\u006fb Queue","full_name":"Mia Xu"}' });
+  const output = await scrubbed(nested, "address", "u004a");
+  const body = JSON.parse(JSON.parse(output).body);
+  expect(body.label).toBe("Job Queue");
+  expect(body.full_name).not.toContain("Mia");
+  for (const caption of ["Job+Queue", "Job%20Queue", "Job%2520Queue"]) {
+    const input = "?label=" + caption + "&state=retry";
+    expect(await scrubbed(input, "org", "Job")).toBe(input);
+  }
+  expect(await scrubbed('label="Job Queue Trading"', "org", "Job Queue Trading")).not.toContain(
+    "Trading",
+  );
+  expect(await scrubbed('company="Job Queue"', "org", "Job Queue")).not.toContain("Job Queue");
+});
