@@ -448,3 +448,16 @@ it("accepts unlisted names in a bounded audit log but withholds ambiguous machin
   expect(await matches("created by a simple script")).toEqual([]);
   expect(await matches("submitted by bank transfer")).toEqual([]);
 });
+
+it("recognizes complete invoice counterparties and stops before the next sentence", async () => {
+  for (const [prefix, name] of [
+    ["Billed to: ", "Sun, Brook and Green"],
+    ["payment from ", "Adler Group"],
+    ["Rechnung für ", "Linde GmbH & Co. KG"],
+    ["Faktura dla ", "Rzecki Sp. z o.o."],
+  ] as const) {
+    expect(await matches(prefix + name + ". Archive requested.")).toEqual([name]);
+  }
+  expect(await matches("Bill to: User Group\nPayment to Access Group")).toEqual([]);
+  expect(await matches("Invoice for installation. Call North LLC")).toEqual([]);
+});

@@ -6,6 +6,7 @@ import { scanContacts, scanDirectory } from "./contacts.ts";
 import { scanLiterals } from "./literals.ts";
 import { scanMarkup } from "./markup.ts";
 import { scanPairs } from "./pairs.ts";
+import { scanParties } from "./parties.ts";
 import { scanSql } from "./sql.ts";
 import { scanTables } from "./tables.ts";
 import type { IsField, Records } from "./types.ts";
@@ -57,6 +58,7 @@ export const scanRecords = (
   scanMarkup(input, records, isField);
   scanContacts(input, records);
   scanAssignments(input, records);
+  scanParties(input, records);
   scanLiterals(input, records);
   // LDAP owns its escapes. Decoding a literal backslash twice can turn
   // an attribute separator into part of the preceding name.

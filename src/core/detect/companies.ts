@@ -15,6 +15,7 @@ const suffixes = new Set([
   "SKA",
   "SA",
   "Sp. komandytowa",
+  "Sp. p.",
 ]);
 const shortForms = new Set([...suffixes].filter((suffix) => suffix.length <= 2));
 const forms = [...suffixes]
