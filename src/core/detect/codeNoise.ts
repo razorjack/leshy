@@ -12,6 +12,9 @@ const FRAMES = [
   // JS and Java: `at OrderList.render (/app/src/OrderList.tsx:42:13)`
   /^[ \t]*at (?:async |new )?[\w$.<>[\]/ #-]{1,200}\([^()\n]{0,300}\)/gm,
   /^[ \t]*at [^\s()]+:\d+(?::\d+)?$/gm,
+  // JSON-encoded JS frames. Only claim the symbol, since paths can contain names.
+  /\\n(?:[ \t]|\\t){0,32}at (?:async |new )?[\w$.<>[\]/#-]{1,200}(?= \([^()\r\n"]{1,300}:\d+(?::\d+)?\))/g,
+  /^[ \t]*(?:Unhandled|Uncaught) (?:Promise Rejection|Exception|Error)(?=[ \t]*(?::|$))/gim,
   // Python: `File "/app/worker.py", line 88, in run`
   /^[ \t]*File "[^"\n]+", line \d+(?:, in [\w<>.]+)?/gm,
   /^Traceback \(most recent call last\)/gm,

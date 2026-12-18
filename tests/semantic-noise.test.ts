@@ -146,3 +146,31 @@ describe("semantic predictions at JSON escape boundaries", () => {
     expect(output).not.toContain("weber");
   });
 });
+
+describe("exception headings and serialized frames", () => {
+  it("trims a heading without losing the payload in the same prediction", async () => {
+    const input = "Unhandled Promise Rejection: Marie Fournier";
+    const output = await scrubbed(input, "person", "Promise Rejection: Marie Fournier");
+    expect(output).toMatch(/^Unhandled Promise Rejection: /);
+    expect(output).not.toContain("Fournier");
+  });
+
+  it("keeps an escaped JS frame symbol and scrubs names in its path", async () => {
+    const input = JSON.stringify({
+      error: "failure\r\n\tat async Ledger.save (/Users/Mariko/app.js:7:2)",
+    });
+    const output = await scrubbed(input, "person", "Ledger", "Mariko");
+    expect(JSON.parse(output).error).toContain("\r\n\tat async Ledger.save (/Users/");
+    expect(output).not.toContain("Mariko");
+  });
+
+  it("does not suppress ambiguous phrases outside stack syntax", async () => {
+    const input = JSON.stringify({
+      note: "at Ledger (Mariko)\n  at Angela (customer)",
+      company: "Promise Rejection",
+    });
+    const output = await scrubbed(input, "org", "Ledger", "Angela", "Promise Rejection");
+    for (const text of ["Ledger", "Angela", "Promise Rejection"])
+      expect(output).not.toContain(text);
+  });
+});
