@@ -469,3 +469,22 @@ it("maps complete decoded captions back to source ranges without suppressing adj
   );
   expect(await scrubbed('company="Job Queue"', "org", "Job Queue")).not.toContain("Job Queue");
 });
+
+describe("semantic predictions spanning telemetry", () => {
+  it("keeps the operation, machine identifier, state and duration", async () => {
+    const row = "DEBUG flush cache_page status=ok duration=4.5ms";
+    const input = row + "\r\nJasmin Tarek";
+    const output = await scrubbed(input, "person", input);
+    expect(output.startsWith(row + "\r\n")).toBe(true);
+    expect(output).not.toContain("Tarek");
+  });
+
+  it("keeps a name between unrelated measurements covered", async () => {
+    const input = "latency: 193 µs Noam Miller elapsed = 2 s";
+    expect(await scrubbed(input, "org", input)).toMatch(
+      /^latency: 193 µs (?!.*Miller).+ elapsed = 2 s$/,
+    );
+    const person = "TRACE sync Silas Moon result=OK";
+    expect(await scrubbed(person, "person", person)).not.toContain("Silas");
+  });
+});

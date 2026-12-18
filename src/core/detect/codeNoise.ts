@@ -36,6 +36,10 @@ const FRAMES = [
   /\[[a-z][\w-]{0,80}-\d+\]/g,
   // The method is syntax. Path segments may still identify a user.
   /\b(?:GET|HEAD|PUT|POST|DELETE|PATCH|OPTIONS)(?=[ \t]+\/)/g,
+  // Split telemetry from an adjacent name, even if a model labels the
+  // whole line. An operation needs a machine identifier and a log field.
+  /^(?:TRACE|DEBUG|INFO|WARN|ERROR|FATAL)[ \t]+(?:sync|fetch|flush|read|write|load|save|update|process|dispatch|send|receive|poll|retry)(?=[ \t]+[a-z\d]+(?:_[a-z\d]+)+[ \t]+[\w.-]+[ \t]*=)/gm,
+  /(?<![\w.-])(?:elapsed|latency|duration|took|timeout|time_taken)[ \t]*[:=][ \t]*\d+(?:\.\d+)?[ \t]*(?:ns|µs|us|ms|s|sec|min)(?=[\s,;)}\]]|$)/gi,
   // Rust: `thread 'tokio-runtime-worker' panicked`
   /\bthread '[^'\n]{1,80}'/g,
   /^npm (?:ERR!|WARN|error|warn|notice)/gm,
@@ -51,7 +55,7 @@ const FRAMES = [
 const ENUM_FIELD =
   /\b(kind|level|state|status|phase|result|outcome|mode)["']?[ \t]*[:=][ \t]*(["']?)([A-Za-z_]{2,30})\2(?=$|[\s,;)}\]])/gi;
 const STATES =
-  /^(?:ACTIVE|BLOCKED|CANCELL?ED|CLOSED|COMPLETED|DISABLED|DONE|ENABLED|ERROR|FAILED|INACTIVE|OFFLINE|ONLINE|OPEN|PENDING|QUEUED|RETRY|RUNNING|SKIPPED|STOPPED|SUCCESS|UNKNOWN)$/;
+  /^(?:ACTIVE|BLOCKED|CANCELL?ED|CLOSED|COMPLETED|DISABLED|DONE|ENABLED|ERROR|FAILED|INACTIVE|OFFLINE|OK|ok|ONLINE|OPEN|PENDING|QUEUED|RETRY|RUNNING|SKIPPED|STOPPED|SUCCESS|UNKNOWN)$/;
 const ENUMS = new Map([
   ["kind", /^(?:CLIENT|SERVER|INTERNAL|EXTERNAL|PRODUCER|CONSUMER)$/],
   ["level", /^(?:DEBUG|TRACE|INFO|WARN|ERROR|FATAL)$/],
