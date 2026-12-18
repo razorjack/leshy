@@ -174,3 +174,37 @@ describe("exception headings and serialized frames", () => {
       expect(output).not.toContain(text);
   });
 });
+
+describe("stack frame arguments", () => {
+  it.each([
+    "Failure(403, 'amélie durand', 'Tivoli Industries')",
+    'app.reject("amélie durand", "Tivoli Industries")',
+    "  at dispatch.send(42, amélie durand, Tivoli Industries)",
+  ])("redacts values inside %s", async (input) => {
+    const output = await scrubbed(input, "org", "amélie durand", "Tivoli Industries");
+    expect(output).not.toContain("durand");
+    expect(output).not.toContain("Tivoli");
+    expect(output.split("(")[0]).toBe(input.split("(")[0]);
+  });
+  it("preserves Go and JVM stack syntax", async () => {
+    const input =
+      "server.Run({0x1234, 0x7?}, ...)\n    at runtime.Parser.invoke(Unknown Source)\n    at Ledger.save(Ledger.java:87)";
+    expect(
+      await scrubbed(input, "person", "server.Run", "Parser", "Unknown Source", "Ledger"),
+    ).toBe(input);
+  });
+});
+
+it("keeps qualified .NET methods without suppressing their arguments", async () => {
+  const input = "   at Library.Readers.Fetch[T](41, Jamie Duncan)";
+  const output = await scrubbed(input, "person", "Library.Readers", "Jamie Duncan");
+  expect(output).toMatch(/^   at Library.Readers.Fetch\[T\]\(41, /);
+  expect(output).not.toContain("Duncan");
+});
+
+it("retains the closing delimiter when a prediction includes an argument quote", async () => {
+  const input = "Reject(17, 'O'Connor Ltd.')\r\n";
+  const output = await scrubbed(input, "org", "O'Connor Ltd.'");
+  expect(output).toMatch(/^Reject\(17, '[^()]+?'\)\r\n$/);
+  expect(output).not.toContain("Connor");
+});

@@ -10,8 +10,13 @@ import type { Range } from "./ranges.ts";
 // message on the same line is still read.
 const FRAMES = [
   // JS and Java: `at OrderList.render (/app/src/OrderList.tsx:42:13)`
-  /^[ \t]*at (?:async |new )?[\w$.<>[\]/ #-]{1,200}\([^()\n]{0,300}\)/gm,
+  /^[ \t]*at (?:async |new )?[\w$.<>[\]/ #-]{1,200}\((?:[^()\n,'"]{1,300}:\d+(?::\d+)?|native|<anonymous>|Unknown Source|Native Method)?\)/gm,
   /^[ \t]*at [^\s()]+:\d+(?::\d+)?$/gm,
+  // Other traces can print actual arguments. Keep the callable and
+  // delimiters separate from the data, including .NET generic methods.
+  /^[ \t]*at (?:async |new )?[\w$.<>[\]/#-]{1,200}\(/gm,
+  /^[\w./*-]{1,200}\((?=[^)\r\n]{1,300}\)$)/gm,
+  /(?<!\\)["']\)(?=[ \t]*$)/gm,
   // JSON-encoded JS frames. Only claim the symbol, since paths can contain names.
   /\\n(?:[ \t]|\\t){0,32}at (?:async |new )?[\w$.<>[\]/#-]{1,200}(?= \([^()\r\n"]{1,300}:\d+(?::\d+)?\))/g,
   /^[ \t]*(?:Unhandled|Uncaught) (?:Promise Rejection|Exception|Error)(?=[ \t]*(?::|$))/gim,
@@ -22,7 +27,9 @@ const FRAMES = [
   /(?<![\w./-])[\w./-]{1,200}\.rb:\d+:in [`'][^'\n]+'/g,
   // Go: `main.main()` and `goroutine 1 [running]:`
   /^goroutine \d+ \[[^\]\n]+\]:/gm,
-  /^[\w./*-]{1,200}\([^)\n]{0,200}\)$/gm,
+  // Go prints machine words, braces and ellipses. Quoted arguments
+  // in a call or exception can contain arbitrary user data.
+  /^[\w./*-]{1,200}\([0-9a-fx.,?{} \t]{0,200}\)$/gm,
   // Logger names: `c.e.s.OrderService -`, `[http-nio-8080-exec-5]`
   /(?<![\w.])(?:[a-z]\w{0,60}\.){1,8}[A-Z]\w{1,80}(?= *[-:])/g,
   /\[[a-z][\w-]{0,80}-\d+\]/g,
