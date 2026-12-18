@@ -529,3 +529,54 @@ for rev in 89248b4 5899596; do
   LESHY_RUN="rep-$rev" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/repetition.ts" "$model"
 done
 ```
+
+## The benchmark and detector share a source of given names
+
+The app's [given-name lookup](../../src/core/generate/givenNames.ts) includes
+the Faker data that supplies many of our test names. A new random seed can
+change every example while leaving that vocabulary overlap intact.
+
+At `4fc4a77`, we selected 192 distinct listed given names from the English,
+Polish and German generators. For each, the [probe](../../scripts/studies/spellings.ts)
+replaced one internal letter with a lowercase ASCII letter so the new spelling
+fell outside the lookup. We held the surname, length, case style, template and
+marked offsets constant. Sixteen layouts and three case styles produced 9,216
+pairs per pipeline. Each number counts fully visible names.
+
+| Pipeline       | Listed | Altered, live inference | Altered, original predictions |
+| -------------- | -----: | ----------------------: | ----------------------------: |
+| GLiNER X-Small |    177 |                     501 |                           346 |
+| Newmean Small  |  1,072 |                   1,850 |                         1,559 |
+| Rules only     |  4,632 |                   5,568 |                         5,568 |
+
+In the desktop pipeline, 359 pairs lost all coverage and 35 gained some
+coverage after the edit. Reusing the listed spelling's offsets, labels and
+confidence on the altered spelling still produced 169 losses. Of those, 91
+were in reviewer fields, 76 in chat and two in table rows. The model alone
+cannot account for that gap. The replay still changes the letters seen by
+all downstream rules, so it cannot isolate the effect of one lookup. Casing
+mattered too. Of the 501 whole desktop misses on altered spellings, 465
+were in lowercase.
+
+These are deliberately perturbed spellings. They do not represent the
+distribution of real names outside the list. We kept each surname unchanged
+and repeated each pair across formats. Report results by layout and spelling
+family alongside random-seed tests. Keep a separate sample with independently
+authored names and clean labels before extending direct role matching.
+
+The [aggregate file](spellings.csv) includes per-layout results, transitions
+and counts of documents with identifying fragments. Case rows 0, 1 and 2
+mean original case, lowercase and uppercase. Reproduce with the pinned files
+and native ONNX setup above. Each hash covers both generated cases, both
+sets of predictions and all three score records in pair order.
+
+```sh
+rev=4fc4a77
+dir=".benchmark/spell-$rev"
+mkdir -p "$dir"
+git archive "$rev" src/core scripts tests/fixtures leshy.config.ts | tar -xf - -C "$dir"
+cp scripts/studies/{spellings,spelling-score}.ts "$dir/scripts/studies/"
+for model in desktop demo rules; do
+  LESHY_RUN="spell-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/spelling-score.ts" "$model"
+done
+```
