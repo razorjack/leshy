@@ -54,3 +54,38 @@ it("respects detector selection and complete key boundaries", async () => {
   expect((await scrub(input, { config: disabled })).output).toBe(input);
   expect(await matches('{"metaValue":"alice klein","proto":"Elisabeth Kraus"}')).toEqual([]);
 });
+
+it("recognizes contact cards including an unlisted name and a company", async () => {
+  const person = "dara  xu";
+  const org = "Grove, Mota and Lee";
+  const email = "staff@demo.test";
+  for (const row of [
+    "🪪\r\n " + person + "  \r\n" + org + " \r\nEngineer\r\nEmail: " + email,
+    "Contact: " + person + " | " + org + " | " + email,
+    "issue (" + person + "; " + org + "; " + email + ")",
+  ])
+    expect(await matches(row)).toEqual([person, org, email]);
+});
+
+it("keeps titles, sign-offs and unrelated neighboring lines out of signature names", async () => {
+  for (const signoff of [
+    "Warm regards",
+    "Best wishes",
+    "Thank you",
+    "Technical Support",
+    "Sales Manager",
+  ]) {
+    expect(await matches(signoff + "\nMica LLC\nhelp@demo.test")).toEqual([
+      "Mica LLC",
+      "help@demo.test",
+    ]);
+  }
+  expect(await matches("Queue Depth\nImport - Export\nops@demo.test")).toEqual(["ops@demo.test"]);
+});
+
+it("starts a signature on the right line when another line resembles a name", async () => {
+  for (const intro of ["---", "Thanks", "Sincerely", "Warm wishes"]) {
+    const row = intro + "\nngọc hà\nVarda GmbH\ninfo@demo.test";
+    expect(await matches(row)).toEqual(["ngọc hà", "Varda GmbH", "info@demo.test"]);
+  }
+});

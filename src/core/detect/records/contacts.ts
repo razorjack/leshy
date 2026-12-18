@@ -1,3 +1,5 @@
+import { isBusinessName, isCompoundCompany } from "../companies.ts";
+import { isInterfaceLabel } from "../operational.ts";
 import { isDisplayName, isTechnicalLabel } from "../names.ts";
 import { field } from "../keyContext.ts";
 import type { Records } from "./types.ts";
@@ -112,8 +114,39 @@ const hl7Segment = (records: Records, segment: string, offset: number): void => 
   }
 };
 
+// A signature can put a job title or a street address between the
+// company and the email. Leave that optional line to its own detector.
+const SIGNATURE =
+  /^(?=[ \t]*(\p{L}[\p{L}\p{M}’'. -]{2,109})\r?\n[ \t]*(\p{L}[^\r\n@]{2,159})\r?\n(?:[^\r\n@]{1,160}\r?\n)?[ \t]*(?:(?:e-?mail|contact):[ \t]*)?<?[^\s<>@]+@[^\s<>@]+)/dgimu;
+const CONTACT_ROW =
+  /(?:^|[:(;|])[ \t]*(\p{L}[\p{L}\p{M}’'. -]{2,109})[;|][ \t]*(\p{L}[^;|\r\n@]{2,159})[;|][ \t]*<?[^\s<>@;|]+@[^\s<>@;|]+/dgmu;
+const SIGN_OFF =
+  /^(?:(?:kind|best|warm|many|sincere) (?:regards|wishes|thanks)|thank you|thanks|regards|cheers|sincerely|all the best|sent from|mit freundlichen|pozdrawiam serdecznie)\b/i;
+
+const contactCards = (input: string, records: Records) => {
+  if (!input.includes("@")) return;
+  for (const pattern of [SIGNATURE, CONTACT_ROW]) {
+    for (const match of input.matchAll(pattern)) {
+      const company = match[2]!.trimEnd();
+      if (isInterfaceLabel(company) || !(isBusinessName(company) || isCompoundCompany(company)))
+        continue;
+      records.fields.push(field("company", company, match.indices![2]![0]));
+      const text = match[1]!.trimEnd();
+      if (
+        !isDisplayName(text) ||
+        isTechnicalLabel(text) ||
+        isInterfaceLabel(text) ||
+        SIGN_OFF.test(text)
+      )
+        continue;
+      records.fields.push(field("full_name", text, match.indices![1]![0]));
+    }
+  }
+};
+
 export const scanContacts = (input: string, records: Records): void => {
   vcards(input, records);
+  contactCards(input, records);
   for (const match of input.matchAll(COMMON_NAME))
     records.fields.push(field("full_name", match[2]!, match.indices![2]![0]));
   for (const segment of input.matchAll(/^(?:PID|NK1)\|[^\r\n]*/gm))

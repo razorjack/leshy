@@ -47,6 +47,7 @@ const COMPOUND = /^\p{Lu}[\p{Ll}\p{M}’']+-\p{Lu}[\p{Ll}\p{M}’']+$/u;
 const TECHNICAL =
   /^(?:Read-Only|Third-Party|On-Call|No-Reply|Not-Available|End-User|Self-Service|In-House|Built-In|Opt-Out)$/;
 
+export const isCompoundCompany = (value: string) => COMPOUND.test(value) && !TECHNICAL.test(value);
+
 export const isTradingCompany = (value: string, key: string) =>
-  isBusinessName(value) ||
-  (/^(?:buyer|seller)$/i.test(key) && COMPOUND.test(value) && !TECHNICAL.test(value));
+  isBusinessName(value) || (/^(?:buyer|seller)$/i.test(key) && isCompoundCompany(value));
