@@ -57,6 +57,20 @@ then tries a deterministic numeric or `redacted_` placeholder. If that also
 fails, the scan fails. Retrying changes the linked seed too. A collision can
 therefore break a name/email link or change a replacement between documents.
 
+### Form-encoded values
+
+For names, companies and address fields in query strings, Leshy reads
+a raw `+` as a space before percent decoding. A standalone person field
+such as `reviewer=Ana+Xu` also uses this interpretation. An encoded
+`%2B` stays a literal plus. The engine finds parameter boundaries before
+decoding so an encoded ampersand can stay part of a company name.
+
+This changes existing mappings for values whose raw plus signs previously
+contributed to the seed. For example, `Ana+Xu` in a form now uses the same
+seed as `Ana Xu` in JSON. Leshy writes spaces as plus signs again in
+these form values. Email aliases and phone prefixes retain their own
+interpretation of a plus sign.
+
 ## Scrubbing the output again
 
 [Preserve rules](../../src/core/preserve.ts) recognize certain generated formats.

@@ -1,5 +1,5 @@
 import type { Detector, Span } from "../types.ts";
-import { detectByKey, scanKeyValues, type KeyValue } from "./keyContext.ts";
+import { detectByKey, scanKeyValues, field, type KeyValue } from "./keyContext.ts";
 import { scanRecords } from "./records/index.ts";
 import { detectStructural } from "./structural.ts";
 
@@ -106,14 +106,43 @@ const nestedFields = (pairs: KeyValue[]): KeyValue[] => {
   return nested;
 };
 
+// Form separators belong to the wire format. Decode a value only after
+// finding its end, so %26 inside a company cannot become a second field.
+const PARAMETER =
+  /(?:^|[?&\s"'])([\w.[\]-]{1,120})=((?:[\p{L}\p{M}\d_%+.,~’!*-]|'(?=[\p{L}%]))+)(?=[&#;\s"'\\]|$)/dgu;
+const FORM_TYPES = new Set(["person", "org", "address", "street", "city"]);
+const formFields = (input: string, detectors: Detector[]): Span[] => {
+  if (!/[+%]/.test(input)) return [];
+  const spans: Span[] = [];
+  for (const match of input.matchAll(PARAMETER)) {
+    const raw = match[2]!;
+    if (!/[+%]/.test(raw)) continue;
+    const value = decode(raw.replaceAll("+", " ")).text;
+    const [start, end] = match.indices![2]!;
+    const hits = detectByKey(value, detectors, [field(match[1]!, value, 0)]);
+    for (const hit of hits) {
+      if (!FORM_TYPES.has(hit.type)) continue;
+      spans.push({ ...hit, start, end, text: raw });
+    }
+  }
+  return spans;
+};
+
+export const usesFormSpaces = (input: string, span: Span) => {
+  if (!FORM_TYPES.has(span.type) || !span.text.includes("+")) return false;
+  const before = input.slice(Math.max(0, span.start - 126), span.start);
+  if (!/(?:^|[?&\s"'])[\w.[\]-]{1,120}=$/.test(before)) return false;
+  return /[?&][\w.[\]-]+=$/.test(before) || input[span.end] === "&" || span.type === "person";
+};
+
 export const detectEmbedded = (input: string, detectors: Detector[], pairs: KeyValue[]): Span[] => {
+  const spans = formFields(input, detectors);
   const { text, offsets } = decode(input);
-  if (!offsets) return detectByKey(input, detectors, nestedFields(pairs));
+  if (!offsets) return [...spans, ...detectByKey(input, detectors, nestedFields(pairs))];
 
   const fields = [...scanKeyValues(text), ...scanRecords(text, detectors, "decoded").fields];
   const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields)]);
   const hits = [...detectStructural(text, detectors), ...keyed];
-  const spans: Span[] = [];
   for (const hit of hits) {
     const start = offsets[hit.start]!;
     const end = offsets[hit.end]!;

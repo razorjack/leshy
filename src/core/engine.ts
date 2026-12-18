@@ -1,7 +1,7 @@
 import type { CustomDetector, Detector, Replacement, ScrubResult, Span } from "./types.ts";
 import type { ResolvedConfig } from "./config.ts";
 import { detectByKey, scanKeyValues, type KeyValue } from "./detect/keyContext.ts";
-import { detectEmbedded, encodeFake, decodedValue } from "./detect/embedded.ts";
+import { detectEmbedded, encodeFake, decodedValue, usesFormSpaces } from "./detect/embedded.ts";
 import { detectStructural } from "./detect/structural.ts";
 import { scanRecords } from "./detect/records/index.ts";
 import type { Records } from "./detect/records/types.ts";
@@ -84,7 +84,8 @@ const generateFake = async ({
   fakeOwners,
   seedCache,
 }: GenerateFakeOptions): Promise<string> => {
-  const original = decodedValue(span.text);
+  const form = usesFormSpaces(input, span);
+  const original = decodedValue(form ? span.text.replaceAll("+", " ") : span.text);
   const numeric =
     NUMBER.test(span.text) &&
     /[:[,]\s*$/.test(input.slice(Math.max(0, span.start - 64), span.start));
@@ -115,6 +116,7 @@ const generateFake = async ({
     const owner = fakeOwners.get(fake);
     if (owner !== undefined && owner !== generateContext.normalized) continue;
     fakeOwners.set(fake, generateContext.normalized);
+    if (form) return encodeURIComponent(fake).replaceAll("%20", "+");
     return encodeFake(span.text, fake);
   }
   throw new Error("Could not generate a safe replacement");
