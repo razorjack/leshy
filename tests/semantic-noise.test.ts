@@ -488,3 +488,19 @@ describe("semantic predictions spanning telemetry", () => {
     expect(await scrubbed(person, "person", person)).not.toContain("Silas");
   });
 });
+
+it("preserves complete processing roles without exempting company or person names", async () => {
+  for (const row of [
+    "submitted by Queue Dispatcher",
+    "approved by Technical Support",
+    "verarbeitet von Upload Agent",
+    "przetworzone przez File Handler",
+  ]) {
+    expect(await scrubbed(row, "person", row)).toBe(row);
+    expect(await scrubbed(row, "org", row.split(" ").at(-1)!)).toBe(row);
+  }
+  for (const name of ["File Handler Ltd.", "Lina Handler", "Cloud Archer"]) {
+    const input = "processed by " + name;
+    expect(await scrubbed(input, "org", name)).not.toContain(name);
+  }
+});

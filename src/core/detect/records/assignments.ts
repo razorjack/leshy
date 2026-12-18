@@ -13,6 +13,24 @@ const RECIPIENT =
 const NON_PERSON =
   /^(?:the|all|any|need|please|will be|must|user|yourself|this|that|my|our|your|another|next|new|each|some|no|default|current|same|different|existing|other|multiple)[ \t]|[ \t]and[ \t]|\b(?:queue|sprint|environment|project|rotation|cluster|host|pool|users?|server|account|teams?|region|workflows?|automatically|today|yesterday|tomorrow)$/i;
 
+// An actor in an audit log can be a named service. Require the complete
+// description so "Payment Worker Ltd." remains a company.
+const ATTRIBUTION =
+  /(?<![\p{L}\d_])(?:(?:processed|handled|executed|submitted|reviewed|approved|created|updated|closed|rejected) by|(?:erfasst|verarbeitet|bearbeitet) von|obsługuje|(?:obsłużone|przetworzone) przez)[ \t]+/giu;
+const PROCESS =
+  /^(?:archive|backup|batch|build|cache|cloud|data|deployment|download|email|event|export|file|import|local|mail|message|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|search|storage|sync|task|upload|web) (?:agent|bot|client|consumer|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|worker)$/i;
+
+const scanProcessors = (input: string, records: Records) => {
+  for (const match of input.matchAll(ATTRIBUTION)) {
+    const offset = match.index + match[0].length;
+    const recipient = RECIPIENT.exec(input.slice(offset, offset + 240));
+    if (!recipient) continue;
+    const text = recipient[2]!;
+    if (!isOperationalLabel(text) && !PROCESS.test(text)) continue;
+    records.syntax.push({ start: match.index, end: offset + recipient[0].length });
+  }
+};
+
 const AFFILIATION = /^[ \t]+(?:\[([^\]\r\n]{3,160})\]|\(([^)\r\n]{3,160})\))/du;
 const MAIL_DESTINATION =
   /<[^<>\s@]+@[^<>\s@]+>[ \t]*(?:→|->|⇒)[ \t]*(["'])([^\r\n"]{3,160}?)\1(?=[ \t]*(?:$|[\r\n,;]))/dgu;
@@ -27,6 +45,7 @@ const affiliatedCompany = (input: string, records: Records, offset: number) => {
 };
 
 export const scanAssignments = (input: string, records: Records) => {
+  scanProcessors(input, records);
   for (const target of input.matchAll(MAIL_DESTINATION)) {
     const text = target[2]!;
     if (isAffiliation(text)) records.fields.push(field("company", text, target.indices![2]![0]));
