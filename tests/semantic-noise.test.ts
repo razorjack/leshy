@@ -512,3 +512,8 @@ it("keeps the delimiters around an affiliation when a prediction crosses them", 
   expect(output).not.toContain("Vega");
   expect(output).not.toContain("Góra");
 });
+
+it("does not suppress model evidence for an unfamiliar actor that ends with a job title", async () => {
+  const input = "INFO submitted by Corina Runner";
+  expect(await scrubbed(input, "person", "Corina Runner")).not.toContain("Runner");
+});

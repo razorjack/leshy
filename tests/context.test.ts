@@ -438,3 +438,13 @@ it("uses a bracketed company to delimit contact requests", async () => {
   ])
     expect(await matches(text)).toEqual([]);
 });
+
+it("accepts unlisted names in a bounded audit log but withholds ambiguous machine roles", async () => {
+  for (const prefix of ["INFO job=4 ", "[NOTICE] ", "09:45:12 work_id=7 "]) {
+    expect(await matches(prefix + "executed by ysola  pinàr | count=0")).toEqual(["ysola  pinàr"]);
+    expect(await matches(prefix + "executed by Document Processor | count=0")).toEqual([]);
+  }
+  expect(await matches('processed by "External Client"')).toEqual([]);
+  expect(await matches("created by a simple script")).toEqual([]);
+  expect(await matches("submitted by bank transfer")).toEqual([]);
+});

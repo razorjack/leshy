@@ -20,6 +20,17 @@ const ATTRIBUTION =
 const PROCESS =
   /^(?:archive|backup|batch|build|cache|cloud|data|deployment|download|email|event|export|file|import|local|mail|message|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|search|storage|sync|task|upload|web) (?:agent|bot|client|consumer|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|worker)$/i;
 
+// A role noun alone is enough to withhold a field hint, but not to
+// discard a model prediction. "Runner" can be a surname.
+const SYSTEM_ROLE =
+  /\b(?:aggregator|app|application|automation|bot|client|collector|console|controller|daemon|dispatcher|engine|gateway|handler|hook|integration|listener|loader|monitor|pipeline|platform|portal|process|processor|proxy|relay|robot|router|runner|scheduler|script|service|shipper|system|tool|trigger|utility|worker)$/i;
+const EVENT_HEADER = /^(?:\[?(?:TRACE|DEBUG|INFO|NOTICE|WARN|ERROR|FATAL)\]?|\d\d:\d\d:\d\d)\s/;
+const recordedActor = (input: string, start: number, end: number) => {
+  const before = input.slice(Math.max(0, start - 200), start);
+  const line = before.slice(before.lastIndexOf("\n") + 1);
+  return EVENT_HEADER.test(line) && /^[ \t]*(?:$|[|;\r\n])/.test(input.slice(end, end + 32));
+};
+
 const scanProcessors = (input: string, records: Records) => {
   for (const match of input.matchAll(ATTRIBUTION)) {
     const offset = match.index + match[0].length;
@@ -34,7 +45,11 @@ const scanProcessors = (input: string, records: Records) => {
     // require additional evidence for an unquoted name.
     const business = hasLegalForm(text);
     if (!business && (NON_PERSON.test(text) || isTechnicalLabel(text))) continue;
-    if (!business && !recipient[1] && !isKnownPerson(text)) continue;
+    if (!business && !isKnownPerson(text)) {
+      if (SYSTEM_ROLE.test(text)) continue;
+      if (!recipient[1] && !recordedActor(input, match.index, offset + recipient[0].length))
+        continue;
+    }
     const start = offset + recipient.indices![2]![0];
     records.syntax.push({ start: match.index, end: start });
     records.fields.push(field(business ? "company" : "full_name", text, start));
