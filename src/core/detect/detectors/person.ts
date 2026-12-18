@@ -15,7 +15,7 @@ const ROLE_KEY =
 const FULL_NAME = /^\p{Lu}[\p{L}\p{M}'’.-]*(?:[ \u00a0]\p{Lu}[\p{L}\p{M}'’.-]*){1,3}$/u;
 
 const PERSONAL_ROLE =
-  /^(?:assignee|recipient|x_actor|x_approver|contact(?:_person)?|patient|employee|signatory|guest|beneficiary|attendee|passenger|physician)$/i;
+  /^(?:assignee|reviewer|author|recipient|x_actor|x_approver|contact(?:_person)?|patient|employee|signatory|guest|beneficiary|attendee|passenger|physician)$/i;
 const acceptsRole = (value: string, key: string) => {
   if (isOperationalLabel(value)) return false;
   if (/(?:^|_)actor$/i.test(key) && isTechnicalLabel(value)) return false;

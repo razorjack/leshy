@@ -1,3 +1,4 @@
+import { isRoleLabel } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
 import { isTechnicalName } from "./codeNoise.ts";
 import { completePersonField, extendValue, unwrapValue } from "./fieldValue.ts";
@@ -192,6 +193,8 @@ export const detectByKey = (
     const complete = candidate !== scanned ? detectorForField(candidate, detectors) : undefined;
     const detector = complete?.type === "person" ? complete : detectorForField(scanned, detectors);
     if (!detector) continue;
+    // A login detector can otherwise claim just "build" in "build agent".
+    if (detector.id === "username" && isRoleLabel(candidate.key, candidate.value)) continue;
     const keyValue = extendValue(input, detector === complete ? candidate : scanned, detector.type);
     const range = { start: keyValue.valueStart, end: keyValue.valueEnd };
     if (isTechnicalName(keyValue.label ?? keyValue.key, keyValue.value, input, range)) continue;

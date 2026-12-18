@@ -1,4 +1,5 @@
 import type { Detector } from "../../types.ts";
+import { isRoleLabel } from "../operational.ts";
 import { detectorForField, field } from "../keyContext.ts";
 import { scanContacts, scanDirectory } from "./contacts.ts";
 import { scanMarkup } from "./markup.ts";
@@ -58,5 +59,9 @@ export const scanRecords = (
   if (source === "raw") scanDirectory(input, records);
   paths(input, records);
   speakers(input, records);
+  for (const entry of records.fields) {
+    if (isRoleLabel(entry.key, entry.value))
+      records.syntax.push({ start: entry.valueStart, end: entry.valueEnd });
+  }
   return records;
 };

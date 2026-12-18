@@ -282,3 +282,18 @@ it("distinguishes operational roles from explicitly identified people and compan
     expect(await matches('company="' + label + '"')).toEqual([label]);
   }
 });
+
+it("accepts reviewer and author names without requiring a first-name lookup", async () => {
+  for (const name of ["arunima sati", "лилия север", "江口 柚子", "علي قاسم"]) {
+    expect(await matches('reviewer="' + name + '"')).toEqual([name]);
+    expect(await matches("id,author\n31," + name)).toEqual([name]);
+  }
+});
+
+it("does not claim the first word of a system role as a login", async () => {
+  for (const value of ["system administrator", "help desk", "background worker", "unassigned"]) {
+    expect(await matches("assignee: " + value)).toEqual([]);
+  }
+  expect(await matches("assignee=build.ops owner=klein_42")).toEqual(["build.ops", "klein_42"]);
+  expect(await matches("username=unassigned")).toEqual(["unassigned"]);
+});

@@ -30,6 +30,12 @@ export const isOperationalLabel = (value: string) => {
   );
 };
 
+const ROLE_FIELD =
+  /^(?:x[-_])?(?:assignee|reviewer|author|approver|owner|actor|reporter|requester)$/i;
+
+export const isRoleLabel = (key: string, value: string) =>
+  ROLE_FIELD.test(key) && isOperationalLabel(value);
+
 // Match complete field values and quoted call arguments. Do not ignore
 // a company just because its name contains an operational phrase.
 const LABEL =

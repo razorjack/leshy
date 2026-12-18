@@ -302,3 +302,10 @@ it("recognizes complete technical labels in code without hiding adjacent data", 
     expect(await scrubbed('process("' + value + '")', "org", value)).not.toContain(value);
   }
 });
+
+it("keeps the whole system label when a model picks out a token from a table cell", async () => {
+  const input = "ref,author,company\n21,Engineering Manager,Mica Glass";
+  const output = await scrubbed(input, "org", "Engineering", "Mica Glass");
+  expect(output).toContain("21,Engineering Manager,");
+  expect(output).not.toContain("Glass");
+});
