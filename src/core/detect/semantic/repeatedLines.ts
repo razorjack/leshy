@@ -45,17 +45,24 @@ const boundaries = (text: string): number[] => {
 };
 
 /** Same position in a line of the same template whose numbers differ in length. */
-const translate = (offset: number, from: number[], to: number[]): number => {
+const translate = (offset: number, from: number[], to: number[], edge: "start" | "end"): number => {
   const next = from.findIndex((boundary) => boundary >= offset);
   if (from[next] === offset) return to[next]!;
+  // An even boundary closes a digit run. A subtoken of a longer
+  // number can disappear on a shorter row. If the width changes, cover
+  // the entire target number instead of guessing corresponding digits.
+  const sourceWidth = from[next]! - from[next - 1]!;
+  const targetWidth = to[next]! - to[next - 1]!;
+  if (next % 2 === 0 && sourceWidth !== targetWidth)
+    return edge === "start" ? to[next - 1]! : to[next]!;
   return Math.min(to[next]!, to[next - 1]! + offset - from[next - 1]!);
 };
 
 const placeOn = (span: Span, source: Line, target: Line, input: string): Span => {
   const from = boundaries(source.text);
   const to = boundaries(target.text);
-  const start = target.start + translate(span.start, from, to);
-  const end = target.start + translate(span.end, from, to);
+  const start = target.start + translate(span.start, from, to, "start");
+  const end = target.start + translate(span.end, from, to, "end");
   return { ...span, start, end, text: input.slice(start, end) };
 };
 
@@ -78,8 +85,10 @@ const placeOnRepeats = (unique: UniqueLine[], spans: Span[], input: string): Spa
     for (let index = first; index < sorted.length && sorted[index]!.start < lineEnd; index++) {
       const clipped = clip(sorted[index]!, line);
       if (!clipped) continue;
-      for (const target of [line, ...line.repeats])
-        placed.push(placeOn(clipped, line, target, input));
+      for (const target of [line, ...line.repeats]) {
+        const placedSpan = placeOn(clipped, line, target, input);
+        if (placedSpan.start < placedSpan.end) placed.push(placedSpan);
+      }
     }
   }
   return placed;

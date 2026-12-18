@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { detectSemantic, WindowCache } from "../src/core/detect/semantic/detect.ts";
+import { condense } from "../src/core/detect/semantic/repeatedLines.ts";
 import { resolveConfig } from "../src/core/config.ts";
 import type { Gliner } from "../src/core/detect/semantic/gliner/runtime.ts";
 import type { GlinerEntity } from "../src/core/detect/semantic/gliner/types.ts";
@@ -179,5 +180,62 @@ describe("repeated model work", () => {
     expect(texts).toHaveLength(2);
     await detectSemantic(input, detectors, gliner, 0.35, { cache });
     expect(texts).toHaveLength(3);
+  });
+});
+
+describe("numeric subtokens on repeated lines", () => {
+  const line = (digits: string) =>
+    "batch 410 address " + digits + " Lake Road - awaiting confirmation";
+
+  it("keeps every nonempty subtoken in bounds across changes of width", () => {
+    for (let width = 1; width <= 6; width++) {
+      const first = line("7".repeat(width));
+      const rows = [first, ...Array.from({ length: 6 }, (_, i) => line("8".repeat(i + 1)))];
+      const input = rows.join("\n");
+      const condensed = condense(input);
+      const offset = first.indexOf("7");
+      expect(condensed.text).toBe(first + "\n");
+      for (let start = 0; start < width; start++) {
+        for (let end = start + 1; end <= width; end++) {
+          const text = first.slice(offset + start, offset + end);
+          const expanded = condensed.expand([
+            {
+              start: offset + start,
+              end: offset + end,
+              text,
+              detector: "address",
+              type: "address",
+              source: "semantic",
+              score: 0.9,
+            },
+          ]);
+          expect(expanded[0]!.text).toBe(text);
+          expect(expanded).toHaveLength(rows.length);
+          for (const [index, span] of expanded.entries()) {
+            expect(input.slice(span.start, span.end)).toBe(span.text);
+            if (index) expect(span.text).toBe("8".repeat(index === width ? end - start : index));
+          }
+        }
+      }
+    }
+  });
+
+  it("does not copy missing trailing whitespace as an empty span", () => {
+    const first = line("11");
+    const condensed = condense(first + "  \r\n" + line("4"));
+    const start = first.length;
+    expect(
+      condensed.expand([
+        {
+          start,
+          end: start + 2,
+          text: "  ",
+          detector: "org",
+          type: "org",
+          source: "semantic",
+          score: 0.9,
+        },
+      ]),
+    ).toHaveLength(1);
   });
 });
