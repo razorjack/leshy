@@ -1,4 +1,4 @@
-import { isTechnicalLabel } from "../names.ts";
+import { isDisplayName, isTechnicalLabel } from "../names.ts";
 import type { CustomDetector, Span } from "../../types.ts";
 import { isGivenName } from "../../generate/givenNames.ts";
 import { generators } from "../../generate/generators.ts";
@@ -18,11 +18,11 @@ interface Turn extends Hit {
   line: number;
 }
 
-const findTurns = (input: string): Turn[] => {
+const findTurns = (input: string, pattern: RegExp): Turn[] => {
   const turns: Turn[] = [];
   let offset = 0;
   for (const [line, text] of input.split("\n").entries()) {
-    const match = TURN.exec(text);
+    const match = pattern.exec(text);
     if (match) {
       const start = offset + match[1]!.length;
       turns.push({ line, start, end: start + match[2]!.length, text: match[2]! });
@@ -80,6 +80,30 @@ const fullSpeakers = (input: string): Hit[] => {
   return turns;
 };
 
+// IRC-style angle labels need another speaker on an adjacent line.
+// A lone tag or a tag with an HTML attribute is weak evidence.
+const ANGLE_TURN =
+  /^([ \t]*(?:(?:\[[^\]\r\n]{1,60}\]|\d\d?:\d\d(?::\d\d)?)[ \t]+)?<)([\p{L}\p{M}\d_’'. -]{1,100})>[ \t]+\S/u;
+const MARKUP =
+  /^(?:button|option|input|form|textarea|video|audio|select|script|details|dialog|section|div|span|link|html|img|table|body|header|footer|p|a|label|style|title|nav|main|article|iframe)\b/i;
+const ATTRIBUTE =
+  /\b(?:disabled|hidden|autofocus|selected|checked|readonly|required|open|multiple)$/i;
+
+const bracketSpeakers = (input: string): Turn[] => {
+  if (!input.includes("<")) return [];
+  const turns = findTurns(input, ANGLE_TURN);
+  return conversations(turns).flatMap((block) => {
+    if (!block.some((turn) => turn.text !== block[0]!.text)) return [];
+    return block.filter(
+      ({ text }) =>
+        isDisplayName(text) &&
+        !MARKUP.test(text) &&
+        !ATTRIBUTE.test(text) &&
+        !isTechnicalLabel(text),
+    );
+  });
+};
+
 /** A name that opens a chat line. The model drops these as field names. */
 export const speaker: CustomDetector = {
   id: "speaker",
@@ -89,7 +113,8 @@ export const speaker: CustomDetector = {
   enabled: true,
   heuristic: true,
   match: (input) => [
-    ...conversations(findTurns(input)).flatMap(speakersIn),
+    ...conversations(findTurns(input, TURN)).flatMap(speakersIn),
+    ...bracketSpeakers(input),
     ...fullSpeakers(input),
   ],
   generate: generators.person,

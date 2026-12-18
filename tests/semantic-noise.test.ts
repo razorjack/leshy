@@ -282,3 +282,13 @@ it("keeps a mailbox instruction outside the model and structural spans", async (
     expect(output).not.toContain(name);
   }
 });
+
+it("retains a lowercase name beside a bracketed speaker, even in one prediction", async () => {
+  const input = "<Elodie Joy> oskar lang activated\n<bot> Okay.";
+  for (const span of ["oskar lang", "Elodie Joy> oskar lang"]) {
+    const output = await scrubbed(input, "person", span);
+    expect(output).not.toContain("oskar");
+    expect(output).not.toContain("Joy");
+    expect(output).toMatch(/^<[^>]+> [^<>]+ activated\n<bot> Okay\.$/);
+  }
+});

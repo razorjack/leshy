@@ -139,8 +139,17 @@ export const filterSemantic = (
   if (semantic.length === 0) return [];
   const uncertainTypes = corroboratedTypes(detectors);
   const structuralRegions = sortMerged(structural);
-  const speakers = structural.filter((span) => span.detector === "speaker");
-  const syntax = syntaxRanges(input, recordSyntax);
+  // Brackets delimit the speaker exactly. Treat them as syntax so a
+  // lowercase name at the start of the message survives greeting cleanup.
+  const speakers: Span[] = [];
+  const labels: Range[] = [];
+  for (const span of structural) {
+    if (span.detector !== "speaker") continue;
+    if (input[span.end] === ">" && input[span.start - 1] === "<")
+      labels.push({ start: span.start - 1, end: span.end + 1 });
+    else speakers.push(span);
+  }
+  const syntax = syntaxRanges(input, [...recordSyntax, ...labels]);
 
   return alignEscapes(semantic, input)
     .flatMap((span) => splitCells(span, input))

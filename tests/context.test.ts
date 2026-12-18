@@ -166,3 +166,22 @@ it("keeps a standalone Kontakt prompt and covers the personal label that follows
     "a@example.test",
   ]);
 });
+
+it("recognizes multilingual speakers beside an IRC reply and preserves the message", async () => {
+  const text = "Noe\u0308lle  de Sá";
+  const input =
+    "[21:24] <" + text + "> hello\r\n<client> hi!\r\n<" + text + "> 📥\r\n<maeve klein> ok";
+  const { output } = await scrub(input, { config });
+  expect(await matches(input)).toEqual([text, text, "maeve klein"]);
+  expect(output).toMatch(/^\[21:24\] <([^>]+)> hello\r\n<client> hi!\r\n<\1> 📥\r\n<[^>]+> ok$/);
+});
+it("requires a neighboring distinct turn and keeps markup attributes", async () => {
+  for (const input of [
+    "<parser stage> start\n\n<output buffer> ready",
+    "<dialog open> Closed</dialog>\n<select multiple> Choices</select>",
+    "<CustomBox hidden> closed\n<TitleBar disabled> locked",
+    "<Access Request> failed\n<Service Desk> retry",
+    "<Update Build> pending\n<Update Build> done",
+  ])
+    expect(await matches(input)).toEqual([]);
+});
