@@ -83,6 +83,24 @@ const nestedValues = (input: string, records: Records): void => {
   }
 };
 
+// In a typed record, display can name a person. In a UI object it
+// usually describes a control or layout instead.
+const displayNames = (input: string, records: Records): void => {
+  if (!/display/i.test(input)) return;
+  const person =
+    /\b(?:person|customer|employee|user|patient|member|contact)\s*(?:\(([^(){}]*)\)|\{([^(){}]*)\})/gi;
+  for (const record of input.matchAll(person)) {
+    const body = record[1] ?? record[2]!;
+    const offset = record.index + record[0].length - body.length - 1;
+    for (const pair of scanKeyValues(body)) {
+      if (!pair.quoted || !/^display$/i.test(pair.key)) continue;
+      if (!/^\p{L}[\p{L}\p{M}’'.-]*(?:[ \t]+\p{L}[\p{L}\p{M}’'.-]*){1,4}$/u.test(pair.value))
+        continue;
+      records.fields.push(field("full_name", pair.value, offset + pair.valueStart));
+    }
+  }
+};
+
 /** Clojure and EDN maps separate a key from its value with a space. */
 const ednMaps = (input: string, records: Records): void => {
   for (const match of input.matchAll(/(?<=[{,\s]):([\p{L}][\p{L}\d_?/-]{0,60})\s+"([^"\n]*)"/dgu))
@@ -92,5 +110,6 @@ const ednMaps = (input: string, records: Records): void => {
 export const scanPairs = (input: string, records: Records, isField: IsField): void => {
   flatObjects(input, records, isField);
   nestedValues(input, records);
+  displayNames(input, records);
   ednMaps(input, records);
 };
