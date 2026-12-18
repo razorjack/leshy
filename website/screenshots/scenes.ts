@@ -1,5 +1,6 @@
 import { type AppSession, originalPane, scrub, scrubbedPane, type WindowSize } from "./app.ts";
-import { CODENAME, CODENAME_LOG, PAYMENT_FAILURE } from "./documents.ts";
+import { PAYMENT_FAILURE } from "../../src/lib/demo.ts";
+import { CODENAME, CODENAME_LOG } from "./documents.ts";
 import { around, type Rect } from "./picture.ts";
 
 /** A state of the app. `show` brings it up and returns the part its close-up shows. */

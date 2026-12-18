@@ -92,8 +92,8 @@ Use `npm run screenshots -- --only scrub,table` to select scenes or
 reads the examples and rebuilds the social image and contact sheet. Use
 `npm run screenshots -- --out /tmp/shots` for a full capture in another directory.
 
-Edit [documents.ts](../website/screenshots/documents.ts) for synthetic inputs
-and [scenes.ts](../website/screenshots/scenes.ts) for window sizes and actions.
+Edit [demo.ts](../src/lib/demo.ts) for the shared payment log,
+[documents.ts](../website/screenshots/documents.ts) for other synthetic inputs and [scenes.ts](../website/screenshots/scenes.ts) for window sizes and actions.
 The manual redaction scene needs a codename the detectors miss. Replace
 `hydra` if it starts matching. Place new scenes with `<Shot scene="…">`.
 
