@@ -998,3 +998,89 @@ for rev in 8a54d67 be95762; do
   done
 done
 ```
+
+## Matching benchmark totals can hide different redactions across runtimes
+
+GLiNER X-Small fully covered 775 of 810 marked values on the 600 fresh
+edition one documents in both native Node and Electron at `3f3e7aa`.
+**They disagreed on which values.** One mark gained full coverage
+in Electron and one lost it. The scrubbed text and typed source spans
+differed in 15 documents. The set of documents with identifying
+characters left was identical. The starting engine at `86b61df` also
+gained one mark and lost one, with 16 different outputs and the same
+739 fully covered marks in aggregate.
+
+On the 2,505 validation documents the candidate produced 60 different
+outputs across the two runtimes. Native inference left identifying
+characters in 139 documents and Electron in 136. Four documents became
+safe by this measure and **one became unsafe**. Likewise, three clean
+alarms disappeared and one appeared. A lower total can hide a new
+disclosure. When comparing an offline benchmark with a shipping runtime,
+pair the documents in both directions and check individual marks as
+well as the final text. See the [paired results and output digests](renderer.csv).
+Each row compares a worker with native inference at the same revision.
+
+### Isolating the runtime
+
+We ran the same GLiNER detector and resolver inside Node, alternating
+native ONNX and single-thread WebAssembly on each edition one input.
+On both revisions, the combined digest of the 600 WebAssembly scrub
+results matched Electron exactly. Clearing the desktop window cache
+before every candidate document also reproduced the original worker
+digest. The difference therefore reproduced without Electron or
+cross-document cache reuse.
+
+| Documents with a difference, out of 600                            | Starting engine | Candidate |
+| ------------------------------------------------------------------ | --------------: | --------: |
+| Semantic predictions including scores                              |             553 |       553 |
+| Predicted boundaries or labels, ignoring scores                    |              72 |        72 |
+| Final scrub results                                                |              16 |        15 |
+| Final results that differed despite matching boundaries and labels |               2 |         2 |
+
+The last row is a subset of the previous row. Two candidate results
+changed when only the prediction scores differed. Of the 72 documents
+with different predicted boundaries or labels, 59 produced matching
+final results. Comparing only the thresholded spans misses changes
+caused by downstream uses of confidence. Comparing only raw predictions
+overstates how often the user sees different text. These measurements
+do not identify the numerical operation responsible.
+
+The demo provides a second check. Newmean Small in Chromium reproduced
+the native scrub result for every input on both sets and both revisions.
+The two models use different architectures, weights and decoding logic.
+This experiment cannot attribute the difference to one of those factors.
+
+### Reproduction and limits
+
+We used Apple silicon, Node 24.18.0, both ONNX Runtime packages at 1.27.0,
+Electron 44.12.2, Playwright 1.63.0 and headless Chromium 153.0.8010.12.
+The desktop build used six WASM threads with cross-origin isolation.
+The demo used one thread and local responses from its compressed assets.
+Each run sent sequential requests to a new production worker in corpus
+order. A model warning or error failed the run. The script compares a
+second pass through native inference and writes only aggregate data.
+It bypasses interactive editing, rendering and export. The
+[renderer smoke tests](../../e2e/smoke.spec.ts) exercise those paths
+on a few inputs. This is an accuracy check on synthetic text on one
+machine. The validation set has been used repeatedly during development.
+
+Use the [shipping prerequisites](shipping.md#reproduction) and
+[optional Playwright setup](../development.md#test-the-renderer).
+For each revision, stage the app from that revision and use the same
+`scripts`, `tests/fixtures` and [renderer runner](../../e2e/renderer-study.ts)
+from `2467499`. Include the model manifests, local model assets and
+the dependency install. Rebuild before measuring. The desktop and PWA
+builds share an output directory. The [Node control](../../scripts/studies/wasm.ts)
+uses the pinned edition one inputs and verifies the desktop model files.
+
+```sh
+npm run desktop:build
+npm run demo:build
+export LESHY_LOAD=unknown
+for model in desktop demo; do
+  LESHY_RUN="worker-$model-fresh" node --import ./scripts/record-timing.ts e2e/renderer-study.ts "$model"
+  LESHY_RUN="worker-$model-valid" node --import ./scripts/record-timing.ts e2e/renderer-study.ts "$model" --validation
+done
+LESHY_RUN=worker-clear node --import ./scripts/record-timing.ts e2e/renderer-study.ts desktop --forget
+LESHY_RUN=node-wasm node --import ./scripts/record-timing.ts scripts/studies/wasm.ts
+```

@@ -4,9 +4,10 @@ We changed the shared engine while keeping the default desktop model
 (GLiNER X-Small), website demo (Newmean Small), weights and thresholds
 fixed. All examples are synthetic. The [results](shipping.csv) compare
 the starting engine at `86b61df` with checkpoints in local development.
-These are accuracy measurements in Node with native CPU inference.
-They do not measure interactive speed, renderer behavior or the prevalence
-of these problems in user documents.
+The main tables use native CPU inference in Node. A separate
+[worker comparison](#checking-the-production-workers) measures the
+built apps. Neither experiment measures interactive speed or the
+prevalence of these problems in user documents.
 
 ## December 18 comparison
 
@@ -64,6 +65,28 @@ was entirely untouched. On the 1,920-document original set, desktop
 coverage held steady at 2,674 of 2,760 fully covered marks. Demo coverage
 increased from 2,522 to 2,557. The [full comparison](edition-one.csv)
 includes both scoring conventions and the rules-only reference.
+
+## Checking the production workers
+
+We sent the same synthetic inputs through the built desktop worker in
+Electron and the demo worker in Chromium. Both reproduced the full
+coverage totals on the 600 fresh documents at both revisions. On
+validation, the desktop worker improved by a similar amount to the
+native pipeline, with some differences on individual documents.
+
+| Validation, 2,505 documents                | Electron start | Electron candidate | Demo start | Demo candidate |
+| ------------------------------------------ | -------------: | -----------------: | ---------: | -------------: |
+| Whole misses out of 4,077 marks            |            209 |                 88 |        811 |            570 |
+| Documents with identifying characters left |            268 |                136 |        955 |            727 |
+| Clean documents changed out of 612         |            218 |                156 |        257 |            191 |
+| Excess UTF-16 units replaced               |          4,453 |              3,541 |      3,138 |          2,669 |
+
+The [paired comparisons](renderer.csv) measure runtime differences
+within each revision. In the candidate, one validation document
+passed the native privacy check but failed in Electron. Four changed
+in the opposite direction. The [runtime study](observations.md#matching-benchmark-totals-can-hide-different-redactions-across-runtimes)
+describes the WebAssembly control and reproduction commands.
+The independent transfer comparison used native inference only.
 
 ## What the counts mean
 
