@@ -9,17 +9,22 @@ const NAME_KEY =
 
 // These fields hold a login, a team or an id as often as a person.
 const ROLE_KEY =
-  /(?:^|_)(?:author|assignee|owner|reporter|approver|reviewer|requester|recipient|sender|beneficiary|payee|payer|buyer|seller|signatory|signature|signed_by|patient|student|employee|member|passenger|guest|customer|client|contact(?:_person)?|next_of_kin|emergency_contact|doctor|physician|manager|supervisor|attendee|participant|created_by|updated_by|assigned_to)$/i;
+  /(?:^|_)(?:author|actor|assignee|owner|reporter|approver|reviewer|requester|recipient|sender|beneficiary|payee|payer|buyer|seller|signatory|signature|signed_by|patient|student|employee|member|passenger|guest|customer|client|contact(?:_person)?|next_of_kin|emergency_contact|doctor|physician|manager|supervisor|attendee|participant|created_by|updated_by|assigned_to)$/i;
 
 const FULL_NAME = /^\p{Lu}[\p{L}\p{M}'’.-]*(?:[ \u00a0]\p{Lu}[\p{L}\p{M}'’.-]*){1,3}$/u;
 
 const PERSONAL_ROLE =
-  /^(?:contact(?:_person)?|patient|employee|signatory|guest|beneficiary|attendee|passenger|physician)$/i;
+  /^(?:assignee|recipient|x_actor|x_approver|contact(?:_person)?|patient|employee|signatory|guest|beneficiary|attendee|passenger|physician)$/i;
 const PLACEHOLDER =
   /^(?:not (?:available|assigned|specified|applicable|provided|set)|all users|on call|no one|automatic reply|do not reply|round robin)$/i;
 
+const OPERATIONAL_LABEL =
+  /^(?:grace +period|(?:build|local|remote|system|automation|deployment|default|release|service|background|test|internal|anonymous|external) +(?:branch|build|pipeline|runner|process|server|user|administrator|client|worker|application|cluster|registry|environment|system|automation|deployment|candidate))$/i;
+
 const acceptsRole = (value: string, key: string) => {
   if (PLACEHOLDER.test(value.replace(/[ \t]+/g, " "))) return false;
+  if (/(?:^|_)actor$/i.test(key) && isTechnicalLabel(value)) return false;
+  if (OPERATIONAL_LABEL.test(value)) return false;
   if (FULL_NAME.test(value)) return true;
   if (!isDisplayName(value) || isTechnicalLabel(value)) return false;
   if (PERSONAL_ROLE.test(key)) return true;

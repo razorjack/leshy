@@ -1,6 +1,6 @@
 import type { Detector, Span } from "../types.ts";
 import { isTechnicalName } from "./codeNoise.ts";
-import { extendValue, unwrapValue } from "./fieldValue.ts";
+import { completePersonField, extendValue, unwrapValue } from "./fieldValue.ts";
 
 export interface KeyValue {
   key: string;
@@ -188,9 +188,11 @@ export const detectByKey = (
 
   for (const scanned of keyValues) {
     if (!scanned.quoted && BARE_LITERAL.test(scanned.value)) continue;
-    const detector = detectorForField(scanned, detectors);
+    const candidate = completePersonField(input, scanned);
+    const complete = candidate !== scanned ? detectorForField(candidate, detectors) : undefined;
+    const detector = complete?.type === "person" ? complete : detectorForField(scanned, detectors);
     if (!detector) continue;
-    const keyValue = extendValue(input, scanned, detector.type);
+    const keyValue = extendValue(input, detector === complete ? candidate : scanned, detector.type);
     const range = { start: keyValue.valueStart, end: keyValue.valueEnd };
     if (isTechnicalName(keyValue.label ?? keyValue.key, keyValue.value, input, range)) continue;
     if (detector.id === "username" && isRetryCount(input, keyValue)) continue;

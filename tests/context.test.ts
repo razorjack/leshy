@@ -185,3 +185,59 @@ it("requires a neighboring distinct turn and keeps markup attributes", async () 
   ])
     expect(await matches(input)).toEqual([]);
 });
+
+it("recognizes complete unquoted names before testing the role", async () => {
+  for (const [input, name] of [
+    ["assignee: anna  castaño\r\nstatus: open", "anna  castaño"],
+    ["X-Actor: elisabeth meier\r\nX-Count: 2", "elisabeth meier"],
+    ["enduser.display_name=tae ho kim peer.service=trace", "tae ho kim"],
+    ["?recipient=alice klein&lang=en", "alice klein"],
+    ["contact: hà trương | pending", "hà trương"],
+    ["actor=Rafael Ibarra duration=5ms", "Rafael Ibarra"],
+  ] as const)
+    expect(await matches(input)).toEqual([name]);
+});
+
+it("preserves adjacent tokens and nonpersonal role values", async () => {
+  for (const row of [
+    "assignee=not assigned",
+    "contact: support team",
+    "X-Actor: Build Agent",
+    "recipient: all users",
+    "contact: anna will call in five minutes",
+
+    "reviewer: Grace Period",
+  ]) {
+    expect(await matches(row)).toEqual([]);
+  }
+});
+
+it("retains the original login detector when no complete person field is accepted", async () => {
+  for (const input of ["actor=worker-17 queue=orders", "reviewer: build-user pending"]) {
+    const { replacements } = await scrub(input, { config });
+    expect(replacements.map((r) => r.type)).toEqual(["username"]);
+  }
+});
+
+it("recognizes unfamiliar assignees and actors without consuming operational phrases", async () => {
+  for (const name of ["min-jae kwon", "søren ngô", "निशा वर्मा"]) {
+    expect(await matches("assignee: " + name)).toEqual([name]);
+    expect(await matches("X-Actor: " + name)).toEqual([name]);
+  }
+  for (const row of [
+    "X-Actor: Build Server",
+    "actor=Local Process",
+    "contact: Email us today",
+    "contact: please click here",
+    "contact: build pipeline",
+    "reviewer: Release Branch",
+  ]) {
+    expect(await matches(row)).toEqual([]);
+  }
+});
+
+it("does not exclude actual surnames that are also technical terms", async () => {
+  for (const name of ["Iona Branch", "Jules Runner", "ravi nanda", "manu cai"]) {
+    expect(await matches('assignee="' + name + '"')).toEqual([name]);
+  }
+});

@@ -1,3 +1,4 @@
+import { isMailName, isTechnicalLabel } from "./names.ts";
 import type { EntityType } from "../types.ts";
 import type { KeyValue } from "./keyContext.ts";
 
@@ -50,6 +51,23 @@ export const unwrapValue = (input: string, pair: KeyValue): KeyValue | undefined
 const NEXT_WORD = String.raw`(?![\p{L}\p{M}\d_'’-]|\s*[:=])`;
 const NAME_WORD = String.raw`\p{Lu}[\p{L}\p{M}'’.-]*`;
 const NAME = new RegExp(String.raw`^${NAME_WORD}(?:[ \u00a0]${NAME_WORD}${NEXT_WORD}){0,3}`, "u");
+// Personal fields in logfmt, query strings, YAML and HTTP headers can
+// contain unquoted names. Require an end of field before testing a role.
+const PERSON_FIELD =
+  /(?:^|[_.-])(?:full[_-]?name|display[_-]?name|contact[_-]?name|assignee|reviewer|recipient|approver|actor|contact|patient|employee|attendee|passenger|beneficiary|signatory|physician|guest|assigned[_-]to)$/i;
+const BARE_NAME =
+  /^\p{L}[\p{L}\p{M}'’.-]{0,40}(?:[ \u00a0]+\p{L}[\p{L}\p{M}'’.-]{0,40}){1,3}(?=[ \t]*(?:$|[\r\n,;&|}\]]|<[^<>\s]+@)|[ \t]+[\w.-]+[ \t]*[:=])/u;
+
+export const completePersonField = (input: string, pair: KeyValue): KeyValue => {
+  if (pair.quoted || !PERSON_FIELD.test(pair.key)) return pair;
+  const rest = input.slice(pair.valueStart, pair.valueStart + LOOKAHEAD);
+  const name = rest.match(BARE_NAME)?.[0];
+  if (!name || name.length <= pair.value.length || isTechnicalLabel(name)) return pair;
+  if (/^(?:contact|recipient)$/i.test(pair.key) && !isMailName(name)) return pair;
+  if (/^(?:please|use|check|visit|see)\b/i.test(name)) return pair;
+  return { ...pair, value: name, valueEnd: pair.valueStart + name.length };
+};
+
 const DATE_WORDS =
   /^(?:\d{1,2}\.?\s+\p{L}+\.?|\p{L}+\.?\s+\d{1,2}(?:st|nd|rd|th)?),?\s+\d{4}(?!\d)/u;
 
