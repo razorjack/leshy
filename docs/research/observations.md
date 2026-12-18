@@ -448,3 +448,84 @@ for rev in 3745c1e c2dd32b; do
   done
 done
 ```
+
+## Log compaction changed which metrics favored the same pipeline
+
+A repeated-line optimization can change detection even when every copy is
+mapped to the right source offsets. We compared three ways to read six-row
+logs. The full pass saw all rows in context. Leshy's default compact pass
+read the first row and copied its predictions to the other five. The combined
+pass used the union of predictions from the first and last representatives,
+taking the higher confidence for an identical span and label.
+
+Each [pair](../../scripts/studies/repeated-rows.ts) swapped the first and last
+rows, which had one-digit and six-digit batch IDs. The four middle rows stayed
+byte-identical. We used 13,824 sensitive pairs and 512 clean pairs per model.
+The table pools both orders, giving 165,888 marked occurrences, 27,648 sensitive
+documents and 1,024 clean documents per row. “Changed pairs” counts pairs where
+at least one middle occurrence switched between wholly visible and at least
+partly covered. “Unsafe” includes any surviving identifying fragment.
+
+| Pipeline       | Model input | Wholly visible | Unsafe | Clean alarms | Changed pairs |
+| -------------- | ----------- | -------------: | -----: | -----------: | ------------: |
+| GLiNER X-Small | Full        |             90 |    221 |        1,024 |             7 |
+| GLiNER X-Small | Compact     |             54 |    349 |          959 |             3 |
+| GLiNER X-Small | Combined    |             36 |    307 |          988 |             0 |
+| Newmean Small  | Full        |         45,097 |  9,262 |            0 |           401 |
+| Newmean Small  | Compact     |         20,934 |  6,154 |          250 |           727 |
+| Newmean Small  | Combined    |         16,572 |  5,306 |          372 |             0 |
+
+GLiNER left fewer occurrences wholly visible under compaction, yet more
+documents retained fragments. Counting paired outcomes explains the net
+change. Relative to the full pass, 234 documents became unsafe and 106 became
+safe. Newmean moved in the opposite direction on that measure, with 73 newly
+unsafe and 3,181 newly safe. Aggregate gains can hide regressions on particular
+documents even with the same model and resolver.
+
+Using both representatives removed this particular order effect. Both orders
+contribute the same evidence by construction. It also raised clean alarms
+relative to using just the first row. The [per-category counts](repetition.csv)
+separate names, companies, addresses and controls. For Newmean, companies
+accounted for 572 of the 727 pairs affected by order under compaction. These
+are correlated examples with one repeated identity per log and a small set
+of prompts. The controls repeat 64 technical messages with different IDs.
+Neither the alarm rates nor the ranking should be extrapolated to arbitrary
+logs. Swapping the ends changes both the value and the width of the leading
+ID. We did not isolate those effects or measure the cost of a second pass.
+
+The [probe](../../scripts/studies/repetition.ts) bypasses compaction in the
+full pass by replacing newlines with spaces for inference alone. It checks
+equality of GLiNER word sequences and offsets or Newmean token IDs and units
+on every log before doing so. The resolver always sees the original log.
+The adapters use native CPU ONNX and the same settings as the indentation
+study. Each result hash covers the synthetic pairs, predictions and output
+digests in generation order.
+
+### A copied numeric subtoken can become an empty span
+
+The first Newmean run stopped when the scoring harness rejected an empty
+span. A separate [width probe](../../scripts/studies/number-spans.ts) found
+17 empty spans in seven of the 14,336 long-ID-first logs at `89248b4`.
+A model can label just the last digits of a six-digit number. Clamping both
+ends to the length of a shorter number then maps them to the same point.
+At `5899596`, a boundary inside a digit run with a different width expands
+outward to the edge of the target number. The same probe found zero empty
+spans. This trades exact digit boundaries for coverage when correspondence
+is ambiguous. The abandoned run contributed no scores to the table.
+
+To reproduce, use the model setup above. Run the GLiNER study at `89248b4`
+and the completed Newmean study at `5899596`. Compare methods within each
+revision. The width fix is the only engine change between them.
+
+```sh
+for rev in 89248b4 5899596; do
+  dir=".benchmark/repetition-$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core scripts tests/fixtures leshy.config.ts | tar -xf - -C "$dir"
+  cp scripts/studies/{repeated-rows,repetition,number-spans}.ts "$dir/scripts/studies/"
+  LESHY_RUN="width-$rev" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/number-spans.ts"
+  model=desktop
+  if [ "$rev" = 5899596 ]; then model=demo; fi
+  LESHY_RUN="rep-$rev" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/repetition.ts" "$model"
+done
+```
