@@ -1,4 +1,4 @@
-import { field, isBareLiteral, scanKeyValues } from "../keyContext.ts";
+import { field, isBareLiteral, scanKeyValues, type KeyValue } from "../keyContext.ts";
 import { addRow } from "./tables.ts";
 import type { Cell, IsField, Records } from "./types.ts";
 
@@ -23,10 +23,43 @@ const NAMING_TAG =
   /^(?:input|select|textarea|button|form|meta|param|property|field|attribute|setting|slot|iframe|arg|env|var|testcase|testsuite|metric|string)$/i;
 const OPEN_TAG = /<([\w:-]+)(\s[^<>]*?)\/?>([^<>]*)/dg;
 
+// Links often repeat a person's name in the tooltip or accessible label.
+// A mail target alone is also common on generic actions such as "Contact us".
+const mailContact = (tag: RegExpExecArray, attributes: KeyValue[], records: Records) => {
+  if (
+    !attributes.some(
+      (pair) => /^href$/i.test(pair.key) && /^mailto:[^<>\s?@]+@[^<>\s?@]+/i.test(pair.value),
+    )
+  )
+    return;
+  const text = tag[3]!.trim();
+  if (!/^\p{L}[\p{L}\p{M}’'.-]*(?:[ \t]+\p{L}[\p{L}\p{M}’'.-]*){1,4}$/u.test(text)) return;
+  if (
+    /^(?:email|e-mail|write|mail|message|send|contact|click|reach|open|help|support|request|kontakt|schreiben|napisz|wyślij)\b/iu.test(
+      text,
+    )
+  )
+    return;
+  if (
+    /\b(?:team|support|desk|service|group|office|department|center|sales|help|inquiries|notifications)$/i.test(
+      text,
+    )
+  )
+    return;
+  const labels = attributes.filter(
+    (pair) => /^(?:title|aria-label)$/i.test(pair.key) && pair.value.trim() === text,
+  );
+  if (!labels.length) return;
+  for (const label of labels)
+    addTrimmed(records, "full_name", label.value, tag.indices![2]![0] + label.valueStart);
+  addTrimmed(records, "full_name", tag[3]!, tag.indices![3]![0]);
+};
+
 /** `<input name="phone" value="…">`, `<field name="phone">…</field>`, `<given value="…"/>`. */
 const namedTags = (input: string, records: Records, isField: IsField): void => {
   for (const tag of input.matchAll(OPEN_TAG)) {
     const attributes = scanKeyValues(tag[2]!);
+    if (/^a$/i.test(tag[1]!)) mailContact(tag, attributes, records);
     const attributesStart = tag.indices![2]![0];
     const namesControl = NAMING_TAG.test(tag[1]!);
     const label = attributes.find((pair) => {

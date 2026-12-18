@@ -24,3 +24,27 @@ it("limits display hints to the typed object and respects disabled person detect
   disabled.detectors = disabled.detectors.filter((detector) => detector.type !== "person");
   expect((await scrub(input, { config: disabled })).output).toBe(input);
 });
+
+it("redacts repeated names in mail link attributes and content at their own offsets", async () => {
+  const name = "đức  ngô";
+  const row =
+    '<a aria-label=" ' +
+    name +
+    '" href="mailto:notify@demo.test" title="' +
+    name +
+    '"> ' +
+    name +
+    " </a>";
+  const result = await scrub(row, { config });
+  expect(await matches(row)).toEqual([name, "notify@demo.test", name, name]);
+  expect(result.output).not.toContain(name);
+  expect(result.output).toMatch(/"> [^<]+ <\/a>$/);
+});
+
+it("keeps ordinary actions and unrelated links even when their labels repeat", async () => {
+  for (const label of ["Send email", "Customer Support", "Kontakt aufnehmen", "Sales Team"]) {
+    const row = '<a title="' + label + '" href="mailto:notify@demo.test">' + label + "</a>";
+    expect(await matches(row)).toEqual(["notify@demo.test"]);
+  }
+  expect(await matches('<a href="/news" title="Recent updates">Recent updates</a>')).toEqual([]);
+});
