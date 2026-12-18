@@ -1,0 +1,392 @@
+# Research notebook
+
+These public working notes collect evidence for a possible engineering article
+about local redaction of debugging text. A new observation should identify
+the affected pipeline, data, comparison, practical implication and a check
+that could invalidate it. If later evidence changes a conclusion, preserve
+the earlier result with its scope and explain the revision.
+
+## Adding a resolver can move recall in either direction
+
+In the [eleven-model benchmark](../evaluation/v1/README.md), the adapter
+and the complete pipeline shared the same model predictions. The
+[600-document results](../evaluation/v1/scores.csv) show two different
+effects of the same engine. The GLiNER X-Small adapter left some marked
+text visible in 209 documents. The full pipeline did so in 71. Nym Base
+went from 13 to 19. Its clean alarms fell from 60 to zero across 180 controls.
+Compare the `alone` and `pipeline` rows with group `overall` for
+`gliner-x-small` and `nym` (Nym Base).
+
+Rules can fill gaps while filtering can discard useful evidence. The totals
+alone cannot identify which stage caused each difference. Trace individual
+spans through filtering and resolution before transferring a score threshold
+between models. This benchmark counts uncovered separators as exposures.
+The later studies use a different definition.
+
+## Successful session creation did not establish correct inference
+
+The [runtime decision](../adr/0006-stack-toolchain.md#model-runtime) records
+WebGPU sessions that initialized but missed names on Windows 11 with Electron
+43 and macOS with Electron 44. Node checks passed. WebAssembly found the names.
+The [worker startup check](../../src/worker/glinerBackend.ts) exercises two
+synthetic names with the actual session. A test value that a regex or field
+rule can recognize would conceal a broken model. Repeat that check in the
+shipping renderer when changing runtime providers. These observations apply
+to the tested configurations, not all WebGPU implementations.
+
+## Model mistakes depend on the surrounding log
+
+The [second release review](../evaluation/release-audit.md) reported that
+GLiNER with the old rules left marked text in 163 of 509 probes in isolation
+and 202 when surrounded by log lines. Both totals fell to 20 after tuning on
+those probes. The review did not publish the entire exploratory set. Treat
+the counts as historical regression evidence. A useful follow-up would pair
+the same input with multiple prefixes and suffixes, including a window
+boundary, and measure which individual detections changed.
+
+## Similar document leak rates can hide different disclosure risks
+
+The [December 17 independent comparison](../comparison/README.md) measured
+GLiNER X-Small and tuned Nym Small on 1,728 positive synthetic documents.
+They left identifying text in 128 and 126 documents respectively. Counting
+only documents that exposed at least one complete value changed the result
+to 58 and 95. Repeated mentions explain why Nym had 103 exposed occurrences
+in those 95 documents.
+
+A product team choosing by the first metric alone would miss this difference.
+Report whole and fragment-only disclosures separately, alongside clean controls.
+The study measured the combined adapter, policy and resolver. It cannot
+attribute the difference to weights alone. Reproduce using the
+[paired study protocol](../comparison/method.md) at `4c1d97f`.
+
+## A single template can dominate a control rate
+
+In the same study, one SQL family accounted for 96 of Nym's 112 changed clean
+controls and 87 of GLiNER's 259. Excluding that family leaves 16 and 172
+alarms respectively across 480 controls. The database examples matter,
+but varying job numbers does not produce independent failure mechanisms.
+Report results by family and repeat comparisons with each family omitted.
+The [case data](../comparison/cases.csv.gz) support that analysis.
+
+## December 18, 2026 · Four pipelines on synthetic debugging text
+
+We ran 150 trials in local campaign `paired-01` using the
+[protocol](../evaluation/race.md) at `e548b07`. We inspected failures on
+6,496 development documents. Only strict improvements reached validation.
+The harness evaluated 119 trials on the same 2,505 validation documents
+and reported aggregate scores and regression decisions. Those decisions
+influenced which changes we kept. We selected 105 changes across the four
+tracks and rejected 45. The independent final set remains unused.
+
+Running `npm run race -- verify paired-01` reproduced both models'
+predictions across all 9,001 documents. For all four selected pipelines,
+the output hashes, model calls, risk fingerprints and scores matched the
+recorded results. This checks reproducibility on the same inputs.
+
+| Pipeline                             | Baseline → selected trial | Whole misses on development | Whole misses on validation | Validation documents with identifying text | Clean validation documents changed |
+| ------------------------------------ | ------------------------- | --------------------------: | -------------------------: | -----------------------------------------: | ---------------------------------: |
+| GLiNER X-Small                       | 0 → 146                   |                     578 → 4 |                  213 → 155 |                                  273 → 206 |                          223 → 223 |
+| Nym Small                            | 1 → 147                   |                     574 → 5 |                  154 → 127 |                                  209 → 178 |                            96 → 96 |
+| Union (both models on every input)   | 2 → 142                   |                     308 → 1 |                    92 → 87 |                                  110 → 105 |                          372 → 318 |
+| GLiNER with conditional Nym fallback | 3 → 152                   |                     576 → 3 |                  213 → 124 |                                  273 → 149 |                          223 → 223 |
+
+The selected pipelines processed 4,077 marked occurrences and 612 clean
+controls on validation. A whole miss leaves all identifying letters and
+numbers of an occurrence visible. A document can contain several misses.
+The [scorer](../../scripts/climb/score.ts) counts partial disclosures in
+the document measure and ignores some conjunctions in organization names.
+
+All four selected pipelines passed the integrity checks. Each baseline
+had one integrity failure on development, validation or both. The scorer
+counts a failed document as a violation and skips its coverage calculation.
+For example, the Nym and union baselines each counted 4,075 occurrences
+on validation. Report violations alongside the denominators. Otherwise,
+a broken output can appear to improve coverage.
+
+The [trial log](paired-01.csv) has one row per evaluated split. Compare a
+row with its parent on that split. The `newRisks` column counts previously
+absent fingerprints of whole misses, errors or integrity failures.
+`estimatedInferenceMs` sums cached inference times for the requested model
+calls. The source identifier hashes the JSON-encoded track file.
+The output hash covers both the scrub results and model calls. The
+`reason` column records the decision at the time of the trial. The local
+snapshots are outside version control, so the log supports checking the
+arithmetic but cannot reconstruct every candidate.
+
+### Development gains transferred unevenly
+
+Tuning the union eliminated 307 of its 308 whole misses on development
+but reduced the validation total by only five. GLiNER alone
+reduced its validation total by 58. The union still had the fewest whole
+misses, at a cost of changing 318 clean controls compared with Nym's 96.
+The development and validation templates differ, and variants within a
+family share many features. A fresh comparison should vary templates and
+vocabulary independently to separate those effects.
+
+### The resolver can discard evidence from both models
+
+The [frame filter](../../src/core/detect/codeNoise.ts) recognizes a line
+shaped like a function call as stack syntax. A synthetic exception with
+quoted arguments matched this pattern. In some cases, both models located
+identities correctly but the [syntax filter](../../src/core/detect/semanticNoise.ts)
+removed their predictions. Each of the four baselines left the same 276
+whole occurrences exposed in the traceback family, including 144 names.
+For 262 of the 276 misses, at least one model predicted the exact source
+boundaries before resolution. Both did so for 151, and both also got the
+type right for 100. To check this, take the baseline union's development
+issues of kind `whole`, restrict to format `traceback` and compare each
+marked interval with the two sets of decoded spans for that input.
+
+Trials 8–11, 16–23 and 26–29 recovered those 276 occurrences per pipeline
+with contextual argument parsing. Validation whole counts did not change.
+The effect comes from one family of 144 documents. This is a reason to
+inspect predictions both before and after resolution, and to test new
+exception formats. It does not show generalization to arbitrary calls.
+
+A failed parser is informative here. Trials 12–15 allowed apostrophes
+inside a single-quoted literal without distinguishing a closing quote.
+They reduced the number of unsafe documents by 22 but increased the count
+of completely exposed occurrences by 71 on development. The scorer rejected
+them. Test adjacent single-quoted arguments and surnames with apostrophes
+together.
+
+For example, compare `OrderFailed(42, 'Emily Ward', 'Kühn-Beck')` with
+`format('Read-Only', 'Account Settings')`. A blanket exception for quoted
+strings would also change ordinary program labels.
+
+### Preserving escaped delimiters is part of detection quality
+
+Trial 4 fixed a JSON syntax failure without changing the model. In a JSON
+string, a prediction started at the letter following a backslash in a newline
+escape. Replacing from that position left the backslash attached to synthetic
+text. Constraining the span boundary to leave the escape intact removed the
+failure. Test with actual escaped input and parse the output. Checking only
+whether sensitive characters disappeared would miss this failure.
+
+### A rule transfer can look inert on one corpus and useful on another
+
+Adding the portable Nym context rules to GLiNER produced byte-identical
+output digests in the December 17 study. On December 18, trial 24 transferred
+those rules to GLiNER with the preceding argument and escape fixes in place.
+It recovered 127 whole occurrences on development and 38 on validation with
+no increase in clean alarms. Trial 25 replicated the change on the fallback
+pipeline. Both use the same documents. This comparison varies both corpus
+and prior changes. A controlled follow-up would cross the rule toggle and
+prior changes on a fresh mix of records, speaker turns and prose.
+
+### Improvements in totals can conceal a new disclosure
+
+Trials 52–54 used GLiNER first and ran Nym only if no GLiNER span reached
+a confidence threshold. Raising the threshold from 0.55 to 0.90 increased
+Nym calls from 877 to 4,816 of 6,496 development documents. Whole misses
+fell from 105 to 35. This compares two settings against the same parent.
+
+Trial 57 requested the second model on all 6,496 development documents. Relative
+to trial 54 it reduced whole misses by seven on development and 44 on
+validation. The validation comparison still found one new risk fingerprint.
+That vetoed the change. The fingerprint alone cannot identify the cause.
+A release decision based only on the two totals would overlook this
+regression. Preserve case-level comparisons, including the occurrence
+index for repeated values, even when reporting aggregate results.
+
+### A high score for one entity says little about another
+
+Trial 54 skipped Nym when any GLiNER span scored at least 0.90. Trial 58
+also ran Nym if GLiNER returned no person and used only Nym person spans
+in that additional pass. That cost 107 extra calls on development and 27
+on validation. It recovered one additional whole occurrence on each split.
+A per-entity routing policy is worth testing against a latency budget,
+though these small differences do not establish its value on real traffic.
+
+### A drop in false alarms may be local to a template family
+
+Trials 42–45 distinguished technical component labels from names. Development
+clean alarms dropped by 305 for GLiNER and 144 for Nym, while neither saw a
+change in validation alarm counts. An ambiguous display field also showed
+why changing only model confidence may fail. In a synthetic widget record,
+the field detector claimed the component label as a person independently
+of model confidence. Test the same label in a display field, an explicit
+personal field and a company field. The latter two should remain protected.
+
+### A substitution can preserve syntax but change the number of arguments
+
+Trial 81 reduced Nym's development whole misses by 35 and validation
+whole misses by one. Development excess grew by 112 UTF-16 units. In
+28 exception messages, the matcher consumed the separator between a
+person and the adjacent company. A call shaped like
+`save(42, 'Ana Mota', 'Hill LLC')` became a call with just two arguments.
+Both identities disappeared, and the result still looked like legal code.
+We rejected the trial. A useful fidelity check for structured formats is
+to compare the shape of the parsed input and output, including row widths,
+argument counts and field names, independently of the values.
+
+### Repeated synthetic names can make unrelated formats look broken
+
+At trial 85 the union still exposed nine whole values in development,
+across six formats. Normalizing the exposed strings to NFC, lowercasing and
+collapsing whitespace produced just three distinct names. Each appeared
+three times. Before tuning, the union exposed 308 whole occurrences covering
+256 distinct normalized values across 15 formats.
+
+Summarize failures along both dimensions. Counting formats alone could lead
+an engineer to build six parsers for a shared recognition problem. The
+normalized values are a diagnostic grouping, not a way to count people.
+Names can coincide. Never add specific fixture names to a detector.
+
+### A broad threshold increase removed excess and exposed identities
+
+Relative to trial 85, raising the GLiNER input cutoff to 0.50 in the union
+reduced excess by 3,834 UTF-16 units and clean alarms by 29. Trial 87 also
+left six more whole occurrences visible. The 0.40 and 0.65 variants failed
+the development check too. All three stopped before validation. A lower
+total of unnecessary edits is insufficient evidence of better redaction.
+
+### The same address cutoff behaved differently in three pipelines
+
+Trial 89 raised only the minimum score for GLiNER address predictions to
+0.35 in the union. It removed seven clean alarms on development and 54 on
+validation, with unchanged counts of identifying characters. At 0.50,
+trial 90 exposed seven more identifying characters on development.
+
+In GLiNER alone, 0.35 exposed ten more identifying characters in one
+additional development document (trial 149). In the fallback pipeline,
+0.35 reduced excess by 255 UTF-16 units on development and 116 on
+validation with no change in clean alarms or identifying characters
+(trial 152). It also saved 74 and 50 Nym calls respectively. A low-scoring
+address can itself trigger the second model. Filtering it before routing
+can change the evidence available for other entities. Raising the cutoff
+again to 0.40 passed development and exposed six more identifying characters
+on validation (trial 153).
+
+The tracks also differ in their policies and prior changes. To isolate
+the interaction, hold the resolver fixed and compare applying the cutoff
+before routing with applying it after the second model runs.
+
+### A prediction may be too weak to justify skipping the other model
+
+Trial 115 counted text covered by GLiNER predictions when deciding whether
+any words still needed a second pass. It saved 728 Nym calls but left two
+additional whole occurrences exposed on development. In both cases the
+first model had an organization prediction below the threshold for an
+isolated match. The [resolver](../../src/core/detect/semanticNoise.ts)
+discarded it. A routing policy that relies on model spans should check
+whether the resolver will keep them.
+
+Trial 127 required stronger evidence before skipping the second pass. It
+saved 74 calls and tied its parent's development quality counts. The
+protocol rejected the tie without validation. Equal counts cannot establish
+that the same documents passed. To test speed improvements in a future
+session, consider admitting exact output ties to validation when they use
+fewer model calls. Compare the scrubbed output separately from the call
+sequence, since the current [replay hash](../../scripts/race/evaluate.ts)
+includes both.
+
+### Combining predictions can change text that both single pipelines preserve
+
+On development, GLiNER and Nym both missed 320 of the same whole
+occurrences at baseline. The union still missed 308 of those. It also changed 197 clean
+documents that both single pipelines preserved.
+Of these, 131 came from one SQL family. After tuning the three pipelines
+separately, 17 clean documents still showed this effect.
+
+For example, in a synthetic SQL update GLiNER gave `BLOCKED` an organization
+score of 0.43 and Nym returned no spans. GLiNER's [default
+configuration](../../src/core/config.ts) requires 0.50 for an organization
+that stands alone. The baseline union passed GLiNER's prediction through
+[Nym's policy](../../scripts/climb/target.ts), which omits that requirement.
+It replaced the status. The same mechanism helped in a transcript where a
+name scored 0.49 as an organization. Nym returned no spans there either.
+The union replaced both instances of the name.
+
+To reproduce the baseline comparison, prepare a campaign at `e548b07` and
+join development issues for trials 0, 1 and 2. Exclude any document with
+an integrity failure in any pipeline. Intersect `whole` issues by document
+and occurrence index. Exclude regression probes, then count documents
+with no gold spans and `excess` in trial 2 alone. Inspect
+`extra/120000/en/0/cleanSql` and `extra/120000/en/44/transcript`. A follow-up
+comparison should apply the same resolver to both single models and the union
+to separate the effect of combining predictions from the effect of changing
+the acceptance policy.
+
+### Conditional fallback still ran both models on most documents
+
+The selected fallback requested Nym for 5,159 of 6,496 development inputs
+and 2,037 of 2,505 validation inputs. Skipping about one in five secondary
+calls left the median development scan closer to running both models than
+to Nym alone.
+
+| Pipeline           | Median, pass 1 / 2 (ms) | 95th percentile, pass 1 / 2 (ms) |
+| ------------------ | ----------------------: | -------------------------------: |
+| GLiNER baseline    |            8.82 / 10.56 |                    14.18 / 18.77 |
+| GLiNER trial 146   |            8.72 / 10.35 |                    13.58 / 16.64 |
+| Nym baseline       |           13.70 / 16.48 |                    28.82 / 35.08 |
+| Nym trial 147      |           13.74 / 17.37 |                    28.85 / 37.41 |
+| Union trial 142    |           27.75 / 28.70 |                    45.76 / 56.82 |
+| Fallback trial 152 |           24.79 / 24.88 |                    43.35 / 43.52 |
+
+We ran the rows in order and then in reverse, starting a new Node 24.18.0
+process for each row on an Apple M1 Pro. We loaded both models and warmed
+up on the first five development inputs. Each timed scan ran the full
+`scrub` call with live, sequential inference and the selected policy. For
+fallback we repeated selection with both predictions when the first call
+requested Nym. We hashed results and model calls outside the timed interval
+and checked against the trial log. Each pass contains 6,496 scans in corpus
+order. Percentiles use the nearest rank.
+
+The second pass slowed down for both single-model baselines. These
+measurements do not isolate the cost of the new rules. They also exclude
+model startup, the renderer and interactive caching. Recheck with the
+packaged application before choosing a desktop model.
+
+We repeated the union after seeing a cluster of slow inputs. Its 99th
+percentile went from 55.58 ms to 236.34 ms to 381.79 ms across three
+passes. The third median was 36.30 ms. Of the 151 inputs taking more than
+100 ms on pass two, 101 crossed that threshold only on that pass. All 101
+were in the same 500-document block. The machine was under heavy load
+during the last pass. Repeated slow cases and transient delays both affect
+these measurements. Repeat on an idle host with shuffled document order
+before attributing a tail latency difference to a model.
+
+### A one-character edit can invalidate every cached window
+
+We compared two 256-line synthetic logs of 16,697 UTF-16 units each. In
+one, the worker tags were four digits. In the other, the tags were four
+letters. Both sets of tags were unique. GLiNER's [line
+compaction](../../src/core/detect/semantic/repeatedLines.ts) treats runs
+of digits as interchangeable when matching long lines. The first log
+shrank to 317 units for inference. The second stayed at its original length.
+
+| GLiNER trial 146, model calls | Initial scan | Replace a late digit | Then prepend `!` |
+| ----------------------------- | -----------: | -------------------: | ---------------: |
+| Numeric worker tags           |            1 |                    0 |                1 |
+| Alphabetic worker tags        |           20 |                    1 |               20 |
+
+The [window cache](../../src/core/detect/semantic/detect.ts) uses window
+text as part of the key. A same-width digit edit near the end left 19 of
+20 windows reusable. A one-character insertion at the start shifted the
+word boundaries for every window. Each cached result matched a fresh
+scan of the same revision in all three repetitions.
+
+For the alphabetic tags, the GLiNER pipeline made 242 replacements before
+the prefix edit and 232 afterward. With numeric tags it made three in both
+cases. Nym trial 147 made three on both logs before and after the digit
+edit. We did not run Nym on the prefix edit. Only three names were intended
+for replacement. Counts alone do not measure boundary accuracy. Different
+tag contents change both model predictions and compaction, so this test
+cannot isolate which caused the extra replacements.
+
+To repeat, join the following lines with LF, without a trailing newline.
+Use zero-based indices 0 through 255. Set `tag` to `1000 + i` or to `aa`
+followed by two base-26 letters with `a` representing zero. Append
+` contact=` and one of `Cleo Huerta`, `Đức Phan` and `Agata Górska` on lines
+0, 129 and 255 respectively.
+
+```text
+INFO worker={tag} queue=mail step=dispatch elapsed={100 + i}ms state=OK
+```
+
+Change `343ms` to `344ms` on line 243, then prepend `!` to the edited
+document. Keep one `WindowCache` across revisions and count calls to
+`extractEntities`. For each edit, also run with an empty cache and compare
+the complete scrub results. Include both kinds of edits and both kinds
+of repetition in interactive benchmarks.

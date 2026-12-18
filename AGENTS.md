@@ -57,6 +57,16 @@ input to export. Follow the [accepted decisions](docs/adr/) when making changes.
   below 15. Explain local exceptions when splitting a parser, span algorithm or
   numerical routine would obscure it. Reread each changed function before finishing.
 
+## Research notes
+
+When project work reveals a non-obvious result that could help other developers
+or researchers, add it to the [research notebook](docs/research/observations.md).
+Include useful negative results. Record the evidence, scope, limitations and a
+way to reproduce or test the observation. Distinguish measurements from proposed
+explanations. Use synthetic examples only and respect evaluation splits.
+Keep the notebook public and versioned with the project. Publishing a website
+article from these notes requires a separate decision.
+
 ## Verification
 
 Use the Node version in [.node-version](.node-version) and `npm ci` at the root.

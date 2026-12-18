@@ -86,6 +86,8 @@ organizations and addresses in free text. Leshy combines overlapping matches,
 looks for repeats, and usually keeps database IDs and operational timestamps.
 A valid Polish PESEL still gets replaced under `id`. The [evaluation](docs/evaluation/README.md)
 shows where the rules and model make mistakes.
+The [research notebook](docs/research/observations.md) records what we learned
+from experiments, including changes we rejected and why.
 
 You can adjust detection in **Settings**. Changes apply to the current text.
 
