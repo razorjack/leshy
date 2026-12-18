@@ -1,0 +1,16 @@
+start,end,backend,metric,denominator,before,after,added,removed
+86b61df,3f3e7aa,desktop,invalid,9216,3,0,0,3
+86b61df,3f3e7aa,desktop,whole,9212,1204,530,0,674
+86b61df,3f3e7aa,desktop,unsafe,6909,1349,805,0,544
+86b61df,3f3e7aa,desktop,clean,2304,1637,1800,192,29
+86b61df,3f3e7aa,desktop,mixedControl,4606,2517,2741,318,94
+86b61df,3f3e7aa,demo,invalid,9216,0,0,0,0
+86b61df,3f3e7aa,demo,whole,9216,3973,3051,0,922
+86b61df,3f3e7aa,demo,unsafe,6912,3705,3020,0,685
+86b61df,3f3e7aa,demo,clean,2304,824,1032,234,26
+86b61df,3f3e7aa,demo,mixedControl,4608,883,1146,301,38
+86b61df,3f3e7aa,rules,invalid,9216,0,0,0,0
+86b61df,3f3e7aa,rules,whole,9216,8822,6692,0,2130
+86b61df,3f3e7aa,rules,unsafe,6912,6712,5491,0,1221
+86b61df,3f3e7aa,rules,clean,2304,194,556,380,18
+86b61df,3f3e7aa,rules,mixedControl,4608,192,554,380,18

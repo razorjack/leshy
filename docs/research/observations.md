@@ -869,3 +869,27 @@ file="$dir/src/core/detect/records/assignments.ts"
 sed 's/ \&\& !isKnownPerson(text)//' "$file" > "$file.tmp"
 mv "$file.tmp" "$file"
 ```
+
+## A new layout changed the apparent size of the gain
+
+The [transfer comparison](transfer.md) measured only frozen revisions.
+Changing how a stack trace with real arguments is treated accounted for
+495 of 674 fewer whole misses on desktop, even though the layout
+contributed just one sixteenth of the input documents. Omitting that
+layout reduced the relative improvement from 56% to 28%. The direction
+survived. In the demo the corresponding reductions were 23% and 13%.
+
+Control damage moved in the opposite direction from the main validation
+results. Desktop clean alarms increased by 163 on the new set. Of 192
+new alarms, 89 came from the stack layout. There were 29 recoveries in
+other layouts. This distinction matters because a clean document can
+appear perfectly preserved when the scanner ignores all its arguments.
+The older desktop pipeline missed 574 of 576 marked occurrences in the
+same layout.
+
+Report transitions for clean and mixed documents alongside per-layout
+sensitivity to exclusion. The [counts](transfer-pairs.csv) and
+[layout breakdown](transfer.csv) use related, deliberately difficult
+synthetic messages. They do not estimate the frequency of these formats
+in real workloads. The [reproduction procedure](transfer.md#reproduction)
+keeps the original and revised model settings fixed.
