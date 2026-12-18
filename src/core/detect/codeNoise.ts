@@ -33,6 +33,8 @@ const FRAMES = [
   // Logger names: `c.e.s.OrderService -`, `[http-nio-8080-exec-5]`
   /(?<![\w.])(?:[a-z]\w{0,60}\.){1,8}[A-Z]\w{1,80}(?= *[-:])/g,
   /\[[a-z][\w-]{0,80}-\d+\]/g,
+  // The method is syntax. Path segments may still identify a user.
+  /\b(?:GET|HEAD|PUT|POST|DELETE|PATCH|OPTIONS)(?=[ \t]+\/)/g,
   // Rust: `thread 'tokio-runtime-worker' panicked`
   /\bthread '[^'\n]{1,80}'/g,
   /^npm (?:ERR!|WARN|error|warn|notice)/gm,
@@ -43,8 +45,31 @@ const FRAMES = [
   /\b(?:Africa|America|Antarctica|Asia|Atlantic|Australia|Europe|Indian|Pacific)\/[A-Z][\w+-]*(?:\/[A-Z]\w*)?/g,
 ];
 
+// Model spans can include only part of an enum or extend into a SQL
+// keyword. Match the complete value under a compatible field first.
+const ENUM_FIELD =
+  /\b(kind|level|state|status|phase|result|outcome|mode)["']?[ \t]*[:=][ \t]*(["']?)([A-Za-z_]{2,30})\2(?=$|[\s,;)}\]])/gi;
+const STATES =
+  /^(?:ACTIVE|BLOCKED|CANCELL?ED|CLOSED|COMPLETED|DISABLED|DONE|ENABLED|ERROR|FAILED|INACTIVE|OFFLINE|ONLINE|OPEN|PENDING|QUEUED|RETRY|RUNNING|SKIPPED|STOPPED|SUCCESS|UNKNOWN)$/;
+const ENUMS = new Map([
+  ["kind", /^(?:CLIENT|SERVER|INTERNAL|EXTERNAL|PRODUCER|CONSUMER)$/],
+  ["level", /^(?:DEBUG|TRACE|INFO|WARN|ERROR|FATAL)$/],
+  ["mode", /^(?:READ_ONLY|READ_WRITE)$/],
+]);
+
+const enumRanges = (input: string): Range[] => {
+  const ranges = [];
+  for (const match of input.matchAll(ENUM_FIELD)) {
+    const allowed = ENUMS.get(match[1]!.toLowerCase()) ?? STATES;
+    if (allowed.test(match[3]!))
+      ranges.push({ start: match.index, end: match.index + match[0].length });
+  }
+  return ranges;
+};
+
 export const frameRanges = (input: string): Range[] => [
   ...componentRanges(input),
+  ...enumRanges(input),
   ...FRAMES.flatMap((frame) =>
     Array.from(input.matchAll(frame), (match) => ({
       start: match.index,

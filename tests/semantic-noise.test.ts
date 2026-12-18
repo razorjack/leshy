@@ -247,3 +247,29 @@ it("keeps a name in a test prefix covered", async () => {
   expect(output).not.toContain("Klara");
   expect(output).toContain("PASS Cache Controller");
 });
+
+describe("protocol tokens and enum fields", () => {
+  it.each([
+    ['{"kind":"SERVER","name":"GET /users"}', "SERVER", "GET"],
+    ["UPDATE users SET status='QUEUED' WHERE id=19", "QUEUED' WHERE"],
+    ["mode=READ_ONLY state=RUNNING", "READ", "RUNNING"],
+  ])("ignores the known token in %s", async (input, ...values) => {
+    expect(await scrubbed(input, "org", ...values)).toBe(input);
+  });
+  it("keeps the person in the path and the value beside a state", async () => {
+    const input = "POST /users/Eleni\nstate=OPEN, Tobias Shaw";
+    const output = await scrubbed(input, "person", "POST", "Eleni", "OPEN, Tobias Shaw");
+    expect(output).toContain("POST /users/");
+    expect(output).toContain("state=OPEN, ");
+    expect(output).not.toContain("Eleni");
+    expect(output).not.toContain("Tobias");
+  });
+  it.each([
+    ['company="CLIENT"', "CLIENT"],
+    ['state="OHIO"', "OHIO"],
+    ['status="ACTIVE Media"', "ACTIVE"],
+    ['kind="SERVER HOUSE"', "SERVER"],
+  ])("does not suppress ambiguous text in %s", async (input, text) => {
+    expect(await scrubbed(input, "org", text)).not.toContain(text);
+  });
+});
