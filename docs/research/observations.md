@@ -394,3 +394,57 @@ document. Keep one `WindowCache` across revisions and count calls to
 `extractEntities`. For each edit, also run with an empty cache and compare
 the complete scrub results. Include both kinds of edits and both kinds
 of repetition in interactive benchmarks.
+
+## A leading space changed redaction with identical model predictions
+
+One space before a call changed which arguments Leshy redacted. At
+`3745c1e`, a Go stack frame rule treated a whole line such as
+`dispatch.notify("Ada Reed", "Walnut Ltd")` as program syntax when the
+call began in column one. Indentation prevented the match.
+
+The [paired probe](../../scripts/studies/indentation.ts) generated 1,536
+calls with a name and a company, using three call shapes and seeded English,
+German and Polish Faker data. Each call ran with and without a leading space.
+After shifting offsets by one, the predicted spans, labels and scores matched
+in every pair for both models. Replaying those shifted predictions on the
+indented text reproduced the live results. This isolates an effect downstream
+of model inference.
+
+| Pipeline       | Whole occurrences visible in column one | With one space | After the fix, either layout |
+| -------------- | --------------------------------------: | -------------: | ---------------------------: |
+| GLiNER X-Small |                                   2,974 |            214 |                          214 |
+| Newmean Small  |                                   2,974 |            706 |                          704 |
+
+Of 3,072 marked occurrences, the space alone moved 2,760 and 2,268 respectively
+out of the wholly visible category. Some still leaked fragments. At `c2dd32b`,
+Leshy recognizes machine arguments separately from quoted values. No whole
+occurrence changed exposure when indented. The [counts and hashes](indentation.csv)
+also show the trade-off. In a separate set of 32 calls with technical strings,
+both pipelines changed zero unindented controls before the fix, 19 indented
+controls before it and 19 in either layout afterward. A parser can achieve low
+false alarm counts simply by ignoring every value in a context. Pair clean
+and sensitive examples in the same syntax, then test changes to whitespace.
+
+This diagnostic deliberately exercises one failure mode. Its templates and
+32 controls cannot estimate the prevalence or cost of that failure in actual
+logs. The scores use the [hill-climb definitions](../../scripts/climb/score.ts).
+Both adapters use native CPU ONNX with the app's settings. The demo adapter
+uses one thread. Browser and desktop runtime behavior can differ.
+
+To reproduce, use the repository's Node version, install dependencies and
+obtain the pinned model files as in [edition 1](../evaluation/v1/README.md).
+From the repository root, copy the probe into an isolated copy of each revision.
+The commands leave the working tree and the protected evaluation set alone.
+
+```sh
+for rev in 3745c1e c2dd32b; do
+  dir=".benchmark/indent-$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core scripts tests/fixtures leshy.config.ts | tar -xf - -C "$dir"
+  mkdir -p "$dir/scripts/studies"
+  cp scripts/studies/{shipping,indentation}.ts "$dir/scripts/studies/"
+  for model in desktop demo; do
+    LESHY_RUN="indent-$rev-$model" LESHY_LOAD=unknown node --import ./scripts/record-timing.ts "$dir/scripts/studies/indentation.ts" "$model"
+  done
+done
+```
