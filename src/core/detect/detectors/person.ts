@@ -9,7 +9,7 @@ const NAME_KEY =
 
 // These fields hold a login, a team or an id as often as a person.
 const ROLE_KEY =
-  /(?:^|_)(?:author|assignee|owner|reporter|approver|reviewer|requester|recipient|sender|beneficiary|payee|payer|signatory|signature|signed_by|patient|student|employee|member|passenger|guest|customer|client|contact(?:_person)?|next_of_kin|emergency_contact|doctor|physician|manager|supervisor|attendee|participant|created_by|updated_by|assigned_to)$/i;
+  /(?:^|_)(?:author|assignee|owner|reporter|approver|reviewer|requester|recipient|sender|beneficiary|payee|payer|buyer|seller|signatory|signature|signed_by|patient|student|employee|member|passenger|guest|customer|client|contact(?:_person)?|next_of_kin|emergency_contact|doctor|physician|manager|supervisor|attendee|participant|created_by|updated_by|assigned_to)$/i;
 
 const FULL_NAME = /^\p{Lu}[\p{L}\p{M}'’.-]*(?:[ \u00a0]\p{Lu}[\p{L}\p{M}'’.-]*){1,3}$/u;
 

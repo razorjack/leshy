@@ -196,7 +196,9 @@ const jsonCells = (source: string, offset: number): Cell[] =>
 
 /** `[["id","phone"],[42,"…"]]` and `{"columns":[…],"rows":[[…]]}`. */
 const jsonTables = (input: string, records: Records, isField: IsField): void => {
+  let bodyEnd = 0;
   for (const match of input.matchAll(JSON_HEADER)) {
+    if (match.index < bodyEnd) continue;
     const headers = jsonCells(match[1]!, match.indices![1]![0]);
     if (!isHeader(headers, isField)) continue;
     const headerEnd = match.index + match[0].length;
@@ -210,8 +212,22 @@ const jsonTables = (input: string, records: Records, isField: IsField): void => 
     if (!body) continue;
     JSON_ROW.lastIndex = headerEnd + body[0].length;
     let row = JSON_ROW.exec(input);
-    if (row) records.syntax.push({ start: match.index, end: headerEnd });
+    if (!row) continue;
+    // In a list of binds both rows start with keys. Treating the first pair
+    // as a header suppresses its value and shifts the key onto later rows.
+    if (
+      !isColumnList &&
+      headers.length === 2 &&
+      isField(headers[0]!.value) &&
+      /\s/.test(headers[1]!.value) &&
+      !isField(headers[1]!.value)
+    ) {
+      const firstRow = jsonCells(row[1]!, row.indices![1]![0]);
+      if (firstRow.length === 2 && isField(firstRow[0]!.value)) continue;
+    }
+    records.syntax.push({ start: match.index, end: headerEnd });
     while (row) {
+      bodyEnd = JSON_ROW.lastIndex;
       addRow(records, headers, jsonCells(row[1]!, row.indices![1]![0]));
       if (!row[2]) break;
       row = JSON_ROW.exec(input);

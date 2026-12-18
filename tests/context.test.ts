@@ -90,3 +90,39 @@ it("distinguishes unassigned roles from the same words under an explicit name ke
   }
   expect(await matches('{"full_name":"No One"}')).toEqual(["No One"]);
 });
+
+it("distinguishes successive role binds from a two-column table", async () => {
+  const input = JSON.stringify({
+    prefix: "🌐",
+    entries: [
+      ["buyer", "alice  klein"],
+      ["seller", "Luis García"],
+      ["fullName", "li  wei"],
+    ],
+  });
+  expect(await matches(input)).toEqual(["alice  klein", "Luis García", "li  wei"]);
+  const { output } = await scrub(input, { config });
+  expect(JSON.parse(output).entries.map(([key]: string[]) => key)).toEqual([
+    "buyer",
+    "seller",
+    "fullName",
+  ]);
+});
+
+it("leaves role placeholders alone and still reads a table headed by a role", async () => {
+  expect(await matches('[["buyer","not assigned"],["seller","on call"]]')).toEqual([]);
+  expect(await matches('[["buyer","status"],["Leo Scott","closed"],["Eva Reed","open"]]')).toEqual([
+    "Leo Scott",
+    "Eva Reed",
+  ]);
+});
+
+it("also accepts person names under a direct buyer or seller key", async () => {
+  const input = '{"buyer":"Asha Roy","seller":"anna west","seller_status":"active"}';
+  expect(await matches(input)).toEqual(["Asha Roy", "anna west"]);
+});
+
+it("still reads the name column when the first row starts with a role", async () => {
+  const input = '[["name","status"],["Doctor","active"],["Anna","active"]]';
+  expect(await matches(input)).toContain("Anna");
+});
