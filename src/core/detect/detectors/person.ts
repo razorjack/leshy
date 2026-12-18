@@ -1,3 +1,4 @@
+import { TRADING_PARTY, isTradingCompany } from "../companies.ts";
 import { isOperationalLabel } from "../operational.ts";
 import { isDisplayName, isTechnicalLabel } from "../names.ts";
 import { isGivenName } from "../../generate/givenNames.ts";
@@ -18,6 +19,10 @@ const PERSONAL_ROLE =
   /^(?:assignee|reviewer|author|recipient|x_actor|x_approver|contact(?:_person)?|patient|employee|signatory|guest|beneficiary|attendee|passenger|physician)$/i;
 const acceptsRole = (value: string, key: string) => {
   if (isOperationalLabel(value)) return false;
+  if (TRADING_PARTY.test(key)) {
+    if (isTradingCompany(value, key) || isTechnicalLabel(value)) return false;
+    return isDisplayName(value);
+  }
   if (/(?:^|_)actor$/i.test(key) && isTechnicalLabel(value)) return false;
   if (FULL_NAME.test(value)) return true;
   if (!isDisplayName(value) || isTechnicalLabel(value)) return false;

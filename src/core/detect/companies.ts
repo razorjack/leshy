@@ -30,3 +30,23 @@ export const hasLegalForm = (text: string) => {
   const lower = name.toLowerCase();
   return forms.some((form) => lower.endsWith(form));
 };
+
+const PARTNERSHIP =
+  /^\p{Lu}[\p{L}\p{M}'’-]+(?:,[ \t]+\p{Lu}[\p{L}\p{M}'’-]+){0,4}[ \t]+(?:and|und|&|i|-)[ \t]+\p{Lu}[\p{L}\p{M}'’-]+$/u;
+const GROUP =
+  /^(?!(?:User|Security|Access|Admin|Test|Control|Default|Resource|Consumer|Process|Target|Support|Network|Server|Service|Project|Working|Local|Remote|New) )\p{Lu}[\p{L}\p{M}'’-]+ (?:Group|Gruppe)$/u;
+
+// A partnership name can also be a UI label or a comparison. Only use
+// this shape when the surrounding structure already identifies a party.
+export const isBusinessName = (text: string) =>
+  text.length <= 160 && (hasLegalForm(text) || PARTNERSHIP.test(text) || GROUP.test(text));
+
+export const TRADING_PARTY = /^(?:buyer|seller|payee|payer|supplier|vendor)$/i;
+
+const COMPOUND = /^\p{Lu}[\p{Ll}\p{M}’']+-\p{Lu}[\p{Ll}\p{M}’']+$/u;
+const TECHNICAL =
+  /^(?:Read-Only|Third-Party|On-Call|No-Reply|Not-Available|End-User|Self-Service|In-House|Built-In|Opt-Out)$/;
+
+export const isTradingCompany = (value: string, key: string) =>
+  isBusinessName(value) ||
+  (/^(?:buyer|seller)$/i.test(key) && COMPOUND.test(value) && !TECHNICAL.test(value));

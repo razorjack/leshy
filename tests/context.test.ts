@@ -366,3 +366,36 @@ it("leaves assignment targets that describe systems and schedules intact", async
   ])
     expect(await matches(row)).toEqual([]);
 });
+
+it("distinguishes commercial parties from technical groups and annotates the right type", async () => {
+  for (const company of ["Vela GmbH", "Baird, Cruz and Ko", "Frost - O’Dinn", "Anwar Group"]) {
+    const row = JSON.stringify([
+      ["buyer", "mai trần"],
+      ["seller", company],
+    ]);
+    const result = await scrub(row, { config });
+    expect(await matches(row)).toEqual(["mai trần", company]);
+    expect(result.replacements.map(({ type }) => type)).toEqual(["person", "org"]);
+    expect(JSON.parse(result.output)).toHaveLength(2);
+  }
+  expect(
+    await matches(
+      '{"vendor":"USB Controller","buyer":"Service Account","seller":"User Group","vendor_id":"red"}',
+    ),
+  ).toEqual([]);
+  expect(await matches('{"seller":"жана михайлова","supplier":"Bièvre SARL"}')).toEqual([
+    "жана михайлова",
+    "Bièvre SARL",
+  ]);
+});
+
+it("limits hyphenated trade names to explicit business contexts", async () => {
+  const row = '{"seller":"König-Dürr","buyer":"Can Öz","label":"Yellow-Green"}';
+  expect(await matches(row)).toEqual(["König-Dürr", "Can Öz"]);
+  expect(
+    await matches('{"buyer":"Read-Only","seller":"Third-Party","vendor":"Open-Source"}'),
+  ).toEqual([]);
+  const disabled = resolveConfig();
+  disabled.detectors = disabled.detectors.filter((detector) => detector.type !== "org");
+  expect((await scrub(row, { config: disabled })).output).toContain("König-Dürr");
+});
