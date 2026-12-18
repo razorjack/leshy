@@ -827,3 +827,45 @@ for rev in b6743fd b3b27c6 3bf643a; do
   done
 done
 ```
+
+### Removing one field hint reproduced the fixed-prediction counts
+
+We repeated the two actor rules above on the original, unchanged
+spellings. In disposable copies of each engine, we removed only the
+`isKnownPerson(text)` exception in `scanProcessors`. That exception
+combines name shape, an everyday-word filter and a given-name lookup.
+The change left the name dictionary available to other detectors and
+kept all input bytes and model settings fixed.
+
+| Demo, 3,456 original spellings | Whole | Unsafe |
+| ------------------------------ | ----: | -----: |
+| `b3b27c6`                      |    22 |     22 |
+| Same engine without that hint  |   875 |    934 |
+| `3bf643a`                      |    14 |     14 |
+| Same engine without that hint  |   532 |    572 |
+
+The 853 and 518 extra whole misses on unchanged input matched the
+respective increases when we altered the spelling and kept the original
+predictions. In the [ablation data](actor-ablation.csv), the two methods
+agree on whole and unsafe counts in every reported layout and case group
+across desktop, demo and rules. The 576 control output digests also
+matched between each engine and its ablation. Desktop still depended on
+the hint for partial coverage. At `3bf643a`, disabling it increased
+unsafe documents from 2 to 32 while whole misses rose from 0 to 1.
+
+This directly tests a specific branch on these templates. Agreement
+of grouped totals does not prove that the same individual predictions
+failed or that changing a letter always isolates a dictionary effect.
+For these data, comparing the original and altered inputs with fresh
+inference alone would attribute model sensitivity to the field rule.
+
+To reproduce, use the preceding commands for the two affected revisions.
+After extracting each archive, run the following
+from the repository root, then run the same scorer. The edit applies
+only to the archived file.
+
+```sh
+file="$dir/src/core/detect/records/assignments.ts"
+sed 's/ \&\& !isKnownPerson(text)//' "$file" > "$file.tmp"
+mv "$file.tmp" "$file"
+```
