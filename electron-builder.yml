@@ -12,6 +12,10 @@ files:
   - dist/**/*
   - "!node_modules/**/*"
 mac:
+  # Sign the whole bundle ad hoc. The nested frameworks have no Developer ID team.
+  identity: "-"
+  hardenedRuntime: false
+  notarize: false
   category: public.app-category.developer-tools
   icon: assets/macos/compiled/Icon.icns
   extendInfo:

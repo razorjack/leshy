@@ -79,6 +79,9 @@ jobs:
         run: |
           npm run desktop:dist -- --publish never --config.artifactName="$INSTALLER"
           test -s "release/$INSTALLER"
+      - name: Verify the macOS app signature
+        if: runner.os == 'macOS'
+        run: codesign --verify --deep --strict release/mac-arm64/Leshy.app
       - name: Install the Electron test driver
         run: npm install --no-save @playwright/test@1.63.0
       - name: Test the packaged app on macOS
