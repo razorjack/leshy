@@ -208,3 +208,42 @@ it("retains the closing delimiter when a prediction includes an argument quote",
   expect(output).toMatch(/^Reject\(17, '[^()]+?'\)\r\n$/);
   expect(output).not.toContain("Connor");
 });
+
+describe("human readable component labels", () => {
+  it.each([
+    ['{"displayName":"Connection Pool","type":"panel"}', "Connection Pool"],
+    ['job { label: "Memory Monitor" }', "Memory"],
+    ['service="Database Manager"', "Database Manager"],
+    ["[901] FAIL Thread Scheduler > retries", "FAIL Thread Scheduler"],
+    ["- Network Gateway\n+ added tests", "Gateway"],
+  ])("recognizes program context even for partial model spans in %s", async (input, text) => {
+    expect(await scrubbed(input, "person", text)).toBe(input);
+  });
+
+  it.each([
+    '{"displayName":"Connection Pool","type":"user"}',
+    '{"company":"Connection Pool","type":"widget"}',
+    '{"displayName":"Connection Pool","type":"widget","email":"a@b.test"}',
+    "contacted Connection Pool today",
+    'label: "Connection Pool Industries"',
+  ])("still protects a plausible company or person in %s", async (input) => {
+    expect(await scrubbed(input, "org", "Connection Pool")).not.toContain("Connection Pool");
+  });
+
+  it("protects real names in UI metadata", async () => {
+    const input = '{"displayName":"Olivia Broker","type":"widget"}';
+    expect((await scrub(input, { config })).output).not.toContain("Olivia");
+  });
+});
+
+it("does not borrow a widget type from a sibling object", async () => {
+  const input = '[{"displayName":"Traffic Monitor"},{"type":"widget"}]';
+  expect(await scrubbed(input, "org", "Traffic Monitor")).not.toContain("Traffic Monitor");
+});
+
+it("keeps a name in a test prefix covered", async () => {
+  const input = "[Klara Bell] PASS Cache Controller > initializes";
+  const output = await scrubbed(input, "person", "Klara Bell", "PASS Cache Controller");
+  expect(output).not.toContain("Klara");
+  expect(output).toContain("PASS Cache Controller");
+});

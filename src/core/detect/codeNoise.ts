@@ -43,13 +43,15 @@ const FRAMES = [
   /\b(?:Africa|America|Antarctica|Asia|Atlantic|Australia|Europe|Indian|Pacific)\/[A-Z][\w+-]*(?:\/[A-Z]\w*)?/g,
 ];
 
-export const frameRanges = (input: string): Range[] =>
-  FRAMES.flatMap((frame) =>
+export const frameRanges = (input: string): Range[] => [
+  ...componentRanges(input),
+  ...FRAMES.flatMap((frame) =>
     Array.from(input.matchAll(frame), (match) => ({
       start: match.index,
       end: match.index + match[0].length,
     })),
-  );
+  ),
+];
 
 const CLASS_SUFFIX =
   /^[A-Z]\w*[a-z\d](?:Adapter|Backend|BackOff|Builder|Cache|Class|Client|Collection|Command|Component|Config|Connection|Context|Controller|Error|Event|Exception|Factory|Failure|Filter|Form|Handler|Helper|Hook|Interceptor|Interface|Job|List|Listener|Loader|Lock|Logger|Mailer|Manager|Map|Middleware|Migration|Model|Module|Mutation|Page|Parser|Plugin|Policy|Pool|Processor|Provider|Proxy|Query|Queue|Reader|Record|Repository|Request|Resolver|Resource|Response|Route|Router|Runner|Schema|Screen|Serializer|Server|Service|Session|Set|Stack|State|Store|Stream|Task|Test|Thread|Transaction|Type|Validator|View|Worker|Writer)s?$/;
@@ -123,12 +125,53 @@ const neighbourhood = (input: string, { start, end }: Range): string => {
   return before.slice(blockStart + 1) + after.split(/\n\n/)[0]!;
 };
 
+// Component and personal display names share a field. Require a technical
+// noun phrase and evidence that the field belongs to program metadata.
+const COMPONENT =
+  /\b(?:application|background|build|cache|cluster|connection|database|debug|deployment|event|feature|file|http|job|message|network|process|query|request|resource|service|session|storage|system|traffic|access|audit|auth|error|memory|queue|task|thread|worker) (?:agent|broker|buffer|cache|client|config|console|controller|daemon|dispatcher|engine|filter|flag|gateway|handler|history|index|listener|loader|log|logger|manager|monitor|panel|pool|processor|queue|report|router|runner|scheduler|server|service|settings|status|store|task|toggle|tracker|viewer|worker)\b/gi;
+const DISPLAY_KEY = /^display_?name$/i;
+const UI_TYPE =
+  /"(?:kind|type)"\s*:\s*"(?:button|component|dialog|input|menu|module|panel|view|widget)"/i;
+const LABEL_FIELD = /\b(label|component|service|module|display_?name)["']?[ \t]*[:=][ \t]*["']?$/i;
+const LOG_PREFIX =
+  /^(?:\[[^\]\r\n]{1,60}\][ \t]+)?((?:[+-]|FAIL(?:ED)?|PASS(?:ED)?|SKIP(?:PED)?|ERROR|WARN|INFO|DEBUG)[ \t]+)$/;
+
+const uiLabel = (input: string, range: Range) => {
+  const left = input
+    .slice(Math.max(0, range.start - REACH), range.start)
+    .split(/[{}]/)
+    .at(-1)!;
+  const right = input.slice(range.end, range.end + REACH).split(/[{}]/)[0]!;
+  const block = left + right;
+  return UI_TYPE.test(block) && !PERSONAL_FIELD.test(block);
+};
+
+const componentRanges = (input: string): Range[] => {
+  const ranges = [];
+  for (const match of input.matchAll(COMPONENT)) {
+    const start = match.index;
+    const end = start + match[0].length;
+    const left = input.slice(Math.max(0, start - 100), start);
+    const field = left.match(LABEL_FIELD)?.[1];
+    if (field && /^(?:["']|[ \t]*(?:$|[,\r\n}]))/.test(input.slice(end, end + 40))) {
+      if (!DISPLAY_KEY.test(field) || uiLabel(input, { start, end })) ranges.push({ start, end });
+      continue;
+    }
+    const prefix = left.slice(left.lastIndexOf("\n") + 1).match(LOG_PREFIX)?.[1];
+    if (!prefix || !/^[ \t]*(?:$|[>:\r\n])/.test(input.slice(end, end + 40))) continue;
+    ranges.push({ start: start - prefix.length, end });
+  }
+  return ranges;
+};
+
 export const isTechnicalName = (
   key: string,
   value: string,
   input: string,
   range: Range,
 ): boolean => {
+  if (DISPLAY_KEY.test(key) && value.match(COMPONENT)?.[0] === value && uiLabel(input, range))
+    return true;
   if (TECHNICAL_PARENT.test(key)) return true;
   if (NAME_KEY.test(key) && WORKLOAD.test(value)) return true;
   if (!NAME_KEY.test(key) || /^\p{Lu}\p{Ll}+ \p{Lu}\p{Ll}+$/u.test(value)) return false;
