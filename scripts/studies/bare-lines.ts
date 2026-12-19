@@ -93,3 +93,33 @@ export const bareLines = (split: Split) => {
   // Changing the case of a leading house number leaves the short control unchanged.
   return [...new Map(rows.map((row) => [row.input, row])).values()];
 };
+
+// Compare the same record with a first-word reference and with the
+// complete name. A better field boundary can remove the only repeat seed.
+export const bareReferences = () => {
+  const rows: PrecisionCase[] = [];
+  for (const split of ["development", "transfer"] as const) {
+    for (const [index, [business]] of examples[split].entries()) {
+      const field = "company=" + business;
+      const word = business.split(" ")[0]!;
+      const variants = { short: word, upper: word.toUpperCase(), full: business };
+      for (const [form, text] of Object.entries(variants)) {
+        for (const template of ["@", "09:30 @: retry", "notify(@)", "@ failed"]) {
+          for (const first of [true, false]) {
+            const message = template.replace("@", text);
+            const input = first ? field + "\n" + message : message + "\n" + field;
+            const source = (first ? 0 : message.length + 1) + "company=".length;
+            const target = (first ? field.length + 1 : 0) + template.indexOf("@");
+            const gold = [
+              { start: source, end: source + business.length, type: "org" },
+              { start: target, end: target + text.length, type: "org" },
+            ].sort((a, b) => a.start - b.start);
+            const id = [split, index, "org", template, Number(first), form].join("/");
+            rows.push({ id, input, format: "org/" + form, gold, controls: [] });
+          }
+        }
+      }
+    }
+  }
+  return rows;
+};

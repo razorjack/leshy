@@ -33,3 +33,14 @@ marked offset. Reject candidates that cover new technical words in
 this panel. Check the original empty-field cases and the earlier
 regression suites before retaining an engine change. Keep the existing
 country pack and detector switches.
+
+## Repeat check before scoring the follow-up
+
+With rules, extending the company field in `company=Juniper Orchard LLC`
+caused a later `Juniper` to remain visible. Add a check where a
+reference to the first word is intentional. Cross all 16 companies
+with a short, uppercase or full mention, four message layouts and
+both orders. Score both occurrences. Check exact pseudonym agreement
+on the full mention separately. Partial names can refer to unrelated
+entities in practice. These inputs deliberately require linkage by
+coverage and cannot measure whether a short form is a good identifier.

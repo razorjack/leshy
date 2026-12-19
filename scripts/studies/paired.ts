@@ -1,5 +1,5 @@
 import { emptyLines, continuationValues, preservedContinuations } from "./empty-lines.ts";
-import { bareLines } from "./bare-lines.ts";
+import { bareLines, bareReferences } from "./bare-lines.ts";
 import { bannerCases } from "./banners.ts";
 import { accentCases } from "./accents.ts";
 import { accentReport } from "./accent-score.ts";
@@ -61,6 +61,7 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["empty-lines-transfer", () => emptyLines("transfer")],
   ["continuation-values", continuationValues],
   ["continuation-preserve", preservedContinuations],
+  ["bare-references", bareReferences],
   ["bare-lines", () => bareLines("development")],
   ["bare-lines-transfer", () => bareLines("transfer")],
   ["banner-person", () => bannerCases("person")],
