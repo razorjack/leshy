@@ -10,9 +10,9 @@ requires a separate decision.
 
 A [matching remote surname](ticket-scope.md#a-matching-declaration-can-reduce-coverage)
 made seven dialogue targets disappear on desktop WebAssembly. In six,
-the model still marked every source position. Check which combinations
-of type, score, boundaries and resolver context caused the loss. Hold
-three factors fixed and substitute the fourth from the paired input.
+the model still marked every source position. The [prediction substitutions](ticket-scope.md#which-prediction-changes-explain-the-losses)
+recovered those six by changing the label. The demo mostly lacked
+predictions to adjust.
 
 Test whether the engine can recover the reference without teaching it
 the fixture vocabulary. Include personal conversations about products,

@@ -2963,7 +2963,10 @@ uncovered 526 ambiguous ones, all of which would be whole misses under
 a personal reading. We kept whole-document resolution.
 
 Reproduce with the [ticket comparison](ticket-scope.md#reproduce-the-ticket-comparison)
-and inspect [both directions of change](ticket-scope.csv). To isolate
-the mechanism, transfer the label, score or geometry separately across
-each of the seven prediction pairs before resolution. Repeat on new
-authored language before drawing conclusions about other conversations.
+and inspect [both directions of change](ticket-scope.csv). The [paired substitutions](ticket-scope.md#which-prediction-changes-explain-the-losses)
+showed an asymmetry. In four desktop pairs, changing either label or
+score alone repaired the miss, but changing both was needed to recreate
+it on the other input. The demo lacked an overlapping prediction in
+32 of 36 losses. These are interventions on already decoded predictions.
+Repeat on new authored language before drawing conclusions about other
+conversations.

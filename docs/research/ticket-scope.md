@@ -124,6 +124,45 @@ and increased it in 112. With the resolver split it reduced masking in
 418 and increased it in 46. The shared inference pass still saw the
 remote declaration. Isolating resolution did not isolate the model.
 
+### Which prediction changes explain the losses?
+
+We selected all 43 dialogue pairs that lost at least one masked unit
+after the declaration changed. This is a retrospective diagnosis.
+For each direction, keep the destination text and all predictions
+away from the target. Transfer the source predictions that intersect
+the target, translating offsets relative to the reference. Require
+identical text under each transferred prediction. With one overlapping
+prediction on each side we also transferred every nonempty subset of
+three properties. The label includes both type and detector. Range
+means both endpoints. Scores are copied after model decoding, so
+these combinations need not be predictions the model would emit.
+
+The [interventions](ticket-intervention.csv) reproduced the donor's
+target mask in both directions in all 43 pairs when transferring the
+complete set of touching predictions. The mechanisms differed.
+
+- Desktop had one missing prediction and six changed labels. Changing
+  only the label back to person recovered all six. Changing only the
+  score recovered four. Changing only the endpoints recovered none.
+  In the reverse direction, changing the label alone caused two misses.
+  For the other four, changing both label and score caused the loss.
+  A property sufficient to repair an error need not be sufficient
+  to reproduce it in the other direction.
+- The demo had 32 cases without a touching prediction on the matching
+  side. One of those had two on the rotated side. In the remaining four
+  pairs the endpoints alone reproduced both masks. Changing only the
+  score did not recover any of those four. A post-decoding score change
+  cannot manufacture the 32 missing predictions.
+
+To reproduce, copy [ticket-intervention.ts](../../scripts/studies/ticket-intervention.ts)
+and [ticket-score.ts](../../scripts/studies/ticket-score.ts) from the
+commit adding this section into the ticket comparison directory below.
+Run the former with `wasm` and `demo-wasm` under the same timing wrapper.
+Each CSV row shows the observed masks and the results of inserting
+predictions from the other member of the pair. Each bit corresponds
+to a source unit in the reference. Blanks denote inapplicable arms.
+The hashes on each backend's first row cover all 3,072 dialogue pairs.
+
 ### Replacement spelling
 
 On the demo, the technical target matched only the remote fake surname
