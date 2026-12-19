@@ -2860,3 +2860,66 @@ WebAssembly outputs changed. The native counts were 1,189 and seven.
 Every changed output repaired a split. Scoring the entire input as a
 control for grapheme comparisons found no newly touched characters.
 Desktop WebAssembly still replaced 437 more unmarked UTF-16 units.
+
+## Correcting an identity key can make apparent agreement worse
+
+A short reference and a full name can share a fake for the wrong
+reason. The [previous token filter](../../src/core/generate/derive.ts)
+required two letters per word and excluded combining marks. With the
+same salt, separate documents declaring `민수 박` and `민수 김` both
+produced `billie bode`. Their keys contained only `민수`. Distinct people
+in the same document can be harder to diagnose because the collision
+check can retry the second replacement. Test the documents separately.
+
+The converse occurs when both words are excluded. For `माया सिंह` the
+full replacement used both words, while a linked reference to `माया`
+fell back to a key containing only the mention. A resolver can assign
+the right owner yet produce a different fake.
+
+In a development trial on the [same script fixture](#repairing-character-boundaries-too-early-can-expose-a-name),
+we first matched complete components in direct conversation. Preserving
+both components in the generator then raised rules-only agreement from
+1,696 to 2,152 among 2,172 comparable references. On demo WebAssembly
+it **fell** from 566 to 506 among 2,418 comparable references. The number
+of fully covered references did not change. One example was
+`ประภา สมบูรณ์` and `Thanks, ประภา!`. The full replacement changed from
+`wm weber` to `freda ebert`. The model already detected the entire
+mention, so there was no gap for the resolver to fill. The independent
+replacement stayed `wm`. Before the key correction both values happened
+to use the same incomplete identity.
+
+The [resolver](../../src/core/detect/variants.ts) now carries the link
+through an exact semantic person match when one declaration supplies
+the component in direct conversation. It also covers missing components
+in these contexts. The declaration must identify a person and contain
+two uncased words. Either word can match in NFC without accent folding.
+The rule does not choose between competing owners. See [mapping
+compatibility](../adr/0002-consistency-derivation.md#two-part-names-in-uncased-scripts)
+and [regression cases](../../tests/uncased.test.ts).
+
+| Backend             | Set         | Complete references | Matching word / comparable before | Matching word / comparable after |
+| ------------------- | ----------- | ------------------: | --------------------------------: | -------------------------------: |
+| Rules               | Development |       1,464 → 2,172 |                     1,456 / 1,464 |                    2,152 / 2,172 |
+| Rules               | Transfer    |       1,464 → 2,160 |                     1,460 / 1,464 |                    2,156 / 2,160 |
+| Desktop WebAssembly | Development |       2,264 → 2,474 |                       389 / 2,082 |                      980 / 2,289 |
+| Desktop WebAssembly | Transfer    |       2,246 → 2,467 |                       390 / 1,991 |                    1,042 / 2,202 |
+| Demo WebAssembly    | Development |       2,310 → 2,507 |                       525 / 2,262 |                    1,156 / 2,418 |
+| Demo WebAssembly    | Transfer    |       2,101 → 2,415 |                       652 / 1,618 |                    1,253 / 1,885 |
+
+The [paired counts](script-references.csv) compare the integrated rule to
+`b86cb96`. No marked units lost coverage and no extra unmarked units
+changed on these sets. Agreement requires an exact replacement for
+both ranges and a two-word fake for the declaration, then compares the
+corresponding word ignoring case. Comparability itself changes, so these
+are counts on different subsets. An identical spelling is an observable
+property of the export. It does not prove that the correct person owns
+the reference. Collisions and retries can still break links. Existing
+technical false alarms remain common. The layouts do not include a
+technical label in direct conversation or establish which ticket owns
+a mention.
+
+For [results by script and encoding](script-groups.csv), use the same
+[paired runner](service-pairs.md#reproduction), suites and backends as
+the character-boundary study, with `b86cb96` and the commit adding this
+section. The two intermediate trials were exploratory. The archived
+comparison covers the integrated change.

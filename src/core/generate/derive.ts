@@ -43,6 +43,11 @@ export const deriveSeed = async (
   return new DataView(digest).getUint32(0, false);
 };
 
+// Removing a single letter or a component with vowel marks can collapse
+// distinct two-part identities onto the same remaining word.
+export const isUncasedPair = (parts: string[]): parts is [string, string] =>
+  parts.length === 2 && parts.every((word) => /^\p{Lo}[\p{Lo}\p{M}]*$/u.test(word));
+
 /**
  * Splits an email local part / username into name-ish tokens so linked
  * identities work: tokens of "jan.kowalski" == tokens of "Jan Kowalski"
@@ -53,6 +58,7 @@ export const nameTokens = (value: string): string[] | null => {
     .normalize("NFC")
     .toLowerCase()
     .split(/[._+\-\s]+/);
+  if (isUncasedPair(parts)) return parts;
   const tokens = parts
     .map((part) => part.replace(/\d+/g, ""))
     .filter((part) => /^\p{L}{2,}$/u.test(part));

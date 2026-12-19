@@ -5,7 +5,7 @@ import { scanKeyValues, type KeyValue } from "./keyContext.ts";
 import { isProcessActor, isProcessLabel, isRoleField, isServiceLabel } from "./operational.ts";
 import { completePersonField } from "./fieldValue.ts";
 import { nameVariants } from "./names.ts";
-import { findVariants } from "./variants.ts";
+import { findVariants, linkReferences, uncasedReferences } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
 import { dropWeakGuesses, filterSemantic, separateParties } from "./semanticNoise.ts";
 import { nameTokens, normalise } from "../generate/derive.ts";
@@ -344,26 +344,23 @@ const occurrencesOf = (text: string, input: string, wordStarts: Map<string, numb
  * only where a detector found it: a repeat of `Bennett` must not rewrite part
  * of a "Maya Bennett" the user chose to keep.
  */
-const findRepeats = (
-  spans: Span[],
-  input: string,
-  keep: string[],
-  processEnds: Set<number>,
-): Span[] => {
+const findRepeats = (spans: Span[], input: string, keep: string[], processEnds: Set<number>) => {
+  const references = uncasedReferences(input, spans);
   const seeds = repeatSeeds(spans);
   const variants = findVariants(
     input,
     distinctValues(spans).filter((span) => !isUncertainWord(span)),
     processEnds,
   );
-  if (seeds.length === 0 && variants.length === 0) return [];
+  if (!seeds.length && !variants.length && !references.length) return { references, repeats: [] };
 
   const wordStarts = indexWords(input);
   const keptRanges = sortMerged(keep.flatMap((text) => occurrencesOf(text, input, wordStarts)));
   const repeats = seeds.flatMap((seed) =>
     occurrencesOf(seed.text, input, wordStarts).map((range) => ({ ...seed, ...range })),
   );
-  return outside(keptRanges, [...repeats, ...nameVariants(input, seeds), ...variants]);
+  const matches = [...references, ...repeats, ...nameVariants(input, seeds), ...variants];
+  return { references, repeats: outside(keptRanges, matches) };
 };
 
 /**
@@ -473,7 +470,8 @@ export const resolve = (
 
   const settledSpans = settleOverlaps(allowed(mergedSpans), detectors, input);
   const { roles, processEnds } = serviceRoles(input, keyValues);
-  const repeats = findRepeats(settledSpans, input, keep, processEnds).filter((span) => {
+  const { references, repeats } = findRepeats(settledSpans, input, keep, processEnds);
+  const eligible = repeats.filter((span) => {
     if (span.type === "dob" && /^[T ]\d\d:/.test(input.slice(span.end, span.end + 4))) return false;
     const next = input.slice(span.end, span.end + 10);
     if (/^\s*(?:=>|=)/.test(next)) return false;
@@ -483,7 +481,7 @@ export const resolve = (
   const enabled = new Set(
     detectors.filter((detector) => detector.enabled).map((detector) => detector.id),
   );
-  const repeatSpans = allowed(repeats.filter((span) => enabled.has(span.detector)));
+  const repeatSpans = allowed(eligible.filter((span) => enabled.has(span.detector)));
 
   const completed = completeLetters(input, settledSpans, allowed);
   const filled = fillGaps(completed, repeatSpans, input);
@@ -495,7 +493,7 @@ export const resolve = (
       : [];
   const spans = filterServices(input, kept.length ? outside(kept, filled) : filled, roles);
   const ranges = kept.length ? sortMerged([...protectedRanges, ...kept]) : protectedRanges;
-  return { spans, protectedRanges: ranges, fields: keyValues };
+  return { spans: linkReferences(spans, references), protectedRanges: ranges, fields: keyValues };
 };
 
 // A selection is an explicit correction even if a preserve rule matched.

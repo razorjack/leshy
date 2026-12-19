@@ -57,6 +57,24 @@ then tries a deterministic numeric or `redacted_` placeholder. If that also
 fails, the scan fails. Retrying changes the linked seed too. A collision can
 therefore break a name/email link or change a replacement between documents.
 
+### Two-part names in uncased scripts
+
+For two components made of Unicode other letters (`Lo`) with optional
+combining marks, keep both components in the linked identity key.
+The previous token filter could drop a single letter or a component
+containing a vowel mark. For example, `민수 박` and `민수 김` both reduced
+to `민수`. If neither component qualified, an isolated reference could
+derive its seed from only the isolated word.
+
+This changes existing mappings for affected names, login names and
+mailbox local parts with the same two tokens. NFC normalization keeps
+canonically equivalent spellings together. A component in a direct
+reference can reuse the corresponding word of a declared name, including
+when a model independently recognized the same range as a person.
+Position means order in the record. It does not imply a cultural naming
+convention. When two declarations compete for the same component, this
+rule does not select an owner.
+
 ### Canonically equivalent addresses
 
 The engine passes full addresses to generation in NFC after decoding.

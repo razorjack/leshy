@@ -1,4 +1,4 @@
-import { normalise } from "../generate/derive.ts";
+import { isUncasedPair, normalise } from "../generate/derive.ts";
 import { isGivenName } from "../generate/givenNames.ts";
 import { diagnosticText } from "./diagnosticText.ts";
 import { tradingName } from "./companies.ts";
@@ -116,6 +116,27 @@ interface Lone {
   part: NamePart;
 }
 
+interface Addressed {
+  seed: Span;
+  part: "first" | "last";
+  shared: boolean;
+}
+
+const addAddressed = (
+  names: Map<string, Addressed>,
+  word: string,
+  seed: Span,
+  part: Addressed["part"],
+) => {
+  const prior = names.get(word);
+  if (!prior) names.set(word, { seed, part, shared: false });
+  else if (
+    prior.part !== part ||
+    normalise(prior.seed.text, "person") !== normalise(seed.text, "person")
+  )
+    prior.shared = true;
+};
+
 /**
  * Lookups keyed by whole words, so a paste with thousands of people costs one
  * lookup per word instead of one comparison per person.
@@ -127,7 +148,7 @@ interface Index {
   firstStems: Set<string>;
   glued: Map<string, Form>;
   logins: Map<string, Identity>;
-  addressed: Map<string, { seed: Span; shared: boolean }>;
+  addressed: Map<string, Addressed>;
   lone: Map<string, Lone>;
   loneStems: Map<string, Lone>;
 }
@@ -165,10 +186,7 @@ const addPerson = (index: Index, identity: Identity): void => {
   if (identity.kind !== "name") return;
   if (!isEverydayWord(first)) addOnce(index.lone, first, { identity, word: first, part: "first" });
   else if (identity.seed.source === "key-context" && isGivenName(first)) {
-    const prior = index.addressed.get(first);
-    if (!prior) index.addressed.set(first, { seed: identity.seed, shared: false });
-    else if (normalise(prior.seed.text, "person") !== normalise(identity.seed.text, "person"))
-      prior.shared = true;
+    addAddressed(index.addressed, first, identity.seed, "first");
   }
   if (isEverydayWord(surname)) return;
   const lone: Lone = { identity, word: surname, part: "last" };
@@ -317,6 +335,49 @@ const isAddressed = (input: string, part: Part): boolean => {
   );
 };
 
+const addressedSpan = (input: string, part: Part, alias: Addressed) => {
+  // A shared reference identifies no single owner. Derive a separate fake.
+  if (alias.shared) return spanAt(input, alias.seed, part.start, part.end);
+  return namePartSpan(input, alias.seed, part, alias.part);
+};
+
+// The identifier splitter separates some vowel marks from their letters.
+// Index complete uncased components without removing diacritics.
+export const uncasedReferences = (input: string, seeds: Span[]): Span[] => {
+  const names = new Map<string, Addressed>();
+  for (const seed of seeds) {
+    if (seed.type !== "person" || seed.source !== "key-context") continue;
+    const words = seed.text.normalize("NFC").split(/[ \t]+/);
+    if (!isUncasedPair(words)) continue;
+    addAddressed(names, words[0], seed, "first");
+    addAddressed(names, words[1], seed, "last");
+  }
+  if (!names.size) return [];
+  const variants: Span[] = [];
+  for (const match of input.matchAll(/\p{Lo}[\p{Lo}\p{M}]*/gu)) {
+    const folded = match[0].normalize("NFC");
+    const alias = names.get(folded);
+    if (!alias) continue;
+    const part = { start: match.index, end: match.index + match[0].length, folded };
+    if (!isInCode(input, part) && isAddressed(input, part))
+      variants.push(addressedSpan(input, part, alias));
+  }
+  return variants;
+};
+
+// A model may already have covered the exact word. Gap filling then has
+// nothing to add, but the explicit reference still identifies the person.
+export const linkReferences = (spans: Span[], references: Span[]): Span[] => {
+  if (!references.length) return spans;
+  const byStart = new Map(references.map((reference) => [reference.start, reference]));
+  return spans.map((span) => {
+    if (span.type !== "person" || span.source !== "semantic" || span.validated) return span;
+    const reference = byStart.get(span.start);
+    if (!reference?.name || reference.end !== span.end) return span;
+    return { ...span, name: reference.name };
+  });
+};
+
 const loneName = (index: Index, part: Part, capitalised: boolean) => {
   const exact = index.lone.get(part.folded);
   if (exact || !capitalised) return exact;
@@ -334,10 +395,7 @@ const loneAt = (input: string, part: Part, index: Index): Span[] => {
   if (part.folded.length < (capitalised ? 3 : 4) || isInCode(input, part)) return [];
   if (lone) return [namePartSpan(input, lone.identity.seed, part, lone.part)];
   if (!addressed || !isAddressed(input, part)) return [];
-  // Two declared people can share a first name. Cover it without
-  // attributing the message to whichever declaration appeared first.
-  if (addressed.shared) return [spanAt(input, addressed.seed, part.start, part.end)];
-  return [namePartSpan(input, addressed.seed, part, "first")];
+  return [addressedSpan(input, part, addressed)];
 };
 
 /** `mnowak`, the usual login for Maria Nowak. */

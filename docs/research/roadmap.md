@@ -100,6 +100,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Names in uncased scripts](observations.md#correcting-an-identity-key-can-make-apparent-agreement-worse)
+  recovered direct references and corrected a mapping collision. Check
+  technical referents in conversational contexts, mixed scripts, competing
+  declarations and alternative salts. Count links broken by a retry.
+
 - [Character boundaries](observations.md#repairing-character-boundaries-too-early-can-expose-a-name)
   improved when semantic predictions were expanded after filtering and
   overlap resolution. Diagnose splits that survive without a model.
