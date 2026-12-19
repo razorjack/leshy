@@ -3253,3 +3253,16 @@ WebAssembly reproduced the worker's full result digest on every
 panel. This is evidence for replay on this machine and these inputs.
 Check a different architecture and edit history before assuming the
 same equivalence there.
+
+## Terminal layouts accounted for most safety gains in the older panel
+
+Of 164 desktop WebAssembly documents that became safe across 55 older
+suites, 148 came from two terminal panels. On demo the same two panels
+accounted for all 43. The 600-document benchmark had no changed output.
+[The audit](shipping.md#full-regression-panel-through-the-name-list-change)
+used identical cached predictions, checked gains and losses at every
+marked position and found no coverage loss. All five configurations
+also included 172 more unmarked terminal style units inside replacement
+ranges while preserving the original style sequences. Reweighting the
+panels or counting every masked control byte as damaged text would
+change the apparent size or cost of the improvement.

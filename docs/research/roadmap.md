@@ -86,6 +86,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- The [full regression panel](shipping.md#full-regression-panel-through-the-name-list-change)
+  concentrated safety gains in two terminal suites. Measure per-incident
+  changes on independently sourced formats before estimating adoption
+  benefits from the pooled counts.
+
 - [Fixed-width separators](separators.md#results) affected different
   records before and after resolution despite nearly equal totals.
   Check standalone partnerships and lists in actual directory formats.

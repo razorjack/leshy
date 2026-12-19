@@ -333,3 +333,63 @@ in the paired Node runner. The other names match. Compare with
 `wasm` and `demo-wasm` using the same engine. The workers used a warm
 cache across consecutive rows within each suite. The machine was
 under shared load. No speed comparison is intended.
+
+## Full regression panel through the name list change
+
+Across the [same 55 suites](#regression-panel-through-4471394) and
+386,633 rows per configuration, the desktop WebAssembly pipeline
+changed 1,597 results between `a78653c` and `61f546e`. Only 24 suites
+changed at all. The other configurations saw fewer changed outputs.
+All five gained marked coverage without losing any previously covered
+marked position, introducing a newly unsafe document or adding a
+clean alarm. An unsafe document has at least one uncovered identifying
+character under the [scorer](../../scripts/climb/score.ts). This also
+checks literal reappearance. It does not measure indirect disclosure
+through linked replacements.
+
+| Configuration       | Changed results | Unsafe before → after | Whole misses removed, net | Clean alarms before → after | Marked units gained |
+| ------------------- | --------------: | --------------------: | ------------------------: | --------------------------: | ------------------: |
+| Desktop WebAssembly |           1,597 |       21,127 → 20,963 |                        38 |             15,030 → 14,990 |               2,028 |
+| Demo WebAssembly    |             330 |       57,201 → 57,158 |                        40 |               8,518 → 8,517 |                 438 |
+| Rules               |             387 |     108,731 → 108,427 |                        53 |               2,045 → 2,045 |               3,220 |
+| Desktop native      |           1,595 |       21,120 → 20,956 |                        36 |             15,020 → 14,980 |               2,025 |
+| Demo native         |             330 |       57,201 → 57,158 |                        40 |               8,518 → 8,517 |                 438 |
+
+Of the 164 newly safe desktop WebAssembly rows, 148 came from the two
+terminal suites. All 43 demo improvements came from those same suites.
+Do not use the imbalance of these synthetic families to estimate
+benefits for typical users. The 600-document `fresh` panel had no
+changed output on any backend. On the 1,920-row `original` panel, the
+number of inexact spans fell by one on desktop and four on demo,
+with no change to document safety. The published edition is unchanged.
+
+Each configuration newly masked 172 units of terminal style sequences.
+The spans include those sequences and the generated output retains
+them. No terminal style changed. These account for the newly touched
+mixed controls on 49 desktop and rules rows and 48 demo rows. Apart
+from style sequences, newly masked unmarked units stayed at the
+earlier counts of 437 for desktop WebAssembly, 440 for desktop native,
+five for each demo and zero for rules. Desktop WebAssembly restored
+122 unmarked units and demo restored two. See the [letter-boundary
+study](script-boundaries.csv) for why unmarked characters can include
+parts of an already masked grapheme.
+
+### Audit trail
+
+Use the [initial table](session-audit.csv) with the 36
+[replacement rows](session-audit-final.csv) keyed by backend and
+suite. The replacements contain complete comparisons with `a78653c`.
+Do not add them to the earlier counts. For a direct reproduction, run
+the paired runner at `61f546e` with that baseline and `61f546e` as
+the two endpoints. Corpus and prediction hashes must match the earlier
+table. These runs used the existing synthetic predictions and shared
+machine load.
+
+We verified the complete output digest of each endpoint, including
+metadata and leftovers. The full comparison through `0dcb17b` supplied
+239 unchanged rows whose output digests and summaries matched
+`8efce69`. We replayed the other 36 from `a78653c` to `8efce69`
+and checked both endpoint digests. Finally we screened every source
+for at least two copies of the same spaced slash, hyphen or middle
+dot, a necessary condition for the [list change](separators.md#accepted-scope).
+None of the 146 eligible rows per backend changed at `61f546e`.
