@@ -3189,3 +3189,20 @@ selected 44 of 88 desktop errors. Prioritizing documents with no
 replacements selected zero. That last policy led on transfer. Compare
 the same documents with an unrelated, reliably detected field added
 before concluding that an empty output is a useful trigger.
+
+## Finding more fields can expose part of an already detected value
+
+The [multiline assignment study](empty-lines.md#a-new-detection-can-introduce-a-preserve-rule)
+produced two scanner variants with identical output on both 11,520-row
+pools and 384 sensitive continuation controls. A unit test distinguished
+them. A second reading of `id=alice` inside a password could invoke
+database ID preservation for `alice`. The original detection still
+covered the entire token before resolution.
+
+The unrestricted variant lost 2,688 marked units in 336 of 384
+follow-up documents per pipeline without adding a single whole miss.
+These are seven distinct values repeated under different conditions.
+Skipping redundant nested readings preserved the baseline on every
+continuation control while retaining all observed gains on child fields.
+Test preserve rules as part of the output whenever a parser starts
+emitting overlapping fields.

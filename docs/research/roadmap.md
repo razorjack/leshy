@@ -86,6 +86,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Empty assignments](empty-lines.md#results) hid child fields. A
+  second reading also introduced preserve rules inside some sensitive
+  values. Check [where bare values end](bare-lines.md) before extending
+  coverage to the remaining multiword addresses and companies.
+
 - [Second-pass masks](second-pass.md#results) completed partial names
   while expanding existing technical alarms. [Explicit declarations](accents.md#results)
   improved agreement without another model call. Check ambiguous
