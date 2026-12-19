@@ -1739,3 +1739,43 @@ the first occurrence uncovered a copy that `84ad1bf` had protected.
 The [regression tests](../../tests/revisions.test.ts) now cover hexadecimal
 tokens with only letters or only digits and abbreviated IDs. This study
 does not establish safety for arbitrary passwords or transformed credentials.
+
+## Caption detection can affect a person in a different table
+
+The demo previously covered both words of `Job Taylor` in the following
+synthetic input. Recognizing `JOB WORKER` as a caption before resolving
+repeats left only `Taylor` covered.
+
+```text
+id;category;active
+42;"JOB WORKER";true
+id;full_name;active
+43;extra;"Job Taylor";false
+```
+
+The first data row under `full_name` has one extra cell. The scanner
+rejected the table, so the first name depended on the earlier match.
+An early filter reduced the native demo's total exposed documents from
+54 to 39 but newly exposed three documents. It lost 12 marked UTF-16
+units across four inputs. One was already partially exposed. Counting
+only newly unsafe documents would miss that loss.
+
+At `34392c6` the scanner checks each caption row against its numeric
+and boolean columns. It filters detections after resolving repeats.
+A malformed first row with a leading counter can supply a name-shaped
+value aligned from either end. The next line remains available to the
+outer scanner. A full trading name repeated elsewhere can still cause
+both occurrences to change, even if one is a caption.
+
+Reproduce with [paired.ts](../../scripts/studies/paired.ts) on `columns`
+between `0b9df37` and `34392c6`. The [generator](../../scripts/studies/columns.ts)
+produces 5,760 development inputs with 1,152 clean controls. GLiNER
+WebAssembly changed 609 → 173 controls and exposed 14 → 0 documents.
+Newmean WebAssembly changed 380 → 94 and exposed 54 → 0. The rules
+alone exposed 512 → 0, including 416 names on misaligned rows. No
+marked units lost coverage. These are repeated layouts with a small
+vocabulary. The early filter was a discarded development trial. To test
+its mechanism, remove the first table from the example and compare the
+second table's detections at `0b9df37` with and without that context.
+In that check, native Newmean predicted only `Taylor` on the second table
+in both versions of the input. Coverage of `Job` changed in the resolver.
