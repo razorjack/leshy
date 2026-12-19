@@ -1187,3 +1187,60 @@ for model in desktop demo; do
   done
 done
 ```
+
+## A surname can change an earlier label beyond the model window
+
+Changing only the last surname in a log changed redactions in the
+first message even when every model prediction there stayed identical.
+In one pair, `{"menu":"Current Branch","active":true}` precedes
+`full_name="Nina Moreno"`.
+Changing the surname to `Branch` gives the repeat matcher a reason to
+rewrite part of the menu. Adding 72 intervening log lines preserves this
+effect. In a streaming editor, invalidating only model windows near the
+edit could leave obsolete replacements in the preview.
+
+We crossed 24 deliberately chosen word collisions with eight layouts,
+four types of initial text, three distances and two surnames. The
+[4,608 records](../../scripts/studies/distance.ts) include technical
+labels, people with matching and unrelated surnames, and companies whose
+names extend the labels. Line templates differ in letters so digit-based
+compaction leaves the padding intact. The following counts are for the
+192 technical label pairs at each of 24 and 72 intervening lines. The two
+distances gave identical counts. Each row counts labels newly touched
+when the last surname changed. A label already touched in both arms
+does not contribute.
+
+| Pipeline               | Before (`f2d2708`) | After (`c836592`) | Pairs with changed first-message predictions |
+| ---------------------- | -----------------: | ----------------: | -------------------------------------------: |
+| GLiNER X-Small, native |                 61 |                40 |                                            0 |
+| Newmean Small, native  |                 82 |                60 |                                            0 |
+| Rules only             |                112 |                82 |                                     No model |
+
+For comparison, with no padding, first-message predictions changed in
+191 GLiNER and 37 Newmean pairs. This comparison includes scores, so
+a changed prediction need not change a boundary. The unchanged predictions
+at a distance and the rules-only effect point to postprocessing. The
+resolver follows names across the whole input, even when the model cannot
+see both occurrences together. We now skip isolated surname propagation
+inside recognized control captions and recognize more of those captions.
+Full-name matches still apply. The change uncovered zero previously masked
+gold code units on these records. It leaves collisions in ambiguous contexts
+where a matching name could identify someone. These constructed surnames
+measure susceptibility, not frequency in user data.
+
+Stage `src/core` and `leshy.config.ts` from the two revisions under
+`.benchmark/distance/before` and `.benchmark/distance/after`. With verified
+local assets and `LESHY_LOAD` set per the [timing protocol](timing.md), run
+
+```sh
+for model in rules desktop demo; do
+  LESHY_RUN="distance-$model" node --import ./scripts/record-timing.ts \
+    scripts/studies/paired.ts "$model" distance .benchmark/distance/before .benchmark/distance/after
+done
+```
+
+Compare `before.distance` and `after.distance` at `24/0` and `72/0`.
+The [scorer](../../scripts/studies/distance-score.ts) compares all model
+entries starting in the first message and counts changes in both directions
+at the marked position. For a check independent of the model, use
+`tests/context.test.ts` with the same label and an unrelated field.
