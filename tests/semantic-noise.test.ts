@@ -963,3 +963,36 @@ it("recognizes a numbered exception only where followed by a stack frame", async
   expect(output).not.toContain("Mira Aster");
   expect(diagnosticRanges(header)).toEqual([]);
 });
+
+it("keeps numbers and separators outside a company cell when the prediction crosses columns", async () => {
+  for (const delimiter of [";", "|", "\t"]) {
+    const header = ["quantity", "description", "total"].join(delimiter);
+    const row = ["21", "North Shore GmbH", "48"].join(delimiter);
+    const output = await scrubbed(header + "\n" + row, "org", row);
+    const parts = output.split("\n")[1]!.split(delimiter);
+    expect(parts).toHaveLength(3);
+    expect(parts[0]).toBe("21");
+    expect(parts[1]).not.toContain("North Shore");
+    expect(parts[2]).toBe("48");
+  }
+});
+
+it("retains a neighboring identity inside a weak company prediction", async () => {
+  for (const other of ["Mara Lake", "李", "90210", "N."]) {
+    const text = "River Works LLC;" + other;
+    const row = "record;description;detail\n8;" + text;
+    const semantic = async (input: string) =>
+      (await tagging("org", text)(input)).map((span) => ({ ...span, score: 0.43 }));
+    const output = (await scrub(row, { config, semantic })).output;
+    expect(output).not.toContain("River Works");
+    expect(output).not.toContain(other);
+  }
+});
+
+it("still finds the next table after a block of measured values", async () => {
+  const input = "id;description;total\n5;Deal Ltd;12\nid;username;age\n3;rose;56";
+  const result = await scrub(input, { config });
+  expect(result.output).not.toContain("Deal Ltd");
+  expect(result.output).not.toContain("rose");
+  expect(result.output).toContain(";12\nid;username;age\n3;");
+});

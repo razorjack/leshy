@@ -1,3 +1,4 @@
+import { isExplicitCompany } from "../companies.ts";
 import { field, isBareLiteral } from "../keyContext.ts";
 import type { Cell, IsField, Records } from "./types.ts";
 
@@ -104,6 +105,31 @@ export const addRow = (records: Records, headers: Cell[], cells: Cell[]): boolea
   return true;
 };
 
+const MEASURE = /^(?:qty|quantity|count|total|subtotal|units|price|amount)$/i;
+const DESCRIPTION = /^(?:description|detail|item|product|title|label)$/i;
+
+// Only trim a numeric edge cell if the row aligns with its header.
+// Splitting a weak prediction on every separator can leave an adjacent
+// name unprotected when it loses the support of the stronger company.
+const measureCells = (input: string, records: Records, header: Row, row: Row) => {
+  const last = row.cells.length - 1;
+  if (row.cells.length !== header.cells.length || last < 1) return false;
+  let found = false;
+  for (const index of [0, last]) {
+    if (!MEASURE.test(header.cells[index]!.value)) continue;
+    const cell = row.cells[index]!;
+    if (!/^\d{1,8}(?:[.,]\d{1,3})?$/.test(cell.value)) continue;
+    const adjacent = row.cells[index === 0 ? 1 : last - 1]!;
+    if (!isExplicitCompany(adjacent.value)) continue;
+    const start = index === 0 ? cell.start : adjacent.start + adjacent.value.length;
+    const end = index === 0 ? adjacent.start : cell.start + cell.value.length;
+    if (!/^[\d.,;| \t"']+$/.test(input.slice(start, end))) continue;
+    records.syntax.push({ start, end });
+    found = true;
+  }
+  return found;
+};
+
 const isHeader = (cells: Cell[], isField: IsField): boolean => {
   const named = cells.filter((column) => column.value !== "");
   return (
@@ -113,10 +139,19 @@ const isHeader = (cells: Cell[], isField: IsField): boolean => {
   );
 };
 
+const isMeasureHeader = (cells: Cell[]) =>
+  cells.some(({ value }) => DESCRIPTION.test(value)) && isHeader(cells, (key) => MEASURE.test(key));
+
 type ReadRow = (input: string, start: number) => Row;
 
 /** Reads rows below an accepted header; returns where the table ends. */
-const readBody = (records: Records, input: string, header: Row, read: ReadRow): number => {
+const readBody = (
+  records: Records,
+  input: string,
+  header: Row,
+  options: { read: ReadRow; measureOnly: boolean },
+): number => {
+  const { read, measureOnly } = options;
   let end = header.end;
   let rows = 0;
   while (end < input.length) {
@@ -129,6 +164,10 @@ const readBody = (records: Records, input: string, header: Row, read: ReadRow): 
     }
     const row = read(input, start);
     if (rows === 0 && row.cells.length !== header.cells.length && read !== readAlignedRow) break;
+    // A description/total header alone must not consume a subsequent
+    // table with personal columns. Require fresh evidence on each row.
+    const measured = measureCells(input, records, header, row);
+    if (measureOnly && !measured) break;
     if (row.cells.length < 2 || !addRow(records, header.cells, row.cells)) break;
     rows++;
     end = row.end;
@@ -158,8 +197,10 @@ const delimitedTables = (input: string, records: Records, isField: IsField): voi
     if (line.length < 4000 && /\p{L}/u.test(line)) {
       for (const read of headerReaders(line)) {
         const header = read(input, start);
-        if (header.end !== end || !isHeader(header.cells, isField)) continue;
-        next = readBody(records, input, header, read);
+        if (header.end !== end) continue;
+        const measureOnly = !isHeader(header.cells, isField);
+        if (measureOnly && !isMeasureHeader(header.cells)) continue;
+        next = readBody(records, input, header, { read, measureOnly });
         if (next !== end) break;
       }
     }
