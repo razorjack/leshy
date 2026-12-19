@@ -11,6 +11,8 @@ import { digest, report, score } from "../climb/score.ts";
 import { distanceReport } from "./distance-score.ts";
 import { qualifiedCases } from "./qualified.ts";
 import { homonymCases } from "./homonyms.ts";
+import { canonicalReport } from "./canonical-score.ts";
+import { canonicalCases } from "./canonical.ts";
 import { echoCases } from "./echoes.ts";
 import { declarationCases } from "./declarations.ts";
 import { businessCases } from "./business.ts";
@@ -37,6 +39,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["qualified-confirm", () => qualifiedCases("confirm")],
   ["homonyms", () => homonymCases("explore")],
   ["homonyms-confirm", () => homonymCases("confirm")],
+  ["canonical", () => canonicalCases("explore")],
+  ["canonical-confirm", () => canonicalCases("confirm")],
   ["echoes", () => echoCases("explore")],
   ["echoes-confirm", () => echoCases("confirm")],
   ["declarations", () => declarationCases("explore")],
@@ -72,17 +76,20 @@ const engine = async (root: string) => {
   const results = report();
   const hashes: string[] = [];
   let mixed = 0;
+  const canonical = name?.startsWith("canonical") ? canonicalReport() : undefined;
   const distance = name === "distance" ? distanceReport() : undefined;
   const run = async (row: ControlledCase, predictions: Prediction[]) => {
     const { input } = row;
     const out = await scrub(input, { config, semantic: async () => restore(input, predictions) });
     const prior = results.counts.unsafeDocuments;
     score(results, row, out);
+    const unsafe = prior !== results.counts.unsafeDocuments;
+    canonical?.record(row, predictions, row.gold.length > 0 ? unsafe : out.replacements.length > 0);
     const output = digest(out);
     hashes.push(output);
     distance?.record(row, predictions, out.replacements);
     if (touchedControl(row, out.replacements)) mixed++;
-    return { spans: out.replacements, output, unsafe: prior !== results.counts.unsafeDocuments };
+    return { spans: out.replacements, output, unsafe };
   };
   return {
     run,
@@ -91,6 +98,7 @@ const engine = async (root: string) => {
       mixed,
       outputs: digest(hashes),
       distance: distance?.summary(),
+      canonical: canonical?.summary(),
     }),
   };
 };
