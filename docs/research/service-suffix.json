@@ -1,0 +1,23 @@
+{
+  "backend": "wasm",
+  "split": "confirm",
+  "pairs": 180,
+  "alone": 20,
+  "newline": {
+    "alarms": 20,
+    "cleared": 0,
+    "introduced": 0
+  },
+  "retry": {
+    "alarms": 12,
+    "cleared": 8,
+    "introduced": 0
+  },
+  "person": {
+    "alarms": 0,
+    "cleared": 20,
+    "introduced": 0
+  },
+  "corpus": "3e05d36496a0d6981c719b0efe747c71b0f47b2680ce854dc493429e6e5a75d5",
+  "predictions": "347fa7b781c312f2700c99e65d0f11d156c1b8fc5c990c82342862f409220e17"
+}
