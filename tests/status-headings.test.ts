@@ -56,3 +56,58 @@ it("limits suppression to spans inside the label, even when the model includes t
     "Alba White",
   ]);
 });
+
+it("separates dated speakers from severity levels and neighboring events", async () => {
+  for (const time of [
+    "[21:37:40.038] ",
+    "03:24:52,938 ",
+    "[2026-03-29 12:45:12] ",
+    "2026-07-26T14:50:48.278Z ",
+    "2026-04-12T18:35:12+02:00 INFO ",
+    "07:04:23 WARN ",
+  ]) {
+    const input = time + "Nina Fox: ready\r\n" + time + 'TRANSFER STARTED: full_name="Lena Scott"';
+    expect(await matches(input), time).toEqual(["Nina Fox", "Lena Scott"]);
+    expect(await matches(time + "Backup finished: ok\nSupport: checking")).toEqual([]);
+  }
+  expect(await matches("2024-12-01T30:61:19Z Nina Fox: ready")).toEqual([]);
+  expect(await matches("2024-12-01T11:23:19Z Unlisted Heading: ok\nSupport: checking")).toEqual([]);
+});
+
+it("keeps an event as a message only when a speaker and the complete line support it", async () => {
+  const event = "Backup Started";
+  const run = async (input: string) => {
+    const start = input.indexOf(event);
+    const signal: Span = {
+      start,
+      end: start + event.length,
+      text: event,
+      detector: "org",
+      type: "org",
+      score: 0.99,
+      source: "semantic",
+    };
+    return matches(input, [signal]);
+  };
+  expect(await run("08:14 Nina Fox: Backup Started #21")).toEqual(["Nina Fox"]);
+  expect(await run("08:14 Nina Fox: Backup Started Today")).toContain(event);
+  expect(await run('08:14 Nina Fox: Backup Started\ncompany="Backup Started LLC"')).toContain(
+    event,
+  );
+  expect(await run('08:14 Backup Started: retry\ncompany="Backup Started"')).toContain(event);
+  expect(await run("08:14 Nina Fox: Backup Started" + " ".repeat(260) + "Today")).toContain(event);
+});
+
+it("only ignores predictions confined to the clock at the start of the line", async () => {
+  const input = "08:14 Nina Fox: ready\n2026-03-16T13:58:20Z Inbox: ok";
+  const signals: Span[] = ["08:14", "2026-03-16T13:58:20Z"].map((text) => ({
+    start: input.indexOf(text),
+    end: input.indexOf(text) + text.length,
+    text,
+    detector: "address",
+    type: "address",
+    score: 0.99,
+    source: "semantic",
+  }));
+  expect(await matches(input, signals)).toEqual(["Nina Fox"]);
+});

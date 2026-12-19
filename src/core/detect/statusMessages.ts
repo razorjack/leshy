@@ -1,3 +1,5 @@
+import { isKnownPerson } from "./names.ts";
+import { LOG_TIME, LOG_LEVEL } from "./logTime.ts";
 import type { Range } from "./ranges.ts";
 
 // Fixed feedback from a program. Only try the phrase grammar at a
@@ -43,24 +45,60 @@ const PROGRESS = [
   /^(?:(?:acesso|pedido|pagamento|sessão|conexão|transferência|download|atualização|tarefa|operação) (?:negad[oa]|recusad[oa]|perdid[oa]|concluíd[oa]|expirad[oa]|disponível|cancelad[oa])|dados recebidos|cópia de segurança|arquivo não encontrado)$/i,
 ];
 
-// The clock that identifies a chat speaker also precedes system events.
-// Require the entire heading, including the colon before its details.
-const HEADING =
-  /^[ \t]*(?:\[?(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\]?[ \t]+)?(\p{L}[\p{L}\p{M}]{0,40}(?:[ \t]{1,6}[\p{L}\p{M}]{1,40}){1,4}):[ \t]+(?=\S)/dgmu;
+// A lifecycle event needs both an operation and a result. A verb or
+// a department name alone is too weak to overrule a possible speaker.
+const EVENTS = [
+  /^(?:connection|session|transfer|transaction|upload|download|import|export|backup|job|task|service|server|request|sync|update|installation|login|operation) (?:started|stopped|finished|ended|completed|established|closed|opened|reset|interrupted|refused|restored|aborted|timed out|paused|resumed|failed|succeeded)$/,
+  /^(?:(?:file|message|data|request|response|packet) (?:sent|received|uploaded|downloaded|saved|deleted|created|not found)|(?:access|permission) (?:granted|revoked))$/,
+  /^(?:(?:połączenie|sesja|zadanie|operacja|pobieranie|przesyłanie|logowanie|żądanie|aktualizacja) (?:nawiązan[ae]|zamknięt[ae]|rozpoczęt[ae]|zakończon[ae]|przerwan[ae]|utracon[ae]|nieudan[ae]|odrzucon[ae])|(?:rozpoczęto|zakończono|przerwano|wznowiono|anulowano) (?:pobieranie|wysyłanie|przesyłanie|operację|zadanie|aktualizację)|(?:odebrano|wysłano|utracono|zapisano) (?:dane|plik|wiadomość)|plik (?:wysłany|odebrany|zapisany))$/,
+  /^(?:(?:verbindung|sitzung|sicherung|übertragung|vorgang|aufgabe|anmeldung|dienst|installation|download|upload|import|export|aktualisierung) (?:gestartet|gestoppt|beendet|unterbrochen|abgeschlossen|abgebrochen|hergestellt|geschlossen|getrennt|erstellt|verfügbar|fehlgeschlagen)|(?:datei|daten|nachricht|antwort) (?:hochgeladen|gesendet|empfangen|gespeichert|nicht gefunden))$/,
+  /^(?:(?:connexion|session|sauvegarde|tâche|opération|transfert|téléchargement|installation|service|requête) (?:établi|fermé|ouvert|démarré|arrêté|terminé|interrompu|annulé|refusé|rejeté|échoué|expiré)e?|(?:message|fichier|données|réponse) (?:envoyé|reçu|enregistré|introuvable)e?s?)$/,
+  /^(?:(?:conexión|sesión|transferencia|descarga|carga|servicio|tarea|operación|solicitud|instalación|actualización|inicio de sesión) (?:establecid|cerrad|iniciad|terminad|finalizad|interrumpid|cancelad|rechazad|fallid|expirad)[oa]|(?:archivo|mensaje|datos|respuesta) (?:enviad|recibid|guardad)[oa]s?)$/,
+  /^(?:(?:connessione|sessione|trasferimento|download|upload|backup|accesso|servizio|attività|operazione|richiesta|installazione|aggiornamento) (?:stabilit|chius|avviat|terminat|interrott|annullat|rifiutat|fallit|scadut)[oa]|(?:file|messaggio|dati|risposta) (?:inviat|ricevut|salvat)[oai])$/,
+  /^(?:(?:conexão|sessão|transferência|download|upload|backup|acesso|serviço|tarefa|operação|pedido|solicitação|instalação|atualização|pagamento) (?:estabelecid|encerrad|iniciad|terminad|finalizad|concluíd|interrompid|cancelad|recusad|rejeitad|expirad)[oa]|(?:arquivo|mensagem|dados|resposta) (?:enviad|recebid|salv)[oa]s?)$/,
+];
+
+const outcome = (text: string) => {
+  const value = text
+    .normalize("NFC")
+    .replace(/[ \t]+/g, " ")
+    .toLowerCase();
+  if (
+    STATUS.some((pattern) => pattern.test(value)) ||
+    PROGRESS.some((pattern) => pattern.test(value)) ||
+    EVENTS.some((pattern) => pattern.test(value))
+  )
+    return value;
+};
+
+// A speaker may also quote a complete event as the message. Keep
+// ticket numbers, syntax and arbitrary text outside the event itself.
+const WORDS = /\p{L}[\p{L}\p{M}]{0,40}(?:[ \t]{1,6}[\p{L}\p{M}]{1,40}){1,4}/u;
+const HEADING = new RegExp(
+  String.raw`^[ \t]*(${LOG_TIME}(?:${LOG_LEVEL.source})?)?(${WORDS.source}):[ \t]+(?=\S)`,
+  "dgmu",
+);
+const BODY = new RegExp(String.raw`(${WORDS.source})([ \t]+#\d{1,10})?[ \t]*(?=\r|\n|$)`, "uy");
+const RETRY = /(?:retry|attempt|backoff)(?=(?:[ \t]+\(attempt \d{1,3}\))?[ \t]*(?:\r|\n|$))/y;
 
 export const statusHeadings = (input: string) => {
   const ranges = [];
   for (const match of input.matchAll(HEADING)) {
-    const value = match[1]!
-      .normalize("NFC")
-      .replace(/[ \t]+/g, " ")
-      .toLowerCase();
-    if (
-      !STATUS.some((pattern) => pattern.test(value)) &&
-      !PROGRESS.some((pattern) => pattern.test(value))
-    )
+    const heading = match[2]!;
+    const start = match.index + match[0].length;
+    const value = outcome(heading);
+    if (value) {
+      RETRY.lastIndex = start;
+      const end = RETRY.test(input) ? RETRY.lastIndex : match.indices![2]![1] + 1;
+      ranges.push({ start: match.index, end, value });
       continue;
-    ranges.push({ start: match.index, end: match.indices![1]![1] + 1, value });
+    }
+    if (!isKnownPerson(heading)) continue;
+    BODY.lastIndex = start;
+    const body = BODY.exec(input);
+    if (!body || (!match[1] && !body[2])) continue;
+    const message = outcome(body[1]!);
+    if (message) ranges.push({ start, end: start + body[1]!.length, value: message });
   }
   return ranges;
 };
