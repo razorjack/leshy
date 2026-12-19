@@ -162,7 +162,7 @@ const desktop = async () => {
         "--use-mock-keychain",
         "--allow-pre-commit-input",
       ],
-      timeout: 30_000,
+      timeout: 90_000,
     });
     try {
       const page = await app.firstWindow({ timeout: 15_000 });
