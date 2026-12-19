@@ -6,13 +6,12 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## Next session · Review mixed documents
+## Next session · Review with an unrelated field
 
-Test the [review policies](review-budget.md) on documents with several
-fields. Add a reliably detected unrelated identity and measure whether
-it conceals other errors from the ranking. Check false alarms and whole
-misses separately. Compare the cost of extra inference with reviewing
-more documents, including a one-pass baseline.
+Run the [paired append experiment](review-appendix.md) to separate
+ranking changes from actual new errors. Check whether a signal using
+one model pass can also point to the missed value. Compare the cost
+of extra inference with reviewing more documents.
 
 ## Queued experiments
 
@@ -119,7 +118,8 @@ These are open questions, not claims of novelty.
 - [Document review budgets](review-budget.md#results) changed the
   preferred policy across eleven adapters. A score that counts probes
   adding coverage beat symmetric changes for whole misses at the primary
-  budget. Recheck on mixed documents and measure review time.
+  budget. On [mixed documents](mixed-review.md#results), the usefulness
+  of a second model depended on direction. Measure review time separately.
 
 - [Matching surname interventions](ticket-scope.md#which-prediction-changes-explain-the-losses)
   separated label, score and endpoint failures. Four proposed

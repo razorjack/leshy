@@ -3173,3 +3173,19 @@ in a single spelling contrast, Weiß and WEISS. Count names and layouts
 as well as documents. The study assumes the two mentions are the same
 person. An explicit company conflict blocks reconciliation, but two people
 can share an identical spelling.
+
+## The direction of a model comparison matters for review
+
+In the [mixed review study](mixed-review.md#finding-a-document-and-locating-its-error),
+ranking by units the desktop pipeline added to demo selected an expected
+216.3 validation documents with a wholly missed occurrence at 251 reviews.
+In 215.3 it also pointed to a miss. Reversing the models, only 13 of
+28.4 selected errors had that property. When both models miss the same
+field, a disagreement somewhere else may identify a difficult document
+without giving the reviewer a useful location.
+
+At the same budget a one-pass measure of decoded versus final coverage
+selected 44 of 88 desktop errors. Prioritizing documents with no
+replacements selected zero. That last policy led on transfer. Compare
+the same documents with an unrelated, reliably detected field added
+before concluding that an empty output is a useful trigger.
