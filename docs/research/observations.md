@@ -1136,3 +1136,54 @@ for model in rules desktop demo; do
   done
 done
 ```
+
+## Wording matters even when the log format stays fixed
+
+The status filter in `a15c3b9` removed every observed clean alarm on
+the messages used to develop it. Changing only their wording reduced the
+fraction of alarms removed to **27% with GLiNER X-Small and 28% with
+Newmean Small**. These are native CPU runs against the resolver in
+`06a0504`. Both versions received identical model predictions for each
+input. The model ran again for the reworded inputs.
+
+| Model          | Wording     | Clean records changed before / after | Statuses changed next to a person before / after |
+| -------------- | ----------- | -----------------------------------: | -----------------------------------------------: |
+| GLiNER X-Small | Development |                            1,424 / 0 |                                          833 / 0 |
+| GLiNER X-Small | Reworded    |                        1,368 / 1,002 |                                        794 / 595 |
+| Newmean Small  | Development |                              582 / 0 |                                          370 / 0 |
+| Newmean Small  | Reworded    |                            566 / 409 |                                        377 / 285 |
+
+Each column has 2,160 opportunities per row. We used 12 messages each
+in English, Polish, German, Spanish, French and Italian, ten layouts and
+three casing or context variants. The second set keeps the same offsets
+before the message, wrapper, case transformation and accompanying names.
+It omits the duplicated person-only inputs. Adding ` GmbH` to each phrase
+tests whether the filter suppresses part of a company name. Neither run
+exposed a previously covered marked character. Existing misses remain,
+including partial company names.
+
+The change also recognizes a test runner's `FAIL` prefix. Excluding that
+layout, the new wording still reduced the benefit to 302 of 1,168 alarms
+for GLiNER and 151 of 549 for Newmean. We wrote the additional phrases
+after freezing the filter, with knowledge of the rules. Some change the
+meaning slightly. These synthetic phrases are related, and the proportions
+do not estimate general accuracy or differences between language populations.
+A format-only split can overstate how well a phrase list will work on
+different applications. Vary wording independently when testing such a rule.
+
+To reproduce, stage the two revisions' `src/core` and `leshy.config.ts` in
+`.benchmark/status/before` and `.benchmark/status/after`. Use the current
+[paired runner](../../scripts/studies/paired.ts) with local dependencies
+and verified weights. Set `LESHY_LOAD` per the [timing protocol](timing.md).
+Compare `falseAlarms`, `mixed` and `changes.lost`. For the sensitivity check,
+omit rows with `format === "spec"` from the
+[generator](../../scripts/studies/statuses.ts).
+
+```sh
+for model in desktop demo; do
+  for suite in statuses reworded; do
+    LESHY_RUN="status-$model-$suite" node --import ./scripts/record-timing.ts \
+      scripts/studies/paired.ts "$model" "$suite" .benchmark/status/before .benchmark/status/after
+  done
+done
+```

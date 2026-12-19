@@ -11,6 +11,17 @@ const messages = {
   it: "Verifica necessaria|Approvazione richiesta|Accesso negato|Permesso negato|Richiesta non riuscita|Sessione scaduta|Richiesta non valida|Connessione rifiutata|Pagamento in sospeso|File non trovato|Servizio non disponibile|Autenticazione richiesta",
 };
 
+// An additional probe written after the first status filter was frozen.
+// Keep the original layouts and change the wording of each message.
+const reworded: typeof messages = {
+  en: "Verification needed|Awaiting approval|Access forbidden|Insufficient permissions|Operation failed|Please sign in again|Bad request|Could not connect|Awaiting payment|Missing file|Service offline|Login required",
+  pl: "Wymagany przegląd|Oczekiwanie na zatwierdzenie|Brak dostępu|Niewystarczające uprawnienia|Błąd żądania|Sesja zakończona|Błędne żądanie|Brak połączenia|Oczekiwanie na płatność|Plik nie istnieje|Usługa wyłączona|Wymagane logowanie",
+  de: "Verifizierung erforderlich|Freigabe erforderlich|Kein Zugriff|Berechtigung fehlt|Fehler bei der Anfrage|Sitzung beendet|Fehlerhafte Anfrage|Verbindung verweigert|Zahlung offen|Datei fehlt|Dienst nicht erreichbar|Bitte anmelden",
+  es: "Verificación requerida|Pendiente de aprobación|Acceso prohibido|Sin permisos|Error de solicitud|Sesión expirada|Solicitud no válida|No se pudo conectar|En espera de pago|Falta el archivo|Servicio fuera de línea|Autenticación necesaria",
+  fr: "Contrôle requis|En attente de validation|Accès interdit|Autorisations insuffisantes|Requête échouée|Session terminée|Requête incorrecte|Échec de la connexion|En attente du paiement|Fichier non trouvé|Service inaccessible|Connexion requise",
+  it: "Verifica richiesta|In attesa di approvazione|Accesso vietato|Permessi insufficienti|Errore nella richiesta|Sessione terminata|Richiesta errata|Connessione non riuscita|Pagamento in attesa|File mancante|Servizio non raggiungibile|Autenticazione necessaria",
+};
+
 const layouts = {
   explore: {
     diff: "@@ -4,1 +4,1 @@\n- pending\n+ $V",
@@ -92,9 +103,11 @@ const context = (serial: number, style: number) => {
   ).join("");
 };
 
-export const statusCases = (split: Split) => {
+export const statusCases = (study: Split | "reworded") => {
+  const split = study === "reworded" ? "explore" : study;
+  const vocabulary = study === "reworded" ? reworded : messages;
   const rows: PrecisionCase[] = [];
-  for (const [language, translations] of Object.entries(messages)) {
+  for (const [language, translations] of Object.entries(vocabulary)) {
     for (const [index, phrase] of translations.split("|").entries()) {
       const first = names[split][index]!.split(" ")[0]!;
       const languageIndex = Object.keys(messages).indexOf(language);
@@ -109,7 +122,9 @@ export const statusCases = (split: Split) => {
           const prefix = context(index + 10, style);
           const start = prefix.length + template.indexOf("$V");
           for (const [variant, slot] of variants(split, status, name).entries()) {
-            const id = [split, language, format, index, style, variant].join("/");
+            // The person alone would duplicate an exploration input.
+            if (study === "reworded" && variant === 1) continue;
+            const id = [study, language, format, index, style, variant].join("/");
             const input = prefix + template.replace("$V", slot.value);
             const row: PrecisionCase = { input, id, format, gold: [], controls: [] };
             const span = { start, end: start + slot.value.length };

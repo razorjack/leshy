@@ -28,3 +28,20 @@ it("keeps status controls aligned with people and companies in distinct messages
   expect(texts.size).toBe(21600);
   expect(identifiers.size).toBe(texts.size);
 });
+
+it("changes only status wording in the lexical transfer probes", () => {
+  const original = new Map(statusCases("explore").map((row) => [row.id, row]));
+  const changed = statusCases("reworded");
+  const layouts = new Set<string>();
+  for (const row of changed) {
+    const prior = original.get(row.id.replace("reworded", "explore"))!;
+    if (prior.input === row.input) throw new Error(row.id);
+    const shape = (example: typeof row) => {
+      const { start, end } = example.controls[0] ?? example.gold[0]!;
+      return example.input.slice(0, start) + "##" + example.input.slice(end);
+    };
+    if (shape(row) !== shape(prior)) throw new Error(row.id);
+    layouts.add(row.input);
+  }
+  expect(layouts.size).toBe(8640);
+});

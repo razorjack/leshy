@@ -11,6 +11,7 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const cases = (name: string): ControlledCase[] => {
+  if (name === "reworded") return statusCases("reworded");
   if (name === "statuses") return statusCases("explore");
   if (name === "statuses-confirm") return statusCases("confirm");
   if (name === "diagnostics") return diagnosticCases("explore");
@@ -18,7 +19,7 @@ const cases = (name: string): ControlledCase[] => {
   if (name === "transfer") return transferCases();
   if (name === "explore" || name === "confirm") return precisionCases(name);
   throw new Error(
-    "Choose transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses or statuses-confirm",
+    "Choose transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses, statuses-confirm or reworded",
   );
 };
 
