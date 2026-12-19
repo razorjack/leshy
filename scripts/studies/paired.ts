@@ -1,3 +1,4 @@
+import { bundleCases, bundleReport } from "./bundles.ts";
 import { terminalSymbolCases } from "./terminal-symbols.ts";
 import { widgetCases } from "./widgets.ts";
 import { tradingFormCases } from "./trading-forms.ts";
@@ -51,6 +52,7 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["headings-first", () => headingCases("explore", "first")],
   ["headings-second", () => headingCases("explore", "second")],
   ["headings-confirm", () => headingCases("confirm")],
+  ["bundles", bundleCases],
   ["terminal-symbols", terminalSymbolCases],
   ["highlight", highlightCases],
   ["revisions", () => revisionCases("explore")],
@@ -120,6 +122,7 @@ const engine = async (root: string) => {
   const canonical = name?.startsWith("canonical") ? canonicalReport() : undefined;
   const terminal =
     name?.startsWith("terminal") || name === "highlight" ? terminalReport() : undefined;
+  const bundles = name === "bundles" ? bundleReport() : undefined;
   const distance = name === "distance" ? distanceReport() : undefined;
   const run = async (row: ControlledCase, predictions: Prediction[]) => {
     const { input } = row;
@@ -131,6 +134,7 @@ const engine = async (root: string) => {
     canonical?.record(row, predictions, row.gold.length > 0 ? unsafe : out.replacements.length > 0);
     const output = digest(out);
     hashes.push(output);
+    bundles?.record(row, out.replacements);
     distance?.record(row, predictions, out.replacements);
     if (touchedControl(row, out.replacements)) mixed++;
     return { spans: out.replacements, output, unsafe };
@@ -142,6 +146,7 @@ const engine = async (root: string) => {
       mixed,
       outputs: digest(hashes),
       terminal: terminal?.summary(),
+      bundles: bundles?.summary(),
       distance: distance?.summary(),
       canonical: canonical?.summary(),
     }),
