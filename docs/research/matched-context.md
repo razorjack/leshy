@@ -60,3 +60,26 @@ authored examples. These results cannot estimate real-world prevalence
 or identify a particular attention mechanism. Content and token identity
 change together. No new rule should be selected using these outputs as
 independent validation.
+
+## Exploratory diagnostics
+
+After inspecting initial results, we added [two follow-up checks](../../scripts/studies/matched-diagnostics.ts).
+The primary ranking uses the first suffix. Repeat that calculation with
+each of the 32 suffixes as the reference. Keep the 31 other distinct
+conditions as comparisons. Exclude the repeated baseline. Score the
+decoded model and the complete pipeline separately, using the original
+model confidence in both rankings. Restrict both to first-hand model
+hits under the selected suffix. Also remove the technical class. Every
+hit on a technical target fails the raw mask test by definition, which
+can affect the pooled ranking. Count one-class rankings as undefined.
+
+When only the pipeline changes the target mask, check for predictions
+that cross the suffix boundary. Among cases with no crossing, retain
+only those with identical ordered offsets, types and detectors in the
+prefix after applying the calibrated floor. Vary only the prefix scores
+on the first input with its original suffix predictions. Compare the
+resulting sequence of masks with the observed sequence. Conversely, fix
+prefix scores to the first set while varying the rest of the input and
+predictions. Report whether any masks still differ. The interventions
+test the resolver on these particular score substitutions. They cannot
+explain why the model emitted those scores.

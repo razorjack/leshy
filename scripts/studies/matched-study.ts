@@ -30,7 +30,7 @@ export const targetMask = (target: ContextTarget, spans: { start: number; end: n
   return mask.join("");
 };
 
-const resolvedMask = async (target: ContextTarget, input: string, entries: Prediction[]) => {
+export const resolvedMask = async (target: ContextTarget, input: string, entries: Prediction[]) => {
   const result = await scrub(input, {
     config: defaults,
     semantic: async () => restore(input, entries),
@@ -46,7 +46,18 @@ const resolvedMask = async (target: ContextTarget, input: string, entries: Predi
 
 type Infer = (input: string, index: number) => Promise<Prediction[] | null>;
 
-export const matchedStudy = async (targets: ContextTarget[], floor: number, infer: Infer) => {
+type Observer = (
+  target: ContextTarget,
+  rows: Decision[],
+  predictions: Prediction[][],
+) => Promise<void>;
+
+export const matchedStudy = async (
+  targets: ContextTarget[],
+  floor: number,
+  infer: Infer,
+  observe?: Observer,
+) => {
   const groups = new Map<string, ReturnType<typeof matchedMetrics>>();
   const predictions: string[] = [],
     decisions: string[] = [];
@@ -56,6 +67,7 @@ export const matchedStudy = async (targets: ContextTarget[], floor: number, infe
     const rows: Decision[] = [];
     let fixed: Prediction[] | undefined;
     const hashes = [];
+    const decoded: Prediction[][] = [];
     for (const suffix of conditions) {
       const input = target.input + suffix;
       const entries = await infer(input, predictions.length);
@@ -64,6 +76,7 @@ export const matchedStudy = async (targets: ContextTarget[], floor: number, infe
       predictions.push(hash);
       hashes.push(hash);
       const spans = entries.filter((span) => span.score >= floor);
+      if (observe) decoded.push(spans);
       fixed ??= spans;
       const scores = spans
         .filter((span) => span.end > target.start && span.start < target.end)
@@ -78,6 +91,7 @@ export const matchedStudy = async (targets: ContextTarget[], floor: number, infe
     }
     if (hashes[0] !== hashes.at(-1)) repeats++;
     decisions.push(digest(rows));
+    await observe?.(target, rows.slice(0, -1), decoded.slice(0, -1));
     for (const group of ["all", "role/" + target.role, "layout/" + target.layout]) {
       const metrics = groups.get(group) ?? matchedMetrics();
       metrics.add(target, rows);
