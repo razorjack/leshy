@@ -87,6 +87,13 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Localized name fields](localized-fields.md#results) improved coverage,
+  mostly for names present in both dictionaries. The first-name controls
+  exposed damage to actions that validation messages missed. Cross
+  independently authored local actions with unfamiliar names, including
+  words that double as surnames. Measure the action separately from the
+  rest of the line.
+
 - [Node output](node-records.md) separated incomplete fields, damaged
   schemas and inconsistent pseudonyms. The [55-suite replay](shipping.md#regression-panel-through-4471394)
   barely exercised the new formats. Try other printers and check the

@@ -4,7 +4,11 @@ import {
   fieldReadings,
   localizedFields,
 } from "../scripts/studies/localized-fields.ts";
-import { localizedReport } from "../scripts/studies/localized-score.ts";
+import {
+  actionRange,
+  localizedReport,
+  nameVocabulary,
+} from "../scripts/studies/localized-score.ts";
 
 it("keeps local label and name variants aligned in UTF-16 source coordinates", () => {
   const a = localizedFields("development"),
@@ -32,12 +36,32 @@ it("keeps local label and name variants aligned in UTF-16 source coordinates", (
   expect(controls.every((r) => !r.gold.length)).toBe(true);
 });
 
+it("keeps each spelling and layout of an identity in the same vocabulary group", () => {
+  for (const pool of ["development", "transfer"] as const) {
+    const buckets = new Map<string, Set<string>>();
+    for (const row of localizedFields(pool)) {
+      const name = row.id.split("/")[2]!;
+      const seen = buckets.get(name) ?? new Set<string>();
+      seen.add(nameVocabulary(row));
+      buckets.set(name, seen);
+    }
+    expect(buckets.size).toBe(12);
+    expect([...buckets.values()].every((group) => group.size === 1)).toBe(true);
+    expect(new Set([...buckets.values()].flatMap((seen) => [...seen])).size).toBeGreaterThan(1);
+  }
+});
+
 it("keeps the first name marked when the rest is a status", () => {
   const rows = fieldContinuations();
   expect(rows).toHaveLength(2160);
   for (const row of rows) {
     const { start, end } = row.gold[0]!;
     const value = row.input.slice(start, end);
+    if (row.id.startsWith("action/")) {
+      const range = actionRange(row);
+      if (!/^[a-z]+(?: +[a-z]+)?$/.test(row.input.slice(range.start, range.end)))
+        throw Error(row.id);
+    }
     if (
       !value ||
       value.includes(" ") !== row.id.startsWith("surname/") ||
@@ -46,6 +70,23 @@ it("keeps the first name marked when the rest is a status", () => {
     )
       throw Error(row.id);
   }
+});
+
+it("separates damage to an action from damage to its following metadata", () => {
+  const row = fieldContinuations().find((entry) => entry.id.startsWith("action/"))!;
+  const report = localizedReport();
+  const { start, end } = actionRange(row);
+  expect(row.input.slice(start, end)).toBe("disconnected");
+  const state = row.input.indexOf("state", end);
+  const mask = (sourceStart: number) => ({
+    output: String(sourceStart),
+    unsafe: false,
+    spans: [{ sourceStart, sourceEnd: sourceStart + 1 }],
+  });
+  report.record(row, mask(state), mask(start));
+  const groups = report.summary();
+  expect(groups.action!.changes.newMixed).toBe(0);
+  expect(groups["action/text"]!.changes.newMixed).toBe(1);
 });
 
 it("separates a complete mask from exact boundaries and counts added message damage", () => {

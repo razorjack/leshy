@@ -3081,3 +3081,25 @@ from wider raw predictions. The engine generated two additional fakes
 for those fragments. Include syntax in exact output checks and measure
 unmarked changes even on mixed documents where all marked values are
 correct. [Reproduction and scope](node-records.md#delimiters-after-resolving-a-field).
+
+## A broader negative control can undercount new damage
+
+A proposed field rule left every rules-only validation message unchanged
+but newly covered the action after a genuine first name in 540 of 1,080
+cases, including `Alice disconnected`. On desktop WebAssembly the count
+depended on how we defined the control. Checking everything after the
+first name counted 446 newly affected records. Isolating the action
+counted 482. A record with an already damaged separator or metadata
+field could lose its action without becoming a new failure under the
+broader definition. Counting newly covered source units also catches
+extensions of partial masks.
+
+The [field experiment](localized-fields.md#measuring-the-action-separately)
+used twelve first names, English actions, ten labels and repeated
+layouts. We added the paired action controls during development and
+isolated the verb after selecting the rule. The accepted change kept
+every action output unchanged. In a separate transfer panel, five of
+twelve identities accounted for all newly covered whole misses in both
+shipping configurations. Those five matched both name dictionaries.
+Report dictionary membership alongside language and layout before
+attributing gains to better handling of a language.
