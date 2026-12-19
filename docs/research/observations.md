@@ -2941,3 +2941,29 @@ technical label to a person. The study deliberately assigns ownership
 within the record. [Reversing that assumption](ticket-scope.md#local-attribution-results)
 changes the cost of the same decision. See the [paired counts](record-owners.csv)
 and [reproduction steps](ticket-scope.md#reproduce-the-owner-comparison).
+
+## A matching surname can remove a previously covered reference
+
+Changing only a distant declaration from a different name to the
+matching name improved whole-reference coverage on desktop WebAssembly
+from 3,053 to 3,064 out of 3,072. The [paired analysis](ticket-scope.md#a-matching-declaration-can-reduce-coverage)
+found 18 gains and seven complete losses. Six losses retained full
+coverage at the model stage. In all six the earlier person prediction
+became an organization prediction. These examples involve three
+surnames, two message templates and one engine version. The observation
+does not establish that the label alone caused the loss.
+
+Separating the two excerpts **after** inference still allowed the remote
+name to affect the target. For technical text on desktop, 253 masks
+changed on the original whole-document comparison and 464 changed with
+resolution split. The model still read both excerpts. An evaluation of
+record boundaries needs separate controls for model context and resolver
+context. A split that cleared 343 additional technical targets also
+uncovered 526 ambiguous ones, all of which would be whole misses under
+a personal reading. We kept whole-document resolution.
+
+Reproduce with the [ticket comparison](ticket-scope.md#reproduce-the-ticket-comparison)
+and inspect [both directions of change](ticket-scope.csv). To isolate
+the mechanism, transfer the label, score or geometry separately across
+each of the seven prediction pairs before resolution. Repeat on new
+authored language before drawing conclusions about other conversations.

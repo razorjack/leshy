@@ -58,6 +58,105 @@ separately. Reject a production split that loses any marked offset even
 if it clears many technical controls. A different experiment could
 change the choice of owner while retaining all existing coverage.
 
+## Splitting at a known boundary
+
+A split prevented some unwanted replacements, but it also left
+identifying text visible. We rejected wholesale splitting. The result
+depends on both the model and the type of reference.
+
+Each column below covers the 3,072 documents in which the remote
+declaration matches the short form. A loss means at least one source
+unit was covered in the whole document and exposed after splitting.
+We kept semantic predictions fixed. All declarations stayed fully
+covered. On rotated declarations the split never changed target
+coverage. Neither salt changed these paired mask counts.
+
+| Backend             | Dialogue losses / eligible | Technical labels with less masking / eligible | Ambiguous targets with less masking / eligible |
+| ------------------- | -------------------------: | --------------------------------------------: | ---------------------------------------------: |
+| Rules               |              1,776 / 3,072 |                                 1,776 / 3,072 |                                  1,360 / 3,072 |
+| Desktop WebAssembly |                  0 / 3,071 |                                   343 / 3,072 |                                    526 / 3,071 |
+| Demo WebAssembly    |                876 / 3,071 |                                 1,425 / 3,072 |                                  1,325 / 3,071 |
+
+The desktop result would look favorable if we scored only the first
+two columns. Of the 343 technical labels that became visible, 309
+were button captions. All 526 affected ambiguous targets became
+entirely visible too. This is a benefit if they are labels and an
+exposure if they are names. On the demo the number of entirely visible
+dialogue references rose from 460 to 1,257. Another 79 documents
+account for the remaining net increase in partial coverage.
+
+A different request ID did not resolve the trade-off. Among 768
+matching dialogue cases per relationship, the demo lost coverage in
+304 with the same ID, 298 with a different ID and 274 without IDs.
+With a matching declaration beside the reference as well as a remote
+one, the split changed no target mask for any role or backend. Identical
+masks can still conceal [different owners](#local-attribution-results).
+
+### A matching declaration can reduce coverage
+
+Now compare rotated and matching declarations in the whole document,
+allowing model predictions to change. On desktop 3,053 dialogue targets
+were fully covered with a rotated declaration and 3,064 with a matching
+one. The difference of eleven consists of 18 gains and seven losses.
+All seven losses were complete misses, with the remote declaration first.
+The affected surnames were `Read`, `West` and `Field`. In six cases
+the model still covered the entire target but changed the overlapping
+prediction from person to organization. One lost the prediction.
+The resolver did not treat the two labels as interchangeable.
+
+For example, the first dialogue layout with different request IDs
+and a blank separator contains `I spoke with Read yesterday about the outage.`
+With `full_name="Ana Page"` earlier, the desktop prediction at `Read`
+was a person at 0.835. With `full_name="Hugo Read"` it was an
+organization at 0.483. Only the first version hid the word. The name
+swap changes several properties at once, including spelling and length.
+These observations do not identify the model's reason for changing
+its prediction.
+
+On the demo, 1,013 matching declarations increased coverage of a
+dialogue target and 36 reduced it. The surnames `Price` and `Case`
+accounted for 32 of those 36 losses. There were 16 surnames in this
+family. Counting documents alone would obscure that concentration.
+
+Even the direction of the aggregate can be misleading. On desktop a
+matching declaration reduced masking of technical targets in 141 pairs
+and increased it in 112. With the resolver split it reduced masking in
+418 and increased it in 46. The shared inference pass still saw the
+remote declaration. Isolating resolution did not isolate the model.
+
+### Replacement spelling
+
+On the demo, the technical target matched only the remote fake surname
+in 903 of 1,335 comparable cases, versus 316 of 1,541 in dialogue.
+Under the second salt these counts were 889 and 308. On desktop the
+first-salt counts were 458 of 1,691 and one of 1,899. These are exact
+spelling comparisons conditional on comparable replacements. They do
+not prove a shared derivation. They omit business aliases and targets
+with no exact replacement. An unrelated label can agree with a remote
+person more often than an intended reference does.
+
+### Reproduce the ticket comparison
+
+Use the [local assets](shipping.md#reproduction). Commit `3232b3f`
+contains the [scorer](../../scripts/studies/ticket-study.ts) and the
+unchanged engine from `17b1fe7`. Run each backend with a separate run ID.
+
+```sh
+mkdir -p .benchmark/ticket-base
+git archive 3232b3f src/core scripts leshy.config.ts | tar -xf - -C .benchmark/ticket-base
+LESHY_LOAD=unknown LESHY_RUN=tickets-desktop \
+  node --import ./scripts/record-timing.ts .benchmark/ticket-base/scripts/studies/ticket-study.ts wasm
+```
+
+The [results](ticket-scope.csv) use `rules`, `wasm` and `demo-wasm`.
+Read one salt, arm and grouping at a time. `eligible` counts whole
+outputs with no prediction across the cut. `target` and `declarations`
+compare those outputs to `split`. The three `Effect` groups on the
+`match` rows compare the rotated declaration to the matching one.
+`lossRows` and `gainRows` count documents. `lost` and `gained` count
+UTF-16 units. One document can have both. Digests on the first overall
+dialogue row cover the entire backend run including both salts.
+
 ## Follow-up after the rules-only run
 
 In the subset with two matching surname declarations, the default salt

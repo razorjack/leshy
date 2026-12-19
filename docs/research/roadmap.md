@@ -6,26 +6,20 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## Next session · Where should evidence about a name stop?
+## Next session · When does a declaration contradict a prediction?
 
-A matching company field can turn a harmless-looking service into an alias.
-A different ticket pasted underneath can supply the same words by coincidence.
-[Joining two excerpts](observations.md#joining-two-excerpts-can-change-coverage-across-a-blank-line)
-already changes some decisions.
+A [matching remote surname](ticket-scope.md#a-matching-declaration-can-reduce-coverage)
+made seven dialogue targets disappear on desktop WebAssembly. In six,
+the model still marked every source position. Check which combinations
+of type, score, boundaries and resolver context caused the loss. Hold
+three factors fixed and substitute the fourth from the paired input.
 
-1. Write fictional ticket pairs that share a surname, command or short trading
-   name. Vary only the evidence for a shared identity. Include a repeated
-   request ID, a different ID, contradictory declarations, and no ID.
-2. Place the declaration before and after the ambiguous text. Vary distance
-   across model windows, repeated rows, blank lines, stack traces and quoted
-   replies. Include a control where the only clue really is far away.
-3. Compare the current whole-document resolver with one that uses record
-   boundaries. Score each occurrence and each document. Count newly exposed
-   aliases, newly masked unrelated controls and inconsistent replacements.
-   Reject a change that exposes previously covered identity text.
-4. Where identical input has two plausible meanings, score both readings
-   separately. Report the cost of the privacy-first choice. Never count the
-   two readings as independent samples.
+Test whether the engine can recover the reference without teaching it
+the fixture vocabulary. Include personal conversations about products,
+services addressed as people, technical commands, and multiple possible
+owners. Change the question and the name separately. Count new links to
+technical controls as well as lost coverage and corrected references.
+Keep a separate comparison for the effect of compressing repeated rows.
 
 ## Queued experiments
 
@@ -99,6 +93,12 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [Splitting at known ticket boundaries](ticket-scope.md#splitting-at-a-known-boundary)
+  exposed dialogue references on the demo and with rules alone. Test
+  layouts where record boundaries can be inferred independently. Score
+  ambiguous targets under both readings, including when a remote owner
+  is the only evidence for an identity.
 
 - [Attribution under record reversal](ticket-scope.md#local-attribution-results)
   recovered local links in direct conversation without moving the masks.
