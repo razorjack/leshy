@@ -1,3 +1,5 @@
+import { programValues } from "./program-values.ts";
+import { programCases } from "./program-output.ts";
 import { serviceReport } from "./service-score.ts";
 import { serviceOrder, servicePairs } from "./service-pairs.ts";
 import { collisionCases } from "./collisions.ts";
@@ -44,6 +46,8 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ["program-values", programValues],
+  ["program", programCases],
   ["widgets", () => widgetCases("explore")],
   ["widgets-confirm", () => widgetCases("confirm")],
   ["development", development],

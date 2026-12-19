@@ -1,3 +1,4 @@
+import { diagnosticText } from "./diagnosticText.ts";
 import { tradingName } from "./companies.ts";
 import { captionRanges, isProcessActor, isServiceLabel } from "./operational.ts";
 import { intersects, sortMerged } from "./ranges.ts";
@@ -312,6 +313,7 @@ const identityVariants = (input: string, seeds: Span[], processEnds: Set<number>
   if (identities.length === 0) return [];
   const index = buildIndex(identities);
   const captions = index.lone.size ? sortMerged(captionRanges(input)) : [];
+  const fixed = index.lone.size ? diagnosticText(input) : [];
   const parts = splitParts(input);
   const variants: Span[] = [];
   for (const [position, part] of parts.entries()) {
@@ -322,6 +324,7 @@ const identityVariants = (input: string, seeds: Span[], processEnds: Set<number>
     );
     // A surname can match one word of a caption or service name. Retain
     // complete name matches, including reversed and inflected forms.
+    if (intersects(fixed, part)) continue;
     const single = loneAt(input, part, index);
     if (
       single[0]?.name?.part === "last" &&

@@ -2566,3 +2566,52 @@ each row. Compare corpus, prediction and output digests against the CSV.
 LESHY_LOAD=unknown LESHY_RUN=program-words-check \
   node --import ./scripts/record-timing.ts scripts/studies/program-score.ts wasm
 ```
+
+## Literal survival and loss of name coverage can disagree
+
+The [diagnostic matcher](../../src/core/detect/diagnosticText.ts) limits
+propagation of isolated name parts in fixed English Git and JavaScript
+messages. It leaves branch names and property arguments eligible. Direct
+detections, combinations of name parts and manual corrections still apply.
+Salt derivation and the generator are unchanged. Some words formerly
+replaced as names now remain visible.
+
+In the [program study](program-output.csv), compare `baseline` at
+`bee8a96` with `syntax` in the commit introducing the matcher. With the
+default test salt, successful surname guesses from the fake surname fell
+from 194 to 110 on desktop WebAssembly and from 234 to 137 on demo
+WebAssembly, out of 324 deliberate collisions per backend. The position-only
+strategy went from 192 to 108 and 229 to 109. On the demo it made two
+wrong guesses instead of one. No annotated unit lost coverage. We selected
+these patterns after seeing the examples. They cover specific messages
+and do not establish protection for arbitrary software or locales.
+
+In a [second study](program-values.csv), we deliberately put a name in
+a variable position. We crossed eight contexts, 24 names, three spellings,
+two orders and two gaps for 2,304 cases. The desktop WebAssembly pipeline
+changed 81 outputs and the demo 92. Neither pipeline uncovered any
+previously masked annotated position. Yet each reported **32 more unsafe
+documents** under the existing whole-output check.
+
+For example, the variable in `On branch branch` refers to Nina Branch.
+The old rules produced `On kuhn kuhn`. The new ones produce
+`On branch kuhn`. Both mask the variable. The second contains the exact
+lowercase string from the annotation in the invariant prefix. A literal
+search cannot tell which occurrence survived. Conversely, changing the
+prefix in the first version lets a reader infer the original variable
+from the repeated fake.
+
+The [fixture test](../../tests/program-values.test.ts) identifies 36 cases
+with an exact match in the fixed text, including four with `null`.
+For each backend we rechecked these cases. On all 32 newly flagged rows,
+every marked offset was covered. Filtering the old replacements to exclude
+ones contained in fixed text yielded exactly the new source ranges and
+replacement strings. We retained the original scorer and report both
+outcomes. Neither metric alone measures what the recipient can infer.
+Existing uncovered positions remain, including some everyday surnames.
+
+Reproduce with the [paired runner](service-pairs.md#reproduction), using
+the two revisions above and suites `program` and `program-values`. Use the
+[program observer](../../scripts/studies/program-score.ts) at each revision
+for the two-salt comparison. The [regression examples](../../tests/diagnostic-text.test.ts)
+also check the branch value, quoted properties and manual overrides.

@@ -100,6 +100,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Program wording and surnames](observations.md#literal-survival-and-loss-of-name-coverage-can-disagree)
+  compared recovery from a known message with literal survival and annotated
+  positions. Test partial knowledge of messages, different software and
+  localized output. Measure genuine surname references separately.
+
 - [Model comparison](../evaluation/v1/README.md) and
   [independent comparison](../comparison/README.md) measured individual
   models and complete pipelines. Recheck deployment costs before changing
