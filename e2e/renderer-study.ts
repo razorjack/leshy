@@ -15,6 +15,7 @@ import { loadShipping } from "../scripts/studies/shipping.ts";
 
 import type { Case } from "../scripts/climb/data.ts";
 import { highlightCases } from "../scripts/studies/highlight.ts";
+import { terminalSymbolCases } from "../scripts/studies/terminal-symbols.ts";
 import { terminalCases } from "../scripts/studies/terminal.ts";
 import { revisionCases } from "../scripts/studies/revisions.ts";
 import { columnCases } from "../scripts/studies/columns.ts";
@@ -31,6 +32,10 @@ const suites = new Map<string, [() => Case[], string]>([
   [
     "--highlight",
     [highlightCases, "66d870e717276285c510c74a45bcf275c2101e7f7badc2d21dc6f2b8ddad6b2b"],
+  ],
+  [
+    "--terminal-symbols",
+    [terminalSymbolCases, "20fbd2911149fa4a8c4a777136f53552f3b4a23ae595461ff55764c67721c655"],
   ],
   [
     "--terminal",
