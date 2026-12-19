@@ -1,3 +1,4 @@
+import { terminalCases } from "./terminal.ts";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { development, validation } from "../race/corpus.ts";
@@ -32,6 +33,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["contexts", contextProbes],
   ["neighbors", neighborProbes],
   ["encodings", encodingProbes],
+  ["terminal", () => terminalCases("explore")],
+  ["terminal-confirm", () => terminalCases("confirm")],
   ["fresh", debugCorpus],
   ["original", () => corpus("test")],
   ["qualified", () => qualifiedCases("explore")],
