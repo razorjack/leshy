@@ -2188,3 +2188,71 @@ isolated and combined scans within each revision. The other changes
 compare revisions. The snippets and their combinations are synthetic
 and highly dependent. In particular, five affected pairs need not
 represent five distinct people.
+
+## Blank lines sometimes separate evidence from the value it describes
+
+Splitting model inference at a blank line recovered all five desktop
+exposures on the [combined excerpts](bundles.csv). It also introduced
+17 clean alarms while clearing eight. That test deliberately joined
+unrelated excerpts. We added a second set of 184 inputs where the
+heading before the blank line specifies what comes next. In particular,
+the same 20 phrases each appear under four company headings and four
+control headings. Another 24 cases use personal names.
+
+```text
+The company listed on the order is
+
+Open Settings
+```
+
+```text
+Text on the toolbar button
+
+Open Settings
+```
+
+The [experiment](../../scripts/studies/paragraphs.ts) changes which
+model predictions enter the resolver. Rules always see the full input.
+`split` uses paragraph predictions with offsets mapped back to the
+source. `union` combines these with the full-input predictions, keeping
+the highest score for each identical range, type and detector.
+`supported` keeps a full-input prediction only if a paragraph prediction
+of the same type overlaps it. This last policy was added after the
+first three runs. We repeated all three and verified their hashes.
+
+Each cell shows clean alarms **/** documents with an identifying
+exposure. The combined set contains 400 clean and 820 sensitive inputs.
+The heading set contains 80 clean and 104 sensitive inputs.
+
+| WebAssembly model and set |   Whole |   Split |   Union | Supported |
+| ------------------------- | ------: | ------: | ------: | --------: |
+| GLiNER, combined          |  67 / 5 |  76 / 0 |  84 / 0 |   47 / 46 |
+| GLiNER, headings          | 22 / 56 | 20 / 62 | 23 / 56 |   22 / 60 |
+| Newmean, combined         |  0 / 42 |  0 / 41 |  0 / 41 |    0 / 42 |
+| Newmean, headings         |  4 / 76 | 12 / 70 | 13 / 68 |    2 / 79 |
+
+Requiring support cleared 20 GLiNER alarms on combined excerpts but
+newly exposed 41 documents, losing 451 marked UTF-16 units. Newmean's
+split result on headings hides a different trade-off. Eight previously
+unsafe documents recovered and two previously safe ones lost coverage.
+The union recovered the eight without those two losses, at a cost of
+nine additional clean alarms. We kept whole-input inference in the app.
+
+These two small synthetic sets make opposite assumptions about blank
+lines. They illustrate the need to test both situations before changing
+windowing. They say little about how users separate excerpts, or about
+the computational cost of a second pass. The [full results](paragraphs.csv)
+include native comparisons and per-policy hashes. The production workers
+verified only the whole-input baseline. The [four worker checks](renderer.csv)
+matched the WebAssembly output hashes on both sets. Use the
+[renderer setup](#runtime-disagreement-can-be-larger-on-the-second-set-of-layouts)
+with the runner at `322b172` and flags `--bundles` and `--paragraphs`.
+
+To repeat the four modes, run the
+following at `8d59116` with `wasm`, `demo-wasm`, `desktop` and `demo`.
+Each replay caches predictions for identical synthetic strings in memory.
+
+```sh
+LESHY_LOAD=unknown LESHY_RUN=paragraphs-wasm \
+  node --import ./scripts/record-timing.ts scripts/studies/paragraphs.ts wasm
+```

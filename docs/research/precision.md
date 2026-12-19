@@ -221,6 +221,10 @@ We originally reran this procedure with the runner from `eb827c9` and
 the engines at `042fbd5` and `e675148` on `wasm fresh`, `demo-wasm terminal-confirm`,
 `desktop validation`, `demo fresh` and `rules widgets-confirm`. Every
 field in the five rows reproduced. The final replay at `af15b68` kept
-all five rows unchanged. The [timing protocol](timing.md)
+all five rows unchanged. We then repeated these five CLI runs with fresh
+predictions, the runner at `ae89dab` and archived engines `042fbd5` and
+`af15b68`. All 41 fields matched in each row.
+
+The [timing protocol](timing.md)
 classifies these overlapping runs as shared. We did not measure
 interactive speed or choose a model based on elapsed time.
