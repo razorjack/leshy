@@ -1,26 +1,14 @@
 import { resolveConfig } from "../../src/core/config.ts";
 import { scrub } from "../../src/core/engine.ts";
-import { development } from "../race/corpus.ts";
 import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
-import { contextProbes } from "./contexts.ts";
-import { transferCases } from "./transfer.ts";
-import { statusCases } from "./statuses.ts";
-import { precisionCases } from "./precision.ts";
-import { canonicalCases } from "./canonical.ts";
+import { nfcRows } from "./second-pass.ts";
 import { coverageDelta, type ControlledCase } from "./coverage-delta.ts";
 import { projectNfc, projectionPlans } from "./projection.ts";
 import { loadShipping } from "./shipping.ts";
 import { loadWasm } from "./wasm-desktop.ts";
 
-const cases = [
-  ...development().filter((row) => row.format !== "regression"),
-  ...contextProbes(),
-  ...transferCases(),
-  ...statusCases("explore"),
-  ...precisionCases("explore"),
-  ...canonicalCases("explore"),
-].filter((row) => row.input !== row.input.normalize("NFC"));
+const cases = nfcRows();
 
 const config = resolveConfig();
 const evaluate = async (row: ControlledCase, entries: Prediction[]) => {
