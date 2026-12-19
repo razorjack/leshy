@@ -28,6 +28,13 @@ import { readingCases } from "../scripts/studies/readings.ts";
 import { clockCases } from "../scripts/studies/clocks.ts";
 import { widgetCases } from "../scripts/studies/widgets.ts";
 import { precisionCases } from "../scripts/studies/precision.ts";
+import { accentCases } from "../scripts/studies/accents.ts";
+import { bareLines, bareReferences } from "../scripts/studies/bare-lines.ts";
+import {
+  emptyLines,
+  continuationValues,
+  preservedContinuations,
+} from "../scripts/studies/empty-lines.ts";
 import { nodeRecords } from "../scripts/studies/node-records.ts";
 import {
   fieldContinuations,
@@ -36,6 +43,39 @@ import {
 } from "../scripts/studies/localized-fields.ts";
 
 const suites = new Map<string, [() => Case[], string]>([
+  [
+    "--accents-transfer",
+    [
+      () => accentCases("transfer"),
+      "dd1a4cff63dbe79e18c3d72a93b33f2abd2150a5b455662d71e4a214ff93bcb1",
+    ],
+  ],
+  [
+    "--bare-transfer",
+    [
+      () => bareLines("transfer"),
+      "1a893e18977a5b7cbee559b4f6a339c24ccea78f52bae0456ac14a271413c756",
+    ],
+  ],
+  [
+    "--bare-references",
+    [bareReferences, "30b2e1499aef697cc783bcd490acf179b9ac5bcd8b398abd748f47ad6376e4a0"],
+  ],
+  [
+    "--empty-transfer",
+    [
+      () => emptyLines("transfer"),
+      "23734d54c3de1127e2da8e2637f7f1e19c5e6ca876440431b27c7a32564cbe2f",
+    ],
+  ],
+  [
+    "--continuation-values",
+    [continuationValues, "19dacf486fbd444de72dd2826ef4139f1557959da1c6131cd749121d622a03ce"],
+  ],
+  [
+    "--preserved-continuations",
+    [preservedContinuations, "ff4f7e71335fcbfb5cff913c29bf79d5442c8f7046d53e4d121798d8a08bfe3d"],
+  ],
   [
     "--node-transfer",
     [
