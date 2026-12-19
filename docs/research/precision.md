@@ -87,8 +87,12 @@ a problem occurs in production.
 | Documents with any such new masking         |                 235 |              234 |
 | Extra visible units restored                |             914,586 |          538,865 |
 
+Both WebAssembly models reduced the clean alarm count on 44 of the 46
+suites with clean controls. The two unchanged suites were `neighbors`
+and `original`. The remaining suite, `distance`, has no clean controls.
 All new clean alarms for both WebAssembly models were on
-`clocks-confirm`. In the rules-only path 136 appeared there and five on
+`clocks-confirm`. That suite also accounted for 2,664 of the 2,923
+newly masked visible units on desktop and 3,714 of 4,035 in the demo. In the rules-only path 136 appeared there and five on
 `highlight`. The latter include translated captions in speaker position
 and a process in an owner column. The roll-up also hides changes to
 non-sensitive text in sensitive documents. On the published fresh set
@@ -117,6 +121,16 @@ Each model covered all 3,456 marked values on this challenge. The
 desktop changed 189 of 768 clean cases before the adjustment and 26
 afterward. The demo went from 172 to 15. The [notebook](observations.md#coloring-a-statement-can-turn-a-sql-cast-into-a-sensitive-value)
 includes a counterexample to an earlier version of this filter.
+
+We verified the built workers on `fresh`, `validation`, `highlight` and
+`terminal-symbols` at `af15b68`. The [eight result hashes](renderer.csv)
+matched the corresponding single-threaded WebAssembly replays. The
+desktop worker and native ONNX produced different spans in 263 of
+12,288 highlighting cases. The demo matched native on all four suites.
+To repeat these checks, follow the [renderer setup](observations.md#runtime-disagreement-can-be-larger-on-the-second-set-of-layouts)
+using the runner at `4248783`. Use no flag for `fresh`, then
+`--validation`, `--highlight` and `--terminal-symbols`. The renderer CSV
+calls the validation split `valid`.
 
 ## Evaluation history
 
