@@ -1,4 +1,4 @@
-import { captionRanges } from "./operational.ts";
+import { captionRanges, isProcessActor } from "./operational.ts";
 import { intersects, sortMerged } from "./ranges.ts";
 import type { NamePart, Span } from "../types.ts";
 import { isEverydayWord } from "./everydayWords.ts";
@@ -276,7 +276,7 @@ const loginAt = (input: string, part: Part, index: Index): Span[] => {
   return identity ? [namePartSpan(input, identity.seed, part, "login")] : [];
 };
 
-const identityVariants = (input: string, seeds: Span[]): Span[] => {
+const identityVariants = (input: string, seeds: Span[], processEnds: Set<number>): Span[] => {
   const identities = seeds.flatMap((seed) => identityOf(seed) ?? []);
   if (identities.length === 0) return [];
   const index = buildIndex(identities);
@@ -289,10 +289,14 @@ const identityVariants = (input: string, seeds: Span[]): Span[] => {
       ...gluedAt(input, part, index),
       ...loginAt(input, part, index),
     );
-    // A surname elsewhere can match one word of a caption. Retain
+    // A surname can match one word of a caption or service name. Retain
     // complete name matches, including reversed and inflected forms.
     const single = loneAt(input, part, index);
-    if (single[0]?.name?.part === "last" && intersects(captions, part)) continue;
+    if (
+      single[0]?.name?.part === "last" &&
+      (intersects(captions, part) || processEnds.has(part.end) || isProcessActor(input, part))
+    )
+      continue;
     variants.push(...single);
   }
   return variants;
@@ -330,7 +334,7 @@ const numberVariants = (input: string, seeds: Span[]): Span[] => {
   return variants;
 };
 
-export const findVariants = (input: string, seeds: Span[]): Span[] => [
-  ...identityVariants(input, seeds),
+export const findVariants = (input: string, seeds: Span[], processEnds: Set<number>): Span[] => [
+  ...identityVariants(input, seeds, processEnds),
   ...numberVariants(input, seeds),
 ];

@@ -34,10 +34,12 @@ export const isOperationalLabel = (value: string) => {
   );
 };
 
+export const isProcessLabel = (value: string) =>
+  value.length <= 64 && PROCESS.test(value.replace(/[ \t]+/g, " "));
+
 // Limit process names to service-capable roles. A patient or employee
 // field supplies stronger evidence, even for an occupational name.
-export const isServiceLabel = (value: string) =>
-  isOperationalLabel(value) || (value.length <= 64 && PROCESS.test(value.replace(/[ \t]+/g, " ")));
+export const isServiceLabel = (value: string) => isOperationalLabel(value) || isProcessLabel(value);
 
 const ROLE_FIELD =
   /^(?:x[-_])?(?:assignee|reviewer|author|approver|owner|actor|reporter|requester)$/i;
@@ -156,8 +158,7 @@ const endsAssignment = (suffix: string) => {
 // mailbox or unrelated field can turn the same words into an identity.
 const actorAt = (input: string, span: Range) => {
   const { start, end } = span;
-  if (end - start > 64 || !PROCESS.test(input.slice(start, end).replace(/[ \t]+/g, " ")))
-    return false;
+  if (end - start > 64 || !isProcessLabel(input.slice(start, end))) return false;
   const prefix = input.slice(Math.max(0, start - 160), start);
   const suffix = input.slice(end, end + 160);
   if (/(?:^|\n)\[?\d{1,2}:\d\d(?::\d\d)?\]?[ \t]+$/.test(prefix)) return /^:[ \t]/.test(suffix);

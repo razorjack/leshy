@@ -996,3 +996,29 @@ it("still finds the next table after a block of measured values", async () => {
   expect(result.output).not.toContain("rose");
   expect(result.output).toContain(";12\nid;username;age\n3;");
 });
+
+describe("surnames shared with a process", () => {
+  it.each([
+    'reviewer="Archive  Runner"',
+    "assignee: archive runner",
+    "[11:00] Archive Runner: hello",
+    "Request approved by Archive Runner",
+    "Subject: logs\nFrom: Archive Runner",
+    "id,owner,ok\n31,Archive Runner,true",
+  ])("keeps the process intact in %s", async (entry) => {
+    const input = 'full_name="Alma Runner"\n' + entry;
+    const { output } = await scrub(input, { config });
+    expect(output).not.toContain("Alma Runner");
+    expect(output.endsWith(entry)).toBe(true);
+  });
+
+  it.each([
+    'actor="Molly Runner"',
+    "[11:00] Runner: hello",
+    'actor="archive runner"\ncompany="Archive Runner Ltd"',
+    '[11:00] Archive Runner: hello\nfull_name="Archive Runner"',
+  ])("keeps independent evidence in %s", async (entry) => {
+    const input = 'full_name="Alma Runner"\n' + entry;
+    expect((await scrub(input, { config })).output).not.toMatch(/runner/i);
+  });
+});

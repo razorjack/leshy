@@ -1,7 +1,7 @@
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
-import { isProcessActor, isRoleField, isServiceLabel } from "./operational.ts";
+import { isProcessActor, isProcessLabel, isRoleField, isServiceLabel } from "./operational.ts";
 import { completePersonField } from "./fieldValue.ts";
 import { nameVariants } from "./names.ts";
 import { findVariants } from "./variants.ts";
@@ -330,11 +330,17 @@ const occurrencesOf = (text: string, input: string, wordStarts: Map<string, numb
  * only where a detector found it: a repeat of `Bennett` must not rewrite part
  * of a "Maya Bennett" the user chose to keep.
  */
-const findRepeats = (spans: Span[], input: string, keep: string[]): Span[] => {
+const findRepeats = (
+  spans: Span[],
+  input: string,
+  keep: string[],
+  processEnds: Set<number>,
+): Span[] => {
   const seeds = repeatSeeds(spans);
   const variants = findVariants(
     input,
     distinctValues(spans).filter((span) => !isUncertainWord(span)),
+    processEnds,
   );
   if (seeds.length === 0 && variants.length === 0) return [];
 
@@ -376,16 +382,22 @@ const independentNames = (spans: Span[], services: Set<Span>) => {
   return names;
 };
 
-// A weak role label can still corroborate a name elsewhere in the record.
-// Filter only the original field after resolving repeats and inflections.
-const filterServices = (input: string, spans: Span[], fields: KeyValue[]): Span[] => {
+const serviceRoles = (input: string, fields: KeyValue[]) => {
+  const processEnds = new Set<number>();
   const roles = new Map<number, number>();
   for (const entry of fields) {
     if (!isRoleField(entry.key)) continue;
     const pair = completePersonField(input, entry);
+    if (isProcessLabel(pair.value)) processEnds.add(pair.valueEnd);
     if (isServiceLabel(pair.value)) roles.set(pair.valueStart, pair.valueEnd);
   }
 
+  return { roles, processEnds };
+};
+
+// A weak role label can still corroborate a name elsewhere in the record.
+// Filter only the original field after resolving repeats and inflections.
+const filterServices = (input: string, spans: Span[], roles: Map<number, number>): Span[] => {
   const services = new Set(
     spans.filter((span) => {
       if (span.validated) return false;
@@ -446,7 +458,8 @@ export const resolve = (
     applyPreserve(trimProtected(protectedRanges, spans, input), preserveRules, keyValues, input);
 
   const settledSpans = settleOverlaps(allowed(mergedSpans), detectors, input);
-  const repeats = findRepeats(settledSpans, input, keep).filter((span) => {
+  const { roles, processEnds } = serviceRoles(input, keyValues);
+  const repeats = findRepeats(settledSpans, input, keep, processEnds).filter((span) => {
     if (span.type === "dob" && /^[T ]\d\d:/.test(input.slice(span.end, span.end + 4))) return false;
     const next = input.slice(span.end, span.end + 10);
     if (/^\s*(?:=>|=)/.test(next)) return false;
@@ -458,7 +471,7 @@ export const resolve = (
   );
   const repeatSpans = allowed(repeats.filter((span) => enabled.has(span.detector)));
 
-  return filterServices(input, fillGaps(settledSpans, repeatSpans, input), keyValues);
+  return filterServices(input, fillGaps(settledSpans, repeatSpans, input), roles);
 };
 
 // A selection is an explicit correction even if a preserve rule matched.

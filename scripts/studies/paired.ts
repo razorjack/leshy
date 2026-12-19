@@ -11,6 +11,7 @@ import { digest, report, score } from "../climb/score.ts";
 import { distanceReport } from "./distance-score.ts";
 import { qualifiedCases } from "./qualified.ts";
 import { homonymCases } from "./homonyms.ts";
+import { echoCases } from "./echoes.ts";
 import { declarationCases } from "./declarations.ts";
 import { businessCases } from "./business.ts";
 import { distanceCases } from "./distance.ts";
@@ -36,6 +37,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["qualified-confirm", () => qualifiedCases("confirm")],
   ["homonyms", () => homonymCases("explore")],
   ["homonyms-confirm", () => homonymCases("confirm")],
+  ["echoes", () => echoCases("explore")],
+  ["echoes-confirm", () => echoCases("confirm")],
   ["declarations", () => declarationCases("explore")],
   ["declarations-confirm", () => declarationCases("confirm")],
   ["business", () => businessCases("explore")],
