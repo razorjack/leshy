@@ -1662,3 +1662,37 @@ Reproduce with `scripts/studies/paired.ts` at `672dc1c`, running
 directories above. Inspect `before.terminal` and `after.terminal`.
 This is a development experiment with repeated templates. It tests SGR
 styling, not cursor motion, terminal emulation or rendered pixel equality.
+
+## A clock prefix can reverse the error on a log line
+
+Adding `08:33 ` before `Accès Refusé: retry` puts a diagnostic into the
+same position as a chat speaker. We varied the prefix on 1,512 synthetic
+lines across seven languages. Each placement includes 504 clean controls,
+504 speakers, 252 names in a field following the heading and 252 trading
+names repeated in a company field. The latter two groups had zero exposed
+documents before and after the change.
+
+| Prefix                      | Rules clean alarms | GLiNER clean alarms | Newmean clean alarms | Exposed speakers (rules / GLiNER / Newmean) |
+| --------------------------- | -----------------: | ------------------: | -------------------: | ------------------------------------------: |
+| None                        |              0 → 0 |              58 → 0 |               60 → 0 |                             504 / 122 / 295 |
+| Hours and minutes           |            332 → 0 |             379 → 1 |              339 → 0 |                                   0 / 0 / 0 |
+| Bracketed with seconds      |            332 → 0 |             384 → 1 |              346 → 0 |                                   0 / 0 / 0 |
+| Seconds and colored heading |            332 → 0 |             360 → 0 |              334 → 0 |                                   0 / 0 / 0 |
+
+Counts compare `bd770a8` with `131e9bd` using WebAssembly for both
+models. Speaker exposure was unchanged. For each timestamped placement
+the original rules alone flagged 0/168 sentence-case messages, 164/168
+title-case messages and 168/168 uppercase messages. The uppercase variant
+also uses decomposed accents, so that comparison cannot isolate case.
+
+The [filter](../../src/core/detect/statusMessages.ts) checks complete
+headings after repeat detection and looks for the same words outside the
+headings. A real speaker or company with a status phrase as its only
+identifier can still be mistaken for an event. These are development
+templates with a deliberately selected vocabulary. They measure the
+interaction of cue, wording and position, not error rates in real logs.
+
+Reproduce with [paired.ts](../../scripts/studies/paired.ts) at `131e9bd`
+on `clocks-plain`, `clocks-minute`, `clocks-second` and `clocks-color`
+for `rules`, `wasm` and `demo-wasm`. The [generator](../../scripts/studies/clocks.ts)
+stores the case variant and layout in the fourth and fifth parts of each ID.
