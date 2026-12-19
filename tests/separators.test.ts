@@ -31,3 +31,22 @@ it("swaps only two separator positions at fixed UTF-16 offsets", () => {
     expect(shared).toBe(split === "development" ? 144 : 0);
   }
 });
+
+import { classifySwap, separatorMasks } from "../scripts/studies/separator-study.ts";
+
+it("removes separator padding and preserves adjacent UTF-16 units", () => {
+  const row = separatorCases("development")[0]!;
+  const bits = row.input.replaceAll(" / ", "111").replace(/[^1]/g, "0");
+  expect(separatorMasks(row, bits)).toEqual({ full: bits, cells: "0".repeat(bits.length - 6) });
+  const edge = "0".repeat(row.dividers[0]! - 2) + "1";
+  expect(separatorMasks(row, edge.padEnd(bits.length, "0")).cells).toContain("1");
+});
+
+it("distinguishes sufficient interventions from joint changes and cancellations", () => {
+  expect(classifySwap("00", "11", "00", "11")).toBe("predictionsOnly");
+  expect(classifySwap("00", "11", "11", "00")).toBe("textOnly");
+  expect(classifySwap("00", "11", "11", "11")).toBe("either");
+  expect(classifySwap("00", "11", "01", "10")).toBe("joint");
+  expect(classifySwap("00", "00", "00", "01")).toBe("cancellation");
+  expect(classifySwap("00", "00", "00", "00")).toBe("stable");
+});
