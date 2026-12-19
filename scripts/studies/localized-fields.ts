@@ -111,3 +111,45 @@ export const localizedFields = (split: Split | "controls") => {
   }
   return rows;
 };
+
+// Cross the exact same slots with placeholders and names. A second
+// field must not predict which interpretation the generator chose.
+const messages = [
+  "Invalid Format",
+  "Update Required",
+  "awaiting input",
+  "will be generated",
+  "Not Available",
+  "Enter Value",
+  "champ obligatoire",
+  "bitte ausfüllen",
+  "brak danych",
+  "dati mancanti",
+  "Sem Informação",
+  "campo obligatorio",
+];
+
+export const fieldReadings = () => {
+  const rows: PrecisionCase[] = [];
+  for (const [language, label] of Object.entries(labels)) {
+    const templates = { alone: label + ": @", ...renderings(label) };
+    for (const [index, name] of people.transfer.entries()) {
+      for (const [layout, template] of Object.entries(templates)) {
+        for (const [role, value] of [
+          ["name", name],
+          ["message", messages[index]!],
+        ] as const) {
+          const start = template.indexOf("@");
+          const end = start + value.length;
+          const input = template.replace("@", value);
+          const id = [role, language, index, layout].join("/");
+          const gold = role === "name" ? [{ type: "person", start, end }] : [];
+          const controls =
+            role === "name" && end < input.length ? [{ start: end, end: input.length }] : [];
+          rows.push({ id, input, format: layout, gold, controls });
+        }
+      }
+    }
+  }
+  return rows;
+};

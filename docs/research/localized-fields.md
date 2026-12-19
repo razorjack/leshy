@@ -34,3 +34,15 @@ or a command. Reject new changes to the neighboring constructs. Record
 the cost on actual messages even if the corresponding keystroke or
 status text would be indistinguishable from a person's name. Include
 trials that fail. Do not select vocabulary from the controls.
+
+### Additional paired controls
+
+The first broad candidate covered all names with rules alone and
+changed all 50 ambiguous messages. Those messages were isolated lines,
+while all positive examples had a second field. Before testing a
+narrower candidate, place twelve more messages and the twelve second-pool
+names in exactly the same nine layouts per label. Include an isolated
+line in both arms. These 1,080 pairs reuse the original-case second-pool
+names. Check each arm separately. Report partial damage to a message as
+well as a newly changed document. Treat extensions of existing partial
+masks and new detections as separate interventions.

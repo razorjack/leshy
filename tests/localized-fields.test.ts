@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { localizedFields } from "../scripts/studies/localized-fields.ts";
+import { fieldReadings, localizedFields } from "../scripts/studies/localized-fields.ts";
 
 it("keeps local label and name variants aligned in UTF-16 source coordinates", () => {
   const a = localizedFields("development"),
@@ -25,4 +25,21 @@ it("keeps local label and name variants aligned in UTF-16 source coordinates", (
   const controls = localizedFields("controls");
   expect(controls).toHaveLength(100);
   expect(controls.every((r) => !r.gold.length)).toBe(true);
+});
+
+it("compares the same record context with a personal or a message value", () => {
+  const rows = fieldReadings();
+  expect(rows.length).toBe(2160);
+  for (let i = 0; i < rows.length; i += 2) {
+    const name = rows[i]!,
+      message = rows[i + 1]!;
+    const field = name.gold[0]!;
+    if (
+      name.format !== message.format ||
+      message.gold.length ||
+      !message.input.startsWith(name.input.slice(0, field.start)) ||
+      !message.input.endsWith(name.input.slice(field.end))
+    )
+      throw Error(name.id);
+  }
 });
