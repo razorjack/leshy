@@ -1022,3 +1022,31 @@ describe("surnames shared with a process", () => {
     expect((await scrub(input, { config })).output).not.toMatch(/runner/i);
   });
 });
+
+describe("partial predictions on diagnostics and counters", () => {
+  it.each([
+    ["Grace Period: pending (attempt 42)", "Grace Period"],
+    ["Batch Size: failed (attempt 2)", "Batch Size"],
+    ["[102] Node Upgrade: running\nHealth Check: OK", "de"],
+    ["Merge pull request #714 from fix/schema", "ge"],
+    ["  - name: Install\r\n    run: npm ci", "Install"],
+    ["Vary: Origin, Accept-Encoding\nStrict-Transport-Security: max-age=10", "Origin", "Stric"],
+    ["UPDATE tasks SET state='OK' WHERE seq=89761;", "=897"],
+    ["SELECT state FROM jobs WHERE revision >= 729", ">= 72"],
+    ["TRACE\r\nreceived", "TRA"],
+  ])("preserves syntax in %s", async (input, ...values) => {
+    expect(await scrubbed(input, "person", ...values)).toBe(input);
+  });
+
+  it.each([
+    ["Grace Palmer: pending (attempt 2)", "Grace Palmer"],
+    ["Max Stern: failed (attempt 3)", "Max Stern"],
+    ["Grace Period: I am available", "Grace Period"],
+    ["[410] Nora Drain: pending", "Nora Drain"],
+    ["- name: Hanna Park\n  run: npm ci", "Hanna Park"],
+    ["SELECT id FROM tasks WHERE seq=5 AND reviewer='Susan Doe'", "Susan Doe"],
+    ["Vary: Origin\nX-Owner: Lara Finch", "Lara Finch"],
+  ])("retains the person in %s", async (input, value) => {
+    expect(await scrubbed(input, "person", value)).not.toContain(value);
+  });
+});

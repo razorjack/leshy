@@ -156,9 +156,16 @@ const boundParameters = (input: string, records: Records): void => {
     addUntyped(records, literals(list[1]!, list.indices![1]![0]));
 };
 
+// A classifier may include the comparison operator in a short counter,
+// so the resolver's test for bare numbers cannot identify it.
+const COUNTER =
+  /\bWHERE[ \t]+(?:seq|sequence_no|retry_count|attempts|revision)[ \t]*(?:=|<>|!=|>=?|<=?)[ \t]*\d{1,6}(?=[ \t]*(?:;|\)|$|AND\b|OR\b))/gim;
+
 const TABLE_NAME = /\b(?:FROM|JOIN|UPDATE)\s+"?[\w.]+"?|"[\w.]+"\."[\w.]+"/g;
 
 export const scanSql = (input: string, records: Records, isField: IsField): void => {
+  for (const counter of input.matchAll(COUNTER))
+    records.syntax.push({ start: counter.index, end: counter.index + counter[0].length });
   for (const table of input.matchAll(TABLE_NAME))
     records.syntax.push({ start: table.index, end: table.index + table[0].length });
   inserts(input, records);

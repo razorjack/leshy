@@ -3,6 +3,8 @@ import type { Range } from "./ranges.ts";
 // Fixed protocol and tool output. Keep paths, connection targets, job
 // arguments and error details outside these ranges.
 const PROTOCOL = [
+  /^Vary:[ \t]*(?:Origin|Accept(?:-Encoding|-Language)?)(?:,[ \t]*(?:Origin|Accept(?:-Encoding|-Language)?))*(?=[ \t]*\r?$)/gim,
+  /^(?:Strict-Transport-Security|Access-Control-Allow-Origin|Content-Security-Policy|Cache-Control|Accept-Encoding)(?=:)/gim,
   /(?:(?:^|(?<=[=:("'[;>,]))[ \t]*\d{1,8}(?:\.\d{1,4})?[ \t]+|\b(?:[Uu]nits?|size_unit|weight_unit)["']?[ \t]*[:=][ \t]*["']?)(?:[KMGTP]i?B|KG|kg|lbs?|oz|mg|mL|km|cm|mm)(?=[ \t]*(?:$|["',;)}\]\r\n|<]))/gm,
   /\bSELECT[ \t]+(?:COALESCE|COUNT|MAX|MIN|SUM|AVG|CAST|NULLIF)(?=[ \t]*\(|["',;)}\]\r\n|<]|$)/gm,
   /\bWebSocket(?= connection to ['"]wss?:\/\/| handshake:| connection failed\b)/gi,
@@ -15,6 +17,11 @@ const PROTOCOL = [
 ];
 
 const BUILD = [
+  /^(?:Merge|Revert) (?:pull request|merge request) [#!]\d+\b/gm,
+  /^[ \t]*-[ \t]+name:[ \t]+(?:Install|Build|Lint|Test|Deploy|Checkout)(?=[ \t]*\r?\n[ \t]+(?:run|uses):)/gm,
+  /^(?:Grace Period|(?:Max|Min|Batch|Buffer|Block|Queue|Page) Size)(?=:[ \t]+(?:pending|failed|complete|running|retrying) \(attempt \d+\)[ \t]*\r?$)/gim,
+  /^\[\d{1,8}\][ \t]+Node (?:Drain|Restart|Upgrade)(?=:[ \t]+(?:rolling restart|pending|failed|complete|running)[ \t]*\r?$)/gim,
+  /^(?:TRACE|DEBUG|INFO|WARN|ERROR|FATAL)(?=[ \t]*\r?$)/gm,
   /^[A-Z][\w.]{1,80}(?:Error|Exception|Failure) #?\d{1,6}(?=\r?\n[ \t]+at [\w$.<>]+\()/gm,
   /\bRUN (?:npm|pnpm|yarn|bun|pip3?|bundle|composer) (?:install|ci|add|run|build)\b/g,
   /\bStarted by timer(?=$|[\r\n"]|\\[rn])/g,
