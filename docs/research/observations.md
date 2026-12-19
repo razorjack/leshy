@@ -1900,3 +1900,53 @@ sequences with numeric and semicolon parameters. This does not test
 how a terminal renders the replacement, other escape families or
 arbitrary terminal state. The privacy check still includes every
 annotated unit.
+
+## Runtime disagreement can be larger on the second set of layouts
+
+On two 51,840-document suites, switching from native GLiNER to Electron
+moved the total number of exposed documents by only nine and five.
+The underlying exposed sets differed by **251 and 209 documents**.
+Likewise, two fewer false alarms on the second suite hid 62 new alarms
+and 64 cleared alarms. These are comparisons between backends at fixed
+engine revisions. The [engine comparison](precision.md) instead holds
+the backend fixed.
+
+| Native to Electron      | Different results | Newly exposed | Recovered | New alarms | Cleared alarms |
+| ----------------------- | ----------------: | ------------: | --------: | ---------: | -------------: |
+| Development, `4e803ed`  |               775 |           130 |       121 |         33 |             21 |
+| Confirmation, `e675148` |             1,795 |           107 |       102 |         62 |             64 |
+
+A larger count of changed results did not imply a larger change in the
+exposed set. More clean documents changed classification on confirmation
+even though the net difference was smaller. These suites vary layouts
+and vocabulary together. The experiment cannot assign a cause to either.
+The two engine revisions produced identical development result digests
+on all four model backends.
+
+Single-threaded WebAssembly in Node reproduced the full production
+worker result digests for every suite we compared. Newmean also matched
+native inference on these two suites. That agreement at the output does
+not imply identical logits or portability to other model builds.
+
+Use the [renderer results](renderer.csv) for the per-suite hashes,
+including `fresh`, `valid`, `widgets-confirm`, `clocks-confirm` and
+`terminal-confirm`. The desktop version was Electron 44.12.2 with six
+WebAssembly threads. The demo used headless Chromium 153.0.8010.12 with
+one. Both processed synthetic inputs sequentially from a fresh worker.
+Clearing the desktop window cache between requests on `fresh` at
+`e675148` produced the same hashes and metrics as leaving it enabled.
+
+To reproduce, use the [renderer setup](../development.md#test-the-renderer)
+with Playwright 1.63.0, the engine and app version in the row, and
+`scripts`, `tests/fixtures` and `e2e/renderer-study.ts` from `6053838`.
+Build with `npm run desktop:build` and `npm run demo:build` at the root.
+For each backend run the following command, changing the run identifier
+and suite flag. Omit the flag for `fresh`, use `--validation` for `valid`
+and `--forget` for the cache control. Runs that timed out on launch
+were discarded and repeated with a new profile.
+
+```sh
+unset ELECTRON_RUN_AS_NODE
+LESHY_LOAD=unknown LESHY_RUN=worker-desktop-confirm \
+  node --import ./scripts/record-timing.ts e2e/renderer-study.ts desktop --confirm
+```
