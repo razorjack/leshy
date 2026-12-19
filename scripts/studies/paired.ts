@@ -1,3 +1,4 @@
+import { columnCases } from "./columns.ts";
 import { revisionCases } from "./revisions.ts";
 import { clockCases } from "./clocks.ts";
 import { terminalReport } from "./terminal-score.ts";
@@ -47,6 +48,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["highlight", highlightCases],
   ["revisions", () => revisionCases("explore")],
   ["revisions-confirm", () => revisionCases("confirm")],
+  ["columns", () => columnCases("explore")],
+  ["columns-confirm", () => columnCases("confirm")],
   ["clocks", () => clockCases("explore")],
   ["clocks-confirm", () => clockCases("confirm")],
   ["clocks-plain", () => clockCases("explore", "plain")],
