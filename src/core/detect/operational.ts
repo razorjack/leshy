@@ -13,7 +13,7 @@ const OPERATIONAL_LABEL =
 const ROLE =
   /^(?:customer|technical|client|support|security|release|operations|engineering|help|service|billing|system|incident|build|sales|site|migration|deployment|automated|continuous|product|project|account|test) (?:manager|operator|owner|success|support|engineer|reliability|integration|review|response|account|agent|team|administrator|department|desk|center|bot|automation|lead|admin)$/i;
 const PROCESS =
-  /^(?:alert|archive|backup|batch|build|cache|cloud|data|deploy|deployment|download|email|event|export|file|import|inbox|local|mail|message|metrics|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|scheduler|search|storage|sync|task|upload|web|webhook) (?:adapter|agent|bot|client|collector|connector|consumer|controller|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|watcher|worker)$/i;
+  /^(?:access|alert|archive|audit|backup|batch|build|cache|cloud|data|deploy|deployment|download|email|event|export|file|import|inbox|local|mail|message|metrics|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|scheduler|search|service|session|storage|sync|task|upload|web|webhook) (?:adapter|agent|bot|client|collector|connector|consumer|controller|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|watcher|worker)$/i;
 
 const UNASSIGNED =
   /^(?:unassigned|(?:all|no) (?:users|members|contributors|reviewers?|authors?|owners?|approvers?|assignees?))$/i;
@@ -113,4 +113,30 @@ export const operationalRanges = (input: string): Range[] => {
     ranges.push({ start, end });
   }
   return ranges;
+};
+
+const ESCAPED_ROLE = /(?:^|[\s{,"])(?:\\+")?([\w-]+)(?:\\+")?[ \t]*[=:][ \t]*\\+"$/;
+const MAIL_HEADER = /^(?:Subject|Re|To|Cc|Priority|Date|Message-ID|Reply-To|MIME-Version):[ \t]/im;
+
+const endsAssignment = (suffix: string) => {
+  if (/^[.!?]?(?:\r?\n|$)/.test(suffix)) return true;
+  const label = /^[ \t]+\(([a-z ]{2,64})\)/i.exec(suffix)?.[1];
+  return !!label && isInterfaceLabel(label.replace(/ +/g, " "), true);
+};
+
+// Check complete process names in participant positions. A legal suffix,
+// mailbox or unrelated field can turn the same words into an identity.
+export const isProcessActor = (input: string, span: Range) => {
+  const { start, end } = span;
+  if (end - start > 64 || !PROCESS.test(input.slice(start, end).replace(/[ \t]+/g, " ")))
+    return false;
+  const prefix = input.slice(Math.max(0, start - 160), start);
+  const suffix = input.slice(end, end + 160);
+  if (/(?:^|\n)\[?\d{1,2}:\d\d(?::\d\d)?\]?[ \t]+$/.test(prefix)) return /^:[ \t]/.test(suffix);
+  if (/(?:^|\n)(?:From|Sender):[ \t]*$/i.test(prefix))
+    return /^(?:\r?\n|$)/.test(suffix) && (MAIL_HEADER.test(prefix) || MAIL_HEADER.test(suffix));
+  if (/>[ \t]+$/.test(prefix)) return /^ wrote:[ \t]*(?:\r?\n|$)/.test(suffix);
+  if (/\b(?:re)?assigned to[ \t]+$/i.test(prefix)) return endsAssignment(suffix);
+  const role = ESCAPED_ROLE.exec(prefix)?.[1];
+  return !!role && isRoleField(role) && /^\\+"/.test(suffix);
 };

@@ -1,7 +1,7 @@
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
-import { isRoleField, isServiceLabel } from "./operational.ts";
+import { isProcessActor, isRoleField, isServiceLabel } from "./operational.ts";
 import { completePersonField } from "./fieldValue.ts";
 import { nameVariants } from "./names.ts";
 import { findVariants } from "./variants.ts";
@@ -360,6 +360,21 @@ const fillGaps = (settledSpans: Span[], repeats: Span[], input: string): Span[] 
   return [...settledSpans, ...added].sort((left, right) => left.start - right.start);
 };
 
+// Check both a repeated value and its occurrence inside a longer
+// identity, e.g. "Archive Worker Ltd" or "archive.worker@example.test".
+const independentNames = (spans: Span[], services: Set<Span>) => {
+  const names = new Set<string>();
+  for (const span of spans) {
+    if (services.has(span)) continue;
+    const text = normalise(span.text, "person");
+    names.add(text);
+    const words = text.match(/[a-z]+/g);
+    if (!words) continue;
+    for (let i = 1; i < words.length; i++) names.add(words[i - 1] + " " + words[i]);
+  }
+  return names;
+};
+
 // A weak role label can still corroborate a name elsewhere in the record.
 // Filter only the original field after resolving repeats and inflections.
 const filterServices = (input: string, spans: Span[], fields: KeyValue[]): Span[] => {
@@ -369,19 +384,24 @@ const filterServices = (input: string, spans: Span[], fields: KeyValue[]): Span[
     const pair = completePersonField(input, entry);
     if (isServiceLabel(pair.value)) roles.set(pair.valueStart, pair.valueEnd);
   }
-  if (!roles.size) return spans;
 
-  const isService = (span: Span) =>
-    span.source === "key-context" &&
-    span.detector === "person" &&
-    !span.validated &&
-    roles.get(span.start) === span.end;
-  // A second occurrence outside a role can independently identify the person.
-  const otherValues = new Set(
-    spans.filter((span) => !isService(span)).map((span) => normalise(span.text, "person")),
+  const services = new Set(
+    spans.filter((span) => {
+      if (span.validated) return false;
+      if (
+        span.source === "key-context" &&
+        span.detector === "person" &&
+        roles.get(span.start) === span.end
+      )
+        return true;
+      if (!["org", "person", "speaker", "stated-person"].includes(span.detector)) return false;
+      return isProcessActor(input, span);
+    }),
   );
+  if (!services.size) return spans;
+  const otherValues = independentNames(spans, services);
   return spans.filter(
-    (span) => !isService(span) || otherValues.has(normalise(span.text, "person")),
+    (span) => !services.has(span) || otherValues.has(normalise(span.text, "person")),
   );
 };
 

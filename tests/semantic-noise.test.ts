@@ -729,3 +729,40 @@ describe("ticket and conversation syntax", () => {
     expect(await scrubbed(input, "org", text)).not.toContain(text);
   });
 });
+
+describe("automated participants", () => {
+  it.each([
+    "[10:32] Archive Worker: retrying",
+    "> Archive Worker wrote:\n> received",
+    "Task 88 assigned to Archive Worker (View File).",
+    "Subject: received\r\nFrom: Archive Worker",
+    JSON.stringify({ line: 'reviewer="Archive Worker" retry=true' }),
+    JSON.stringify({ event: JSON.stringify({ actor: "Archive Worker" }) }),
+  ])("keeps a complete process label in %s", async (input) => {
+    const output = await scrubbed(input, "org", "Archive Worker");
+    expect(output).toContain("Archive Worker");
+  });
+
+  it.each([
+    "From: Archive Worker",
+    "Subject: queued\nFrom: Archive Worker <archiver@site.test>",
+    "Task 18 assigned to Archive Worker (GmbH)",
+    "Task 18 assigned to Archive Worker Ltd.",
+    "Task 18 assigned to Archive Worker (Mina Lee)",
+    'patient="Archive Worker"',
+    'employee="Archive Worker"',
+    JSON.stringify({ line: 'full_name="Archive Worker"' }),
+    '[09:19] Archive Worker: retry\ncompany="Archive Worker Ltd"',
+    '[09:19] Archive Worker: retry\npatient="archive  worker"',
+    '[09:19] Archive Worker: retry\nemail="archive.worker@example.test"',
+  ])("keeps identity evidence in %s", async (input) => {
+    expect(await scrubbed(input, "person", "Archive Worker")).not.toContain("Archive Worker");
+  });
+
+  it("does not suppress a speaker with a job title for a surname", async () => {
+    const input = "[09:49] Ellie Hunter: checking\n[09:51] Job Worker: thanks";
+    const output = await scrubbed(input, "person", "Ellie Hunter", "Job Worker");
+    expect(output).not.toContain("Ellie");
+    expect(output).not.toContain("Job Worker");
+  });
+});
