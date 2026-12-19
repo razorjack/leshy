@@ -53,3 +53,29 @@ it("does not suppress ordinary data or a value containing an entire declaration"
     expect(await masked(input), input).toEqual([value]);
   }
 });
+
+it("keeps protobuf field numbers, column declarations and validator calls", async () => {
+  for (const schema of [
+    "message Event { optional string username = 3; bytes token = 4; }",
+    "class Event(Base):\n    username = Column(String(72))",
+    "class Event(db.Model):\n    username = mapped_column(String, unique=True)",
+    "const row = z.object({ email: z.string().email().nullable(), username: z.string() })",
+  ]) {
+    expect(await masked(schema), schema).toEqual([]);
+  }
+  expect(await masked("username = 3")).toEqual(["3"]);
+});
+
+it("attributes schema defaults to their fields, even when the value looks like a type", async () => {
+  for (const schema of [
+    'message Info { optional string username = 8 [default = "string"]; }',
+    'class Info(Base):\n    username = Column(String(40), nullable=False, default="string")',
+    "const Info = z.object({ username: z.string().default('string') })",
+  ]) {
+    const start = schema.lastIndexOf("string");
+    const result = await scrub(schema, { config });
+    expect(result.replacements, schema).toContainEqual(
+      expect.objectContaining({ sourceStart: start, sourceEnd: start + 6 }),
+    );
+  }
+});
