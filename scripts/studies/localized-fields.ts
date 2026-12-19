@@ -153,3 +153,52 @@ export const fieldReadings = () => {
   }
   return rows;
 };
+
+// Keep the first name sensitive on both sides. Covering the next word
+// helps in one reading and destroys useful incident text in the other.
+const continuations = [
+  ["Alice", "Bernard", "disconnected"],
+  ["Sam", "van Leeuwen", "joined"],
+  ["Ari", "Koivisto", "left"],
+  ["Amira", "Hassan", "responded"],
+  ["Zoë", "Dubois", "replied"],
+  ["Felix", "Becker", "signed out"],
+  ["Pavel", "Novotný", "accepted"],
+  ["Ravi", "Iyer", "cancelled"],
+  ["Irina", "Petrova", "requested access"],
+  ["Carmen", "de Torres", "declined"],
+  ["Elif", "Kaya", "timed out"],
+  ["Klara", "Wójcik", "reconnected"],
+] as const;
+
+export const fieldContinuations = () => {
+  const rows: PrecisionCase[] = [];
+  for (const [language, label] of Object.entries(labels)) {
+    const { line, pipe, bare } = renderings(label);
+    for (const [index, [first, surname, action]] of continuations.entries()) {
+      for (const [layout, template] of Object.entries({ line, pipe, bare })) {
+        for (const [role, rest] of [
+          ["surname", surname],
+          ["action", action],
+        ] as const) {
+          const text = first + " " + rest;
+          const spellings = [text, text.toLowerCase(), text.normalize("NFD").replaceAll(" ", "  ")];
+          for (const [style, value] of spellings.entries()) {
+            const start = template.indexOf("@");
+            const length = role === "surname" ? value.length : value.indexOf(" ");
+            const end = start + length;
+            const input = template.replace("@", value);
+            rows.push({
+              id: [role, language, index, style, layout].join("/"),
+              input,
+              format: layout,
+              gold: [{ start, end, type: "person" }],
+              controls: [{ start: end, end: input.length }],
+            });
+          }
+        }
+      }
+    }
+  }
+  return rows;
+};

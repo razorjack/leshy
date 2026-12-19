@@ -1,4 +1,4 @@
-import { fieldReadings, localizedFields } from "./localized-fields.ts";
+import { fieldContinuations, fieldReadings, localizedFields } from "./localized-fields.ts";
 import { localizedReport } from "./localized-score.ts";
 import { reportedSpeech } from "./reported-speech.ts";
 import { scriptReferences } from "./script-references.ts";
@@ -53,6 +53,7 @@ import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-d
 
 const suites = new Map<string, () => ControlledCase[]>([
   ["field-readings", fieldReadings],
+  ["localized-continuations", fieldContinuations],
   ["localized", () => localizedFields("development")],
   ["localized-transfer", () => localizedFields("transfer")],
   ["localized-controls", () => localizedFields("controls")],

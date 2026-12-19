@@ -46,3 +46,14 @@ line in both arms. These 1,080 pairs reuse the original-case second-pool
 names. Check each arm separately. Report partial damage to a message as
 well as a newly changed document. Treat extensions of existing partial
 masks and new detections as separate interventions.
+
+### A status after a real first name
+
+A candidate that used the given-name list passed the message controls
+with rules alone, yet extended the mask in `Ansprechpartner: Alice disconnected`.
+The original controls contained no marked first names. Pair twelve
+first names with either a surname or an English action. Keep the first
+name marked in both. Cross the ten labels with three unquoted layouts
+and three spellings. The resulting 1,080 pairs include the motivating
+example. Reject any newly covered action text or newly exposed marked
+text, and report how much action text the baseline already masked.

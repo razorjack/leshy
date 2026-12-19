@@ -1,5 +1,9 @@
 import { expect, it } from "vite-plus/test";
-import { fieldReadings, localizedFields } from "../scripts/studies/localized-fields.ts";
+import {
+  fieldContinuations,
+  fieldReadings,
+  localizedFields,
+} from "../scripts/studies/localized-fields.ts";
 import { localizedReport } from "../scripts/studies/localized-score.ts";
 
 it("keeps local label and name variants aligned in UTF-16 source coordinates", () => {
@@ -26,6 +30,22 @@ it("keeps local label and name variants aligned in UTF-16 source coordinates", (
   const controls = localizedFields("controls");
   expect(controls).toHaveLength(100);
   expect(controls.every((r) => !r.gold.length)).toBe(true);
+});
+
+it("keeps the first name marked when the rest is a status", () => {
+  const rows = fieldContinuations();
+  expect(rows).toHaveLength(2160);
+  for (const row of rows) {
+    const { start, end } = row.gold[0]!;
+    const value = row.input.slice(start, end);
+    if (
+      !value ||
+      value.includes(" ") !== row.id.startsWith("surname/") ||
+      row.controls[0]!.start !== end ||
+      !row.input.slice(end).includes("state")
+    )
+      throw Error(row.id);
+  }
 });
 
 it("separates a complete mask from exact boundaries and counts added message damage", () => {

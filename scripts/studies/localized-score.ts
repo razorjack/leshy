@@ -45,6 +45,7 @@ const groupNames = ({ id, format }: ControlledCase) => {
   const [role, label, , style] = id.split("/");
   const groups = ["all", "label/" + label, "layout/" + format];
   if (role === "name" || role === "message") return [...groups, role];
+  if (role === "surname" || role === "action") return [...groups, role, role + "/style/" + style];
   if (role !== "controls") return [...groups, "style/" + style];
   const neighbor = ["metadata", "placeholder", "next", "flag", "code"].includes(format);
   return [...groups, neighbor ? "neighbor" : "message"];
