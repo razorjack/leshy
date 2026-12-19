@@ -14,16 +14,77 @@ import { digest, report, score } from "../scripts/climb/score.ts";
 import { predict, restore } from "../scripts/climb/evaluate.ts";
 import { loadShipping } from "../scripts/studies/shipping.ts";
 
+import type { Case } from "../scripts/climb/data.ts";
+import { highlightCases } from "../scripts/studies/highlight.ts";
+import { terminalCases } from "../scripts/studies/terminal.ts";
+import { revisionCases } from "../scripts/studies/revisions.ts";
+import { columnCases } from "../scripts/studies/columns.ts";
+import { headingCases } from "../scripts/studies/headings.ts";
+import { clockCases } from "../scripts/studies/clocks.ts";
+import { precisionCases } from "../scripts/studies/precision.ts";
+
+const suites = new Map<string, [() => Case[], string]>([
+  [
+    "--validation",
+    [validation, "2866289bad6a2beaefa23b4e8ffb9a924e44dd1ce340a5914a8d34ea251a2558"],
+  ],
+  [
+    "--highlight",
+    [highlightCases, "66d870e717276285c510c74a45bcf275c2101e7f7badc2d21dc6f2b8ddad6b2b"],
+  ],
+  [
+    "--terminal",
+    [
+      () => terminalCases("explore"),
+      "3526f2f95e7213cf7ab2488c2cd5453b9288a52586d0828d816585eaed89f88b",
+    ],
+  ],
+  [
+    "--revisions",
+    [
+      () => revisionCases("explore"),
+      "022c6f5a399cfad4f06da1893b76187fa066c64b28aa692b503c8af1bbecfd2e",
+    ],
+  ],
+  [
+    "--columns",
+    [
+      () => columnCases("explore"),
+      "1e3eebec7f039996298b447e98023af773c9727f506fd5c39deb25c8556764ee",
+    ],
+  ],
+  [
+    "--headings",
+    [
+      () => headingCases("explore"),
+      "65272817babfc98eb633068c39a71c59e3d482f7de44daf69ae51496801b3dfa",
+    ],
+  ],
+  [
+    "--clocks",
+    [
+      () => clockCases("explore"),
+      "10805d26cd19295940e5f53c33c80e32760098cd9f239146f2c76b4ac666afef",
+    ],
+  ],
+  [
+    "--explore",
+    [
+      () => precisionCases("explore"),
+      "d0f330d9d66343469d35f4756b392f3f6b0692ff2a44969e27716b90b4379079",
+    ],
+  ],
+]);
 const options = process.argv.slice(3);
-if (options.some((arg) => arg !== "--forget" && arg !== "--validation"))
-  throw new Error("Expected --forget or --validation");
 const clearCache = options.includes("--forget");
-const fresh = options.includes("--validation") ? undefined : debugCorpus();
-const rows = fresh ?? validation();
+const requested = options.filter((option) => option !== "--forget");
+const suite = suites.get(requested[0] ?? "");
+if (requested.length > 1 || (requested.length && !suite))
+  throw new Error("Choose at most one of " + [...suites.keys()].join(", "));
+const fresh = suite ? undefined : debugCorpus();
+const rows = suite ? suite[0]() : fresh!;
 const corpus = digest(rows);
-const expected = fresh
-  ? "c644caca7607c648ab6c56b1cd5ea0bd1a63b2ab4d7f9b971f7c40bbb4e03244"
-  : "2866289bad6a2beaefa23b4e8ffb9a924e44dd1ce340a5914a8d34ea251a2558";
+const expected = suite?.[1] ?? "c644caca7607c648ab6c56b1cd5ea0bd1a63b2ab4d7f9b971f7c40bbb4e03244";
 if (corpus !== expected) throw new Error("Corpus changed");
 
 const scan = async (page: Page, directory: string) => {
@@ -194,6 +255,7 @@ console.log(
   JSON.stringify(
     {
       backend,
+      suite: requested[0]?.slice(2) ?? "fresh",
       corpus,
       runtime,
       clearCache,
