@@ -31,3 +31,30 @@ whether every person on the line has a separate exact person span.
 Each pipeline sees 96 base rows and six versions including the original
 and undo. This is a stress test of a repeated technical context. The
 names come from the earlier accent panel. No latency conclusion follows.
+
+## Partial results with the normal cache
+
+Both [normal worker histories](worker-edits-warm.csv) completed at
+`79c087b`. The session stopped before the cache-cleared comparisons.
+**No conclusion about cache equivalence follows from these runs.**
+
+Undo reproduced the complete original result in every one of 96
+histories per app. All 96 desktop target names stayed covered in
+every revision. Inserting one word at the start still changed the
+intersecting replacement ranges, types or fakes on nine target names.
+Inserting nine changed them on eleven. Neither of the changes that
+kept the desktop word count fixed changed those signatures.
+
+Each of the four demo edits changed coverage of five target names,
+with three losses and two gains per edit. These counts can concern
+the same names across edits. On the original version 83 targets were
+fully covered and ten were completely untouched. The other three
+were partially covered. The demo uses a different tokenizer, so the
+desktop window positions cannot explain its changes directly.
+
+Follow the [worker build instructions](shipping.md#checking-the-field-and-printer-repairs-in-the-built-apps)
+at `79c087b`. Run `node e2e/renderer-study.ts desktop --window-edits`
+and repeat with `demo`. Compare the `worker.outputs` digest on the
+`original/all` CSV row with the corresponding run using the extra
+`--forget` option. The digest covers all 576 inputs. No speed claim
+is supported by the shared-load measurement.

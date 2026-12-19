@@ -6,14 +6,24 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## Next session · Review with an unrelated field
+## Next session · Localizing review evidence
 
-Run the [paired append experiment](review-appendix.md) to separate
-ranking changes from actual new errors. Check whether a signal using
-one model pass can also point to the missed value. Compare the cost
-of extra inference with reviewing more documents.
+Test whether scoring each field or line independently keeps unrelated
+replacements from displacing useful review suggestions. Hold the
+original masks fixed first, then repeat with actual model runs. Charge
+for the number of excerpts and the amount of text a reviewer must read.
+Compare extra inference with reviewing more documents.
 
 ## Queued experiments
+
+- Finish the [worker edit comparison](worker-edits.md#partial-results-with-the-normal-cache)
+  with the cache cleared. Both normal histories completed before the
+  session stopped. The [ticket compression study](ticket-scope.md)
+  finished demo inference and 4,320 of 4,608 uncompressed desktop
+  inputs. Finish both arms before interpreting differences.
+- The colored assignment separator trial stopped during the regression
+  screen. Check embedded sensitive values and style sequences before
+  adopting a change. The trial did not change production code.
 
 ### Names across languages and writing systems
 
@@ -85,6 +95,17 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [One exact prediction at a time](exact-additions.md#results) uncovered
+  no marked units in the disjoint group. Two partial overlaps lost
+  coverage elsewhere. Reproduce this on separately authored examples,
+  including compound speakers and repeated short mentions. Check
+  terminal delimiters when the raw and visible scans disagree.
+
+- [Adding one unrelated line](review-appendix.md#results) changed
+  review rankings with the original decisions fixed and changed which
+  documents actually had errors when both models reran. Evaluate the
+  two effects separately in future review experiments.
 
 - The [full regression panel](shipping.md#full-regression-panel-through-the-name-list-change)
   concentrated safety gains in two terminal suites. Measure per-incident

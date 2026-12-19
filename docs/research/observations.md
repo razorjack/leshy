@@ -3266,3 +3266,46 @@ also included 172 more unmarked terminal style units inside replacement
 ranges while preserving the original style sequences. Reweighting the
 panels or counting every masked control byte as damaged text would
 change the apparent size or cost of the improvement.
+
+## A replacement outside the target can change the review queue twice
+
+In the [append experiment](review-appendix.md#results), the empty-mask
+policy went from 213.5 expected whole-miss documents to 49.6 at a
+922-document budget on desktop transfer when every row acquired one
+redacted email. The errors were fixed by construction. A real rerun
+also created 207 newly affected documents and cleared 73. The policy
+then found 63.0 in expectation, exactly the uniform baseline.
+
+A technical label that only desktop replaced lowered demo peer-based
+selections from 580 to 489.8 with unchanged original decisions.
+Disagreement on unrelated fields can attract review away from the
+target, even when the score counts only additional coverage. Test
+whether a score computed separately per field or line survives this
+intervention, and measure how much text it asks people to inspect.
+
+## The overlap group matters when supplying an exact detection
+
+[Adding one annotated prediction](exact-additions.md#results) uncovered
+no marked position in 2,299 disjoint desktop interventions or 23,179
+disjoint demo interventions. With a partial overlap, each model had
+one loss among 9,654 and 9,180 interventions respectively. The target
+did not lose coverage. A different mark lost a letter or digit. Only
+the demo case crossed a line and made a previously safe document unsafe.
+
+Both losses were in validation. Reversing insertion order and lowering
+the added score still produced losses. Neither did when starting without
+the other model predictions. The study does not establish that the same
+mechanism caused both. A separate development example showed that even
+a score of 1 failed to rescue an organization interpreted as a field
+label. Test this ambiguity with event labels and organization speakers
+before changing the rule.
+
+## An unchanged mask can hide changes to a name's replacement
+
+On [long edited logs](worker-edits.md#partial-results-with-the-normal-cache),
+all 96 Electron targets stayed fully covered after a one-word prefix
+insertion. Nine changed the range, type or fake associated with the
+target, comparing positions relative to the name. Undo reproduced the
+entire original output in both built apps. These warm runs do not
+distinguish window placement from cache reuse. The cache-cleared
+comparison remains open.
