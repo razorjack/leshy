@@ -1,4 +1,4 @@
-import { filterStatusHeadings } from "./statusMessages.ts";
+import { filterControlLabels } from "./controlLabels.ts";
 import type { Span } from "../types.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
 import { operationalRanges } from "./operational.ts";
@@ -18,6 +18,7 @@ interface Scan {
   spans: Span[];
   protectedRanges: Range[];
   fields: KeyValue[];
+  captions: Range[];
 }
 
 // Map raw boundaries to visible boundaries. Map individual code units
@@ -79,7 +80,7 @@ export const terminalSpans = (
   keep: string[],
 ) => {
   const text = unstyled(input);
-  if (text === input) return filterStatusHeadings(input, original.spans);
+  if (text === input) return filterControlLabels(input, original.spans, original.captions);
   const { project, restore, styled } = offsets(input, text);
   const rules = scanRules(text);
   const protectedRaw = original.protectedRanges.map(project).filter((r) => r.start < r.end);
@@ -98,7 +99,7 @@ export const terminalSpans = (
   });
   const kept = new Set(keep);
   const merged = [...clean, ...extra].sort((a, b) => a.start - b.start);
-  return filterStatusHeadings(text, merged)
+  return filterControlLabels(text, merged, rules.captions)
     .map(restore)
     .filter((span) => !kept.has(span.text));
 };

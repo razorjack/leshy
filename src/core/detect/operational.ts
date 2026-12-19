@@ -120,8 +120,21 @@ export const captionRanges = (input: string): Range[] => {
 };
 
 // Parsed fields also cover table columns and markup. A category may
-// name a group, so only a command supplies evidence in that field.
+// name a group, so use a narrower vocabulary there.
 const CAPTION_KEY = /^(?:button|action|menu|caption|command|label|aria-label|placeholder)$/i;
+const JOB_COMPONENT =
+  /^job (?:watcher|listener|handler|controller|runner|scheduler|queue|manager|worker|processor|agent|server|service)$/i;
+export const isCaptionKey = (key: string) => CAPTION_KEY.test(key) || /^category$/i.test(key);
+
+const SETTINGS_PANEL =
+  /^(?:(?:desktop|browser|display|device|system|network|privacy|advanced) (?:settings|options|preferences)|(?:local|remote) (?:desktop|access|admin|administrator)|(?:file|data|image|project|database) (?:export|import)|(?:package|container|image) registry)$/i;
+export const isTableCaption = (key: string, value: string) => {
+  if (value.length > 64 || !isCaptionKey(key)) return false;
+  const label = value.replace(/ +/g, " ");
+  if (/^category$/i.test(key)) return isCommand(label, true) || JOB_COMPONENT.test(label);
+  return JOB_COMPONENT.test(label) || SETTINGS_PANEL.test(label) || isCaption(label);
+};
+
 export const operationalRanges = (input: string, fields: KeyValue[]): Range[] => {
   const ranges = captionRanges(input);
   for (const { key, value, valueStart, valueEnd, quoted } of fields) {

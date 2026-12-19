@@ -1,4 +1,3 @@
-import type { Span } from "../types.ts";
 import type { Range } from "./ranges.ts";
 
 // Fixed feedback from a program. Only try the phrase grammar at a
@@ -49,7 +48,7 @@ const PROGRESS = [
 const HEADING =
   /^[ \t]*(?:\[?(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\]?[ \t]+)?(\p{L}[\p{L}\p{M}]{0,40}(?:[ \t]{1,6}[\p{L}\p{M}]{1,40}){1,4}):[ \t]+(?=\S)/dgmu;
 
-const statusHeadings = (input: string) => {
+export const statusHeadings = (input: string) => {
   const ranges = [];
   for (const match of input.matchAll(HEADING)) {
     const value = match[1]!
@@ -64,57 +63,4 @@ const statusHeadings = (input: string) => {
     ranges.push({ start: match.index, end: match.indices![1]![1] + 1, value });
   }
   return ranges;
-};
-
-// A status label can be a trading name repeated elsewhere with a
-// legal suffix. Look for its words outside all recognized headings,
-// independently of whether a detector covered the second occurrence.
-const labelsWithoutOtherUses = (input: string, headings: ReturnType<typeof statusHeadings>) => {
-  const labels = new Set(headings.map((heading) => heading.value));
-  const starts = new Set(headings.map((heading) => heading.value.split(" ")[0]!));
-  let position = 0;
-  const rest = [];
-  for (const heading of headings) {
-    rest.push(input.slice(position, heading.start));
-    position = heading.end;
-  }
-  rest.push(input.slice(position));
-  const words =
-    rest
-      .join(" ")
-      .normalize("NFC")
-      .toLowerCase()
-      .match(/[\p{L}\p{M}]+/gu) ?? [];
-  for (const [index, word] of words.entries()) {
-    if (!starts.has(word)) continue;
-    let phrase = word;
-    for (let i = index + 1; i < words.length && i < index + 5; i++) {
-      phrase += " " + words[i];
-      labels.delete(phrase);
-    }
-  }
-  return labels;
-};
-
-// Check sorted spans after repeats, including the visible text of styled logs.
-export const filterStatusHeadings = (input: string, spans: Span[]) => {
-  if (!spans.length || !input.includes(":")) return spans;
-  const headings = statusHeadings(input);
-  if (!headings.length) return spans;
-  const labels = labelsWithoutOtherUses(input, headings);
-  let index = 0;
-  return spans.filter((span) => {
-    if (
-      span.validated ||
-      (span.source !== "semantic" &&
-        span.detector !== "speaker" &&
-        span.detector !== "stated-person")
-    )
-      return true;
-    while (index < headings.length && headings[index]!.end <= span.start) index++;
-    const heading = headings[index];
-    return (
-      !heading || span.start < heading.start || span.end > heading.end || !labels.has(heading.value)
-    );
-  });
 };

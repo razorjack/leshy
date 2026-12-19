@@ -52,7 +52,13 @@ export const scanRecords = (
   detectors: Detector[],
   source: "raw" | "decoded" = "raw",
 ): Records => {
-  const records: Records = { fields: [], syntax: [], labels: [], syntaxStarts: new Set() };
+  const records: Records = {
+    fields: [],
+    syntax: [],
+    captions: [],
+    labels: [],
+    syntaxStarts: new Set(),
+  };
   const isField = fieldTest(detectors);
   scanTables(input, records, isField);
   scanSql(input, records, isField);

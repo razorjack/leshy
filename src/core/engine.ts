@@ -36,11 +36,12 @@ const scan = (input: string, config: ResolvedConfig, semanticSpans: Span[]) => {
   const embedded = detectEmbedded(input, detectors, keyValues, semanticSpans);
   const detectedSpans = [...structuralSpans, ...embedded.spans, ...keySpans, ...embedded.semantic];
 
-  return resolve(detectedSpans, input, detectors, config.preserve, keyValues, config.keep, [
+  const result = resolve(detectedSpans, input, detectors, config.preserve, keyValues, config.keep, [
     ...records.syntax,
     ...records.labels,
     ...embedded.syntax,
   ]);
+  return { ...result, captions: records.captions };
 };
 
 /** Returns non-overlapping source ranges in document order, including manual selections. */

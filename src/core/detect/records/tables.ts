@@ -1,3 +1,5 @@
+import { isDisplayName } from "../names.ts";
+import { isCaptionKey, isTableCaption } from "../operational.ts";
 import { isExplicitCompany } from "../companies.ts";
 import { field, isBareLiteral } from "../keyContext.ts";
 import type { Cell, IsField, Records } from "./types.ts";
@@ -144,6 +146,61 @@ const isMeasureHeader = (cells: Cell[]) =>
 
 type ReadRow = (input: string, start: number) => Row;
 
+const COUNTER = /^(?:id|seq|index|count|position|order)$/i;
+const FLAG = /^(?:active|visible|enabled|disabled|selected)$/i;
+
+// A table of UI controls has no personal header. Check each row
+// against the metadata columns so a new table starts a fresh scan.
+const captionTable = (headers: Cell[]) =>
+  headers.some(({ value }) => isCaptionKey(value)) &&
+  headers.some(({ value }) => COUNTER.test(value) || FLAG.test(value)) &&
+  headers.every(({ value }) => isCaptionKey(value) || COUNTER.test(value) || FLAG.test(value));
+
+const readCaptions = (input: string, records: Records, header: Row, read: ReadRow) => {
+  let end = header.end;
+  while (end < input.length) {
+    const row = read(input, end + 1);
+    if (row.cells.length !== header.cells.length) break;
+    const aligned = header.cells.every(({ value: key }, index) => {
+      const { value } = row.cells[index]!;
+      if (COUNTER.test(key)) return /^\d{1,9}$/.test(value);
+      if (FLAG.test(key)) return /^(?:true|false|0|1)$/i.test(value);
+      return value.length > 0 && !/[\r\n]/.test(value);
+    });
+    if (!aligned) break;
+    for (const [index, column] of header.cells.entries()) {
+      if (!isCaptionKey(column.value)) continue;
+      const { value, start } = row.cells[index]!;
+      if (isExplicitCompany(value)) records.fields.push(field("company", value, start));
+      else if (isTableCaption(column.value, value))
+        records.captions.push({ start, end: start + value.length });
+    }
+    end = row.end;
+  }
+  return end;
+};
+
+// An extra cell on the first row invalidates the table boundary.
+// Recover only name-shaped values aligned from either edge. Leave
+// the next line available to the outer scanner as a possible header.
+const firstRowNames = (records: Records, headers: Cell[], cells: Cell[]) => {
+  const skew = cells.length - headers.length;
+  if (skew < 1 || skew > MAX_SKEW) return;
+  if (!COUNTER.test(headers[0]!.value) || !/^\d{1,9}$/.test(cells[0]!.value)) return;
+  for (const [index, header] of headers.entries()) {
+    if (
+      !/^(?:full[ _-]?name|employee[ _-]?name|patient[ _-]?name|contact[ _-]?name)$/i.test(
+        header.value,
+      )
+    )
+      continue;
+    for (const position of [index, index + skew]) {
+      const cell = cells[position]!;
+      if (cell.value.length <= 120 && isDisplayName(cell.value)) addCell(records, header, cell);
+    }
+  }
+};
+
 /** Reads rows below an accepted header; returns where the table ends. */
 const readBody = (
   records: Records,
@@ -163,7 +220,10 @@ const readBody = (
       continue;
     }
     const row = read(input, start);
-    if (rows === 0 && row.cells.length !== header.cells.length && read !== readAlignedRow) break;
+    if (rows === 0 && row.cells.length !== header.cells.length && read !== readAlignedRow) {
+      firstRowNames(records, header.cells, row.cells);
+      break;
+    }
     // A description/total header alone must not consume a subsequent
     // table with personal columns. Require fresh evidence on each row.
     const measured = measureCells(input, records, header, row);
@@ -199,6 +259,11 @@ const delimitedTables = (input: string, records: Records, isField: IsField): voi
         const header = read(input, start);
         if (header.end !== end) continue;
         const measureOnly = !isHeader(header.cells, isField);
+        if (measureOnly && captionTable(header.cells)) {
+          next = readCaptions(input, records, header, read);
+          if (next !== end) break;
+          continue;
+        }
         if (measureOnly && !isMeasureHeader(header.cells)) continue;
         next = readBody(records, input, header, { read, measureOnly });
         if (next !== end) break;

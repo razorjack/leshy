@@ -9,6 +9,8 @@ export interface Records {
   fields: KeyValue[];
   /** Headers and statement text the model must not read as names. */
   syntax: Range[];
+  /** A matching cell may still supply a name elsewhere through repeats. */
+  captions: Range[];
   /** Field names that sit in value position, as in `{"name":"phone"}`. */
   labels: Range[];
   /** Positions where the key scanner would read syntax as an unquoted value. */
