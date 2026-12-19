@@ -1572,3 +1572,47 @@ for model in desktop wasm; do
     scripts/studies/project-inference.ts "$model"
 done
 ```
+
+## Moving a harmless counter can reveal a field scanner bug
+
+Place `full_name=Lina Berg` immediately below `Details:`, then insert
+`seq=74` between the two lines. In the first layout the old scanner
+treated the start of the assignment as the value of `Details`. In the
+second it consumed the counter instead. The model sometimes recovered
+the name, so the rules-only comparison makes the effect easier to see.
+
+The [heading study](../../scripts/studies/headings.ts) moves a counter
+from after a field to before it. Each position has 1,280 documents with
+a marked value and 768 clean controls across 16 headings and eight
+layouts. The table counts documents with at least one exposed identifying
+letter or digit at each position. The last column combines the two
+positions for false alarms on the 1,536 clean documents.
+
+| Backend             | First / second before | First / second after | Clean alarms before → after |
+| ------------------- | --------------------: | -------------------: | --------------------------: |
+| Rules               |              860 / 32 |              32 / 32 |                     319 → 0 |
+| GLiNER native       |              338 / 17 |              17 / 17 |                   410 → 116 |
+| GLiNER WebAssembly  |              348 / 16 |              17 / 16 |                   408 → 114 |
+| Newmean native      |               392 / 0 |                0 / 0 |                     321 → 6 |
+| Newmean WebAssembly |               392 / 0 |                0 / 0 |                     321 → 6 |
+
+The rules alone left 844 sensitive values completely visible in the first
+position before the change, zero in the second. Afterward neither position
+had a completely exposed value. Partial exposures remain. The model
+comparisons use the same predictions before and after the code change
+for each input. Moving the counter can itself change those predictions.
+
+An unrestricted restart at any apparent assignment creates a separate
+problem. In `password:` followed by `id=alice`, recognizing a second
+field allowed the database-ID preserve rule to expose part of the
+password. The [regression cases](../../tests/context.test.ts) cover
+this interaction. The scanner now recognizes a bounded set of nested
+fields and keeps ambiguous outer values covered. Unknown child keys can
+still be missed. These synthetic development probes measure sensitivity
+to layout, not prevalence in logs.
+
+Reproduce with the [paired comparison](../../scripts/studies/paired.ts)
+at `35b382b` using exported engine directories for `e01a00c` and
+`35b382b` in that order. Run each backend on `headings-first` and
+`headings-second`. The unseparated `headings` suite also reports
+source-offset losses, which were zero on all five backends.
