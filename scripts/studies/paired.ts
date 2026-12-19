@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
+import { statusCases } from "./statuses.ts";
 import { diagnosticCases } from "./diagnostics.ts";
 import { precisionCases } from "./precision.ts";
 import { transferCases } from "./transfer.ts";
@@ -10,11 +11,15 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const cases = (name: string): ControlledCase[] => {
+  if (name === "statuses") return statusCases("explore");
+  if (name === "statuses-confirm") return statusCases("confirm");
   if (name === "diagnostics") return diagnosticCases("explore");
   if (name === "diagnostics-confirm") return diagnosticCases("confirm");
   if (name === "transfer") return transferCases();
   if (name === "explore" || name === "confirm") return precisionCases(name);
-  throw new Error("Choose transfer, explore, confirm, diagnostics or diagnostics-confirm");
+  throw new Error(
+    "Choose transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses or statuses-confirm",
+  );
 };
 
 // Each engine resolves its own defaults. This study assumes unchanged
