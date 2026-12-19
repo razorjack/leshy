@@ -1418,3 +1418,66 @@ Compare `changes.newUnsafe` and `changes.resolvedUnsafe` for the
 two directions of disagreement. The full result hash includes
 replacement metadata, so a different hash need not mean different
 coverage.
+
+## The same visible name can have different redaction coverage
+
+We compared canonically equivalent spellings such as `José` and
+`Jose\u0301` (an actual combining acute accent in the second input).
+Each pair in the [development study](../../scripts/studies/canonical.ts)
+shares a phrase, capitalization and surrounding message. NFC composes
+characters where possible. NFD represents them as a base character and
+combining marks. We measured both through the whole engine at `c72e346`.
+
+| Pipeline in Node            | Exposed in NFC | Exposed in NFD | Only NFC exposed | Only NFD exposed | Alarms NFC / NFD |
+| --------------------------- | -------------: | -------------: | ---------------: | ---------------: | ---------------: |
+| GLiNER X-Small, native      |            179 |            567 |               15 |              403 |        196 / 226 |
+| GLiNER X-Small, WebAssembly |            180 |            566 |               16 |              402 |        194 / 222 |
+| Newmean Small, native       |            443 |            443 |                0 |                0 |        156 / 156 |
+| Newmean Small, WebAssembly  |            443 |            443 |                0 |                0 |        156 / 156 |
+| Rules                       |          1,104 |          1,104 |                0 |                0 |          11 / 12 |
+
+Each row covers 1,296 pairs with a person or company and 432 pairs with
+a localized control message. A record counts as exposed if at least one
+identifying letter or digit remains. The native GLiNER totals favor NFC
+by 388 records, but a policy of always using the NFC result would lose
+protection on 15 records where NFD caught the whole value. The probe
+compares end-to-end inputs. It does not measure the effect of normalizing
+just the model input and projecting its predictions back.
+
+We also [compared the predictions](../../scripts/studies/canonical-score.ts)
+after converting offsets to NFD coordinates. The comparison includes
+type, detector, order and score. Native GLiNER predictions differed on
+1,269 of 1,296 sensitive pairs. Newmean predictions agreed on all 1,296.
+GLiNER's [word splitter](../../src/core/detect/semantic/gliner/processor.ts)
+treats a combining mark as a separate token. Newmean's
+[alignment code](../../src/core/detect/semantic/classifier.ts) can map
+normalized tokens back to complete source graphemes. These are plausible
+contributors. The models also differ in training, architecture and
+tokenizers, so this comparison cannot attribute the gap to one component.
+
+At `7083b54` the resolver can complete a partial word when the full span
+or a neighboring word supplies evidence for a personal or business name.
+It keeps the original prediction if extending it would overlap another
+prediction or syntax. This recovered 38 native and 40 WebAssembly GLiNER
+records in NFD, with no newly exposed marked characters and no extra
+masking outside the marks in this study. Most of the gap remains.
+The study uses 36 synthetic identities and 12 control messages in three
+capitalizations and twelve layouts. The counts are sensitive to those
+choices, especially the deliberate concentration of Latin accents.
+
+To reproduce with verified assets and `LESHY_LOAD` set according to the
+[timing protocol](timing.md), compare `before.canonical` with
+`after.canonical`. For controls, a failure means any replacement.
+
+```sh
+for rev in c72e346 7083b54; do
+  dir=".benchmark/spellings/$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+done
+for model in rules desktop wasm demo demo-wasm; do
+  LESHY_RUN="spelling-$model" node --import ./scripts/record-timing.ts \
+    scripts/studies/paired.ts "$model" canonical \
+    .benchmark/spellings/c72e346 .benchmark/spellings/7083b54
+done
+```
