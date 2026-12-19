@@ -98,3 +98,14 @@ it("recognizes conventional patch filenames without ignoring personal paths", as
     out.replacements.map(({ sourceStart, sourceEnd }) => input.slice(sourceStart, sourceEnd)),
   ).toEqual(["Zoë Chan"]);
 });
+
+it("protects repeats even when object IDs lack digits or letters", async () => {
+  for (const token of ["deadbeef".repeat(8), "af".repeat(20), "1234".repeat(10)]) {
+    const input = "commit " + token + "\napi_key=" + token;
+    expect(await value(input)).toEqual([token, token]);
+  }
+  expect(await value("index cafeabc..a1b234c 100755\npassword=cafeabc")).toEqual([
+    "cafeabc",
+    "cafeabc",
+  ]);
+});

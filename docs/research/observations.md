@@ -1696,3 +1696,46 @@ Reproduce with [paired.ts](../../scripts/studies/paired.ts) at `131e9bd`
 on `clocks-plain`, `clocks-minute`, `clocks-second` and `clocks-color`
 for `rules`, `wasm` and `demo-wasm`. The [generator](../../scripts/studies/clocks.ts)
 stores the case variant and layout in the fourth and fifth parts of each ID.
+
+## A false alarm can be the only detector protecting a repeated credential
+
+The [revision study](../../scripts/studies/revisions.ts) pairs ordinary
+Git metadata with credentials that look like object IDs. In one layout
+the same synthetic hex string appears on a `commit` line and in
+`api_key=`. We mark both copies sensitive. In another the values differ,
+so only the key should change. This intentionally artificial collision
+tests precedence when an otherwise public identifier becomes a credential.
+
+| Engine using GLiNER WebAssembly            | Changed clean documents / 1,440 | Exposed repeated credentials / 288 |
+| ------------------------------------------ | ------------------------------: | ---------------------------------: |
+| Before (`84ad1bf`)                         |                             717 |                                106 |
+| Git filters alone                          |                               6 |                                288 |
+| Filters and credential repeats (`4740ea3`) |                               6 |                                  0 |
+
+Without repeat handling, filtering Git syntax uncovered 9,296 previously
+covered UTF-16 units in 182 documents. The model had masked those copies
+without needing the API key field. Newmean WebAssembly already missed all
+288 repeats, so the same ablation showed zero regressions there. Always
+report the baseline miss count alongside a count of new failures.
+
+Two other collisions explain the six residual alarms. Five layouts reuse
+one object ID whose numeric suffix satisfies the German tax ID validator.
+Another ID ends in digits that pass the card validator when joined with
+the file mode. The rules retain those matches. A weaker phone match across
+the ID and mode can be rejected on a complete Git index line. Reuse across
+templates means six affected documents do not represent six independent
+events.
+
+Reproduce with [paired.ts](../../scripts/studies/paired.ts) at `4740ea3`
+on `revisions` using `wasm` and `demo-wasm`. For the middle row, start
+with an export of `84ad1bf` and replace only `src/core/detect/codeNoise.ts`
+and `src/core/detect/detectors/phone.ts` with their versions at `4740ea3`.
+All exposed GLiNER documents on this development set were in the repeated
+credential layout. At `4740ea3` the repeat rule covered whole, case-sensitive tokens
+of 16 to 256 ASCII letters, digits, hyphens or underscores with at least
+one letter and digit. This sampling missed a boundary case. Substituting
+`deadbeef` repeated eight times and injecting a person prediction for
+the first occurrence uncovered a copy that `84ad1bf` had protected.
+The [regression tests](../../tests/revisions.test.ts) now cover hexadecimal
+tokens with only letters or only digits and abbreviated IDs. This study
+does not establish safety for arbitrary passwords or transformed credentials.

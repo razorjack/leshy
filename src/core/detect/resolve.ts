@@ -277,20 +277,22 @@ const isUncertainWord = (span: Span): boolean =>
   /^\p{Ll}+$/u.test(span.text) &&
   !isGivenName(span.text);
 
+// Tokens identified by a key or header can recur as unlabelled
+// values. Include the full syntax of Git object IDs, even if a
+// credential happens to consist entirely of hex letters or digits.
+const isCredentialSeed = ({ type, text }: Span) => {
+  if (type !== "secret" && type !== "api-key") return false;
+  if (/^[a-f\d]{7,64}$/i.test(text)) return true;
+  return /^[a-z\d_-]{16,256}$/i.test(text) && /[a-z]/i.test(text) && /\d/.test(text);
+};
+
 /** One span per distinct value worth following, the first occurrence kept. */
 const repeatSeeds = (spans: Span[]): Span[] => {
   const seedsByText = new Map<string, Span>();
   for (const span of spans) {
     if (span.text.length < MIN_REPEAT_LENGTH || seedsByText.has(span.text)) continue;
     if (isUncertainWord(span)) continue;
-    // A long token identified by its key or header can recur as an
-    // unlabelled value. Avoid propagating ordinary words and short PINs.
-    if (
-      (span.type === "secret" || span.type === "api-key") &&
-      /^[a-z\d_-]{16,256}$/i.test(span.text) &&
-      /[a-z]/i.test(span.text) &&
-      /\d/.test(span.text)
-    ) {
+    if (isCredentialSeed(span)) {
       seedsByText.set(span.text, span);
       continue;
     }
