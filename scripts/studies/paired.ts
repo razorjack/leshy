@@ -1,3 +1,4 @@
+import { collisionCases } from "./collisions.ts";
 import { readingCases } from "./readings.ts";
 import { timelineCases } from "./timeline.ts";
 import { bundleCases, bundleReport } from "./bundles.ts";
@@ -69,6 +70,9 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["trading-forms-confirm", () => tradingFormCases("confirm")],
   ["columns", () => columnCases("explore")],
   ["columns-confirm", () => columnCases("confirm")],
+  ["collisions-rotated", () => collisionCases("rotated")],
+  ["collisions-shared", () => collisionCases("shared")],
+  ["collisions-alias", () => collisionCases("alias")],
   ["readings", () => readingCases("explore")],
   ["readings-confirm", () => readingCases("confirm")],
   ["timeline", () => timelineCases("explore")],
