@@ -525,3 +525,16 @@ it("retains sentence punctuation after a model-tagged employer", async () => {
   expect(output).not.toContain("Sosna");
   expect(output).not.toContain("Kurek");
 });
+
+it("keeps generic LDAP containers and service labels separate from directory identities", async () => {
+  const row = 'dn: cn=Iona Branch,ou="Staff",ou=Meadow Labs,o=Olive Works,dc=test';
+  const output = await scrubbed(row, "org", "Staff", "Meadow Labs");
+  expect(output).toMatch(/^dn: cn=.+,ou="Staff",ou=.+,o=.+,dc=test$/);
+  expect(output).not.toMatch(/Iona|Branch|Meadow|Olive/);
+  const repeated = "dn: ou=Staff,o=Staff,dc=test";
+  expect(await scrubbed(repeated, "org", "Staff")).not.toContain("Staff");
+  const service = "dn: cn=Build Agent,ou=Service Accounts,dc=test";
+  expect(await scrubbed(service, "person", "Build", "Accounts")).toBe(service);
+  const company = "dn: cn=Jules Runner,ou=Staff GmbH,dc=test";
+  expect(await scrubbed(company, "org", "Staff GmbH")).not.toMatch(/Jules|Runner|Staff/);
+});

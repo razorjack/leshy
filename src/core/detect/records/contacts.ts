@@ -1,5 +1,5 @@
 import { isAffiliation } from "../companies.ts";
-import { isInterfaceLabel } from "../operational.ts";
+import { isInterfaceLabel, isOperationalLabel } from "../operational.ts";
 import { isDisplayName, isTechnicalLabel } from "../names.ts";
 import { field } from "../keyContext.ts";
 import type { Records } from "./types.ts";
@@ -57,6 +57,11 @@ const COMMON_NAME =
 const DIRECTORY = /^[ \t]*dn:[ \t]*([a-z][\w-]*[ \t]*=[^\r\n]+)/dgim;
 const ATTRIBUTE = /\\.|"(?:[^"\\]|\\.)*"|(?:^|[,;+])[ \t]*([a-z][\w-]*)[ \t]*=[ \t]*/gi;
 
+// Only generic directory containers are metadata. An organizational
+// unit can also name a business or a person.
+const CONTAINER =
+  /^(?:people|staff|employees|accounts|users|groups|computers|devices|services|service accounts|system|admins|administrators|contractors|workstations|servers)$/i;
+
 export const scanDirectory = (input: string, records: Records) => {
   for (const entry of input.matchAll(DIRECTORY)) {
     const row = entry[1]!;
@@ -66,17 +71,21 @@ export const scanDirectory = (input: string, records: Records) => {
     );
     for (const [index, match] of attributes.entries()) {
       const key = match[1]!.toLowerCase();
-      if (key !== "cn" && key !== "o") continue;
+      if (key !== "cn" && key !== "o" && key !== "ou") continue;
       const start = match.index + match[0].length;
       const value = row.slice(start, attributes[index + 1]?.index).trimEnd();
       const quoted = value.startsWith('"') && value.endsWith('"');
       const text = quoted ? value.slice(1, -1) : value;
       if (!text) continue;
+      const valueStart = offset + start + Number(quoted);
+      if ((key === "ou" && CONTAINER.test(text)) || (key === "cn" && isOperationalLabel(text))) {
+        records.syntax.push({ start: valueStart, end: valueStart + text.length });
+        continue;
+      }
+      if (key === "ou") continue;
       const name = text.replace(/\\(?:,|2c)/gi, " ");
       if (key === "cn" && (!isDisplayName(name) || isTechnicalLabel(name))) continue;
-      records.fields.push(
-        field(key === "cn" ? "full_name" : "company", text, offset + start + Number(quoted)),
-      );
+      records.fields.push(field(key === "cn" ? "full_name" : "company", text, valueStart));
     }
   }
 };
