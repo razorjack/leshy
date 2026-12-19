@@ -1950,3 +1950,54 @@ unset ELECTRON_RUN_AS_NODE
 LESHY_LOAD=unknown LESHY_RUN=worker-desktop-confirm \
   node --import ./scripts/record-timing.ts e2e/renderer-study.ts desktop --confirm
 ```
+
+## An incorrect address label can be the only coverage for a company
+
+The [service and UI generator](../../scripts/studies/precision.ts) marks
+people and companies. It contains no annotated addresses. On its 51,840
+development examples, GLiNER X-Small nevertheless returned 38,206 address
+predictions. Of those, 3,226 overlapped a mark. A type-based evaluation
+would penalize every address prediction. Removing all of them before
+resolution cleared only 11 desktop false alarms and newly exposed 1,725
+documents.
+
+The distinction mattered even at the bottom of the score range. In
+`task 30677 processed by file monitor | action: birch studio`, GLiNER
+scored `birch` as an organization at 0.579 and `studio` as an address at
+0.2508. Leshy kept both because the stronger neighbor supported the weak
+prediction. Raising the minimum retained address score from 0.250 to
+0.251 lost the last six letters. At 0.4, the cutoff Leshy uses for an
+isolated address, filtering before resolution newly exposed 162 documents
+and cleared one alarm. Moving a cutoff earlier changes which evidence
+the resolver sees.
+
+We replayed decoded predictions at 11 cutoffs on each of two layout
+sets with 51,840 examples each. These WebAssembly counts compare removing
+all address guesses with keeping the original predictions at `e675148`.
+
+| Model and set         | Address guesses | Overlapping a mark | Clean alarms cleared | Newly exposed documents | Marked units lost |
+| --------------------- | --------------: | -----------------: | -------------------: | ----------------------: | ----------------: |
+| GLiNER, development   |          38,206 |              3,226 |                   11 |                   1,725 |            22,689 |
+| GLiNER, confirmation  |          28,956 |              2,686 |                    4 |                   1,288 |            16,348 |
+| Newmean, development  |           7,066 |              1,631 |                  417 |                     921 |            15,596 |
+| Newmean, confirmation |           5,078 |              1,100 |                   57 |                     333 |             5,180 |
+
+The [full sweep](address-cutoff.csv) includes native inference. No cutoff
+reduced the number of clean alarms without losing previously covered
+text. Newmean also gained nine marked UTF-16 units on development when
+all address guesses were removed. The loss column counts losses at their
+own offsets, without subtracting gains elsewhere. A newly exposed
+document previously had no identifying letters or digits left under the
+[audit scorer](../../scripts/climb/score.ts).
+
+These are synthetic layouts with repeated names. The experiment says
+nothing about recall on actual addresses or the effect of changing
+decoding inside the model. For a precision change, compare the resolved
+masks as well as predictions by label. Use the [study setup](precision.md#reproduction)
+at `6e52ca6` and substitute the backend and split from the CSV. We verified
+the cached confirmation sweeps for both native models with fresh inference.
+
+```sh
+LESHY_LOAD=unknown LESHY_RUN=address-cutoff-wasm-explore \
+  node --import ./scripts/record-timing.ts scripts/studies/address-cutoff.ts wasm explore
+```
