@@ -4,7 +4,7 @@ import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
 import { isProcessActor, isProcessLabel, isRoleField, isServiceLabel } from "./operational.ts";
 import { completePersonField } from "./fieldValue.ts";
-import { nameVariants } from "./names.ts";
+import { isDisplayName, nameVariants } from "./names.ts";
 import { findVariants, linkReferences, localContacts, uncasedReferences } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
 import { dropWeakGuesses, filterSemantic, separateParties } from "./semanticNoise.ts";
@@ -429,6 +429,18 @@ const filterServices = (input: string, spans: Span[], roles: Map<number, number>
   );
 };
 
+// Equals signs can frame a heading or underline it on the next line.
+// Keep the assignment guard for single words and for partial matches.
+const declaredHeading = (input: string, span: Span) => {
+  if (span.type !== "person" || span.source !== "key-context" || !isDisplayName(span.text))
+    return false;
+  const suffix = input.slice(span.end).match(/^[ \t]*(\r?\n[ \t]*)?={2,}[ \t]*(?=\r?\n|$)/);
+  if (!suffix) return false;
+  const start = input.lastIndexOf("\n", span.start - 1) + 1;
+  const prefix = input.slice(start, span.start);
+  return suffix[1] ? /^[ \t]*$/.test(prefix) : /^[ \t]*={2,}[ \t]*$/.test(prefix);
+};
+
 /**
  * Turns raw detector output into a non-overlapping, precedence-resolved span
  * list. Return protected ranges and fields for the terminal text pass.
@@ -474,7 +486,7 @@ export const resolve = (
   const eligible = repeats.filter((span) => {
     if (span.type === "dob" && /^[T ]\d\d:/.test(input.slice(span.end, span.end + 4))) return false;
     const next = input.slice(span.end, span.end + 10);
-    if (/^\s*(?:=>|=)/.test(next)) return false;
+    if (/^\s*=/.test(next)) return declaredHeading(input, span);
     if (!/^["']\s*[:=]/.test(next)) return true;
     return /:\s*\d/.test(next) && !/^(?:name|user|city|username|company|address)$/i.test(span.text);
   });
