@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test";
 import { nodeRecords } from "../scripts/studies/node-records.ts";
-import { printedReport, validLayers } from "../scripts/studies/node-score.ts";
+import { printedReport, layerIssue } from "../scripts/studies/node-score.ts";
 import { resolveConfig } from "../src/core/config.ts";
 import { scrub } from "../src/core/engine.ts";
 
@@ -10,10 +10,17 @@ const config = resolveConfig();
 it("detects damage inside a valid JSON envelope, including loss of a record key", () => {
   const row = rows.find((item) => item.format === "wrapped2")!;
   const wrap = (text: string) => JSON.stringify({ payload: JSON.stringify({ payload: text }) });
-  expect(validLayers(row, row.input)).toBe(true);
-  expect(validLayers(row, wrap("[}"))).toBe(false);
-  expect(validLayers(row, wrap("[{}]"))).toBe(false);
-  expect(validLayers(row, JSON.stringify({ payload: [] }))).toBe(false);
+  expect(layerIssue(row, row.input)).toBeUndefined();
+  expect(layerIssue(row, wrap("[}"))).toBe("syntax");
+  expect(layerIssue(row, wrap("[{}]"))).toBe("schema");
+  expect(layerIssue(row, JSON.stringify({ payload: [] }))).toBe("schema");
+});
+
+it("distinguishes renamed envelope keys from invalid JSON", () => {
+  const row = rows.find((item) => item.format === "table-json")!;
+  expect(layerIssue(row, row.input.replace('"event":', '"changed":'))).toBe("schema");
+  expect(layerIssue(row, row.input.slice(0, -1))).toBe("syntax");
+  expect(layerIssue(row, row.input)).toBeUndefined();
 });
 
 it("counts complete, partial and untouched cells using original offsets", async () => {

@@ -19,6 +19,8 @@ const totals = () => ({
   alarms: 0,
   incomplete: 0,
   broken: 0,
+  parseFailures: 0,
+  schemaChanges: 0,
   controls: 0,
   touched: 0,
   violations: 0,
@@ -35,8 +37,8 @@ const parsed = (format: string, input: string) => {
       !("detail" in value) ||
       typeof value.detail !== "string"
     )
-      throw Error("Missing detail");
-    return ["detail"];
+      return undefined;
+    return Object.keys(value);
   }
   let text = input;
   if (format.startsWith("wrapped")) {
@@ -46,24 +48,32 @@ const parsed = (format: string, input: string) => {
         !layer ||
         typeof layer !== "object" ||
         !("payload" in layer) ||
-        typeof layer.payload !== "string"
+        typeof layer.payload !== "string" ||
+        Object.keys(layer).length !== 1
       )
-        throw Error("Missing payload");
+        return undefined;
       text = layer.payload;
     }
   }
   const value: unknown = JSON.parse(text);
-  if (!Array.isArray(value)) throw Error("Expected records");
+  if (
+    !Array.isArray(value) ||
+    value.some((row) => !row || typeof row !== "object" || Array.isArray(row))
+  )
+    return undefined;
   return value.map((row) => Object.keys(row));
 };
 
-export const validLayers = (row: PrintedRecord, output: string) => {
-  if (!row.format.includes("json") && !row.format.startsWith("wrapped")) return true;
+export const layerIssue = (row: PrintedRecord, output: string) => {
+  if (!row.format.includes("json") && !row.format.startsWith("wrapped")) return undefined;
   const expected = parsed(row.format, row.input);
+  if (!expected) throw Error("Unexpected input structure for " + row.id);
   try {
-    return JSON.stringify(expected) === JSON.stringify(parsed(row.format, output));
-  } catch {
-    return false;
+    const actual = parsed(row.format, output);
+    return JSON.stringify(expected) === JSON.stringify(actual) ? undefined : "schema";
+  } catch (error) {
+    if (error instanceof SyntaxError) return "syntax";
+    throw error;
   }
 };
 
@@ -78,7 +88,8 @@ const observe = (row: PrintedRecord, result: ScrubResult, reference: (string | u
   const spans = result.replacements;
   const mask = new Uint8Array(row.input.length);
   for (const edit of spans) mask.fill(1, edit.sourceStart, edit.sourceEnd);
-  const broken = !validLayers(row, result.output);
+  const issue = layerIssue(row, result.output);
+  const broken = issue !== undefined;
   const controls = row.controls.map(({ start, end }) => mask.subarray(start, end).includes(1));
   const marks = row.gold.map((field, index) => {
     const { start, end } = field;
@@ -95,6 +106,8 @@ const observe = (row: PrintedRecord, result: ScrubResult, reference: (string | u
     }
     if (marks.some((mark) => !mark.full)) counts.incomplete++;
     if (broken) counts.broken++;
+    if (issue === "syntax") counts.parseFailures++;
+    if (issue === "schema") counts.schemaChanges++;
     counts.violations += stats.counts.violations;
     counts.controls += controls.length;
     counts.touched += controls.filter(Boolean).length;
@@ -115,6 +128,7 @@ const observe = (row: PrintedRecord, result: ScrubResult, reference: (string | u
     record,
     controls,
     broken,
+    issue,
     output: digest(result),
     spans,
     unsafe: marks.some((mark) => !mark.full),
@@ -126,6 +140,8 @@ const group = () => ({
   after: totals(),
   changes: pairedChanges(),
   newBroken: 0,
+  newParseFailures: 0,
+  newSchemaChanges: 0,
   repaired: 0,
   newControls: 0,
   restoredControls: 0,
@@ -151,6 +167,8 @@ export const printedReport = () => {
     b.record(counts.after);
     counts.changes.record(row, a, b);
     if (!a.broken && b.broken) counts.newBroken++;
+    if (a.issue !== "syntax" && b.issue === "syntax") counts.newParseFailures++;
+    if (a.issue !== "schema" && b.issue === "schema") counts.newSchemaChanges++;
     if (a.broken && !b.broken) counts.repaired++;
     for (const [index, touched] of a.controls.entries()) {
       if (!touched && b.controls[index]) counts.newControls++;
