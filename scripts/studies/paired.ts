@@ -1,3 +1,4 @@
+import { emptyLines, continuationValues } from "./empty-lines.ts";
 import { bannerCases } from "./banners.ts";
 import { accentCases } from "./accents.ts";
 import { accentReport } from "./accent-score.ts";
@@ -55,6 +56,9 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ["empty-lines", () => emptyLines("development")],
+  ["empty-lines-transfer", () => emptyLines("transfer")],
+  ["continuation-values", continuationValues],
   ["banner-person", () => bannerCases("person")],
   ["banner-technical", () => bannerCases("technical")],
   ["banner-key", () => bannerCases("key")],
