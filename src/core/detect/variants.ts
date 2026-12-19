@@ -1,3 +1,5 @@
+import { normalise } from "../generate/derive.ts";
+import { isGivenName } from "../generate/givenNames.ts";
 import { diagnosticText } from "./diagnosticText.ts";
 import { tradingName } from "./companies.ts";
 import { captionRanges, isProcessActor, isServiceLabel } from "./operational.ts";
@@ -125,6 +127,7 @@ interface Index {
   firstStems: Set<string>;
   glued: Map<string, Form>;
   logins: Map<string, Identity>;
+  addressed: Map<string, { seed: Span; shared: boolean }>;
   lone: Map<string, Lone>;
   loneStems: Map<string, Lone>;
 }
@@ -161,6 +164,12 @@ const addPerson = (index: Index, identity: Identity): void => {
     addOnce(index.logins, first.charAt(0) + surname, identity);
   if (identity.kind !== "name") return;
   if (!isEverydayWord(first)) addOnce(index.lone, first, { identity, word: first, part: "first" });
+  else if (identity.seed.source === "key-context" && isGivenName(first)) {
+    const prior = index.addressed.get(first);
+    if (!prior) index.addressed.set(first, { seed: identity.seed, shared: false });
+    else if (normalise(prior.seed.text, "person") !== normalise(identity.seed.text, "person"))
+      prior.shared = true;
+  }
   if (isEverydayWord(surname)) return;
   const lone: Lone = { identity, word: surname, part: "last" };
   addOnce(index.lone, surname, lone);
@@ -174,6 +183,7 @@ const buildIndex = (identities: Identity[]): Index => {
     firstStems: new Set(),
     glued: new Map(),
     logins: new Map(),
+    addressed: new Map(),
     lone: new Map(),
     loneStems: new Map(),
   };
@@ -289,17 +299,45 @@ const isInCode = (input: string, part: Part): boolean => {
   );
 };
 
+// A declared first name can also be a month, verb or service. Limit
+// these matches to direct thanks and reports of personal contact.
+const CONTACT =
+  /\b(?:ask(?:ed)?|contact(?:ed)?|(?:spoke|speak|talk|talked) (?:to|with)|tell|told|messaged|notified|notify)[ \t]+$/i;
+const isAddressed = (input: string, part: Part): boolean => {
+  const before = input.slice(Math.max(0, part.start - 48), part.start);
+  const after = input.slice(part.end, part.end + 30);
+  const end = /^[!,.?]|^[ \t]*[\r\n]/.test(after) || part.end === input.length;
+  if (/\b(?:thanks|thank you),?[ \t]+$/i.test(before)) return end;
+  return (
+    CONTACT.test(before) &&
+    (end ||
+      /^[ \t]+(?:to|if|about|when|who|whether|again|before|after|today|yesterday|tomorrow)\b/i.test(
+        after,
+      ))
+  );
+};
+
+const loneName = (index: Index, part: Part, capitalised: boolean) => {
+  const exact = index.lone.get(part.folded);
+  if (exact || !capitalised) return exact;
+  return possibleStems(part.folded)
+    .map((stem) => index.loneStems.get(stem))
+    .find((candidate) => candidate && isInflected(part.folded, candidate.word));
+};
+
 /** A first name or surname on its own, as a whole word outside code syntax. */
 const loneAt = (input: string, part: Part, index: Index): Span[] => {
   const capitalised = /^\p{Lu}/u.test(input[part.start]!);
-  let lone = index.lone.get(part.folded);
-  if (!lone && capitalised) {
-    lone = possibleStems(part.folded)
-      .map((stem) => index.loneStems.get(stem))
-      .find((candidate) => candidate && isInflected(part.folded, candidate.word));
-  }
-  if (!lone || part.folded.length < (capitalised ? 3 : 4) || isInCode(input, part)) return [];
-  return [namePartSpan(input, lone.identity.seed, part, lone.part)];
+  const lone = loneName(index, part, capitalised);
+  const addressed = capitalised ? index.addressed.get(part.folded) : undefined;
+  if (!lone && !addressed) return [];
+  if (part.folded.length < (capitalised ? 3 : 4) || isInCode(input, part)) return [];
+  if (lone) return [namePartSpan(input, lone.identity.seed, part, lone.part)];
+  if (!addressed || !isAddressed(input, part)) return [];
+  // Two declared people can share a first name. Cover it without
+  // attributing the message to whichever declaration appeared first.
+  if (addressed.shared) return [spanAt(input, addressed.seed, part.start, part.end)];
+  return [namePartSpan(input, addressed.seed, part, "first")];
 };
 
 /** `mnowak`, the usual login for Maria Nowak. */

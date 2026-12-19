@@ -2720,3 +2720,63 @@ did not extend to these alternatives. Report vocabulary and layout
 overlap separately when evaluating a rule with several preconditions.
 The [protocol and results](service-cross.md) give the frozen revisions,
 all denominators, limitations and reproduction steps.
+
+## Reversing a name can reveal a hidden weakness in a precision check
+
+With `full_name="Miles Jenkins"`, a first-name rule leaves the build
+service in `Thanks, Jenkins! Build passed.` alone. Reverse only the
+declaration to `Jenkins Miles` and the same rule links the service to
+the person. This is a useful stress test for a detector that treats
+the leftmost word as a given name.
+
+The [fixture](../../scripts/studies/direct-reference.ts) combines a
+two-word person field with dialogue or technical text. Each main set
+crosses 24 names, two components, 16 layouts, three gaps, two orders
+and a matching or unrelated declaration. Within the 9,216 rows, 2,304
+pair a matching name with a human reference. Both sets were visible
+when designing the rule. The second uses different names and dialogue
+and shares the technical layouts. It is a transfer check within one
+generator. The [paired results](direct-reference.csv) include both
+the matched subset and full-set metrics.
+
+A broad trial linked common words after cues such as `waiting for` and
+`assigned to`. With rules alone it resolved all 1,260 unsafe matched
+development rows and caused no additional damage on the ordinary
+technical controls. On 48 deliberately ambiguous phrases with six
+placements each it newly masked technical text in **252 of 288** rows.
+A narrower trial restricted to the first component changed zero such
+controls. Reversing the declarations revealed new damage in 54 rows
+with rules, 30 on desktop WebAssembly and 48 on demo WebAssembly.
+These exploratory trials informed the final rule. The checked-in CSV
+compares only the baseline and final rule.
+
+The [accepted change](../../src/core/detect/variants.ts) requires a person
+identified by a field, a capitalized first word recognized as a given
+name, and a conversational cue with compatible following text. It
+targets words that are ordinarily too ambiguous to propagate. A shared
+first name gets an independent replacement when two different declared
+people could supply it. The generator and salt derivation are unchanged.
+Some earlier literal words now receive replacements.
+
+| Backend             | Unsafe matched development rows | Unsafe matched transfer rows |
+| ------------------- | ------------------------------: | ---------------------------: |
+| Rules               |                     1,260 → 900 |                  1,008 → 828 |
+| Desktop WebAssembly |                       182 → 182 |                    169 → 169 |
+| Demo WebAssembly    |                       625 → 534 |                    581 → 529 |
+
+On the demo, 84 fewer mentions were entirely missed on development and
+52 fewer on transfer. No marked offset lost coverage and no extra
+unmarked text changed on either set. Both orders of the ambiguity
+controls had identical output digests before and after the final change.
+Existing false alarms remain. The desktop model already covered the
+references this rule recovered and changed no output on these inputs.
+The result supports a narrow fallback for the demo and rules. It does
+not settle whether a person or a machine was addressed in a new message.
+
+Use the [paired runner](service-pairs.md#reproduction) with `66e7528`
+and the commit adding this section, and suites `direct`,
+`direct-transfer`, `direct-distractors` and `direct-swapped`.
+For the matched columns count unsafe cases with `format === "person"`
+and IDs ending in `/0`. The [unit tests](../../tests/addressed-names.test.ts)
+check the two-person case and distinguish an addressed name from
+a month, a button, a verb and code.

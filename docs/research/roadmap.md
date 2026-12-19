@@ -100,6 +100,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Direct references and name order](observations.md#reversing-a-name-can-reveal-a-hidden-weakness-in-a-precision-check)
+  improved the demo and rules in short exchanges. Test alternative name
+  orders and technical referents in languages without capitalization.
+  Check whether two same-name people acquire the wrong link across tickets.
+
 - [Independent changes to service, command and layout](service-cross.md)
   removed the clean-alarm gain whenever any one factor fell outside
   the matcher. Try naturally generated software records prepared without
