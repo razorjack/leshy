@@ -28,8 +28,36 @@ import { readingCases } from "../scripts/studies/readings.ts";
 import { clockCases } from "../scripts/studies/clocks.ts";
 import { widgetCases } from "../scripts/studies/widgets.ts";
 import { precisionCases } from "../scripts/studies/precision.ts";
+import { nodeRecords } from "../scripts/studies/node-records.ts";
+import {
+  fieldContinuations,
+  fieldReadings,
+  localizedFields,
+} from "../scripts/studies/localized-fields.ts";
 
 const suites = new Map<string, [() => Case[], string]>([
+  [
+    "--node-transfer",
+    [
+      () => nodeRecords("transfer"),
+      "8b77c95d4193b77a7be8b16fa5e7b1b7e3bb69c9757f72383df5cdf8e3a5585f",
+    ],
+  ],
+  [
+    "--localized-transfer",
+    [
+      () => localizedFields("transfer"),
+      "5650d22a2be471c9822b1fb1e017e49c33b2bd4891eeebd3117908ba5f0f6e6f",
+    ],
+  ],
+  [
+    "--field-continuations",
+    [fieldContinuations, "b9b5422bb0799eace23b8aa8ae3fd34ca54fa06277084b90aaad83c0e73179b1"],
+  ],
+  [
+    "--field-readings",
+    [fieldReadings, "9b002442ca4ef932e7aa8a4df6671055e981dc15c1c6d4b736dea2bc7b1a6866"],
+  ],
   [
     "--validation",
     [validation, "2866289bad6a2beaefa23b4e8ffb9a924e44dd1ce340a5914a8d34ea251a2558"],
