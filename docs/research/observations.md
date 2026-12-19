@@ -1305,3 +1305,50 @@ done
 Compare `before.unsafeDocuments`, `after.unsafeDocuments` and
 `changes.lost`. The `mixed` count records whether the code preceding
 the arguments changed.
+
+## Whitespace normalization can look safe when positive and negative examples use different words
+
+We tried collapsing repeated spaces before deciding whether a delimited
+phrase was a known interface label. On the [51,840 development
+records](../../scripts/studies/precision.ts) the change removed 575
+false alarms with native GLiNER X-Small and 227 with native Newmean Small.
+Neither pipeline lost a marked character. This set includes companies
+such as `Cache Worker GmbH`, but it does not systematically put the same
+unsuffixed text on both sides of the classification decision.
+
+We repeated the comparison on [7,680 development records](../../scripts/studies/homonyms.ts)
+with 40 phrases, four spellings, eight layouts and six fields. We assigned
+each phrase to three control fields and three business fields. For example,
+`Read  Only` describes a command in one record and a synthetic trading name
+in another. All losses occurred in unquoted headers. In this version the
+key scanner saw only the first word of the value. The interface matcher
+could recognize both words across the extra space, so it could suppress
+a prediction that the field logic had missed.
+
+| Native pipeline | Change            | Clean records changed | Records with exposed values | Records losing coverage | Gold code units lost |
+| --------------- | ----------------- | --------------------: | --------------------------: | ----------------------: | -------------------: |
+| GLiNER X-Small  | Before            |                 1,507 |                         896 |                       0 |                    0 |
+| GLiNER X-Small  | Collapse spaces   |                 1,480 |                         896 |                       7 |                   34 |
+| GLiNER X-Small  | Use field context |                 1,216 |                         888 |                       0 |                    0 |
+| Newmean Small   | Before            |                   989 |                       1,286 |                       0 |                    0 |
+| Newmean Small   | Collapse spaces   |                   964 |                       1,290 |                       5 |                   52 |
+| Newmean Small   | Use field context |                   738 |                       1,273 |                       0 |                    0 |
+
+Each pipeline saw 3,840 clean and 3,840 sensitive records. GLiNER lost
+the last protection on seven names while its count of exposed documents
+stayed at 896. All seven had been partly exposed before the change.
+The field-aware version combines a wider command grammar in control
+metadata with recognition of unquoted party values. The last row for
+each model measures those changes together. The labels deliberately
+assume that business fields contain names, even though a real vendor
+field may name a technical component. These figures describe a stress
+test and cannot estimate user traffic.
+
+To reproduce, archive `930f535` and `5812467` as in the previous entry.
+Make a second copy of `930f535`. In that copy only, change the call
+`isInterfaceLabel(match[1]!)` in `operationalRanges` to
+`isInterfaceLabel(match[1]!.replace(/ +/g, " "))`. Run
+`scripts/studies/paired.ts` with `930f535` as the baseline, each candidate
+as the comparison directory and the suites `explore` and `homonyms`.
+Compare `falseAlarms`, `unsafeDocuments`, `changes.lossDocuments` and
+`changes.lost`. Use the same model assets and timing recorder for both.
