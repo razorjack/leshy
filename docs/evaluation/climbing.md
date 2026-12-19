@@ -113,7 +113,15 @@ errors, completely exposed occurrences, surviving probe fragments, changed
 text outside replacement ranges, invalid offsets, unchanged replacements,
 broken JSON, unstable output and blanket replacement of an annotated
 document with excess text. It compares individual failures against the
-incumbent, so fixing two whole misses cannot excuse a new one. A rise in
+incumbent, so fixing two whole misses cannot excuse a new one. It also
+fingerprints every uncovered annotated UTF-16 unit by case ID and source
+offset. A trial loses eligibility if it uncovers even one previously
+covered unit, including a separator. The comparison reports this count as
+`lostUnits`. A partial gap can shrink without moving. Literal reappearance
+anywhere in the export remains a separate check. Start a new campaign
+after this protocol change. Older journals lack the unit fingerprints.
+
+A rise in
 clean documents changed also blocks acceptance, allowing for newly scorable
 clean cases after errors are fixed.
 

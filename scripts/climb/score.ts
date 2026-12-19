@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { createHash } from "node:crypto";
 import type { ScrubResult } from "../../src/core/types.ts";
 import type { Case } from "./data.ts";
@@ -96,7 +97,19 @@ const meaningful = (text: string, type: string) => {
   return content.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
 };
 
+// Keep positions opaque in the validation journal. An existing partial
+// miss may shrink, but it must not shift to a previously protected offset.
+const unitPrefix = "unit:";
+const recordGaps = (report: Report, example: Case, remaining: string[]) => {
+  for (const { start, end } of example.gold) {
+    for (let offset = start; offset < end; offset++) {
+      if (remaining[offset]) report.risks.push(unitPrefix + digest([example.id, offset]));
+    }
+  }
+};
+
 const measure = (report: Report, example: Case, result: ScrubResult, remaining: string[]) => {
+  recordGaps(report, example, remaining);
   const { id, input, gold } = example;
   const { counts } = report;
   // An untouched repeat elsewhere is charged at its own source offset.
@@ -139,6 +152,8 @@ export const score = (report: Report, example: Case, result: ScrubResult, stable
   const defect = stable ? integrity(input, result) : "unstable";
   if (defect) {
     counts.violations++;
+    // An invalid result cannot establish coverage for the incumbent.
+    if (!fragments) recordGaps(report, example, input.split(""));
     flag(report, id, defect);
     return;
   }
@@ -184,13 +199,20 @@ const priority = [
 export type Summary = Pick<Report, "counts" | "risks">;
 export const compare = (base: Summary, next: Summary) => {
   const known = new Set(base.risks);
-  const regressions = next.risks.filter((risk) => !known.has(risk)).length;
+  let regressions = 0;
+  let lostUnits = 0;
+  for (const risk of next.risks) {
+    if (known.has(risk)) continue;
+    if (risk.startsWith(unitPrefix)) lostUnits++;
+    else regressions++;
+  }
   const changes = priority
     .map((key) => ({ key, delta: next.counts[key] - base.counts[key] }))
     .filter((change) => change.delta !== 0);
   const worse = changes[0]?.delta ?? 0;
   const blocked =
     regressions > 0 ||
+    lostUnits > 0 ||
     base.counts.documents !== next.counts.documents ||
     next.counts.falseAlarms >
       base.counts.falseAlarms +
@@ -198,5 +220,5 @@ export const compare = (base: Summary, next: Summary) => {
   let verdict = "tie";
   if (blocked || worse > 0) verdict = "reject";
   else if (worse < 0) verdict = "better";
-  return { verdict, regressions, changes };
+  return { verdict, regressions, lostUnits, changes };
 };

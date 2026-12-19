@@ -178,6 +178,38 @@ const campaign = (): Campaign => ({
   ],
 });
 describe("campaign decisions", () => {
+  it("blocks a partial exposure even if another repair improves the totals", () => {
+    const base = report(),
+      next = report();
+    const other = { ...person, id: "other" };
+    score(base, person, replace(person.input, 3, 6));
+    score(base, other, replace(person.input, 3, 10));
+    score(next, person, replace(person.input, 3, 10));
+    score(next, other, replace(person.input, 3, 9));
+    expect(next.counts.identifying).toBeLessThan(base.counts.identifying);
+    expect(compare(base, next)).toMatchObject({ verdict: "reject", regressions: 0, lostUnits: 1 });
+    expect(JSON.stringify(next.risks)).not.toContain("other");
+  });
+
+  it("does not award protection to an invalid baseline", () => {
+    const base = report(),
+      next = report();
+    score(base, person, replace(person.input, 3, 10), false);
+    score(next, person, replace(person.input, 3, 9));
+    expect(compare(base, next)).toMatchObject({ verdict: "better", lostUnits: 0 });
+  });
+
+  it("allows shrinking an existing gap and rejects moving it within one name", () => {
+    const base = report(),
+      better = report(),
+      shifted = report();
+    score(base, person, replace(person.input, 3, 7));
+    score(better, person, replace(person.input, 3, 9));
+    score(shifted, person, replace(person.input, 4, 10));
+    expect(compare(base, better)).toMatchObject({ verdict: "better", lostUnits: 0 });
+    expect(compare(base, shifted)).toMatchObject({ verdict: "reject", lostUnits: 1 });
+  });
+
   it("blocks novel complete misses, even if the total falls", () => {
     const base = report(),
       next = report();

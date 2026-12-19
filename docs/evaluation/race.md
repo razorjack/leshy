@@ -77,7 +77,8 @@ The sweep enumerates the Cartesian product against one parent. Each distinct
 attempt reserves a trial before scoring. Previously scored source and settings
 are skipped. A grid larger than the remaining budget is refused up front.
 Only strict development improvements reach validation. The scorer blocks
-new whole misses, errors, integrity failures and increases in clean false
+newly uncovered [annotated offsets](climbing.md), new whole misses, errors,
+integrity failures and increases in clean false
 alarms even when another metric improves. Validation must tie or improve.
 Only development failures are available through inspect. Never diagnose
 from validation, the independent comparison, published studies or final data.
