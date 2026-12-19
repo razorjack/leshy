@@ -1244,3 +1244,64 @@ The [scorer](../../scripts/studies/distance-score.ts) compares all model
 entries starting in the first message and counts changes in both directions
 at the marked position. For a check independent of the model, use
 `tests/context.test.ts` with the same label and an unrelated field.
+
+## A false match on a namespace can hide the first argument from the scanner
+
+In `Mail::Dispatcher.call(phone: "3176021")`, the key scanner read
+`Mail` as an email field and `:Dispatcher.call(phone:` as its value.
+The scanner resumed after the colon of `phone:`, leaving the number
+unprotected by the phone field rule. Inserting `id: 42, ` before
+`phone:` shifted the error to the inert argument. Discarding the bad
+email match after scanning would preserve the method name but would
+still miss the phone number.
+
+We generated [400 matched pairs](../../scripts/studies/qualified.ts)
+from five call layouts, ten namespaces and eight fields. The only change
+in each pair was the insertion. The table counts documents with any
+identifying part of the one marked value exposed. Each column has 400
+documents per pipeline.
+
+| Pipeline               | First argument before | Second argument before | First after | Second after |
+| ---------------------- | --------------------: | ---------------------: | ----------: | -----------: |
+| Rules only             |                   300 |                      0 |           0 |            0 |
+| GLiNER X-Small, native |                   149 |                      0 |           0 |            0 |
+| Newmean Small, native  |                   167 |                      0 |           0 |            0 |
+
+In each position, the rules changed code before the argument in 288
+documents. More documents leaked in first position because a leading
+log label can also consume an argument without producing a replacement.
+For example, `trace: Mail::Loader.run(...)` gave the scanner the
+unrecognized key `trace`. The two model pipelines compensated for
+some missing fields. The effect with the model disabled establishes
+that model context alone cannot explain this sensitivity to position.
+
+The [scanner](../../src/core/detect/keyContext.ts) now resumes at
+the opening parenthesis for recognized qualified calls. It still
+scans ambiguous inputs such as `name::Smith` and `ip:::1` as data.
+Neither position lost any previously covered gold code units.
+These are development probes deliberately concentrated on name
+collisions. They measure a failure mechanism, not its prevalence.
+Deeply nested expressions and arbitrary language syntax remain outside
+the recognizer's scope.
+
+To reproduce with verified local assets, set `LESHY_LOAD` according to
+the [timing protocol](timing.md) and run
+
+```sh
+for rev in b3b5db4 ff41efc; do
+  dir=".benchmark/qualified/$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+done
+for model in rules desktop demo; do
+  for suite in qualified-first qualified-second; do
+    LESHY_RUN="$suite-$model" node --import ./scripts/record-timing.ts \
+      scripts/studies/paired.ts "$model" "$suite" \
+      .benchmark/qualified/b3b5db4 .benchmark/qualified/ff41efc
+  done
+done
+```
+
+Compare `before.unsafeDocuments`, `after.unsafeDocuments` and
+`changes.lost`. The `mixed` count records whether the code preceding
+the arguments changed.

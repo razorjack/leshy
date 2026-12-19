@@ -14,22 +14,28 @@ import { loadShipping } from "./shipping.ts";
 import { loadWasm } from "./wasm-desktop.ts";
 import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
-const cases = (name: string): ControlledCase[] => {
-  if (name === "qualified") return qualifiedCases("explore");
-  if (name === "qualified-confirm") return qualifiedCases("confirm");
-  if (name === "business") return businessCases("explore");
-  if (name === "business-confirm") return businessCases("confirm");
-  if (name === "distance") return distanceCases();
-  if (name === "reworded") return statusCases("reworded");
-  if (name === "statuses") return statusCases("explore");
-  if (name === "statuses-confirm") return statusCases("confirm");
-  if (name === "diagnostics") return diagnosticCases("explore");
-  if (name === "diagnostics-confirm") return diagnosticCases("confirm");
-  if (name === "transfer") return transferCases();
-  if (name === "explore" || name === "confirm") return precisionCases(name);
-  throw new Error(
-    "Choose qualified, qualified-confirm, business, business-confirm, transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses, statuses-confirm, distance or reworded",
-  );
+const suites = new Map<string, () => ControlledCase[]>([
+  ["qualified", () => qualifiedCases("explore")],
+  ["qualified-first", () => qualifiedCases("explore", "first")],
+  ["qualified-second", () => qualifiedCases("explore", "second")],
+  ["qualified-confirm", () => qualifiedCases("confirm")],
+  ["business", () => businessCases("explore")],
+  ["business-confirm", () => businessCases("confirm")],
+  ["distance", distanceCases],
+  ["reworded", () => statusCases("reworded")],
+  ["statuses", () => statusCases("explore")],
+  ["statuses-confirm", () => statusCases("confirm")],
+  ["diagnostics", () => diagnosticCases("explore")],
+  ["diagnostics-confirm", () => diagnosticCases("confirm")],
+  ["transfer", transferCases],
+  ["explore", () => precisionCases("explore")],
+  ["confirm", () => precisionCases("confirm")],
+]);
+
+const cases = (name: string) => {
+  const generate = suites.get(name);
+  if (!generate) throw new Error("Choose one of " + [...suites.keys()].join(", "));
+  return generate();
 };
 
 // Each engine resolves its own defaults. This study assumes unchanged

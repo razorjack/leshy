@@ -99,13 +99,17 @@ const render = (
 
 // Move each sensitive argument behind an inert first argument without
 // changing the operation. Non-call layouts keep the argument on its own line.
-export const qualifiedCases = (split: Split) => {
+export const qualifiedCases = (split: Split, position?: "first" | "second") => {
   const rows: PrecisionCase[] = [];
   const args = [undefined, ...fields.flatMap((field) => variants(field, split))];
   for (const [format, template] of Object.entries(layouts[split])) {
+    if (position && !template.includes("$arg")) continue;
     for (const label of labels[split]) {
       const qualified = template.replace("$K", label).replace("$k", label.toLowerCase());
       for (const [index, arg] of args.entries()) {
+        if (position && !arg) continue;
+        if (position === "first" && index % 2 === 0) continue;
+        if (position === "second" && index % 2 === 1) continue;
         const id = [split, format, label, index].join("/");
         const layout = qualified.replace("#", "408");
         rows.push(render(id, format, layout, arg));

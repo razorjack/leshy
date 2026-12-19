@@ -29,3 +29,13 @@ it("moves each argument without changing the qualified name, type or value", () 
   expect(inputs.size).toBe(4080);
   expect(ids.size).toBe(inputs.size);
 });
+
+it("selects matched calls without the cases where data is on a separate line", () => {
+  const first = qualifiedCases("explore", "first");
+  const second = qualifiedCases("explore", "second");
+  expect(first).toHaveLength(400);
+  expect(second.map((row) => row.input.replace("id: 42, ", ""))).toEqual(
+    first.map((row) => row.input),
+  );
+  expect(first.every((row) => !row.input.includes("\n"))).toBe(true);
+});
