@@ -1,3 +1,4 @@
+import { localizedFields } from "./localized-fields.ts";
 import { reportedSpeech } from "./reported-speech.ts";
 import { scriptReferences } from "./script-references.ts";
 import { scriptReport, scriptChanges } from "./script-score.ts";
@@ -50,6 +51,9 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ["localized", () => localizedFields("development")],
+  ["localized-transfer", () => localizedFields("transfer")],
+  ["localized-controls", () => localizedFields("controls")],
   ...serviceCells.map(({ name, rows }) => [`service-pairs-${name}`, rows] as const),
   ["speech-personal", () => reportedSpeech("personal")],
   ["speech-technical", () => reportedSpeech("technical")],
