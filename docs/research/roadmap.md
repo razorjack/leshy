@@ -86,6 +86,12 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Fixed-width separators](separators.md#results) affected different
+  records before and after resolution despite nearly equal totals.
+  Check standalone partnerships and lists in actual directory formats.
+  Ticket fragments classified as one address still lack a reliable
+  boundary. Compare full records with their column headers intact.
+
 - [Empty assignments](empty-lines.md#results) hid child fields. A
   second reading also introduced preserve rules inside some sensitive
   values. [Extending company fields](bare-lines.md#results) after repeat
@@ -100,7 +106,8 @@ These are open questions, not claims of novelty.
   how often syntax extending past a name prevents reconciliation.
 
 - The [built workers](shipping.md#checking-the-field-and-printer-repairs-in-the-built-apps)
-  matched Node WebAssembly on the field and printer panels. Repeat
+  matched Node WebAssembly on the field and printer panels, including
+  the [second worker study](shipping.md#verifying-name-and-continuation-fields-in-the-built-apps). Repeat
   the checks on another CPU architecture and with edited documents
   that reuse only some of the previous inference windows.
 

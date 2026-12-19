@@ -3222,3 +3222,34 @@ improved full-name agreement. The short form still uses its own
 mapping. The test deliberately labels the abbreviation as sensitive.
 Measure actual ambiguity and linkage quality separately before
 equating the short form with the full business name.
+
+## Nearly equal sensitivity counts can describe different records
+
+In the [separator study](separators.md#results), changing two pipes to
+slashes affected 483 decoded masks and 482 final masks in the same
+1,152 desktop transfer pairs. Only 211 changed at both stages.
+Replaying the original predictions on the changed input reproduced
+206 final changes. Excluding the delimiters and padding left only one
+change that required the text alone. The conclusion depends on which
+positions the comparison includes.
+
+One practical consequence was that three separately predicted people
+could receive one shared replacement. Splitting before weak-span
+filtering exposed four names in desktop development. Splitting after
+acceptance retained their letters but cut into single addresses, even
+with a person-only restriction on demo. The [final scope](separators.md#accepted-scope)
+preserves standalone lists with three independent predictions. A
+firm named after its partners can look identical. Test this ambiguity
+on independently formatted business directories before generalizing.
+
+## Matching worker totals can hide different exposed names
+
+The [second built-worker study](shipping.md#verifying-name-and-continuation-fields-in-the-built-apps)
+found 101 unsafe company reference documents out of 384 in native
+desktop inference and 101 in Electron. One became safe and one became
+unsafe. Native desktop and Electron also differed on 23 clean accent
+records, although the net alarm count rose by only three. Node
+WebAssembly reproduced the worker's full result digest on every
+panel. This is evidence for replay on this machine and these inputs.
+Check a different architecture and edit history before assuming the
+same equivalence there.

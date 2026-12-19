@@ -297,3 +297,39 @@ The renderer's `field-continuations` corresponds to the paired runner's
 `localized-continuations`. Compare the corpus and output digests.
 All eight runs shared the machine with other jobs. They establish
 output agreement here and provide no interactive speed estimate.
+
+## Verifying name and continuation fields in the built apps
+
+At `02673ab`, all 19,816 results per app matched the corresponding
+Node WebAssembly replay, including replacement metadata and leftovers.
+This [worker comparison](field-workers.csv) covers the name, company
+and continuation changes through `8efce69`. It predates the standalone
+list repair. Native demo inference matched Chromium throughout. The
+desktop differences below compare native GLiNER X-Small with Electron
+on the same engine.
+
+| Panel               |   Rows | Different output strings | Newly unsafe in Electron | Became safe in Electron |
+| ------------------- | -----: | -----------------------: | -----------------------: | ----------------------: |
+| Accents             |  4,608 |                       97 |                        7 |                       9 |
+| Bare fields         |  2,536 |                       42 |                        6 |                       5 |
+| Company references  |    384 |                        3 |                        1 |                       1 |
+| Empty assignments   | 11,520 |                        4 |                        0 |                       0 |
+| Continuation values |    384 |                        0 |                        0 |                       0 |
+| Preserve controls   |    384 |                        0 |                        0 |                       0 |
+
+Both desktop runtimes left 101 company reference documents unsafe.
+One document became unsafe and a different one became safe. On the
+accent panel, the desktop alarm count increased from 674 to 677.
+Thirteen clean records gained an alarm and ten lost one. The zero
+unsafe count for desktop empty assignments coexists with 1,312 clean
+alarms in both runtimes. The demo left four documents unsafe there.
+
+For reproduction, follow the [build steps above](#checking-the-field-and-printer-repairs-in-the-built-apps)
+at `02673ab`. Use `accents-transfer`, `bare-transfer`, `bare-references`,
+`empty-transfer`, `continuation-values` and `preserved-continuations` as
+renderer suite names. Use `bare-lines-transfer`, `empty-lines-transfer`
+and `continuation-preserve` for the second, fourth and sixth suites
+in the paired Node runner. The other names match. Compare with
+`wasm` and `demo-wasm` using the same engine. The workers used a warm
+cache across consecutive rows within each suite. The machine was
+under shared load. No speed comparison is intended.
