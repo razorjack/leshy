@@ -1,4 +1,5 @@
 import { isGivenName } from "../generate/givenNames.ts";
+import { tradingName } from "./companies.ts";
 import { isEverydayWord } from "./everydayWords.ts";
 import { isOperationalLabel } from "./operational.ts";
 import type { Span } from "../types.ts";
@@ -84,13 +85,25 @@ const matchesName = (input: string, parts: NamePart[], index: number, name: stri
   return true;
 };
 
+// The identifier splitter can break an uppercase word at a decomposed
+// accent. Match the complete trading name from an explicit company field
+// without folding away accents or changing the input offsets.
+const declaredCompany = (seed: Span) => {
+  if (seed.type !== "org" || seed.source !== "key-context" || seed.text.length > 160) return;
+  const name = tradingName(seed.text);
+  const words = name.toLowerCase().split(/[ \t]+/);
+  if (words.join("").length >= 6 && !words.every(isEverydayWord)) return name;
+};
+
 // A single word like May or Will is too ambiguous for case-insensitive
 // matching. Keep original offsets even when NFC changes the string length.
 export const nameVariants = (input: string, seeds: Span[]): Span[] => {
   const names = new Map<string, Span>();
   for (const seed of seeds) {
-    if (seed.type !== "person" || !FULL_NAME.test(seed.text)) continue;
-    names.set(normalise(seed.text, "person"), seed);
+    const value = seed.type === "person" ? seed.text : declaredCompany(seed);
+    if (!value || !FULL_NAME.test(value)) continue;
+    const key = normalise(value, "person");
+    if (seed.type === "person" || !names.has(key)) names.set(key, seed);
   }
   if (!names.size) return [];
   const { parts, starts } = indexParts(input);
@@ -102,6 +115,7 @@ export const nameVariants = (input: string, seeds: Span[]): Span[] => {
       const start = parts[index]!.start;
       const end = parts[index + name.length - 1]!.end;
       const text = input.slice(start, end);
+      if (seed.type === "org" && !/\p{M}/u.test(text) && !/\p{M}/u.test(seed.text)) continue;
       if (text !== seed.text) variants.push({ ...seed, start, end, text });
     }
   }

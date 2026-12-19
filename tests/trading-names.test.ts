@@ -55,3 +55,15 @@ it("indexes a short multiword trading name even when no individual word is disti
   expect(await matches(input)).toEqual(["User  Group", "User Group Ltd"]);
   expect(await matches('company="User Group Ltd"\nuser logged in')).toEqual(["User Group Ltd"]);
 });
+
+it("matches a declared business across decomposed capitals without splitting its accents", async () => {
+  const heading = "ÉCOLE PRIVÉE".normalize("NFD");
+  const field = 'company="école privée GmbH"';
+  const line = "[07:42:33.917] " + heading + ": stopped";
+  expect(await matches(line + "\n" + field)).toEqual([heading, "école privée GmbH"]);
+  expect(await matches(field + "\r\n" + line)).toEqual(["école privée GmbH", heading]);
+  expect(await matches(line)).toEqual([]);
+  expect(await matches('company="école privée GmbH"\nÉCOLE PUBLIQUE')).toEqual([
+    "école privée GmbH",
+  ]);
+});
