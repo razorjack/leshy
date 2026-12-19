@@ -1,3 +1,4 @@
+import { reportedSpeech } from "./reported-speech.ts";
 import { scriptReferences } from "./script-references.ts";
 import { scriptReport, scriptChanges } from "./script-score.ts";
 import { directDistractors, directReferences } from "./direct-reference.ts";
@@ -50,6 +51,9 @@ import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-d
 
 const suites = new Map<string, () => ControlledCase[]>([
   ...serviceCells.map(({ name, rows }) => [`service-pairs-${name}`, rows] as const),
+  ["speech-personal", () => reportedSpeech("personal")],
+  ["speech-technical", () => reportedSpeech("technical")],
+  ["speech-ambiguous", () => reportedSpeech("ambiguous")],
   ["scripts", () => scriptReferences("explore")],
   ["scripts-transfer", () => scriptReferences("transfer")],
   ["direct", () => directReferences("explore")],

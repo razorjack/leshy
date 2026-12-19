@@ -338,3 +338,30 @@ declarations when switching preprocessing. This contrast includes
 expansion of predictions onto repeated lines. It does not isolate a
 single cause within preprocessing or estimate the effect of deleting
 arbitrary log lines.
+
+## Follow-up on conversational surnames
+
+After the ticket results, we tried treating declared surnames that are
+also everyday words like direct first-name references. This changed 30
+of 288 earlier ambiguous technical controls with rules and on the demo,
+and 21 on desktop. We rejected that version. Restricting the extension
+to speaking, talking and telling left those controls unchanged and
+recovered all incomplete matching dialogue cases in the original ticket
+fixture. Omitting telling recovered fewer cases. Both versions were
+designed with those examples visible.
+
+Before comparing them on additional material, fix a
+[reported speech fixture](../../scripts/studies/reported-speech.ts).
+It crosses 24 fictional people with 12 personal layouts, 12 software
+layouts and six ambiguous ones. Rotate only the declaration and switch
+the order of the two lines. Treat every product word as a fictional
+component identifier, even if a product with that name exists. Some
+phrases are unusual for some names. In ambiguous messages, the recipient
+could be a person or a system. Count both readings separately. None of
+the new material is blind to the rule author.
+
+Measure marked offsets lost and recovered, complete masks and changes
+to technical controls, including spelling changes to already covered
+controls. Reject any new damage or new link on the explicit technical
+cases. Keep the ambiguous trade-off separate. Report the affected names
+and layouts. The repeated cases are correlated.
