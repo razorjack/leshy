@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { Tokenizer } from "@huggingface/tokenizers";
 import * as ort from "onnxruntime-web/wasm";
 import { resolveConfig } from "../../src/core/config.ts";
-import { detectSemantic } from "../../src/core/detect/semantic/detect.ts";
+import { detectSemantic, type WindowCache } from "../../src/core/detect/semantic/detect.ts";
 import { Gliner } from "../../src/core/detect/semantic/gliner/runtime.ts";
 import type { MakeTensor, OrtSession } from "../../src/core/detect/semantic/gliner/types.ts";
 import { models } from "../../src/core/detect/semantic/models.ts";
@@ -10,7 +10,7 @@ import { glinerTokenizer } from "../../src/core/detect/semantic/tokenizer.ts";
 import { directory } from "../benchmark/v1/models.ts";
 import { verifyWeights } from "../climb/identity.ts";
 
-export const loadWasm = async () => {
+export const loadWasm = async (cache?: WindowCache) => {
   const config = resolveConfig();
   const id = "gliner-x-small";
   await verifyWeights(id);
@@ -32,7 +32,7 @@ export const loadWasm = async () => {
   );
   return {
     infer: (input: string) =>
-      detectSemantic(input, config.detectors, gliner, config.semantic.threshold),
+      detectSemantic(input, config.detectors, gliner, config.semantic.threshold, { cache }),
     release: () => session.release(),
   };
 };

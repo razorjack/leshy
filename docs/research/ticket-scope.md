@@ -171,3 +171,32 @@ uses `tickets-second-synthetic-salt`. A spelling change includes losing
 or gaining an exact replacement. Pair metrics apply only to groups
 containing both record orders. The corpus, prediction and output digests
 on the `all` rows cover the complete run for that backend.
+
+## Follow-up on the repeated diagnostic block
+
+The long separator repeats one line 36 times. Leshy condenses these
+lines before inference. All 4,608 long rows fit in one model window after
+this step. The desktop splitter reports 32 to 58 words instead of 662 to 688. The demo tokenizer reports 41 to 80 IDs instead of 846 to 885,
+including special tokens.
+
+Before measuring the alternative, fix the comparison to all 2,304 pairs
+in that arm. Keep both models, the engine at `17b1fe7`, the decoder
+and the original text for resolution. Hide line boundaries only from
+model preprocessing by changing line feeds to spaces. Require identical
+desktop word tuples or demo token IDs and alignment offsets before
+condensation. Verify the flattened input passes through condensation
+unchanged. Reuse identical desktop windows with the worker's window
+cache. Compare every 192nd prediction and its paired neighbor with
+an empty cache.
+
+For each order and role, measure how often rotating the remote identity
+changes the target mask, before and after resolution. Separate pairs
+where the rotation changes full token count. Changing a preceding
+declaration can shift window boundaries even if the target is well
+outside its window. Changing a following declaration should leave the
+earlier raw mask unchanged when the two are in separate windows.
+Count both directions of coverage change on the same target and on
+declarations when switching preprocessing. This contrast includes
+expansion of predictions onto repeated lines. It does not isolate a
+single cause within preprocessing or estimate the effect of deleting
+arbitrary log lines.
