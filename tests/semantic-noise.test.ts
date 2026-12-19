@@ -634,3 +634,27 @@ describe("build tools and package names", () => {
     expect(output).not.toContain("John");
   });
 });
+
+describe("interface commands with ambiguous names", () => {
+  it.each([
+    ['action="Save  Template"', "Save"],
+    ['caption="Open Table" retry=false', "Open Table"],
+    ["?button=Preview+Sheet&ok=true", "Preview"],
+    [JSON.stringify({ log: 'caption="Create  List" count=4' }), "List"],
+    ['{"menu":"Print Document","active":true}', "Document"],
+  ])("recognizes complete captions in %s", async (input, text) => {
+    expect(await scrubbed(input, "org", text)).toBe(input);
+  });
+
+  it.each([
+    ["customer: Open Table", "Open Table"],
+    ["contact: Open Table", "Open Table"],
+    ['log("New  Page")', "New  Page"],
+    ['to="Create  List", retry=false', "Create  List"],
+    ['action="Open Table GmbH"', "Open Table GmbH"],
+    ['button="New  Page Works"', "New  Page Works"],
+  ])("preserves evidence for a company in %s", async (input, text) => {
+    const output = await scrubbed(input, "org", text);
+    expect(output).not.toContain(text.split(" ")[0]);
+  });
+});

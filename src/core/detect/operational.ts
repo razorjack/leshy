@@ -54,8 +54,26 @@ const LABEL =
 // Menu captions and settings in dumps and quoted arguments. Require
 // both parts of the phrase and a complete value, including when the
 // model tags only one word of a label.
-const ACTION =
-  /^(?:add|cancel|change|clear|close|copy|create|delete|edit|enable|disable|export|import|load|manage|new|open|refresh|reload|remove|reset|restore|run|save|select|set|show|update|view) (?:account|branch|cache|changes|data|details|document|draft|file|filter|folder|history|layout|logs?|menu|owner|page|preferences|profile|project|record|report|session|settings|tab|task|tests?|theme|user|view|window)$/i;
+const ACTION_VERB =
+  /^(?:add|cancel|change|clear|close|copy|create|delete|edit|enable|disable|export|import|load|manage|new|open|refresh|reload|remove|reset|restore|run|save|select|set|show|update|view)$/i;
+const ACTION_OBJECT =
+  /^(?:account|branch|cache|changes|data|details|document|draft|file|filter|folder|history|layout|logs?|menu|owner|page|preferences|profile|project|record|report|session|settings|tab|task|tests?|theme|user|view|window)$/i;
+
+// Wider command vocabulary requires a labelled control. A phrase like
+// "Open Table" can name a company in a customer field or a call argument.
+const MENU_VERB =
+  /^(?:download|duplicate|expand|filter|find|hide|insert|move|paste|pin|preview|print|rename|replace|sort|sync|upload)$/i;
+const MENU_OBJECT =
+  /^(?:attachment|column|database|form|image|item|list|message|options|panel|password|row|selection|sheet|table|template|text|workspace)$/i;
+
+const isCommand = (text: string, menu: boolean) => {
+  const [verb, object, extra] = text.split(" ", 3);
+  if (!verb || !object || extra !== undefined) return false;
+  return (
+    (ACTION_VERB.test(verb) || (menu && MENU_VERB.test(verb))) &&
+    (ACTION_OBJECT.test(object) || (menu && MENU_OBJECT.test(object)))
+  );
+};
 const SETTING =
   /^(?:account|admin|application|background|billing|browser|button|cache|connection|current|custom|dark|database|debug|default|destination|disk|display|email|error|file|font|footer|header|home|light|local|login|main|memory|network|page|password|profile|remote|request|scroll|security|server|session|source|storage|system|text|trace|user|window) (?:access|address|branch|color|console|details|directory|file|folder|format|group|health|height|history|icon|layout|level|limit|mode|name|options|page|panel|path|permissions|preferences|profile|properties|screen|session|settings|size|speed|state|status|style|theme|timeout|type|usage|view|width)$/i;
 const PAIRED_ACTIONS =
@@ -65,17 +83,17 @@ const MODE =
 const VALUE =
   /(?:^|[\r\n,;:=|[(>→"'])[ \t]*([a-z][a-z &-]{2,62}?)(?=[ \t]*(?:$|[\r\n,;|)\][("'<→]|->))/dgim;
 
-export const isInterfaceLabel = (text: string) =>
-  ACTION.test(text) || SETTING.test(text) || PAIRED_ACTIONS.test(text) || MODE.test(text);
+export const isInterfaceLabel = (text: string, menu = false) =>
+  isCommand(text, menu) || SETTING.test(text) || PAIRED_ACTIONS.test(text) || MODE.test(text);
 
 const CAPTION =
-  /(?<![\w.-])(?:label|caption|component|menu|placeholder)["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z +&-]{1,62}?)\1(?=[ \t]*(?:$|[&;,)}\]\r\n"'\\]))/dgi;
+  /(?<![\w.-])(?:action|button|label|caption|component|menu|placeholder)["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z +&-]{1,62}?)\1(?=[ \t]*(?:$|[&;,)}\]\r\n"'\\])|[ \t]+[\w.-]+=)/dgi;
 
 export const captionRanges = (input: string): Range[] => {
   const ranges = [];
   for (const match of input.matchAll(CAPTION)) {
-    const value = match[2]!.replaceAll("+", " ");
-    if (!isOperationalLabel(value) && !isInterfaceLabel(value)) continue;
+    const value = match[2]!.replace(/[ +]+/g, " ");
+    if (!isOperationalLabel(value) && !isInterfaceLabel(value, true)) continue;
     const [start, end] = match.indices![2]!;
     ranges.push({ start, end });
   }
