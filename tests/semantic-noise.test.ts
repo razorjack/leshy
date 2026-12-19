@@ -658,3 +658,38 @@ describe("interface commands with ambiguous names", () => {
     expect(output).not.toContain(text.split(" ")[0]);
   });
 });
+
+describe("localized diagnostic messages", () => {
+  it.each([
+    ["+ Wymagane potwierdzenie", "Wymagane"],
+    ["Error: Zugriff verweigert", "Zugriff"],
+    ['{"message":"Verificación necesaria"}', "Verificación"],
+    ['showWarning("Connexion refusée")', "refusée"],
+    ["[jobs] WARN Permesso negato", "Permesso"],
+    ["result=Authentication failed", "Authentication"],
+    ["FAIL tests/panel.test.tsx > renders Session expired", "FAIL", "Session"],
+  ])("ignores a partial model guess inside a complete message in %s", async (input, ...parts) => {
+    expect(await scrubbed(input, "org", ...parts)).toBe(input);
+  });
+
+  it("uses the source width for a decomposed status next to a person", async () => {
+    const status = "Prüfung erforderlich".normalize("NFD");
+    const input = "status: " + status + " | Nina Bell";
+    const output = await scrubbed(input, "person", status + " | Nina Bell");
+    expect(output).toContain(status + " | ");
+    expect(output).not.toContain("Nina");
+    expect(output).not.toContain("Bell");
+  });
+
+  it.each([
+    ["+ Wymagana kontrola sp. z o.o.", "Wymagana kontrola"],
+    ['{"status":"Zugriff verweigert GmbH"}', "Zugriff verweigert"],
+    ["notice: Access Pending Partners", "Access Pending"],
+    ["customer: Approval Required", "Approval Required"],
+    ["service-owner: Connexion refusée", "Connexion refusée"],
+    ["message: Verification Required.Consulting", "Verification Required"],
+    ["FAIL Mira Long", "Mira Long"],
+  ])("keeps a longer name or unrelated field in %s detectable", async (input, name) => {
+    expect(await scrubbed(input, "org", name)).not.toContain(name);
+  });
+});

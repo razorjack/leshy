@@ -1,3 +1,4 @@
+import { statusRanges } from "./statusMessages.ts";
 import type { Range } from "./ranges.ts";
 
 // Fixed protocol and tool output. Keep paths, connection targets, job
@@ -11,6 +12,7 @@ const PROTOCOL = [
 ];
 
 const BUILD = [
+  /^(?:PASS|FAIL|SKIP)(?=[ \t]+[\w./-]{1,160}\.(?:test|spec)\.[cm]?[jt]sx?\b)/gm,
   /> Task (?::[\w.-]{1,80}){1,12} (?:FAILED|UP-TO-DATE|NO-SOURCE|SKIPPED|FROM-CACHE)\b/g,
   /\bExecution failed for task '(?::[\w.-]{1,80}){1,12}'/g,
   /\b(?:This will be removed in )?Dart Sass \d{1,4}\.\d{1,4}\.\d{1,6}\b/g,
@@ -53,6 +55,7 @@ const crateRanges = (input: string): Range[] => {
 const DIAGNOSTICS = [...PROTOCOL, ...BUILD, TRACE_METHOD];
 
 export const diagnosticRanges = (input: string): Range[] => [
+  ...statusRanges(input),
   ...crateRanges(input),
   ...DIAGNOSTICS.flatMap((pattern) =>
     Array.from(input.matchAll(pattern), (match) => ({
