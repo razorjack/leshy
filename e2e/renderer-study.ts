@@ -22,6 +22,8 @@ import { terminalCases } from "../scripts/studies/terminal.ts";
 import { revisionCases } from "../scripts/studies/revisions.ts";
 import { columnCases } from "../scripts/studies/columns.ts";
 import { headingCases } from "../scripts/studies/headings.ts";
+import { timelineCases } from "../scripts/studies/timeline.ts";
+import { readingCases } from "../scripts/studies/readings.ts";
 import { clockCases } from "../scripts/studies/clocks.ts";
 import { widgetCases } from "../scripts/studies/widgets.ts";
 import { precisionCases } from "../scripts/studies/precision.ts";
@@ -91,6 +93,20 @@ const suites = new Map<string, [() => Case[], string]>([
     [
       () => widgetCases("confirm"),
       "ec9070718a74847c50dd54a040173d6038107864841f2eb8f88e1099567e273b",
+    ],
+  ],
+  [
+    "--timeline-confirm",
+    [
+      () => timelineCases("confirm"),
+      "a0a584e9a8249668ba74b428ff4c0973d52823661d851324f4b54bed410d21c1",
+    ],
+  ],
+  [
+    "--readings-confirm",
+    [
+      () => readingCases("confirm"),
+      "579a5e8e251f85dfb7b8bec58fbbdc75226460a9bd1f648025204fc76f07d4e3",
     ],
   ],
   [
