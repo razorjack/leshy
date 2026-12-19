@@ -2923,3 +2923,21 @@ For [results by script and encoding](script-groups.csv), use the same
 the character-boundary study, with `b86cb96` and the commit adding this
 section. The two intermediate trials were exploratory. The archived
 comparison covers the integrated change.
+
+## Zero owner switches can coexist with almost no correct links
+
+In [paired record reversals](ticket-scope.md#local-attribution-results)
+the initial desktop pipeline never switched a direct reference between
+the two possible owners when the records changed order. Yet only five
+of 960 outputs showed the local owner's fake word. In 946 outputs the
+replacement matched neither person. A prediction covered the word
+before the repeat rule could supply the link. Coverage alone missed
+this difference. Correcting attribution recovered 341 local matches
+on the same desktop cases without moving any replacement boundary.
+
+Compare absolute agreement alongside order sensitivity. Check both
+under a second salt, and test that the same rule does not attach a
+technical label to a person. The study deliberately assigns ownership
+within the record. [Reversing that assumption](ticket-scope.md#local-attribution-results)
+changes the cost of the same decision. See the [paired counts](record-owners.csv)
+and [reproduction steps](ticket-scope.md#reproduce-the-owner-comparison).

@@ -307,7 +307,7 @@ const gluedAt = (input: string, part: Part, index: Index): Span[] => {
   });
 };
 
-const isInCode = (input: string, part: Part): boolean => {
+const isInCode = (input: string, part: Pick<Part, "start" | "end">): boolean => {
   const before = input.slice(Math.max(0, part.start - 2), part.start);
   const after = input.slice(part.end, part.end + 2);
   if (before.endsWith("/") && after.startsWith("/")) return false;
@@ -321,7 +321,7 @@ const isInCode = (input: string, part: Part): boolean => {
 // these matches to direct thanks and reports of personal contact.
 const CONTACT =
   /\b(?:ask(?:ed)?|contact(?:ed)?|(?:spoke|speak|talk|talked) (?:to|with)|tell|told|messaged|notified|notify)[ \t]+$/i;
-const isAddressed = (input: string, part: Part): boolean => {
+const isAddressed = (input: string, part: Pick<Part, "start" | "end">): boolean => {
   const before = input.slice(Math.max(0, part.start - 48), part.start);
   const after = input.slice(part.end, part.end + 30);
   const end = /^[!,.?]|^[ \t]*[\r\n]/.test(after) || part.end === input.length;
@@ -375,6 +375,72 @@ export const linkReferences = (spans: Span[], references: Span[]): Span[] => {
     const reference = byStart.get(span.start);
     if (!reference?.name || reference.end !== span.end) return span;
     return { ...span, name: reference.name };
+  });
+};
+
+// Both passes visit spans in source order. Count separators in disjoint
+// slices so a long paste with many references takes one scan per pass.
+const located = (input: string, spans: Span[]) => {
+  let line = 0,
+    paragraph = 0,
+    cursor = 0;
+  return spans.map((span) => {
+    const gap = input.slice(cursor, span.start);
+    line += gap.match(/\n/g)?.length ?? 0;
+    paragraph += gap.match(/\n[ \t\r]*\n/g)?.length ?? 0;
+    cursor = span.start;
+    return { span, line, paragraph };
+  });
+};
+
+const declaredOwners = (input: string, declarations: Span[]) => {
+  const lines = new Map<string, Addressed>();
+  const paragraphs = new Map<string, Addressed>();
+  for (const { span, line, paragraph } of located(input, declarations)) {
+    const words = normalise(span.text, "person").split(" ");
+    if (words.length !== 2 || !words.every((word) => /^\p{L}[\p{L}\p{M}]*$/u.test(word))) continue;
+    for (const [index, word] of words.entries()) {
+      const part = index === 0 ? "first" : "last";
+      addAddressed(lines, line + ":" + word, span, part);
+      addAddressed(paragraphs, paragraph + ":" + word, span, part);
+    }
+  }
+  return { lines, paragraphs };
+};
+
+// Correct only the owner of a whole word already proposed as a repeat.
+// A direct address can refer to a different person in the same paste.
+export const localContacts = (input: string, spans: Span[], seeds: Span[], repeats: Span[]) => {
+  const proposed = new Map<number, Span>();
+  for (const repeat of repeats) {
+    if (
+      repeat.type === "person" &&
+      repeat.name &&
+      isAddressed(input, repeat) &&
+      !isInCode(input, repeat)
+    )
+      proposed.set(repeat.start, repeat);
+  }
+  if (!proposed.size) return spans;
+  const declarations = seeds.filter(
+    (span) => span.type === "person" && span.source === "key-context",
+  );
+  if (!declarations.length) return spans;
+  const { lines, paragraphs } = declaredOwners(input, declarations);
+  return located(input, spans).map(({ span, line, paragraph }) => {
+    if (span.detector !== "person" || span.type !== "person" || span.validated) return span;
+    const match = proposed.get(span.start);
+    if (!match || match.end !== span.end) return span;
+    const word = normalise(span.text, "person");
+    const owner = lines.get(line + ":" + word) ?? paragraphs.get(paragraph + ":" + word);
+    if (
+      !owner ||
+      owner.shared ||
+      owner.part !== match.name?.part ||
+      owner.seed.text === span.name?.of
+    )
+      return span;
+    return { ...span, name: { of: owner.seed.text, part: owner.part } };
   });
 };
 

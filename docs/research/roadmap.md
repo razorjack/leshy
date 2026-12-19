@@ -100,6 +100,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Attribution under record reversal](ticket-scope.md#local-attribution-results)
+  recovered local links in direct conversation without moving the masks.
+  Test explicit references to the other record and cases where neither
+  person is the intended referent. Measure abstention on ambiguous ties.
+
 - [Names in uncased scripts](observations.md#correcting-an-identity-key-can-make-apparent-agreement-worse)
   recovered direct references and corrected a mapping collision. Check
   technical referents in conversational contexts, mixed scripts, competing

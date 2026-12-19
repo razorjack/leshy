@@ -91,3 +91,83 @@ The ownership assumption favors record locality by construction.
 A reference to a person in the other record can be equally plausible.
 Report what happens under that reading too. Neither spelling agreement
 nor record locality establishes real-world identity.
+
+## Local attribution results
+
+The [owner comparison](record-owners.csv) uses the engine at `17b1fe7`
+and the commit adding this section. Each contact arm below has 960 rows.
+A local match means that only the local person's corresponding fake
+word equals the exact replacement of the reference. The salt is the
+default. The second salt gave the same number of additional local
+matches in all six cells.
+
+| Backend             | Shared component, local matches | Unique component, local matches | Shared component, remote matches | Owner switches on reversal, shared |
+| ------------------- | ------------------------------: | ------------------------------: | -------------------------------: | ---------------------------------: |
+| Rules               |                       312 → 504 |                       912 → 912 |                        300 → 150 |                          300 → 150 |
+| Desktop WebAssembly |                         5 → 346 |                       194 → 908 |                            0 → 0 |                              0 → 0 |
+| Demo WebAssembly    |                        61 → 279 |                       301 → 739 |                          28 → 13 |                            25 → 13 |
+
+An owner switch requires a local-only match in one order and a
+remote-only match in the other, among 480 pairs. Zero switches can
+also mean a failed link in both orders. The desktop baseline illustrates
+this problem. Of its 960 shared contact references, 946 matched neither
+fake word and nine lacked an exact comparable replacement. Only five
+matched the local identity.
+
+In both salt runs, no existing local-only link was lost. All source
+masks stayed identical on the fixture. The change left all narrative
+and technical outputs unchanged, including their existing errors.
+If the intended referent were the person in the other record instead,
+the rule would lose 150 correct remote matches with rules alone and
+15 on the demo under the first salt. The corresponding second-salt
+losses were 156 and 15. Desktop lost none, but a newly linked local
+person would still be the wrong owner under that reading.
+
+### How the rule was selected
+
+The first trial let a conversational cue link an exact person prediction
+to the only matching declaration on its line or in its paragraph.
+It gained 314 local matches in the demo's shared arm. It also changed
+three desktop outputs containing `Admin` on the older ambiguous controls
+and eight more with reversed name order. These changes linked a label
+to a person without changing coverage. A second trial corrected only
+a link already present on the final span. It changed no such controls,
+but gained just 15 local matches in the demo's shared arm.
+
+The [selected rule](../../src/core/detect/variants.ts) requires the
+existing repeat logic to propose the exact word as the same name part
+in a direct conversational context. This includes repeats that overlap
+a model prediction and would otherwise be discarded. A unique matching
+declaration on the same line takes priority, followed by one in the
+same paragraph. Ties keep the previous behavior. The resolver can
+still pick the first owner in an ambiguous paragraph. The selection
+changes some pseudonyms while retaining their source ranges. The
+generator and derivation scheme are unchanged.
+
+The selected rule changed zero outputs on the older 576 ambiguous
+controls and 9,216 technical cases from the two
+[direct-reference sets](observations.md#reversing-a-name-can-reveal-a-hidden-weakness-in-a-precision-check)
+on each of rules, desktop WebAssembly and demo WebAssembly. This is a
+regression check after selection. A technical name used in conversation
+can still be indistinguishable from a person.
+
+### Reproduce the owner comparison
+
+Use the [local model setup](shipping.md#reproduction) and the engine
+versions above. Run the [scorer](../../scripts/studies/owner-study.ts)
+with each of `rules`, `wasm` and `demo-wasm` and separate run IDs.
+
+```sh
+mkdir -p .benchmark/owner-base
+git archive 17b1fe7 src/core leshy.config.ts | tar -xf - -C .benchmark/owner-base
+LESHY_LOAD=unknown LESHY_RUN=owners-desktop \
+  node --import ./scripts/record-timing.ts scripts/studies/owner-study.ts \
+  wasm .benchmark/owner-base .
+```
+
+The CSV repeats aggregate rows by name, layout, position and order.
+Do not add those breakdowns. Salt 0 is the public test default. Salt 1
+uses `tickets-second-synthetic-salt`. A spelling change includes losing
+or gaining an exact replacement. Pair metrics apply only to groups
+containing both record orders. The corpus, prediction and output digests
+on the `all` rows cover the complete run for that backend.

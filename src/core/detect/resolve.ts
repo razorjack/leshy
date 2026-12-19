@@ -5,7 +5,7 @@ import { scanKeyValues, type KeyValue } from "./keyContext.ts";
 import { isProcessActor, isProcessLabel, isRoleField, isServiceLabel } from "./operational.ts";
 import { completePersonField } from "./fieldValue.ts";
 import { nameVariants } from "./names.ts";
-import { findVariants, linkReferences, uncasedReferences } from "./variants.ts";
+import { findVariants, linkReferences, localContacts, uncasedReferences } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
 import { dropWeakGuesses, filterSemantic, separateParties } from "./semanticNoise.ts";
 import { nameTokens, normalise } from "../generate/derive.ts";
@@ -493,7 +493,8 @@ export const resolve = (
       : [];
   const spans = filterServices(input, kept.length ? outside(kept, filled) : filled, roles);
   const ranges = kept.length ? sortMerged([...protectedRanges, ...kept]) : protectedRanges;
-  return { spans: linkReferences(spans, references), protectedRanges: ranges, fields: keyValues };
+  const linked = localContacts(input, linkReferences(spans, references), settledSpans, repeatSpans);
+  return { spans: linked, protectedRanges: ranges, fields: keyValues };
 };
 
 // A selection is an explicit correction even if a preserve rule matched.
