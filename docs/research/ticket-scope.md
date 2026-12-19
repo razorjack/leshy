@@ -57,3 +57,37 @@ of a single resolver rule. Count newly covered and newly exposed offsets
 separately. Reject a production split that loses any marked offset even
 if it clears many technical controls. A different experiment could
 change the choice of owner while retaining all existing coverage.
+
+## Follow-up after the rules-only run
+
+In the subset with two matching surname declarations, the default salt
+linked 168 dialogue references to the more distant owner when that owner
+came first. Swapping the order linked 168 to the nearby owner instead.
+This motivates a narrower question. Can the engine preserve the mask
+and improve who shares a fake?
+
+Freeze a [second fixture](../../scripts/studies/record-owners.ts)
+before testing attribution changes. It places two records next to one
+another. Each declares a person. The record with the message declares
+its intended referent, even when the other record comes first. Change
+which record comes first and whether the two people share the component
+in the message. Cross twenty name sets, given and family positions, six
+layouts and six messages. There are 5,760 distinct inputs. The two
+positions refer to the order in the record. The names, formats and
+messages are visible to the rule author.
+
+Measure direct conversation and narrative references separately. In
+technical controls the label should stay literal. Never newly mask or
+link a control. Compare exact replacement spellings to the corresponding
+word of the local or remote owner's fake. Count previously correct links
+that disappear, new wrong links and changes under record reversal.
+Report agreement with both words separately. Count lost annotated
+offsets in declarations and references, including partial losses. Check
+the default salt and the second ticket salt. Use the same decoded
+predictions for candidate and baseline. Keep the protected campaign
+assessment separate.
+
+The ownership assumption favors record locality by construction.
+A reference to a person in the other record can be equally plausible.
+Report what happens under that reading too. Neither spelling agreement
+nor record locality establishes real-world identity.
