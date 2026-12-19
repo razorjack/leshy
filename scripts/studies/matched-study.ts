@@ -30,9 +30,14 @@ export const targetMask = (target: ContextTarget, spans: { start: number; end: n
   return mask.join("");
 };
 
-export const resolvedMask = async (target: ContextTarget, input: string, entries: Prediction[]) => {
+export const resolvedMask = async (
+  target: ContextTarget,
+  input: string,
+  entries: Prediction[],
+  config = defaults,
+) => {
   const result = await scrub(input, {
-    config: defaults,
+    config,
     semantic: async () => restore(input, entries),
   });
   return targetMask(

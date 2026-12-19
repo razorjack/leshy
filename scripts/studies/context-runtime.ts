@@ -94,7 +94,20 @@ export const runtimeComparison = (target: ContextTarget, pairs: Pair[]) => {
 
 type Infer = (input: string, index: number) => Promise<Prediction[] | null>;
 
-export const runtimeStudy = async (targets: ContextTarget[], native: Infer, wasm: Infer) => {
+export type RuntimeCondition = {
+  target: ContextTarget;
+  input: string;
+  native: Prediction[];
+  wasm: Prediction[];
+  pair: Pair;
+};
+
+export const runtimeStudy = async (
+  targets: ContextTarget[],
+  native: Infer,
+  wasm: Infer,
+  inspect?: (condition: RuntimeCondition) => Promise<void>,
+) => {
   const groups: Record<string, Totals> = {};
   const conditions = [...suffixes, suffixes[0]!];
   const hashes: string[] = [];
@@ -109,6 +122,8 @@ export const runtimeStudy = async (targets: ContextTarget[], native: Infer, wasm
         native: await observe(target, input, a),
         wasm: await observe(target, input, b),
       };
+      if (inspect && pairs.length < suffixes.length)
+        await inspect({ target, input, native: a, wasm: b, pair });
       hashes.push(digest(pair));
       pairs.push(pair);
     }
