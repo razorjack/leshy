@@ -933,3 +933,33 @@ describe("interface phrases and party fields", () => {
     expect(await scrubbed(input, "org", value)).not.toContain(value);
   });
 });
+
+describe("partial predictions in service sender positions", () => {
+  it.each([
+    ["> Service Runner wrote:\n> Please retry", "Runner"],
+    ["Subject: test\nFrom: Network Listener\n", "Network"],
+    ["INFO recorded by Pipeline Worker | count=3", "Worker"],
+    ["Ticket routed to Archive Watcher (reports) for approval", "Archive Watcher"],
+  ])("recognizes the complete operational role in %s", async (input, value) => {
+    expect(await scrubbed(input, "person", value)).toBe(input);
+  });
+
+  it.each([
+    ["> Nina Runner wrote:\n> Please retry", "Runner"],
+    ['company="Service Runner"', "Runner"],
+    ["From: Network Listener GmbH\nSubject: test", "Network"],
+    ['> Email Runner wrote:\n> ask her\nfull_name="Mina Runner"', "Runner"],
+    ["Ticket routed to Archive Watcher Ltd. (reports) for approval", "Archive Watcher"],
+  ])("preserves independent evidence for a name in %s", async (input, value) => {
+    expect(await scrubbed(input, "person", value)).not.toContain(value);
+  });
+});
+
+it("recognizes a numbered exception only where followed by a stack frame", async () => {
+  const header = "DeliveryError #33721";
+  const input = header + '\r\n at org.store("Mira Aster")';
+  const output = await scrubbed(input, "org", header, "Mira Aster");
+  expect(output.startsWith(header + "\r\n at org.store(")).toBe(true);
+  expect(output).not.toContain("Mira Aster");
+  expect(diagnosticRanges(header)).toEqual([]);
+});

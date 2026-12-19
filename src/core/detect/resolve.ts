@@ -370,6 +370,7 @@ const independentNames = (spans: Span[], services: Set<Span>) => {
     names.add(text);
     const words = text.match(/[a-z]+/g);
     if (!words) continue;
+    for (const word of words) names.add(word);
     for (let i = 1; i < words.length; i++) names.add(words[i - 1] + " " + words[i]);
   }
   return names;

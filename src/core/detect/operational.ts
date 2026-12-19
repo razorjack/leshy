@@ -154,7 +154,7 @@ const endsAssignment = (suffix: string) => {
 
 // Check complete process names in participant positions. A legal suffix,
 // mailbox or unrelated field can turn the same words into an identity.
-export const isProcessActor = (input: string, span: Range) => {
+const actorAt = (input: string, span: Range) => {
   const { start, end } = span;
   if (end - start > 64 || !PROCESS.test(input.slice(start, end).replace(/[ \t]+/g, " ")))
     return false;
@@ -165,6 +165,29 @@ export const isProcessActor = (input: string, span: Range) => {
     return /^(?:\r?\n|$)/.test(suffix) && (MAIL_HEADER.test(prefix) || MAIL_HEADER.test(suffix));
   if (/>[ \t]+$/.test(prefix)) return /^ wrote:[ \t]*(?:\r?\n|$)/.test(suffix);
   if (/\b(?:re)?assigned to[ \t]+$/i.test(prefix)) return endsAssignment(suffix);
+  if (/\b(?:recorded|executed|submitted|reviewed|approved|processed) by[ \t]+$/i.test(prefix))
+    return /^[ \t]*(?:[;|]|\r?\n|$)/.test(suffix);
+  if (
+    /\b(?:request|task|ticket|case) (?:was )?(?:routed|forwarded|transferred) to[ \t]+$/i.test(
+      prefix,
+    )
+  )
+    return (
+      endsAssignment(suffix) || /^ \([^()\r\n]{1,80}\) for (?:review|approval)\b/i.test(suffix)
+    );
   const role = ESCAPED_ROLE.exec(prefix)?.[1];
   return !!role && isRoleField(role) && /^\\+"/.test(suffix);
+};
+
+// A model may find just one word of a service sender. Require the same
+// boundaries as a full match and leave adjacent words outside its span.
+export const isProcessActor = (input: string, span: Range) => {
+  const { start, end } = span;
+  if (end - start > 64) return false;
+  const text = input.slice(start, end);
+  if (!/^[a-z]{2,20}$/i.test(text)) return actorAt(input, span);
+  const left = /\b[a-z]{2,20}[ \t]{1,6}$/i.exec(input.slice(Math.max(0, start - 28), start))?.[0];
+  if (left && actorAt(input, { start: start - left.length, end })) return true;
+  const right = /^[ \t]{1,6}[a-z]{2,20}\b/i.exec(input.slice(end, end + 28))?.[0];
+  return !!right && actorAt(input, { start, end: end + right.length });
 };

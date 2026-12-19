@@ -15,6 +15,7 @@ const PROTOCOL = [
 ];
 
 const BUILD = [
+  /^[A-Z][\w.]{1,80}(?:Error|Exception|Failure) #?\d{1,6}(?=\r?\n[ \t]+at [\w$.<>]+\()/gm,
   /\bRUN (?:npm|pnpm|yarn|bun|pip3?|bundle|composer) (?:install|ci|add|run|build)\b/g,
   /\bStarted by timer(?=$|[\r\n"]|\\[rn])/g,
   /\bJob(?= [a-z][\w-]{0,80} failed with exit code \d+\b)/g,
