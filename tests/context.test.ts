@@ -553,3 +553,24 @@ it("recognizes strongly marked businesses in unquoted lists and service labels",
     expect(await matches(line)).toEqual([]);
   }
 });
+
+it("limits process labels to roles that can be held by services", async () => {
+  for (const label of ["Cloud Connector", "Archive Worker", "Metrics Collector"]) {
+    for (const key of ["author", "reviewer", "assignee", "actor"]) {
+      expect(await matches(JSON.stringify({ [key]: label }))).toEqual([]);
+      expect(await matches(key + "=" + label + " status=ok")).toEqual([]);
+    }
+    for (const key of ["full_name", "company", "patient", "employee", "beneficiary"]) {
+      expect(await matches(JSON.stringify({ [key]: label }))).toEqual([label]);
+    }
+    const company = label + " GmbH";
+    expect(await matches(JSON.stringify({ author: company }))).toEqual([company]);
+  }
+});
+
+it("retains corroborating information when an actor looks like a service", async () => {
+  const record = 'reviewer="Archive Worker" full_name="archive worker"';
+  expect(await matches(record)).toEqual(["Archive Worker", "archive worker"]);
+  const line = 'reviewer="Email Worker" note="ask Worker"';
+  expect(await matches(line)).toEqual(["Worker"]);
+});

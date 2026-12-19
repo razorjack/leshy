@@ -1,11 +1,13 @@
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
+import { isRoleField, isServiceLabel } from "./operational.ts";
+import { completePersonField } from "./fieldValue.ts";
 import { nameVariants } from "./names.ts";
 import { findVariants } from "./variants.ts";
 import { intersects, sortMerged, subtract, take, type Range } from "./ranges.ts";
 import { dropWeakGuesses, filterSemantic, separateParties } from "./semanticNoise.ts";
-import { nameTokens } from "../generate/derive.ts";
+import { nameTokens, normalise } from "../generate/derive.ts";
 import { isGivenName } from "../generate/givenNames.ts";
 
 const SOURCE_TIER = {
@@ -358,6 +360,31 @@ const fillGaps = (settledSpans: Span[], repeats: Span[], input: string): Span[] 
   return [...settledSpans, ...added].sort((left, right) => left.start - right.start);
 };
 
+// A weak role label can still corroborate a name elsewhere in the record.
+// Filter only the original field after resolving repeats and inflections.
+const filterServices = (input: string, spans: Span[], fields: KeyValue[]): Span[] => {
+  const roles = new Map<number, number>();
+  for (const entry of fields) {
+    if (!isRoleField(entry.key)) continue;
+    const pair = completePersonField(input, entry);
+    if (isServiceLabel(pair.value)) roles.set(pair.valueStart, pair.valueEnd);
+  }
+  if (!roles.size) return spans;
+
+  const isService = (span: Span) =>
+    span.source === "key-context" &&
+    span.detector === "person" &&
+    !span.validated &&
+    roles.get(span.start) === span.end;
+  // A second occurrence outside a role can independently identify the person.
+  const otherValues = new Set(
+    spans.filter((span) => !isService(span)).map((span) => normalise(span.text, "person")),
+  );
+  return spans.filter(
+    (span) => !isService(span) || otherValues.has(normalise(span.text, "person")),
+  );
+};
+
 /**
  * Turns raw detector output into a non-overlapping, precedence-resolved span
  * list ready for substitution. Validated in the spike (scripts/spike).
@@ -409,7 +436,7 @@ export const resolve = (
   );
   const repeatSpans = allowed(repeats.filter((span) => enabled.has(span.detector)));
 
-  return fillGaps(settledSpans, repeatSpans, input);
+  return filterServices(input, fillGaps(settledSpans, repeatSpans, input), keyValues);
 };
 
 // A selection is an explicit correction even if a preserve rule matched.

@@ -1,7 +1,7 @@
 import { hasLegalForm, isAffiliation } from "../companies.ts";
 import { field } from "../keyContext.ts";
 import { isKnownPerson, isTechnicalLabel } from "../names.ts";
-import { isOperationalLabel } from "../operational.ts";
+import { isOperationalLabel, isServiceLabel } from "../operational.ts";
 import type { Records } from "./types.ts";
 
 // Keep a handoff phrase separate from its recipient. Require the end of
@@ -17,9 +17,6 @@ const NON_PERSON =
 // description so "Payment Worker Ltd." remains a company.
 const ATTRIBUTION =
   /(?<![\p{L}\d_])(?:(?:processed|handled|executed|submitted|reviewed|approved|created|updated|closed|rejected) by|(?:erfasst|verarbeitet|bearbeitet) von|obsługuje|(?:obsłużone|przetworzone) przez)[ \t]+/giu;
-const PROCESS =
-  /^(?:archive|backup|batch|build|cache|cloud|data|deployment|download|email|event|export|file|import|local|mail|message|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|search|storage|sync|task|upload|web) (?:agent|bot|client|consumer|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|worker)$/i;
-
 // A role noun alone is enough to withhold a field hint, but not to
 // discard a model prediction. "Runner" can be a surname.
 const SYSTEM_ROLE =
@@ -37,7 +34,7 @@ const scanProcessors = (input: string, records: Records) => {
     const recipient = RECIPIENT.exec(input.slice(offset, offset + 240));
     if (!recipient) continue;
     const text = recipient[2]!;
-    if (isOperationalLabel(text) || PROCESS.test(text)) {
+    if (isServiceLabel(text)) {
       records.syntax.push({ start: match.index, end: offset + recipient[0].length });
       continue;
     }

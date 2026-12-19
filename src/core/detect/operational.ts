@@ -12,6 +12,9 @@ const OPERATIONAL_LABEL =
 // as Branch or Walker carries no evidence of a technical label by itself.
 const ROLE =
   /^(?:customer|technical|client|support|security|release|operations|engineering|help|service|billing|system|incident|build|sales|site|migration|deployment|automated|continuous|product|project|account|test) (?:manager|operator|owner|success|support|engineer|reliability|integration|review|response|account|agent|team|administrator|department|desk|center|bot|automation|lead|admin)$/i;
+const PROCESS =
+  /^(?:alert|archive|backup|batch|build|cache|cloud|data|deploy|deployment|download|email|event|export|file|import|inbox|local|mail|message|metrics|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|scheduler|search|storage|sync|task|upload|web|webhook) (?:adapter|agent|bot|client|collector|connector|consumer|controller|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|watcher|worker)$/i;
+
 const UNASSIGNED =
   /^(?:unassigned|(?:all|no) (?:users|members|contributors|reviewers?|authors?|owners?|approvers?|assignees?))$/i;
 const STATUS =
@@ -30,11 +33,18 @@ export const isOperationalLabel = (value: string) => {
   );
 };
 
+// Limit process names to service-capable roles. A patient or employee
+// field supplies stronger evidence, even for an occupational name.
+export const isServiceLabel = (value: string) =>
+  isOperationalLabel(value) || (value.length <= 64 && PROCESS.test(value.replace(/[ \t]+/g, " ")));
+
 const ROLE_FIELD =
   /^(?:x[-_])?(?:assignee|reviewer|author|approver|owner|actor|reporter|requester)$/i;
 
+export const isRoleField = (key: string) => ROLE_FIELD.test(key);
+
 export const isRoleLabel = (key: string, value: string) =>
-  ROLE_FIELD.test(key) && isOperationalLabel(value);
+  isRoleField(key) && isServiceLabel(value);
 
 // Match complete field values and quoted call arguments. Do not ignore
 // a company just because its name contains an operational phrase.
@@ -75,7 +85,7 @@ export const captionRanges = (input: string): Range[] => {
 export const operationalRanges = (input: string): Range[] => {
   const ranges = captionRanges(input);
   for (const match of input.matchAll(LABEL)) {
-    if (!isOperationalLabel(match[2]!)) continue;
+    if (!isServiceLabel(match[2]!)) continue;
     const [start, end] = match.indices![2]!;
     ranges.push({ start, end });
   }

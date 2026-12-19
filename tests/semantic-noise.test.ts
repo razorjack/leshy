@@ -538,3 +538,12 @@ it("keeps generic LDAP containers and service labels separate from directory ide
   const company = "dn: cn=Jules Runner,ou=Staff GmbH,dc=test";
   expect(await scrubbed(company, "org", "Staff GmbH")).not.toMatch(/Jules|Runner|Staff/);
 });
+
+it("rejects a partial service guess without hiding adjacent people or companies", async () => {
+  const row = 'reviewer="Archive  Worker" approver="June Hunter"';
+  const output = await scrubbed(row, "person", "Worker", "June Hunter");
+  expect(output).toContain('reviewer="Archive  Worker"');
+  expect(output).not.toContain("June");
+  const assignment = "processed by Archive Worker GmbH";
+  expect(await scrubbed(assignment, "org", "Archive Worker GmbH")).not.toContain("Archive");
+});
