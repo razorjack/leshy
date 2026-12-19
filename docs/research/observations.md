@@ -1481,3 +1481,42 @@ for model in rules desktop wasm demo demo-wasm; do
     .benchmark/spellings/c72e346 .benchmark/spellings/7083b54
 done
 ```
+
+## Worker checks after the precision changes
+
+At `d7bfd84` both built workers produced exactly the result digests
+from replaying their respective single-threaded WebAssembly predictions
+through the resolver in Node. This held on both the 600 edition-one
+inputs and the 2,505 validation inputs. Native GLiNER was a different
+control. Its output differed from Electron in 12 and 59 documents,
+respectively. Clearing the desktop cache after each edition-one input
+left the worker digest unchanged.
+
+The [worker results](renderer.csv) compare the same models, asset
+versions and runtimes as the `3f3e7aa` baseline. The production engine
+at the start of this session (`042fbd5`) gave the same baseline digests.
+Each cell gives the baseline followed by the new count.
+
+| Worker and corpus    | Clean documents changed | Documents with exposed letters or digits | Non-sensitive UTF-16 units masked |
+| -------------------- | ----------------------: | ---------------------------------------: | --------------------------------: |
+| Desktop, edition one |                 96 → 66 |                                    1 → 1 |                     2,532 → 2,232 |
+| Demo, edition one    |                 60 → 30 |                                109 → 103 |                         868 → 717 |
+| Desktop, validation  |                156 → 84 |                                136 → 135 |                     3,541 → 2,677 |
+| Demo, validation     |                191 → 75 |                                727 → 720 |                     2,669 → 1,612 |
+
+Edition one contains 180 clean documents and 420 with marked values.
+Validation contains 612 and 1,893. The exposure count uses the
+[climbing scorer](../../scripts/climb/score.ts). The original edition
+also counts punctuation and spaces when reporting partial coverage.
+For example, Electron still left part of a marked span uncovered in
+35 edition-one documents. Only one of those had a remaining identifying
+letter or digit under the climbing scorer.
+
+These are regression checks on repeatedly measured synthetic corpora.
+They do not estimate how often a user will encounter a false alarm.
+The runs shared the machine with other inference jobs. Use the earlier
+renderer reproduction procedure at `d7bfd84` with `ELECTRON_RUN_AS_NODE`
+unset. Compare the resulting worker digests with `after.outputs` from
+`scripts/studies/paired.ts` on `fresh` and `validation` with `wasm` or
+`demo-wasm`. The builds and workers use local assets. This comparison
+does not measure interactive latency.
