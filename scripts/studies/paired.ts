@@ -1,5 +1,5 @@
 import { bundleCases, bundleReport } from "./bundles.ts";
-import { terminalSymbolCases } from "./terminal-symbols.ts";
+import { terminalSuffixCases, terminalSymbolCases } from "./terminal-symbols.ts";
 import { widgetCases } from "./widgets.ts";
 import { tradingFormCases } from "./trading-forms.ts";
 import { counterpartCases } from "./counterparts.ts";
@@ -54,6 +54,7 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["headings-confirm", () => headingCases("confirm")],
   ["bundles", bundleCases],
   ["terminal-symbols", terminalSymbolCases],
+  ["terminal-suffixes", terminalSuffixCases],
   ["highlight", highlightCases],
   ["revisions", () => revisionCases("explore")],
   ["revisions-confirm", () => revisionCases("confirm")],

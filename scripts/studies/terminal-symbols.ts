@@ -87,3 +87,39 @@ export const terminalSymbolCases = () => {
         for (const placement of placements) rows.push(render([layout, label, field], placement));
   return rows;
 };
+
+// Split an annotation when color begins inside it. Measure the original
+// text independently of the SGR commands, as in the other terminal cases.
+const suffixCase = (row: PrecisionCase, position: number): PrecisionCase => {
+  const opening = "\x1b[31m";
+  const { input, gold, controls } = row;
+  const move = <T extends { start: number; end: number }>(range: T) => {
+    if (range.end <= position) return [range];
+    const shifted = {
+      ...range,
+      start: Math.max(range.start, position) + opening.length,
+      end: range.end + opening.length,
+    };
+    if (range.start >= position) return [shifted];
+    return [{ ...range, end: position }, shifted];
+  };
+  let format = "other";
+  if (position === input.indexOf("::") + 1) format = "betweenColons";
+  if (gold.some((mark) => mark.start < position && position < mark.end)) format = "insideValue";
+  return {
+    id: row.id + "/" + position,
+    format,
+    input: input.slice(0, position) + opening + input.slice(position) + "\x1b[0m",
+    gold: gold.flatMap(move),
+    controls: controls.flatMap(move),
+  };
+};
+
+export const terminalSuffixCases = () => {
+  const results: PrecisionCase[] = [];
+  for (const row of terminalSymbolCases()) {
+    if (row.format !== "plain") continue;
+    for (let i = 0; i < row.input.length; i++) results.push(suffixCase(row, i));
+  }
+  return results;
+};
