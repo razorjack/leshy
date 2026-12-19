@@ -2001,3 +2001,55 @@ the cached confirmation sweeps for both native models with fresh inference.
 LESHY_LOAD=unknown LESHY_RUN=address-cutoff-wasm-explore \
   node --import ./scripts/record-timing.ts scripts/studies/address-cutoff.ts wasm explore
 ```
+
+## Removing only predictions outside the annotations can expose a name
+
+On a synthetic request, Newmean predicted three spans. The first was
+`Will  Turner` (person, 0.987). It labeled the opening parenthesis before
+`Orchard  Labs` and the company itself separately as organizations
+(0.437 and 0.498). Neither organization score reached Leshy's isolated
+cutoff of 0.5.
+
+```text
+Task 30123 assigned to Will  Turner (Orchard  Labs).
+```
+
+With the parenthesis, the two organization predictions merge and the
+strong person prediction is one space away. Without it, the gap becomes
+a space and a parenthesis. The resolver then discards the weak isolated
+company. The [regression test](../../tests/disjoint.test.ts) reproduces
+the effect with rounded scores.
+
+We used the annotations to remove **every decoded prediction disjoint
+from all marks**, across labels, before running the resolver. We also
+calculated a comparison mask by removing whole disjoint replacements
+after resolution. We left merged spans intact. This second calculation
+cannot lose coverage by construction and does not regenerate the output.
+Both comparisons need the answers in advance.
+
+| WebAssembly model and set | Clean alarms cleared early | Clean alarms cleared late | Cases losing coverage early | Marked units lost early | Newly exposed early |
+| ------------------------- | -------------------------: | ------------------------: | --------------------------: | ----------------------: | ------------------: |
+| GLiNER, development       |                      2,494 |                     2,564 |                           0 |                       0 |                   0 |
+| GLiNER, confirmation      |                      4,662 |                     5,792 |                           0 |                       0 |                   0 |
+| Newmean, development      |                      1,789 |                     1,859 |                           4 |                      21 |                   1 |
+| Newmean, confirmation     |                      2,628 |                     3,758 |                           3 |                      12 |                   1 |
+
+Each set contains 51,840 documents, including 10,368 clean ones. Removing
+all model predictions on clean documents left 70 alarms on development
+and 1,130 on confirmation with either model. Rules alone can replace
+text. Filtering only the model cannot eliminate those alarms. The seven
+Newmean losses were rare. Counting only newly exposed documents would
+flag two of those seven regressions. Check coverage at individual offsets when moving a filter
+earlier in a pipeline that merges predictions.
+
+The [results](disjoint.csv) use the same cached predictions, corpus and
+baseline output hashes as the [precision comparison](precision.csv).
+We inspected development examples and used only aggregate confirmation
+results. These two sets share a generation method. The counts do not
+estimate rates on pasted logs. To reproduce at `9d6662a`, run the
+following for `wasm` and `demo-wasm` with `explore` and `confirm`.
+
+```sh
+LESHY_LOAD=unknown LESHY_RUN=disjoint-demo-confirm \
+  node --import ./scripts/record-timing.ts scripts/studies/disjoint.ts demo-wasm confirm
+```
