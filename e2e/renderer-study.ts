@@ -22,7 +22,7 @@ import { terminalCases } from "../scripts/studies/terminal.ts";
 import { revisionCases } from "../scripts/studies/revisions.ts";
 import { columnCases } from "../scripts/studies/columns.ts";
 import { headingCases } from "../scripts/studies/headings.ts";
-import { servicePairs } from "../scripts/studies/service-pairs.ts";
+import { serviceOrder, servicePairs } from "../scripts/studies/service-pairs.ts";
 import { timelineCases } from "../scripts/studies/timeline.ts";
 import { readingCases } from "../scripts/studies/readings.ts";
 import { clockCases } from "../scripts/studies/clocks.ts";
@@ -94,6 +94,13 @@ const suites = new Map<string, [() => Case[], string]>([
     [
       () => widgetCases("confirm"),
       "ec9070718a74847c50dd54a040173d6038107864841f2eb8f88e1099567e273b",
+    ],
+  ],
+  [
+    "--service-order-confirm",
+    [
+      () => serviceOrder("confirm"),
+      "c05a752d11dc36a5d452a279662013b32c55743420561f9a5a8e1d6f583f2c82",
     ],
   ],
   [

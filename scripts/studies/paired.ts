@@ -1,4 +1,5 @@
-import { servicePairs } from "./service-pairs.ts";
+import { serviceReport } from "./service-score.ts";
+import { serviceOrder, servicePairs } from "./service-pairs.ts";
 import { collisionCases } from "./collisions.ts";
 import { readingCases } from "./readings.ts";
 import { timelineCases } from "./timeline.ts";
@@ -74,6 +75,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["collisions-rotated", () => collisionCases("rotated")],
   ["collisions-shared", () => collisionCases("shared")],
   ["collisions-alias", () => collisionCases("alias")],
+  ["service-order", () => serviceOrder("explore")],
+  ["service-order-confirm", () => serviceOrder("confirm")],
   ["service-pairs", () => servicePairs("explore")],
   ["service-pairs-confirm", () => servicePairs("confirm")],
   ["readings", () => readingCases("explore")],
@@ -138,6 +141,7 @@ const engine = async (root: string) => {
     name?.startsWith("terminal") || name === "highlight" ? terminalReport() : undefined;
   const splitValues = name === "terminal-suffixes" ? splitValueReport() : undefined;
   const bundles = name === "bundles" ? bundleReport() : undefined;
+  const services = name?.startsWith("service-pairs") ? serviceReport() : undefined;
   const distance = name === "distance" ? distanceReport() : undefined;
   const run = async (row: ControlledCase, predictions: Prediction[]) => {
     const { input } = row;
@@ -151,6 +155,7 @@ const engine = async (root: string) => {
     const output = digest(out);
     hashes.push(output);
     bundles?.record(row, out.replacements);
+    services?.record(row, out.replacements);
     distance?.record(row, predictions, out.replacements);
     if (touchedControl(row, out.replacements)) mixed++;
     return { spans: out.replacements, output, unsafe };
@@ -165,6 +170,7 @@ const engine = async (root: string) => {
       terminal: terminal?.summary(),
       bundles: bundles?.summary(),
       distance: distance?.summary(),
+      services: services?.summary(),
       canonical: canonical?.summary(),
     }),
   };

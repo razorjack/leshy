@@ -1055,6 +1055,9 @@ describe("partial predictions on diagnostics and counters", () => {
 
 describe("service and command pairs", () => {
   it.each([
+    '{"object":"Open Table",\n  "index":58,\n  "actor":"Mail Processor"}',
+    'summary,seq,author\n"Open Table",3,"Mail Processor"',
+    'reviewer="Mail Processor" retry=2 note="Open Table"',
     '{"actor":"Mail Processor","object":"Open Table"}',
     'assignee="Mail Processor" title="Open Table" ref=21',
     'event.dispatch(["Mail Processor", "Open Table", 75])',
@@ -1088,6 +1091,10 @@ describe("service and command pairs", () => {
 
   it.each([
     'company="Mail Processor" vendor="Open Table"',
+    'actor="Mail Processor" retry="Nina Kay" object="Open Table"',
+    '{"actor":"Mail Processor"},{"object":"Open Table"}',
+    'summary,ref,author\n"Open Table",3,"Mail Processor"',
+    'actor="Mail Processor" company="Raven LLC" object="Open Table"',
     'actor="Mail Processor"\nobject="Open Table"',
     'id,company,customer\n5,"Mail Processor","Open Table"',
     'owner="Mail Processor" object="Open Table LLC"',

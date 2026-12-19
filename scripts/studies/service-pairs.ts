@@ -108,3 +108,66 @@ export const servicePairs = (split: Split) => {
   }
   return rows;
 };
+
+const orderVocabulary = {
+  explore: [
+    ["Cache Listener", "Open List", "Rita Morris"],
+    ["Job Controller", "Print View", "Ellen Kim"],
+    ["Document Processor", "Show History", "Yuri Rose"],
+    ["Media Adapter", "Copy Link", "Marek Vogel"],
+    ["Log Handler", "Rename File", "Petra Hall"],
+    ["Email Dispatcher", "Save Draft", "Alma Jensen"],
+  ],
+  confirm: [
+    ["Event Worker", "Download Image", "Ines Ray"],
+    ["Storage Agent", "Move Folder", "Ivan Bishop"],
+    ["Index Loader", "Edit Document", "Sara Stone"],
+    ["Search Monitor", "View Table", "Elsa Blum"],
+    ["Queue Listener", "Reset Filter", "Maria West"],
+    ["Build Scheduler", "Show Menu", "Lena Martin"],
+  ],
+} as const;
+
+// Reordering fields must preserve the value of each key. The only
+// inserted field is a numeric counter in the same record.
+const orderLayouts = (split: Split) => {
+  const [actor, action] = split === "explore" ? ["actor", "object"] : ["reviewer", "summary"];
+  const role = [actor, "@"];
+  const command = [action, "%"];
+  const count = ["attempt", "5"];
+  const rows = new Map<string, string>();
+  for (const [direction, first, last] of [
+    ["forward", role, command],
+    ["reverse", command, role],
+  ] as const) {
+    for (const separated of [false, true]) {
+      const pairs = separated ? [first, count, last] : [first, last, count];
+      const layout = direction + (separated ? "-gap" : "-adjacent");
+      const data = Object.fromEntries(
+        pairs.map(([key, value]) => [key, value === "5" ? 5 : value]),
+      );
+      rows.set("json-" + layout, JSON.stringify(data, null, split === "explore" ? 0 : 2));
+      const delimiter = split === "explore" ? "," : ";";
+      rows.set(
+        "table-" + layout,
+        pairs.map(([key]) => key).join(delimiter) +
+          "\n" +
+          pairs.map(([, value]) => (value === "5" ? value : '"' + value + '"')).join(delimiter),
+      );
+    }
+  }
+  return rows;
+};
+
+export const serviceOrder = (split: Split) => {
+  const rows: PrecisionCase[] = [];
+  const templates = orderLayouts(split);
+  for (const [index, [service, command, person]] of orderVocabulary[split].entries()) {
+    for (const [format, template] of templates) {
+      for (const [variant, pair] of variants(service, command, person).entries()) {
+        rows.push(render([split, index, format, variant].join("/"), format, template, pair));
+      }
+    }
+  }
+  return rows;
+};

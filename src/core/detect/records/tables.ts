@@ -1,5 +1,5 @@
 import { isDisplayName } from "../names.ts";
-import { isActionField, isServiceAction } from "../servicePairs.ts";
+import { isActionField, isEventCounter, isServiceAction } from "../servicePairs.ts";
 import { isCaptionKey, isRoleField, isTableCaption } from "../operational.ts";
 import { isExplicitCompany } from "../companies.ts";
 import { field, isBareLiteral } from "../keyContext.ts";
@@ -93,13 +93,18 @@ const addCell = (records: Records, header: Cell, value: Cell): void => {
 };
 
 const serviceColumns = (records: Records, headers: Cell[], cells: Cell[]) => {
-  for (let i = 1; i < headers.length; i++) {
-    if (!isRoleField(headers[i - 1]!.value) || !isActionField(headers[i]!.value)) continue;
-    const actor = cells[i - 1]!;
-    const action = cells[i]!;
-    if (!isServiceAction(actor.value, action.value)) continue;
-    for (const { start, value } of [actor, action])
-      records.captions.push({ start, end: start + value.length });
+  for (const [index, header] of headers.entries()) {
+    if (!isRoleField(header.value)) continue;
+    const actor = cells[index]!;
+    for (const step of [-1, 1]) {
+      let next = index + step;
+      if (headers[next] && isEventCounter(headers[next]!.value, cells[next]!.value)) next += step;
+      if (!headers[next] || !isActionField(headers[next]!.value)) continue;
+      const action = cells[next]!;
+      if (!isServiceAction(actor.value, action.value)) continue;
+      for (const { start, value } of [actor, action])
+        records.captions.push({ start, end: start + value.length });
+    }
   }
 };
 

@@ -1,6 +1,12 @@
 import { isInterfaceLabel, isProcessOrComponent } from "./operational.ts";
 import type { Range } from "./ranges.ts";
 
+const roleKeys = "actor|author|assignee|owner|approver|reviewer";
+const counterKeys = "attempt|count|id|index|seq|retry";
+const COUNTER_FIELD = new RegExp(`^(?:${counterKeys})$`, "i");
+export const isEventCounter = (key: string, value: string) =>
+  COUNTER_FIELD.test(key) && /^\d{1,9}$/.test(value);
+
 const actionKeys = "object|title|summary|description|note|action";
 const ACTION_FIELD = new RegExp(`^(?:${actionKeys})$`, "i");
 export const isActionField = (key: string) => ACTION_FIELD.test(key);
@@ -15,13 +21,19 @@ const quoted = `"${words}"`;
 const key = (names: string) => String.raw`(?:"(?:${names})"|(?:${names}))[ \t]*[:=][ \t]*`;
 const separator = String.raw`(?:[ \t]*[,;][ \t]*|[ \t]+)`;
 
-const fields = (left: string, right: string) =>
+// Only a comma can continue the record on another line. A single
+// numeric metadata field may separate the actor from the command.
+const fieldBreak = String.raw`(?:[ \t]*,[ \t]*(?:\r?\n[ \t]*)?|[ \t]*;[ \t]*|[ \t]+)`;
+const eventBreak = String.raw`${fieldBreak}(?:${key(counterKeys)}\d{1,9}${fieldBreak})?`;
+
+const fields = (left: string, right: string, gap = separator) =>
   new RegExp(
-    String.raw`(?:^|[\s{,;])${key(left)}${quoted}${separator}${key(right)}${quoted}(?=$|[\s,;}\]])`,
+    String.raw`(?:^|[\s{,;])${key(left)}${quoted}${gap}${key(right)}${quoted}(?=$|[\s,;}\]])`,
     "dgi",
   );
 
-const EVENT = fields("actor|author|assignee|owner|approver|reviewer", actionKeys);
+const EVENT = fields(roleKeys, actionKeys, eventBreak);
+const REVERSE_EVENT = fields(actionKeys, roleKeys, eventBreak);
 const CHANGE = fields("previous|before", "next|after");
 const PATCH = new RegExp(
   String.raw`^-[ \t]*value:[ \t]*${quoted}[ \t]*\r?\n\+[ \t]*value:[ \t]*${quoted}[ \t]*$`,
@@ -36,14 +48,14 @@ const ASSIGNMENT = new RegExp(
   "dgi",
 );
 
-// Check complete, adjacent values in the same record. Outside a
+// Check complete values in the same record. Outside a
 // labelled role, a change or an argument list can put the command first.
 export const servicePairs = (input: string): Range[] => {
   const ranges: Range[] = [];
-  for (const pattern of [EVENT, CHANGE, PATCH, CALL, ASSIGNMENT]) {
+  for (const pattern of [EVENT, REVERSE_EVENT, CHANGE, PATCH, CALL, ASSIGNMENT]) {
     for (const match of input.matchAll(pattern)) {
-      const first = match[1]!;
-      const second = match[2]!;
+      const first = match[pattern === REVERSE_EVENT ? 2 : 1]!;
+      const second = match[pattern === REVERSE_EVENT ? 1 : 2]!;
       const reversible = pattern === CHANGE || pattern === PATCH || pattern === CALL;
       if (!isServiceAction(first, second) && !(reversible && isServiceAction(second, first)))
         continue;
