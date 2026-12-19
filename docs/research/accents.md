@@ -36,3 +36,21 @@ These are deliberately difficult synthetic contrasts. A translated
 phrase may sound unnatural, and position alone need not disambiguate
 a name from a label. A result here cannot estimate language coverage,
 natural error rates or the effect of normalization in isolation.
+
+## Heading follow-up before editing the resolver
+
+With rules alone the development panel missed all 96 name repeats in
+the banner layout. Removing the closing equals signs from one example
+restored full coverage. The repeat filter rejects text before assignment
+operators and can interpret heading decorations as assignments.
+
+The [heading controls](../../scripts/studies/banners.ts) compare a full
+name with a technical phrase sharing only its last word. A third arm
+puts the full name in key or comparison position. Each arm crosses
+twelve names, six layouts, three cases and both orders of the
+declaration. Include underlined headings because the original predicate
+can skip line breaks before testing for an equals sign. Keep all
+assignment and shared-word control outputs unchanged. Measure fully
+coincident name and technical readings separately if they occur.
+The fixture is a development check written after seeing the banner
+error. The paired readings depend on the intended roles in the fixture.

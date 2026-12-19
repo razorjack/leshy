@@ -1,3 +1,4 @@
+import { bannerCases } from "./banners.ts";
 import { accentCases } from "./accents.ts";
 import { accentReport } from "./accent-score.ts";
 import { fieldContinuations, fieldReadings, localizedFields } from "./localized-fields.ts";
@@ -54,6 +55,9 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ["banner-person", () => bannerCases("person")],
+  ["banner-technical", () => bannerCases("technical")],
+  ["banner-key", () => bannerCases("key")],
   ["accents", () => accentCases("development")],
   ["accents-transfer", () => accentCases("transfer")],
   ["field-readings", fieldReadings],
