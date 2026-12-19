@@ -24,9 +24,9 @@ export interface EngineContext {
 }
 
 /** Key-value pairs and record fields, excluding field names and syntax. */
-const scanFields = (input: string, records: Records): KeyValue[] => {
+const scanFields = (input: string, records: Records, detectors: Detector[]): KeyValue[] => {
   const labels = sortMerged(records.labels);
-  const pairs = scanKeyValues(input, records.syntaxStarts).filter(
+  const pairs = scanKeyValues(input, records.syntaxStarts, detectors).filter(
     (pair) => !intersects(labels, { start: pair.valueStart, end: pair.valueEnd }),
   );
   return [...pairs, ...records.fields];
@@ -35,7 +35,7 @@ const scanFields = (input: string, records: Records): KeyValue[] => {
 const scan = (input: string, config: ResolvedConfig, semanticSpans: Span[]) => {
   const detectors = config.detectors;
   const records = scanRecords(input, detectors);
-  const keyValues = scanFields(input, records);
+  const keyValues = scanFields(input, records, detectors);
 
   const structuralSpans = detectStructural(input, detectors);
   const keySpans = detectByKey(input, detectors, keyValues);

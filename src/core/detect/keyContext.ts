@@ -132,16 +132,26 @@ const CHILD =
 const METADATA =
   /^(?:(?:seq|count|attempt|retry|retries|offset|limit|version|size)=\d{1,8}|[a-z_]+=(?:true|false|null)|(?:status|state)=(?:ready|pending|active|inactive|ok|failed|online|offline)|mode=(?:sync|async)|branch=(?:main|master|develop|trunk))$/i;
 const NEXT_FIELD = /(["']?)([\w.-]{1,120})\1[ \t]*(?::(?=[ \t\r\n"'[{])|=(?!=))/y;
+const ASSIGNMENT = new RegExp(KV, "iuy");
 
 const fieldAfterHeading = (input: string, match: RegExpExecArray, end: number) => {
   const value = match[4] ?? match[3] ?? match[2]!;
   const offset = end - value.length - (match[4] === undefined ? 2 : 0);
   const prefix = input.slice(match.index, offset);
   const inline = match[4] !== undefined && /:[ \t]+$/.test(prefix) && value.includes("=");
-  if (!inline && !/:\s*[\r\n][ \t]*$/.test(prefix)) return;
+  const multiline = /(?:=>|[:=])\s*[\r\n][ \t]*$/.test(prefix);
+  if (!inline && !multiline) return;
   NEXT_FIELD.lastIndex = offset;
   const child = NEXT_FIELD.exec(input);
-  if (!child || !CHILD.test(child[2]!)) return;
+  const known = child && CHILD.test(child[2]!);
+  if (multiline && (!known || !/:\s*[\r\n][ \t]*$/.test(prefix))) {
+    // A continuation can also be the next assignment. Keep the parent
+    // value and scan again at this exact offset using the full key syntax.
+    ASSIGNMENT.lastIndex = offset;
+    if (ASSIGNMENT.test(input)) return { offset, container: false };
+    return;
+  }
+  if (!known) return;
   if (inline) return { offset, container: ARGUMENT_LABEL.test(match[1]!) };
   // A password can itself look like an assignment. Keep the outer
   // match unless it covers just a field label or technical metadata.
@@ -152,7 +162,7 @@ const fieldAfterHeading = (input: string, match: RegExpExecArray, end: number) =
 // A namespace or an argument label can consume the first argument of
 // the call. Resume scanning before the argument's own key.
 const keyMatches = function* (input: string) {
-  const headings = /:[ \t]*[\r\n]|:[ \t]+[\w.-]{1,120}=/.test(input);
+  const headings = /(?:=>|[:=])[ \t]*[\r\n]|:[ \t]+[\w.-]{1,120}=/.test(input);
   if (
     !headings &&
     !input.includes("::") &&
@@ -188,7 +198,28 @@ const keyMatches = function* (input: string) {
   }
 };
 
-export const scanKeyValues = (input: string, syntaxStarts?: ReadonlySet<number>): KeyValue[] => {
+// Do not introduce preserve evidence from a second reading of the same
+// sensitive token (password followed by id=alice on the next line).
+// A child extending beyond the token can still cover new text.
+const coveredContinuation = (
+  input: string,
+  parent: KeyValue,
+  child: KeyValue,
+  detectors: Detector[],
+) => {
+  if (parent.quoted || parent.valueStart >= child.valueStart || parent.valueEnd < child.valueEnd)
+    return false;
+  const outer = fieldSpan(input, detectors, parent);
+  if (!outer || outer.start > parent.valueStart || outer.end < parent.valueEnd) return false;
+  const inner = fieldSpan(input, detectors, child);
+  return !inner || inner.end <= outer.end;
+};
+
+export const scanKeyValues = (
+  input: string,
+  syntaxStarts?: ReadonlySet<number>,
+  detectors?: Detector[],
+): KeyValue[] => {
   const keyValues: KeyValue[] = [];
   for (const match of keyMatches(input)) {
     const key = match[1]!;
@@ -200,7 +231,16 @@ export const scanKeyValues = (input: string, syntaxStarts?: ReadonlySet<number>)
     const label = fullLabel(input, match.index + match[0].indexOf(key), key);
     for (const member of expandValue(input, field(key, value, valueStart, quoted))) {
       const unwrapped = unwrapValue(input, member);
-      if (unwrapped) keyValues.push(label === undefined ? unwrapped : { ...unwrapped, label });
+      if (!unwrapped) continue;
+      const pair = label === undefined ? unwrapped : { ...unwrapped, label };
+      const previous = keyValues.at(-1);
+      if (
+        detectors &&
+        previous?.valueStart === match.index &&
+        coveredContinuation(input, previous, pair, detectors)
+      )
+        continue;
+      keyValues.push(pair);
     }
   }
   return keyValues;
@@ -305,32 +345,37 @@ const acceptedField = (input: string, scanned: KeyValue, detectors: Detector[]) 
   return { detector, candidate: detector === complete ? candidate : scanned };
 };
 
+const fieldSpan = (input: string, detectors: Detector[], scanned: KeyValue): Span | undefined => {
+  if (!scanned.quoted && BARE_LITERAL.test(scanned.value)) return;
+  const match = acceptedField(input, scanned, detectors);
+  if (!match) return;
+  const { detector, candidate } = match;
+  const keyValue = extendValue(input, candidate, detector.type);
+  const range = { start: keyValue.valueStart, end: keyValue.valueEnd };
+  if (isTechnicalName(keyValue.label ?? keyValue.key, keyValue.value, input, range)) return;
+  if (detector.id === "username" && isRetryCount(input, keyValue)) return;
+  return {
+    start: keyValue.valueStart,
+    end: keyValue.valueEnd,
+    text: keyValue.value,
+    type: detector.type,
+    detector: detector.id,
+    source: "key-context",
+    score: 1,
+  };
+};
+
 /** Values under PII-suggesting keys become key-context spans of that detector. */
 export const detectByKey = (
   input: string,
   detectors: Detector[],
-  keyValues = scanKeyValues(input),
+  keyValues: KeyValue[] = scanKeyValues(input, undefined, detectors),
 ): Span[] => {
   const spans: Span[] = [];
 
   for (const scanned of keyValues) {
-    if (!scanned.quoted && BARE_LITERAL.test(scanned.value)) continue;
-    const match = acceptedField(input, scanned, detectors);
-    if (!match) continue;
-    const { detector, candidate } = match;
-    const keyValue = extendValue(input, candidate, detector.type);
-    const range = { start: keyValue.valueStart, end: keyValue.valueEnd };
-    if (isTechnicalName(keyValue.label ?? keyValue.key, keyValue.value, input, range)) continue;
-    if (detector.id === "username" && isRetryCount(input, keyValue)) continue;
-    spans.push({
-      start: keyValue.valueStart,
-      end: keyValue.valueEnd,
-      text: keyValue.value,
-      type: detector.type,
-      detector: detector.id,
-      source: "key-context",
-      score: 1,
-    });
+    const span = fieldSpan(input, detectors, scanned);
+    if (span) spans.push(span);
   }
   return spans;
 };

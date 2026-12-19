@@ -110,11 +110,11 @@ const decode = (source: string, mode: "mixed" | "json" = "mixed") => {
   return { text, offsets };
 };
 
-const nestedFields = (pairs: KeyValue[]): KeyValue[] => {
+const nestedFields = (pairs: KeyValue[], detectors: Detector[]): KeyValue[] => {
   const nested: KeyValue[] = [];
   for (const pair of pairs) {
     if (!pair.quoted || !/[:=]/.test(pair.value)) continue;
-    for (const inner of scanKeyValues(pair.value)) {
+    for (const inner of scanKeyValues(pair.value, undefined, detectors)) {
       nested.push({
         ...inner,
         valueStart: pair.valueStart + inner.valueStart,
@@ -162,7 +162,7 @@ const payloadFields = (
     if (!detectorForField(field(key, "", 0), detectors, false)) continue;
     innerKeys.push({ start: match.index + 1, end: match.index + 1 + key.length });
   }
-  const fields = scanKeyValues(text);
+  const fields = scanKeyValues(text, undefined, detectors);
   const hits = detectByKey(text, detectors, fields);
   for (const field of fields) {
     if (field.quoted && field.value.includes('\\"'))
@@ -182,7 +182,7 @@ const quotedPayloads = (pairs: KeyValue[], detectors: Detector[], keys: Range[])
     if (!pair.quoted || !pair.value.includes('\\"') || !/[:=]/.test(pair.value)) continue;
     const { text, offsets } = decode(pair.value);
     if (!offsets) continue;
-    const hits = detectByKey(text, detectors, scanKeyValues(text));
+    const hits = detectByKey(text, detectors, scanKeyValues(text, undefined, detectors));
     spans.push(...restorePayload(pair, offsets, hits));
     spans.push(...payloadFields(pair, detectors, 0, keys));
   }
@@ -271,7 +271,7 @@ export const detectEmbedded = (
   const { text, offsets } = decode(input);
   if (!offsets)
     return {
-      spans: [...spans, ...detectByKey(input, detectors, nestedFields(pairs))],
+      spans: [...spans, ...detectByKey(input, detectors, nestedFields(pairs, detectors))],
       semantic,
       syntax: [],
       keys: [],
@@ -280,8 +280,8 @@ export const detectEmbedded = (
   const keys: Range[] = [];
   spans.push(...quotedPayloads(pairs, detectors, keys));
   const records = scanRecords(text, detectors, "decoded");
-  const fields = [...scanKeyValues(text, records.syntaxStarts), ...records.fields];
-  const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields)]);
+  const fields = [...scanKeyValues(text, records.syntaxStarts, detectors), ...records.fields];
+  const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields, detectors)]);
   const hits = [...detectStructural(text, detectors), ...keyed];
   for (const hit of hits) {
     const start = offsets[hit.start]!;
