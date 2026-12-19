@@ -1,3 +1,4 @@
+import { accentCases } from "./accents.ts";
 import { fieldContinuations, fieldReadings, localizedFields } from "./localized-fields.ts";
 import { localizedReport } from "./localized-score.ts";
 import { reportedSpeech } from "./reported-speech.ts";
@@ -52,6 +53,8 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ["accents", () => accentCases("development")],
+  ["accents-transfer", () => accentCases("transfer")],
   ["field-readings", fieldReadings],
   ["localized-continuations", fieldContinuations],
   ["localized", () => localizedFields("development")],
