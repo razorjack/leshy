@@ -1,3 +1,4 @@
+import { enumRanges } from "./codeNoise.ts";
 import { captionRanges } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
 import { detectByKey, scanKeyValues, field, type KeyValue } from "./keyContext.ts";
@@ -189,6 +190,19 @@ const alignEncoded = (input: string, semantic: Span[], text: string, offsets: nu
   });
 };
 
+// Model tokens can start inside a quoted field name. Unknown dictionary
+// keys can themselves contain an identity, so only trim schema words.
+const SCHEMA_KEY =
+  /"(?:actor|assignee|author|reviewer|owner|approver|reporter|sender|recipient|name|full_name|username|company|email|address|phone|item|status|id|kind|level|event|error|message|label|caption|title|value|text|action)"[ \t]*:[ \t]*"?/gi;
+const encodedSyntax = (text: string) => [
+  ...captionRanges(text),
+  ...enumRanges(text),
+  ...Array.from(text.matchAll(SCHEMA_KEY), (match) => ({
+    start: match.index,
+    end: match.index + match[0].length,
+  })),
+];
+
 export const detectEmbedded = (
   input: string,
   detectors: Detector[],
@@ -215,7 +229,7 @@ export const detectEmbedded = (
     if (hit.source === "structural" && end - start === hit.text.length) continue;
     spans.push({ ...hit, start, end, text: input.slice(start, end) });
   }
-  const syntax = captionRanges(text).map(({ start, end }) => ({
+  const syntax = encodedSyntax(text).map(({ start, end }) => ({
     start: offsets[start]!,
     end: offsets[end]!,
   }));

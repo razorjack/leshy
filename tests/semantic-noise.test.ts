@@ -766,3 +766,35 @@ describe("automated participants", () => {
     expect(output).not.toContain("Job Worker");
   });
 });
+
+describe("quoted schema keys inside an encoded payload", () => {
+  it("keeps a key and enum but still changes their neighboring value", async () => {
+    const input = JSON.stringify({
+      event: JSON.stringify({ actor: "Nina Mills", kind: "SERVER" }),
+    });
+    const output = await scrubbed(input, "person", "actor", "SERVER");
+    const inner = JSON.parse(JSON.parse(output).event);
+    expect(inner.kind).toBe("SERVER");
+    expect(inner.actor).toBeDefined();
+    expect(inner.actor).not.toContain("Nina");
+  });
+
+  it.each([1, 2, 3])("trims a key and its escaped separator at depth %i", async (depth) => {
+    let input = JSON.stringify({ item: "Nina Mills" });
+    for (let i = 0; i < depth; i++) input = JSON.stringify({ data: input });
+    const guess = input.slice(input.indexOf("item"), input.indexOf("Mills") + 5);
+    let output = await scrubbed(input, "person", guess);
+    for (let i = 0; i < depth; i++) output = JSON.parse(output).data;
+    const value = JSON.parse(output).item;
+    expect(value).toBeDefined();
+    expect(value).not.toContain("Nina");
+    expect(value).not.toContain("Mills");
+  });
+
+  it("retains a model match on an unknown dictionary key", async () => {
+    const input = JSON.stringify({ data: JSON.stringify({ Darren: 9 }) });
+    const output = await scrubbed(input, "person", "Darren");
+    expect(output).not.toContain("Darren");
+    expect(Object.values(JSON.parse(JSON.parse(output).data))).toEqual([9]);
+  });
+});

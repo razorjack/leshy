@@ -63,7 +63,7 @@ const ENUMS = new Map([
   ["mode", /^(?:READ_ONLY|READ_WRITE)$/],
 ]);
 
-const enumRanges = (input: string): Range[] => {
+export const enumRanges = (input: string): Range[] => {
   const ranges = [];
   for (const match of input.matchAll(ENUM_FIELD)) {
     const allowed = ENUMS.get(match[1]!.toLowerCase()) ?? STATES;
