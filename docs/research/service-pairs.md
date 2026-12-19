@@ -72,8 +72,15 @@ directions, two counter positions and seven identity conditions. The
 [order comparison](service-order.csv) isolates the second change. The
 first engine still changed 22 of 48 clean order confirmation cases on
 desktop and 21 on the demo. This test has few independent vocabulary
-choices. Both splits share the same generator and design assumptions.
-These synthetic stress tests cannot estimate real-world accuracy.
+choices. The same generator defined both splits, and both were visible
+during rule development. At
+`1a00b6f`, [isServiceAction](../../src/core/detect/servicePairs.ts) accepts
+all ten confirmation pairs and all six order confirmation pairs. The
+matcher also includes confirmation layouts such as `sendAction` and
+`forwarded to … for approval`. Freezing the engine before scoring protects
+against tuning on those outputs, but the results do not establish transfer
+to unseen words or layouts. Test those two factors separately with cases
+written independently after the engine is frozen.
 
 ## Regression checks
 
@@ -97,7 +104,10 @@ concentrated in the formats studied here.
 
 With both new development and confirmation sets, we checked 386,633
 documents on each of five backends. These 1,933,165 paired comparisons
-reuse the same synthetic inputs across backends. The
+reuse the same synthetic inputs across backends. Summing `differentOutputs`
+in the [paired results](service-pairs.csv) gives 32,344 comparisons with
+changed output (1.67%). Desktop WebAssembly changed 7,384 outputs across
+14 of 55 suites. The
 [offset comparison](../../scripts/studies/coverage-delta.ts) found no newly
 unsafe document, no newly changed clean document, no previously covered
 annotated unit exposed, and no new masking outside annotated spans.

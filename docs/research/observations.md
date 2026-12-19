@@ -2475,3 +2475,42 @@ To repeat the check, let `isTradingLabel` accept `isCaption` in those
 three fields, run the commercial party test and compare the `business`
 suite with rules only. The accepted version uses narrower keys and
 phrase classes. Keep examples of both readings when adding vocabulary.
+
+## A technical phrase can give away a replaced surname
+
+At `a9b0420`, pass these two lines to [scrub](../../src/core/engine.ts)
+with `{ config: resolveConfig() }` and no model.
+
+```text
+On branch main
+full_name="Nina Branch"
+```
+
+With the default test salt, Leshy repeated the fake surname in the Git message.
+
+```text
+On kuhn main
+full_name="Muriel Kuhn"
+```
+
+With only `Nina Branch` marked as a person, the
+[scorer](../../scripts/climb/score.ts) reported exact coverage, zero
+unsafe documents and six excess units. A reader who recognizes Git's
+`On branch` message can infer a candidate surname from the repeated
+replacement. The extra masking can therefore affect privacy as well as
+readability. No leftover prompted review.
+
+With `resolveConfig({ salt: "control-2" })` and then `"control-3"`, the
+shared words were `Stark` and `Kiehn`. Substituting `Nina Norris` left
+`On branch main` intact with all three salts. This rules-only example
+demonstrates a clue. It does not measure how often a reader can correctly
+infer a name. Unrelated fakes can share a word by chance.
+
+Test recovery using independently generated program output, with and
+without a surname matching a predictable word. Count correct and incorrect
+inferences. Also check that genuine aliases retain consistent replacements.
+For example, the first [collision case](../../scripts/studies/collisions.ts)
+renders `Max Power LLC` and the timestamped heading `Max Power` with unrelated
+replacements under the default test salt. That breaks the link under the
+`alias` reading. Under the `shared` reading, the same heading is a measurement
+and should remain intact. Score the two readings separately.
