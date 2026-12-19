@@ -1,0 +1,130 @@
+{
+  "backend": "rules",
+  "name": "terminal-suffixes",
+  "corpus": "58c410884eaded8ba720d9a268d8e312f58a7718fddcd1cb5f7bfb716a0ce2c6",
+  "predictions": "7a08593f8d52dfde950ecc5e536cfe99b0640518cf730a8ace431fa877d42c08",
+  "before": {
+    "documents": 71248,
+    "errors": 0,
+    "violations": 0,
+    "occurrences": 67440,
+    "whole": 1876,
+    "identifying": 2714,
+    "unsafeDocuments": 1876,
+    "cleanDocuments": 11296,
+    "falseAlarms": 3024,
+    "excess": 356239,
+    "inexact": 32400,
+    "uncovered": 0,
+    "mixed": 13608,
+    "outputs": "99e2ec7c3648a44a4d2ba6388236c0f14c863f0d148e9ea10adeadba1fd275ef",
+    "splitValues": {
+      "documents": 7488,
+      "reassembled": 0,
+      "absentAfterStripping": 156,
+      "matchLengths": {
+        "1": 1274,
+        "2": 378,
+        "3": 212,
+        "4": 12
+      }
+    },
+    "terminal": {
+      "other": {
+        "documents": 62704,
+        "clean": 11104,
+        "alarms": 2880,
+        "unsafe": 0,
+        "changedStyles": 0,
+        "visibleExcess": 263847
+      },
+      "betweenColons": {
+        "documents": 1056,
+        "clean": 192,
+        "alarms": 144,
+        "unsafe": 0,
+        "changedStyles": 0,
+        "visibleExcess": 13372
+      },
+      "insideValue": {
+        "documents": 7488,
+        "clean": 0,
+        "alarms": 0,
+        "unsafe": 1876,
+        "changedStyles": 0,
+        "visibleExcess": 0
+      }
+    }
+  },
+  "after": {
+    "documents": 71248,
+    "errors": 0,
+    "violations": 0,
+    "occurrences": 67440,
+    "whole": 1876,
+    "identifying": 2714,
+    "unsafeDocuments": 1876,
+    "cleanDocuments": 11296,
+    "falseAlarms": 588,
+    "excess": 136861,
+    "inexact": 32400,
+    "uncovered": 0,
+    "mixed": 1702,
+    "outputs": "d087ebfb664c768b8413aee614c88c5f7af84f2a01e2d8ed46383613abe6da5e",
+    "splitValues": {
+      "documents": 7488,
+      "reassembled": 0,
+      "absentAfterStripping": 156,
+      "matchLengths": {
+        "1": 1274,
+        "2": 378,
+        "3": 212,
+        "4": 12
+      }
+    },
+    "terminal": {
+      "other": {
+        "documents": 62704,
+        "clean": 11104,
+        "alarms": 554,
+        "unsafe": 0,
+        "changedStyles": 0,
+        "visibleExcess": 84018
+      },
+      "betweenColons": {
+        "documents": 1056,
+        "clean": 192,
+        "alarms": 34,
+        "unsafe": 0,
+        "changedStyles": 0,
+        "visibleExcess": 5218
+      },
+      "insideValue": {
+        "documents": 7488,
+        "clean": 0,
+        "alarms": 0,
+        "unsafe": 1876,
+        "changedStyles": 0,
+        "visibleExcess": 0
+      }
+    }
+  },
+  "changes": {
+    "lost": 0,
+    "gained": 0,
+    "damaged": 0,
+    "restored": 219378,
+    "visibleDamaged": 0,
+    "visibleRestored": 187983,
+    "visibleDamageDocuments": 0,
+    "lossDocuments": 0,
+    "damageDocuments": 0,
+    "newUnsafe": 0,
+    "resolvedUnsafe": 0,
+    "newAlarms": 0,
+    "clearedAlarms": 2436,
+    "newMixed": 0,
+    "clearedMixed": 11906,
+    "differentOutputs": 14457
+  }
+}

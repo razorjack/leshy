@@ -6,7 +6,7 @@ import { counterpartCases } from "./counterparts.ts";
 import { columnCases } from "./columns.ts";
 import { revisionCases } from "./revisions.ts";
 import { clockCases } from "./clocks.ts";
-import { terminalReport } from "./terminal-score.ts";
+import { splitValueReport, terminalReport } from "./terminal-score.ts";
 import { highlightCases } from "./highlight.ts";
 import { headingCases } from "./headings.ts";
 import { terminalCases } from "./terminal.ts";
@@ -123,6 +123,7 @@ const engine = async (root: string) => {
   const canonical = name?.startsWith("canonical") ? canonicalReport() : undefined;
   const terminal =
     name?.startsWith("terminal") || name === "highlight" ? terminalReport() : undefined;
+  const splitValues = name === "terminal-suffixes" ? splitValueReport() : undefined;
   const bundles = name === "bundles" ? bundleReport() : undefined;
   const distance = name === "distance" ? distanceReport() : undefined;
   const run = async (row: ControlledCase, predictions: Prediction[]) => {
@@ -131,6 +132,7 @@ const engine = async (root: string) => {
     const prior = results.counts.unsafeDocuments;
     score(results, row, out);
     const unsafe = prior !== results.counts.unsafeDocuments;
+    splitValues?.record(row, out, unsafe);
     terminal?.record(row, out, unsafe);
     canonical?.record(row, predictions, row.gold.length > 0 ? unsafe : out.replacements.length > 0);
     const output = digest(out);
@@ -146,6 +148,7 @@ const engine = async (root: string) => {
       ...results.counts,
       mixed,
       outputs: digest(hashes),
+      splitValues: splitValues?.summary(),
       terminal: terminal?.summary(),
       bundles: bundles?.summary(),
       distance: distance?.summary(),

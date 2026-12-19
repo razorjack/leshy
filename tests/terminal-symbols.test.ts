@@ -1,3 +1,4 @@
+import { splitValueReport } from "../scripts/studies/terminal-score.ts";
 import { expect, it } from "vite-plus/test";
 import { terminalSuffixCases, terminalSymbolCases } from "../scripts/studies/terminal-symbols.ts";
 
@@ -38,4 +39,26 @@ it("excludes inserted style commands from both halves of a marked value", () => 
         throw new Error(row.id);
     }
   }
+});
+
+it("reports literal fragment matches separately from the visible full value", () => {
+  const probe = splitValueReport();
+  const row = {
+    id: "split",
+    format: "insideValue",
+    input: "1\x1b[31m23",
+    gold: [
+      { start: 0, end: 1, type: "phone" },
+      { start: 6, end: 8, type: "phone" },
+    ],
+  };
+  const output = (value: string) => ({ output: value, replacements: [], leftovers: [] });
+  probe.record(row, output("98\x1b[31m76"), true);
+  probe.record(row, output("1\x1b[31m23"), true);
+  expect(probe.summary()).toEqual({
+    documents: 2,
+    reassembled: 1,
+    absentAfterStripping: 1,
+    matchLengths: { 1: 1, 2: 1 },
+  });
 });

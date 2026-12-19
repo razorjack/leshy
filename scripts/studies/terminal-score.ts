@@ -37,3 +37,30 @@ export const terminalReport = () => {
   };
   return { record, summary: () => groups };
 };
+
+// A color change splits one marked value into two annotations in the
+// suffix sweep. Keep substring collisions separate from source coverage.
+export const splitValueReport = () => {
+  const matchLengths: Record<number, number> = {};
+  let documents = 0,
+    reassembled = 0,
+    absentAfterStripping = 0;
+  const record = (row: ControlledCase, out: ScrubResult, unsafe: boolean) => {
+    if (row.format !== "insideValue") return;
+    if (row.gold.length !== 2) throw new Error("Expected one split value");
+    documents++;
+    const plain = out.output.replace(styles, "");
+    const parts = row.gold.map((mark) => row.input.slice(mark.start, mark.end));
+    if (plain.includes(parts.join(""))) reassembled++;
+    if (!unsafe) return;
+    const matches = parts.filter((part) => out.output.includes(part));
+    if (!matches.length) return;
+    const length = Math.max(...matches.map((part) => part.length));
+    matchLengths[length] = (matchLengths[length] ?? 0) + 1;
+    if (matches.every((part) => !plain.includes(part))) absentAfterStripping++;
+  };
+  return {
+    record,
+    summary: () => ({ documents, reassembled, absentAfterStripping, matchLengths }),
+  };
+};

@@ -2256,3 +2256,36 @@ Each replay caches predictions for identical synthetic strings in memory.
 LESHY_LOAD=unknown LESHY_RUN=paragraphs-wasm \
   node --import ./scripts/record-timing.ts scripts/studies/paragraphs.ts wasm
 ```
+
+## A split annotation can turn a single letter into a whole-value alarm
+
+We moved the start of a red terminal color through every UTF-16 position
+of each of the 1,056 plain [symbol cases](../../scripts/studies/terminal-symbols.ts)
+and placed the reset at the end. On these 71,248 rules-only inputs, the
+change from `e675148` to `af15b68` reduced false alarms from 3,024 to 588
+on 11,296 clean variants. Inserting the command between the first two
+colons alone accounted for 144 → 34 alarms on 192 clean variants.
+Both engines covered all 582,768 original marked text units. The SGR
+command sequence survived every scan.
+
+Yet the [audit scorer](../../scripts/climb/score.ts) reported 1,876
+unsafe documents at both revisions. All came from the 7,488 variants
+where the color started inside a sensitive value. The generator splits
+the annotation there so coverage excludes the command. The scorer
+also checks whether a covered value occurs anywhere in the output.
+For instance, coloring `lma Novak` in `Alma Novak` makes `A` an annotation
+of its own. The `A` in the neighboring SQL keyword `AS` triggers the check.
+
+In 1,274 of those 1,876 documents, the longest matching fragment was
+one UTF-16 unit. In 156, all matching fragments disappeared when we
+removed the SGR commands from the output. None of the 7,488 outputs
+contained the complete reassembled original value after stripping styles.
+This does not rule out identifying partial text. The extra check explains
+why the whole-value count alone cannot establish that an entire identity
+survived. We retained the original audit as well as the new measurement.
+
+Reproduce the [aggregate result](terminal-suffixes.json) using the
+[paired runner](precision.md#reproduction) with `rules terminal-suffixes`
+and engine archives `e675148` and `af15b68`. Compare `uncovered`,
+`unsafeDocuments`, `terminal` and `splitValues`. This is a placement
+stress test with a single SGR command pair and repeated synthetic values.
