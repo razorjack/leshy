@@ -30,3 +30,83 @@ Rows from the same layout, target or suffix share evidence. Report
 distinct affected targets, roles and layouts, including null results.
 Do not infer prevalence or interactive performance. The workers, browser,
 Electron and UI are outside this comparison.
+
+## Results
+
+The [paired counts](context-runtime.csv) include 49,152 suffix conditions
+for each model. We compare native to WebAssembly, so a correction means
+only WebAssembly matched the intended target mask. A regression means
+only native matched it. Two different partial masks can both be wrong.
+
+| Model and stage  | Mask differences | Targets affected | Corrections | Regressions | Full to empty | Empty to full |
+| ---------------- | ---------------: | ---------------: | ----------: | ----------: | ------------: | ------------: |
+| Desktop decoded  |              145 |               80 |          65 |          61 |            59 |            55 |
+| Desktop resolved |              154 |               78 |          79 |          72 |            75 |            71 |
+| Demo decoded     |                0 |                0 |           0 |           0 |             0 |             0 |
+| Demo resolved    |                0 |                0 |           0 |           0 |             0 |             0 |
+
+Desktop made 6,875 final errors in native inference and 6,868 with
+WebAssembly. Of the 154 final differences, **only nine** also had a
+different decoded target mask. Another nine had the same decoded
+mask at the target but different ordered predictions somewhere in the
+document, ignoring scores. The other **136** had the same ordered span
+boundaries, detector IDs and types throughout. Since the engine receives
+only those fields and scores from inference, the scores account for
+those final differences.
+
+The desktop differences occurred in 13 of 16 layouts. Technical labels
+accounted for 127 conditions on 63 targets. Everyday words used as
+personal names accounted for the other 27 conditions on 15 targets.
+The three layouts with no final differences were the explicit actor
+field, timestamped chat and approval handoff. No ordinary personal or
+business target differed after resolution. The synthetic annotation
+decides how to read ambiguous terms. Runtime disagreement itself needs
+no such label.
+
+### Does the sensitivity finding replicate?
+
+Of the 1,536 desktop targets, 112 changed final mask across suffixes on
+both runtimes. Six changed only on native and three only on WebAssembly.
+For decoded masks the corresponding counts were 126, six and five. Both
+demo runtimes agreed on all 350 targets with varying decoded masks and
+224 with varying final masks. Every identical repeat reproduced the
+target mask at both stages. This supports a distinction between
+sensitivity to a changed suffix and disagreement between runtimes on
+the same input. It does not imply bitwise equality of demo scores.
+
+### Reproduction
+
+Use the local toolchain and model assets in the project root. Compare
+the corpus and decision digests on the `raw/all` rows. The decision
+digest includes the repeats and hashes of the complete predictions.
+The runs shared CPU time with other work. Follow the [timing
+protocol](timing.md) for a separate performance comparison.
+
+```sh
+root=$(mktemp -d .benchmark/runtime.XXXXXX)
+git archive c66c238 src/core scripts leshy.config.ts | tar -xf - -C "$root"
+git archive f2f2b77 scripts/studies/matched-study.ts scripts/studies/matched-metrics.ts | tar -xf - -C "$root"
+git archive 2b7b6b7 scripts/studies/context-runtime.ts | tar -xf - -C "$root"
+for model in desktop demo; do
+  LESHY_LOAD=unknown LESHY_RUN="context-runtime-$model" node --import ./scripts/record-timing.ts "$root/scripts/studies/context-runtime.ts" "$model"
+done
+```
+
+## Follow-up protocol for score changes
+
+This follow-up uses the same desktop outputs after seeing the counts.
+For each score-only disagreement, exchange one score at a time in each
+direction. Count how often the same single change reproduces the opposite
+decision both ways. Separate predictions overlapping the target from
+those elsewhere. For each such score, test the corresponding standalone
+detector cutoff directly, just below and exactly at the boundary, with
+the remaining scores held fixed. Record failures as well as successes.
+
+Then vary just the standalone organization cutoff across 0.40, 0.45,
+0.475, 0.49, 0.50, 0.51, 0.525, 0.55 and 0.60. Keep the decoded
+predictions fixed and repeat the paired comparison for all suffixes.
+Count disagreements that disappear and new ones that arise, along
+with newly exposed marked targets and newly masked technical targets
+on each runtime. This tests whether moving a threshold removes
+disagreement or moves it to other examples. It cannot select a
+shipping threshold on this panel.

@@ -3103,3 +3103,20 @@ twelve identities accounted for all newly covered whole misses in both
 shipping configurations. Those five matched both name dictionaries.
 Report dictionary membership alongside language and layout before
 attributing gains to better handling of a language.
+
+## Comparing decoded masks misses most disagreements between runtimes
+
+Native GLiNER X-Small and WebAssembly differed on 145 decoded target
+masks and 154 final target masks, yet only nine conditions belonged
+to both sets. In 136 of the final differences even the ordered span
+boundaries and labels throughout the document agreed. The engine
+received different scores. Final error totals differed by just seven,
+with 79 corrections and 72 regressions going from native to WebAssembly.
+For Newmean Small the two runtimes always agreed on the target masks.
+
+The [runtime comparison](context-runtime.md#results) held the shipping
+adapters fixed and crossed 1,536 targets with 32 suffixes each. There
+were no target-mask differences on exact repeats. The experiment
+uses synthetic inputs and Node on one machine. It separates changes
+in the model's coverage from changes after score-dependent resolution.
+It cannot attribute differences to a particular numerical operation.

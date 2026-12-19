@@ -87,6 +87,10 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Runtime comparison](context-runtime.md#results) found little overlap
+  between decoded and final differences on desktop. Check whether
+  moving a decision threshold simply changes which examples disagree.
+
 - [Localized name fields](localized-fields.md#results) improved coverage,
   mostly for names present in both dictionaries. The first-name controls
   exposed damage to actions that validation messages missed. Cross
