@@ -242,3 +242,58 @@ and suite in the CSV, run the [paired runner](../../scripts/studies/paired.ts)
 from `4471394` with that backend, suite and the two directories in
 chronological order. Check the corpus and prediction digests before
 comparing `changes` and the two summaries. Timings are under shared load.
+
+## Checking the field and printer repairs in the built apps
+
+At `3c8f04b`, the Electron and Chromium workers each reproduced the
+Node WebAssembly result digest on every panel, including replacement
+metadata and leftovers. Each app processed 9,440 synthetic rows. All
+checks used real local model inference. The desktop and demo use
+different models. The [paired counts](printer-workers.csv) compare
+each worker with native inference of its own model on the same engine.
+
+| Panel              |  Rows | Desktop outputs differing from native | Desktop unsafe, native → worker | Demo unsafe, native → worker |
+| ------------------ | ----: | ------------------------------------: | ------------------------------: | ---------------------------: |
+| Localized transfer | 2,880 |                                    29 |                         85 → 83 |                      80 → 80 |
+| Name or action     | 2,160 |                                    40 |                         18 → 19 |                    167 → 167 |
+| Name or message    | 2,160 |                                    18 |                           0 → 0 |                        0 → 0 |
+| Node transfer      | 2,240 |                                   155 |                           0 → 0 |                        0 → 0 |
+
+Unsafe counts documents with at least one uncovered identifying
+letter or digit. The [localized field study](localized-fields.md)
+also counts uncovered spaces and punctuation. This is why it reports
+90 incomplete desktop names on transfer while the worker reports 83
+unsafe documents. Three transfer records became safe in Electron
+and one became unsafe. A second newly unsafe record was in the
+name-or-action panel. The demo matched native outputs throughout.
+
+On the [Node panel](node-records.md), 27 clean documents gained a
+desktop alarm and 21 lost one, moving the total from 518 to 524 out
+of 1,120. On the message controls the total stayed at 954 of 1,080
+despite three changes each way. Both panels still have frequent false
+alarms. They deliberately put technical values in ambiguous positions.
+
+### Reproduction
+
+At `3c8f04b`, install the local renderer test dependencies, models and
+browser as in the [development guide](../development.md). Run from the
+project root. Electron used a temporary profile. Chromium served only
+the local demo build through intercepted requests.
+
+```sh
+unset ELECTRON_RUN_AS_NODE
+npm run desktop:build
+npm run demo:build
+for model in desktop demo; do
+  for suite in localized-transfer field-continuations field-readings node-transfer; do
+    LESHY_LOAD=unknown LESHY_RUN="fields-$model-$suite" node --import ./scripts/record-timing.ts e2e/renderer-study.ts "$model" "--$suite"
+  done
+done
+```
+
+For Node WebAssembly use `wasm` and `demo-wasm` with the field and
+printer reproduction commands, using `3c8f04b` as the candidate.
+The renderer's `field-continuations` corresponds to the paired runner's
+`localized-continuations`. Compare the corpus and output digests.
+All eight runs shared the machine with other jobs. They establish
+output agreement here and provide no interactive speed estimate.

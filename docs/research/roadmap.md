@@ -87,6 +87,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- The [built workers](shipping.md#checking-the-field-and-printer-repairs-in-the-built-apps)
+  matched Node WebAssembly on the field and printer panels. Repeat
+  the checks on another CPU architecture and with edited documents
+  that reuse only some of the previous inference windows.
+
 - [Runtime comparison](context-runtime.md#results) found little overlap
   between decoded and final differences on desktop. Check whether
   moving a decision threshold simply changes which examples disagree.
