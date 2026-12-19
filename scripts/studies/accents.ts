@@ -2,7 +2,7 @@ import type { PrecisionCase } from "./precision.ts";
 
 // Names, labels and action continuations share a position, not a locale.
 // Each arm includes at least one canonically decomposable character.
-const examples = {
+export const accentExamples = {
   development: [
     ["Élodie Hervé", "Accès Refusé", "déconnectée"],
     ["Álvaro Núñez", "Sesión Cerrada", "salió"],
@@ -56,8 +56,8 @@ const layouts = {
   tree: "└── @ (2)",
 };
 
-type Split = keyof typeof examples;
-type Example = (typeof examples)[Split][number];
+type Split = keyof typeof accentExamples;
+type Example = (typeof accentExamples)[Split][number];
 const spelling = (value: string, style: number) => {
   if (style === 1) return value.toLowerCase();
   if (style === 2) return value.toUpperCase();
@@ -110,4 +110,4 @@ const records = (example: Example, index: number, split: Split) => {
 };
 
 export const accentCases = (split: Split) =>
-  examples[split].flatMap((example, index) => records(example, index, split));
+  accentExamples[split].flatMap((example, index) => records(example, index, split));
