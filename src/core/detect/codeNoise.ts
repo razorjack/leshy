@@ -1,3 +1,4 @@
+import { diagnosticRanges } from "./diagnostics.ts";
 import { COMPONENT, operationalRanges } from "./operational.ts";
 import type { Span } from "../types.ts";
 import type { Range } from "./ranges.ts";
@@ -73,6 +74,7 @@ const enumRanges = (input: string): Range[] => {
 };
 
 export const frameRanges = (input: string): Range[] => [
+  ...diagnosticRanges(input),
   ...componentRanges(input),
   ...operationalRanges(input),
   ...enumRanges(input),

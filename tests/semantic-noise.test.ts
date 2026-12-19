@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { diagnosticRanges } from "../src/core/detect/diagnostics.ts";
 import { scrub } from "../src/core/engine.ts";
 import { resolveConfig } from "../src/core/config.ts";
 import type { Span } from "../src/core/types.ts";
@@ -546,4 +547,50 @@ it("rejects a partial service guess without hiding adjacent people or companies"
   expect(output).not.toContain("June");
   const assignment = "processed by Archive Worker GmbH";
   expect(await scrubbed(assignment, "org", "Archive Worker GmbH")).not.toContain("Archive");
+});
+
+describe("diagnostic messages", () => {
+  it("only treats a complete service account marker as fixed syntax", () => {
+    expect(diagnosticRanges("Running as SYSTEM LLC")).toEqual([]);
+  });
+
+  it.each([
+    ["listen tcp :8000: bind: address already in use", "address"],
+    ["Error during WebSocket handshake: 404", "WebSocket"],
+    ["WebSocket connection to 'wss://app.test/ws' failed", "WebSocket"],
+    ["HTTP/2 403 Forbidden", "HTTP/2 403"],
+    ["ERROR 1213: Deadlock found when trying to get lock", "Deadlock"],
+    ["[INFO] BUILD FAILURE", "BUILD FAILURE"],
+    ["PLAY RECAP ********", "PLAY RECAP"],
+    ["Normal  Scheduled  2m  default-scheduler", "Scheduled"],
+    ["Performing Queue::DispatchJob (Job ID: 3341)", "Performing Queue::DispatchJob"],
+    [JSON.stringify({ log: "Started\nRunning as SYSTEM\nFinished: SUCCESS" }), "SYSTEM", "SUCCESS"],
+    [JSON.stringify({ log: "On branch main\nChanges to be committed:" }), "Changes"],
+    [JSON.stringify({ span: JSON.stringify({ name: "HTTP PUT", kind: "CLIENT" }) }), "HTTP PUT"],
+  ])("preserves program output in %s", async (input, ...values) => {
+    expect(await scrubbed(input, "org", ...values)).toBe(input);
+  });
+
+  it.each([
+    ["Enqueued ReportJob (Job ID: 35) with arguments: Ana Lara", "Enqueued ReportJob", "Ana Lara"],
+    ["[INFO] BUILD SUCCESS | Józef Bąk", "BUILD SUCCESS", "Józef Bąk"],
+    ["Error during WebSocket handshake: Mia Bell", "WebSocket", "Mia Bell"],
+    ["Finished: SUCCESS\nRobin Job", "SUCCESS", "Robin Job"],
+  ])("leaves adjacent identities detectable in %s", async (input, label, name) => {
+    const output = await scrubbed(input, "person", label, name);
+    expect(output).toContain(label);
+    for (const word of name.split(" ")) expect(output).not.toContain(word);
+  });
+
+  it.each([
+    "Build Success GmbH",
+    "WebSocket Partners",
+    "Consumer Industries",
+    "Connection Refused Ltd",
+    "Finished: SUCCESS GROUP",
+    "Dart Sass",
+    "HTTP GET Solutions",
+  ])("does not treat free text as a diagnostic in %s", async (input) => {
+    expect(await scrubbed(input, "org", input)).not.toBe(input);
+  });
 });
