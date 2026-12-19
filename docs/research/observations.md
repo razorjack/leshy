@@ -2516,3 +2516,53 @@ renders `Max Power LLC` and the timestamped heading `Max Power` with unrelated
 replacements under the default test salt. That breaks the link under the
 `alias` reading. Under the `shared` reading, the same heading is a measurement
 and should remain intact. Score the two readings separately.
+
+## The location of an unnecessary replacement can give away a surname
+
+A reader who knows a program message can compare it with a redacted
+version. If just one distinct word changed, guess that word as the
+surname. This strategy ignores the spelling of the fake surname. A second
+strategy guesses changed words whose output matches the last token of
+the exported name. Both [observers](../../scripts/studies/program-score.ts)
+lowercase letter sequences and abstain if token counts differ or the
+export lacks a two-part name field. Neither sees internal spans or a salt.
+
+We captured [24 messages](../../scripts/studies/program-output.json)
+from Git 2.56.1 (English status, diff and log in a disposable synthetic
+repository) and Node 24.18.0 (18 exceptions). For every distinct ASCII
+word of at least four letters per message, we used that word as a surname
+in a separate synthetic field, once before and once after. We repeated
+each case with an unrelated surname and with a genuine surname reference
+instead of the message. The 972 rows contain 570 distinct inputs.
+Some invented surnames are implausible. The reader knows the complete
+original message, including any variable arguments. This is a stress test
+of a disclosure mechanism, with no estimate of real-world prevalence.
+
+With the engine at `a78653c`, every name field in the 324 collision cases
+had exact coverage. Yet the first strategy recovered the surname in 236
+cases with rules alone, 192 with desktop WebAssembly and 229 with demo
+WebAssembly. The second recovered 236, 194 and 234 respectively. Changing
+the salt gave 238, 192 and 231 for the first strategy. Merely changing
+the spelling of a propagated fake would leave its position observable.
+The first strategy also made seven incorrect guesses on unrelated demo
+rows with the default salt. Those rows reuse messages. Count neither salts
+nor row variants as independent samples.
+
+See the [results](program-output.csv). Each group counts documents except
+`incorrect`, which counts distinct wrong words per output, summed across
+rows. `changedOnly` and `wrongChange` score the first strategy. `linked`
+counts outputs with any second-strategy guess and `correct` counts those
+with the surname among the guesses. On genuine repeats, `consistent`
+checks whether the reply retains the wording with the exported surname.
+Coverage and consistency are separate. A multiword fake or altered
+surrounding text can also fail that strict check.
+
+For reproduction, use the [local setup](shipping.md#reproduction) and
+run the following with `rules`, `wasm` and `demo-wasm`, changing the run ID.
+We reused predictions only for byte-identical inputs. The CLI recomputes
+each row. Compare corpus, prediction and output digests against the CSV.
+
+```sh
+LESHY_LOAD=unknown LESHY_RUN=program-words-check \
+  node --import ./scripts/record-timing.ts scripts/studies/program-score.ts wasm
+```
