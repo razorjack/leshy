@@ -2101,3 +2101,52 @@ informed the fix. To reproduce the [two comparisons](terminal-symbols.csv),
 follow the [paired instructions](precision.md#reproduction) with
 `e675148` and `af15b68`. Use `terminal-symbols` and inspect
 `before.terminal` and `after.terminal` for the placement breakdown.
+
+## A false alarm in every layout can still be a company name
+
+We tested whether a frequently repeated false alarm was safe to exempt
+automatically. For each model we collected the exact text of every
+replacement in the 1,536 clean [neighbor controls](../../scripts/studies/neighbors.ts).
+A phrase could earn one vote per layout, regardless of how often the
+model replaced it in that layout. At each minimum vote count we supplied
+the qualifying phrases as `keep` overrides in a synthetic replay. The app
+does not learn exceptions from these inputs or from user documents.
+
+Requiring **all 16 layouts** looked safe on the source suite. GLiNER had
+seven qualifying phrases. The list cleared 225 of its 668 clean alarms
+and lost no coverage in the adjacent examples with sensitive values.
+Newmean had one qualifying phrase, `LOAD BALANCER`. The two lists also
+lost nothing on the 9,216 [transfer cases](../../scripts/studies/transfer.ts),
+where they cleared no alarms.
+
+The [homonym study](../../scripts/studies/homonyms.ts) deliberately
+assigns some of the same words to controls and to businesses. Each
+cell below shows clean alarms cleared and previously safe documents
+newly exposed, in that order. The source suite includes the examples
+used to construct the lists.
+
+| WebAssembly model | Minimum layouts | Phrases |  Source | Transfer | Homonyms | Homonyms confirmation |
+| ----------------- | --------------: | ------: | ------: | -------: | -------: | --------------------: |
+| GLiNER            |               1 |     129 | 663 / 2 |    0 / 0 | 61 / 196 |               27 / 41 |
+| GLiNER            |              16 |       7 | 225 / 0 |    0 / 0 |  18 / 19 |               21 / 21 |
+| Newmean           |               1 |     101 | 361 / 3 |    2 / 2 | 34 / 150 |                6 / 18 |
+| Newmean           |              16 |       1 |  15 / 0 |    0 / 0 |   7 / 21 |                 0 / 0 |
+
+This tests an automatic global exception with the same precedence as
+a deliberate manual correction. Its risk depends on how often the same
+phrase occurs in an identity field. Repeating the negative observation
+across formats supplies no positive evidence about that use. Test an
+exception against the same phrase in a different role before adopting it.
+The homonym suites are stress tests and cannot estimate this collision
+rate in practice. We rejected all five frequency thresholds.
+
+The [80 comparisons](frequent-alarms.csv) include fresh native inference
+and matched WebAssembly replays. The dictionary column hashes each sorted
+list. No exception lists are written by the study. Run the following at
+`6fa1e35` with `wasm`, `demo-wasm`, `desktop` or `demo`. Compare the
+baseline hashes with the final [precision results](precision.csv).
+
+```sh
+LESHY_LOAD=unknown LESHY_RUN=frequent-alarms-wasm \
+  node --import ./scripts/record-timing.ts scripts/studies/frequent-alarms.ts wasm
+```
