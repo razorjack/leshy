@@ -1,3 +1,5 @@
+import { scriptReferences } from "./script-references.ts";
+import { scriptReport, scriptChanges } from "./script-score.ts";
 import { directDistractors, directReferences } from "./direct-reference.ts";
 import { programValues } from "./program-values.ts";
 import { programCases } from "./program-output.ts";
@@ -48,6 +50,8 @@ import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-d
 
 const suites = new Map<string, () => ControlledCase[]>([
   ...serviceCells.map(({ name, rows }) => [`service-pairs-${name}`, rows] as const),
+  ["scripts", () => scriptReferences("explore")],
+  ["scripts-transfer", () => scriptReferences("transfer")],
   ["direct", () => directReferences("explore")],
   ["direct-transfer", () => directReferences("transfer")],
   ["direct-distractors", directDistractors],
@@ -151,6 +155,7 @@ const engine = async (root: string) => {
     name?.startsWith("terminal") || name === "highlight" ? terminalReport() : undefined;
   const splitValues = name === "terminal-suffixes" ? splitValueReport() : undefined;
   const bundles = name === "bundles" ? bundleReport() : undefined;
+  const characters = name?.startsWith("scripts") ? scriptReport() : undefined;
   const services = name?.startsWith("service-pairs") ? serviceReport() : undefined;
   const distance = name === "distance" ? distanceReport() : undefined;
   const run = async (row: ControlledCase, predictions: Prediction[]) => {
@@ -166,6 +171,7 @@ const engine = async (root: string) => {
     hashes.push(output);
     bundles?.record(row, out.replacements);
     services?.record(row, out.replacements);
+    characters?.record(row, out.replacements);
     distance?.record(row, predictions, out.replacements);
     if (touchedControl(row, out.replacements)) mixed++;
     return { spans: out.replacements, output, unsafe };
@@ -181,6 +187,7 @@ const engine = async (root: string) => {
       bundles: bundles?.summary(),
       distance: distance?.summary(),
       services: services?.summary(),
+      characters: characters?.groups,
       canonical: canonical?.summary(),
     }),
   };
@@ -207,6 +214,7 @@ const predictions: string[] = [];
 const wasmPredictions: string[] = [];
 let wasm: Awaited<ReturnType<typeof runtime>> | undefined;
 const changes = pairedChanges();
+const clusters = name.startsWith("scripts") ? scriptChanges() : undefined;
 const grouped = name.startsWith("service-pairs-") ? serviceAlarmGroups() : undefined;
 try {
   if (compareWasm) wasm = await runtime(backend === "desktop" ? "wasm" : "demo-wasm");
@@ -221,6 +229,7 @@ try {
     const b = await after.run(row, next);
     changes.record(row, a, b);
     grouped?.record(row, a.spans, b.spans);
+    clusters?.record(row, a.spans, b.spans);
   }
 } finally {
   await Promise.all([release?.(), wasm?.release?.()]);
@@ -237,6 +246,7 @@ console.log(
       after: after.summary(),
       changes: changes.counts,
       grouped: grouped?.summary(),
+      clusters: clusters?.counts,
     },
     null,
     2,
