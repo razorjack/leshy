@@ -1,7 +1,7 @@
 import type { Gold } from "../benchmark/corpus.ts";
 import { reviewSelection } from "./review-budget.ts";
 
-const differences = (original: string, alternative: string) => {
+export const differences = (original: string, alternative: string) => {
   if (!original.length || original.length !== alternative.length)
     throw Error("Inconsistent original-document masks");
   let added = 0,
@@ -75,39 +75,40 @@ export const mixedReviewRow = (masks: ReviewMasks, gold: Gold[]) => {
 };
 
 type Row = ReturnType<typeof mixedReviewRow>;
-type Endpoint = keyof Row["errors"];
-const results = (rows: Row[], weights?: number[]) => {
-  const counts = {} as Record<Endpoint, number>;
-  for (const name of Object.keys(rows[0]!.errors) as Endpoint[]) {
+type Scored = { scores: Record<string, number>; errors: Record<string, boolean> };
+const results = <R extends Scored>(rows: R[], weights?: number[]) => {
+  const counts: Record<string, number> = {};
+  for (const name of Object.keys(rows[0]!.errors)) {
     counts[name] = rows.reduce(
       (total, row, i) => total + (row.errors[name] ? (weights?.[i] ?? 1) : 0),
       0,
     );
   }
-  return counts;
+  return counts as Record<keyof R["errors"], number>;
 };
 
-export const mixedReviewReport = (rows: Row[]) => {
-  const summarize = (subset: Row[]) => {
-    if (!subset.length) return [];
-    const policies = Object.keys(subset[0]!.scores) as (keyof Row["scores"])[];
-    const counts = results(subset);
-    return [5, 10, 20].flatMap((percent) => {
-      const budget = Math.max(1, Math.round((subset.length * percent) / 100));
-      return policies.map((policy) => {
-        const scores = subset.map((row) => row.scores[policy]);
-        const { weights, ...threshold } = reviewSelection(scores, budget);
-        return {
-          policy,
-          percent,
-          documents: subset.length,
-          budget,
-          ...threshold,
-          counts,
-          selected: results(subset, weights),
-        };
-      });
+export const reviewRankings = <R extends Scored>(rows: R[]) => {
+  if (!rows.length) return [];
+  const counts = results(rows);
+  return [5, 10, 20].flatMap((percent) => {
+    const budget = Math.max(1, Math.round((rows.length * percent) / 100));
+    return Object.keys(rows[0]!.scores).map((policy) => {
+      const priorities = rows.map((row) => row.scores[policy]!);
+      const { weights, ...threshold } = reviewSelection(priorities, budget);
+      return {
+        policy,
+        percent,
+        documents: rows.length,
+        budget,
+        ...threshold,
+        counts,
+        selected: results(rows, weights),
+      };
     });
-  };
-  return { all: summarize(rows), nonempty: summarize(rows.filter((row) => !row.scores.emptyMask)) };
+  });
 };
+
+export const mixedReviewReport = (rows: Row[]) => ({
+  all: reviewRankings(rows),
+  nonempty: reviewRankings(rows.filter((row) => !row.scores.emptyMask)),
+});

@@ -68,14 +68,14 @@ occurrences have exact replacement boundaries and the two fakes match
 after lowercasing. The first occurrence varies in case. The declaration
 always retains the original case.
 
-| Pipeline and pool | Initial agreement | With headings | With both fixes | Incomplete first occurrence, initial to final |
-| --- | ---: | ---: | ---: | ---: |
-| Rules, development | 1,056 | 1,152 | 1,152 | 96 to 0 |
-| Desktop, development | 767 | 839 | 1,152 | 90 to 0 |
-| Demo, development | 960 | 1,050 | 1,116 | 106 to 0 |
-| Rules, transfer | 1,034 | 1,128 | 1,128 | 116 to 22 |
-| Desktop, transfer | 783 | 859 | 1,128 | 98 to 9 |
-| Demo, transfer | 960 | 1,046 | 1,090 | 118 to 20 |
+| Pipeline and pool    | Initial agreement | With headings | With both fixes | Incomplete first occurrence, initial to final |
+| -------------------- | ----------------: | ------------: | --------------: | --------------------------------------------: |
+| Rules, development   |             1,056 |         1,152 |           1,152 |                                       96 to 0 |
+| Desktop, development |               767 |           839 |           1,152 |                                       90 to 0 |
+| Demo, development    |               960 |         1,050 |           1,116 |                                      106 to 0 |
+| Rules, transfer      |             1,034 |         1,128 |           1,128 |                                     116 to 22 |
+| Desktop, transfer    |               783 |           859 |           1,128 |                                       98 to 9 |
+| Demo, transfer       |               960 |         1,046 |           1,090 |                                     118 to 20 |
 
 The [paired measurements](accents.csv) also report strict equality,
 including case. Desktop transfer rose from 265 to 384 strictly identical

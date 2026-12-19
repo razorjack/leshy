@@ -72,12 +72,12 @@ a signal from the first inference found more than either. For demo,
 running desktop identified many of the exact positions that needed
 review. The value of disagreement depends on the direction.
 
-| Suite and starting pipeline | Documents with a whole miss | Uniform | Empty mask | Other model adds | Extra line adds | Best measured policy at 10% |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Validation, desktop | 88 | 8.8 | 0.0 | 28.4 | 12.3 | Decoded versus final mask, 44.0 |
-| Validation, demo | 496 | 49.7 | 26.0 | 216.3 | 80.5 | Fraction added by desktop, 227.0 |
-| Transfer, desktop | 496 | 49.6 | 213.5 | 87.2 | 68.9 | Empty mask, 213.5 |
-| Transfer, demo | 2,582 | 258.3 | 475.8 | 580.0 | 261.5 | Units added by desktop, 580.0 |
+| Suite and starting pipeline | Documents with a whole miss | Uniform | Empty mask | Other model adds | Extra line adds | Best measured policy at 10%      |
+| --------------------------- | --------------------------: | ------: | ---------: | ---------------: | --------------: | -------------------------------- |
+| Validation, desktop         |                          88 |     8.8 |        0.0 |             28.4 |            12.3 | Decoded versus final mask, 44.0  |
+| Validation, demo            |                         496 |    49.7 |       26.0 |            216.3 |            80.5 | Fraction added by desktop, 227.0 |
+| Transfer, desktop           |                         496 |    49.6 |      213.5 |             87.2 |            68.9 | Empty mask, 213.5                |
+| Transfer, demo              |                       2,582 |   258.3 |      475.8 |            580.0 |           261.5 | Units added by desktop, 580.0    |
 
 Entries are expected counts at 251 or 922 reviews. The last column
 selects a maximum after measuring all 16 policies. See the [complete
