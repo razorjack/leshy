@@ -2615,3 +2615,90 @@ the two revisions above and suites `program` and `program-values`. Use the
 [program observer](../../scripts/studies/program-score.ts) at each revision
 for the two-salt comparison. The [regression examples](../../tests/diagnostic-text.test.ts)
 also check the branch value, quoted properties and manual overrides.
+
+## Correcting one technical prediction can expose a name on another line
+
+A model can mistake a button label for a person and thereby protect an
+otherwise missed name. For example, on the demo WebAssembly backend the
+only decoded prediction in this synthetic input was a person at offsets
+`[56, 68)` on the second line, with score 0.8001.
+
+```text
+handoff pending (GracePeriod)
+AssertionError: expected "Grace Period" to be disabled
+```
+
+With the default test salt the first occurrence became `BradleyChamplin`
+and the second became `Bradley Champlin`. Removing just the second-line
+prediction left both strings unchanged from the input. Restoring that
+prediction reproduced the original output digest. The [regression test](../../tests/remote-study.test.ts)
+uses a rounded score. Neither input text nor any other prediction changed.
+
+### Where we did and did not find this
+
+First we [screened 13 existing development suites](remote-screen.csv)
+with 114,214 rows per backend. We required an explicit technical control,
+a newline separating it from every marked value and no prediction
+crossing its boundary. We deleted each contained prediction separately,
+including ones with no effect. Desktop WebAssembly had 20,835 eligible
+deletions on 17,737 rows. Of those, 3,105 changed the result. Demo
+WebAssembly had 6,362 on 5,688 rows, with 1,616 changes. **Neither lost
+any annotated coverage.** We checked the corpus and prediction hashes
+against the earlier service comparison. Suites with no eligible predictions
+supply no evidence about this question.
+
+We then [constructed collisions](../../scripts/studies/remote-cases.ts).
+A second line refers to a person by the label itself, the two words
+joined together, the last word alone or a different label from the list.
+We crossed 24 labels, five technical contexts, four reference contexts,
+two orders and two gaps. Each relation contributes 1,920 documents.
+The [full results](remote-deletions.csv) include crossing exclusions,
+gains and the number of affected documents. The table counts individual
+deletions. One input can have several. A loss uncovers at least one
+previously covered UTF-16 unit in the marked reference.
+
+| Backend | Relation  | Losses / deletions | Fully covered to fully exposed | Labels with losses / 24 |
+| ------- | --------- | -----------------: | -----------------------------: | ----------------------: |
+| Desktop | Exact     |        233 / 1,806 |                            226 |                      19 |
+| Desktop | Joined    |        393 / 1,782 |                            393 |                      21 |
+| Desktop | Last word |         30 / 2,097 |                             30 |                       6 |
+| Desktop | Rotated   |          0 / 1,927 |                              0 |                       0 |
+| Demo    | Exact     |          237 / 584 |                            161 |                      16 |
+| Demo    | Joined    |          348 / 639 |                            347 |                      15 |
+| Demo    | Last word |          209 / 685 |                            205 |                      12 |
+| Demo    | Rotated   |            0 / 628 |                              0 |                       0 |
+
+All losses also restored at least one unit of the technical line.
+The scorer restored the deleted prediction at its original index and
+verified the result digest on every loss. With only exact repeats enabled,
+all joined-name losses disappeared. Exact-label losses remained at 233
+and 237. With all repeat propagation disabled, deletions caused **zero**
+offset losses in every group. Disabling repeats can leave names exposed
+in both conditions. This intervention isolates the mechanism and would
+be a poor general fix. Even with propagation disabled, 713 exact-label
+deletions on desktop raised a new literal warning. The label itself now
+contained the marked string, illustrating the [difference between a
+literal match and an offset loss](#literal-survival-and-loss-of-name-coverage-can-disagree).
+
+These are generator-assigned readings. Some labels are implausible names,
+and knowing the technical wording can already reveal the association.
+This tests a dependency in the resolver. It does not show that an observer
+learned a previously unknowable fact, that the label is independently
+adjudicated benign, or that removing an unrelated prediction causes the
+same problem. The rotated inputs change the model context too. Only the
+within-input deletion and restoration hold everything else fixed.
+
+### Reproducing the deletion study
+
+Use the engine at `6dd2b87` and the scripts in the commit adding this
+section. With [local weights](shipping.md), run the [screen](../../scripts/studies/remote-screen.ts)
+as `node scripts/studies/remote-screen.ts wasm explore`. Substitute the
+backend and suite columns of the screen CSV for the other rows. Run
+`node scripts/studies/remote-score.ts wasm` and repeat with `demo-wasm`.
+For the two ablations, use separate source copies and change only the
+final return in [findRepeats](../../src/core/detect/resolve.ts) to
+`return outside(keptRanges, repeats);` for `exact` or `return [];` for
+`off`. Rerun the same commands and verify that corpus and prediction
+digests still match. The output digest covers eligible baseline and
+deletion results in order. The witness digest covers loss IDs and
+prediction indices. No timing claims follow from these shared runs.

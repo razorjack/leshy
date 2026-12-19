@@ -100,6 +100,13 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Single technical prediction deletions](observations.md#correcting-one-technical-prediction-can-expose-a-name-on-another-line)
+  isolated repeat propagation in deliberate collisions. Collect independent
+  readings of plausible names and test whether two redundant predictions
+  together protect a reference that neither protects alone. Check whether
+  separating local masking from repeat evidence preserves genuinely
+  sensitive references without revealing a link through fixed wording.
+
 - [Program wording and surnames](observations.md#literal-survival-and-loss-of-name-coverage-can-disagree)
   compared recovery from a known message with literal survival and annotated
   positions. Test partial knowledge of messages, different software and
