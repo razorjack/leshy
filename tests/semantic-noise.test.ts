@@ -844,3 +844,10 @@ it("keeps the message prefix when an organization prediction includes it", async
     expect(output).not.toContain("Coastal Peak");
   }
 });
+
+it("separates qualified method names from semantic predictions in arguments", async () => {
+  const input = 'Mail::Dispatch.run(description: "Olga Winter")';
+  const output = await scrubbed(input, "person", "Dispatch", "Olga Winter");
+  expect(output).toMatch(/^Mail::Dispatch\.run\(description: "[^"]+"\)$/);
+  expect(output).not.toContain("Winter");
+});

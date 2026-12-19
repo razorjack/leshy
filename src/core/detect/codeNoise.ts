@@ -1,3 +1,4 @@
+import { qualifiedRanges } from "./qualified.ts";
 import { isLegalForm } from "./companies.ts";
 import { diagnosticRanges } from "./diagnostics.ts";
 import { COMPONENT, operationalRanges } from "./operational.ts";
@@ -84,6 +85,7 @@ export const enumRanges = (input: string): Range[] => {
 
 export const frameRanges = (input: string): Range[] => [
   ...diagnosticRanges(input),
+  ...qualifiedRanges(input),
   ...componentRanges(input),
   ...operationalRanges(input),
   ...enumRanges(input),

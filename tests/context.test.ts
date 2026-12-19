@@ -600,3 +600,42 @@ it("retains complete matches and names outside recognized captions", async () =>
   expect(await matches(longer)).toEqual(["Video Frame Ltd", "Nina Frame"]);
   expect(await matches(longer.replace(" Ltd", " Archive"))).toEqual(["Frame", "Nina Frame"]);
 });
+
+it("scans the first argument of qualified calls, even after a log prefix", async () => {
+  for (const prefix of ["", "trace: ", "INFO "]) {
+    const call = prefix + 'Mail::Dispatcher.call(username: "rose4", phone: "3176021")';
+    expect(await matches(call)).toEqual(["rose4", "3176021"]);
+    expect(await matches(prefix + 'User::CreateJob.perform_later(token: "plum9")')).toEqual([
+      "plum9",
+    ]);
+  }
+  expect(await matches('mail::notify(city: "Gdynia")')).toEqual(["Gdynia"]);
+  expect(await matches("let part = mail::send(46);")).toEqual([]);
+});
+
+it("preserves casts and job names while still scanning adjacent personal data", async () => {
+  const sql = 'SELECT user::text, phone::varchar(30) FROM directory WHERE email="r@leaf.test"';
+  expect(await matches(sql)).toEqual(["r@leaf.test"]);
+  const job = 'Performing Mail::DispatchJob (Job ID: 3341) with arguments: full_name="Ana Castro"';
+  expect(await matches(job)).toEqual(["Ana Castro"]);
+});
+
+it("does not interpret an arbitrary repeated colon as code", async () => {
+  for (const input of [
+    "ip:::1",
+    "name::Smith",
+    "email::text",
+    "token::Secret()",
+    "phone::+441234567890",
+    "password: :secret",
+  ]) {
+    const [value] = await matches(input);
+    expect(value, input).toContain(input.slice(input.lastIndexOf(":") + 1));
+  }
+});
+
+it("reads the first nested key following a plain argument label", async () => {
+  expect(await matches('params: full_name="Ana Castro" id=2')).toEqual(["Ana Castro"]);
+  expect(await matches('Arguments: username: "rose4"')).toEqual(["rose4"]);
+  expect(await matches('token="params: username=rose4"')).toEqual(["params: username=rose4"]);
+});

@@ -1,3 +1,4 @@
+import { qualifiedRanges } from "./qualified.ts";
 import { AFFILIATION_KEY, isExplicitCompany } from "./companies.ts";
 import { isRoleLabel } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
@@ -118,9 +119,41 @@ const fullLabel = (input: string, keyStart: number, key: string): string | undef
   return words === undefined ? undefined : keyPath(words + key);
 };
 
+const LOG_LABEL = /^(?:trace|debug|info|warn|error|message|statement|query|sql)$/i;
+const ARGUMENT_LABEL = /^(?:args|arguments|params|parameters)$/i;
+const NESTED_KEY = /^[\p{L}_][\p{L}\d_.-]{0,120}(?:=(?!=)|:(?!:))/u;
+
+// A namespace or an argument label can consume the first argument of
+// the call. Resume scanning before the argument's own key.
+const keyMatches = function* (input: string) {
+  if (!input.includes("::") && !/\b(?:args|arguments|params|parameters)\b/i.test(input)) {
+    yield* input.matchAll(KV);
+    return;
+  }
+  const ends = new Map(qualifiedRanges(input).map(({ start, end }) => [start, end]));
+  const pattern = new RegExp(KV);
+  let match;
+  while ((match = pattern.exec(input))) {
+    const key = match[1]!;
+    const start = match.index + match[0].indexOf(key);
+    const value = match[4];
+    if (value && ARGUMENT_LABEL.test(key) && NESTED_KEY.test(value)) {
+      pattern.lastIndex -= value.length;
+      continue;
+    }
+    const symbol =
+      value && LOG_LABEL.test(key) && !value.startsWith(":")
+        ? pattern.lastIndex - value.length
+        : start;
+    const end = ends.get(symbol);
+    if (end === undefined) yield match;
+    else pattern.lastIndex = end;
+  }
+};
+
 export const scanKeyValues = (input: string): KeyValue[] => {
   const keyValues: KeyValue[] = [];
-  for (const match of input.matchAll(KV)) {
+  for (const match of keyMatches(input)) {
     const key = match[1]!;
     const value = match[2] ?? match[3] ?? match[4];
     if (!value) continue;
