@@ -21,6 +21,7 @@ import { revisionCases } from "../scripts/studies/revisions.ts";
 import { columnCases } from "../scripts/studies/columns.ts";
 import { headingCases } from "../scripts/studies/headings.ts";
 import { clockCases } from "../scripts/studies/clocks.ts";
+import { widgetCases } from "../scripts/studies/widgets.ts";
 import { precisionCases } from "../scripts/studies/precision.ts";
 
 const suites = new Map<string, [() => Case[], string]>([
@@ -72,6 +73,34 @@ const suites = new Map<string, [() => Case[], string]>([
     [
       () => precisionCases("explore"),
       "d0f330d9d66343469d35f4756b392f3f6b0692ff2a44969e27716b90b4379079",
+    ],
+  ],
+  [
+    "--widgets-confirm",
+    [
+      () => widgetCases("confirm"),
+      "ec9070718a74847c50dd54a040173d6038107864841f2eb8f88e1099567e273b",
+    ],
+  ],
+  [
+    "--clocks-confirm",
+    [
+      () => clockCases("confirm"),
+      "b3215df0506a03ce0ed386d2d87772757694689e18a4f993c0d0cdf39b68e677",
+    ],
+  ],
+  [
+    "--terminal-confirm",
+    [
+      () => terminalCases("confirm"),
+      "e413885fc494359aafc28f6ba6b8dc3cca74dbfa5fb94b771c68e6bf48588a30",
+    ],
+  ],
+  [
+    "--confirm",
+    [
+      () => precisionCases("confirm"),
+      "e34a3336665acc3233965aa8df2ee1c2ce53277890647db9026093076f7df0e8",
     ],
   ],
 ]);
