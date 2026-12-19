@@ -59,6 +59,10 @@ input to export. Follow the [accepted decisions](docs/adr/) when making changes.
 
 ## Research notes
 
+Before a hill-climbing session, consult the [research roadmap](docs/research/roadmap.md).
+Afterward, link the results there and record any open questions or follow-up
+experiments.
+
 When project work reveals a non-obvious result that could help other developers
 or researchers, add it to the [research notebook](docs/research/observations.md).
 Include useful negative results. Record the evidence, scope, limitations and a

@@ -1,0 +1,109 @@
+# Research roadmap
+
+Use this list to choose the next experiment. The [notebook](observations.md)
+records what we measured, including negative results. At the end of each
+session, link the evidence here, leave a concrete follow-up for unfinished
+questions and move completed work to the history. Publishing an article
+requires a separate decision.
+
+## Next session · Where should evidence about a name stop?
+
+A matching company field can turn a harmless-looking service into an alias.
+A different ticket pasted underneath can supply the same words by coincidence.
+[Joining two excerpts](observations.md#joining-two-excerpts-can-change-coverage-across-a-blank-line)
+already changes some decisions.
+
+1. Write fictional ticket pairs that share a surname, command or short trading
+   name. Vary only the evidence for a shared identity. Include a repeated
+   request ID, a different ID, contradictory declarations, and no ID.
+2. Place the declaration before and after the ambiguous text. Vary distance
+   across model windows, repeated rows, blank lines, stack traces and quoted
+   replies. Include a control where the only clue really is far away.
+3. Compare the current whole-document resolver with one that uses record
+   boundaries. Score each occurrence and each document. Count newly exposed
+   aliases, newly masked unrelated controls and inconsistent replacements.
+   Reject a change that exposes previously covered identity text.
+4. Where identical input has two plausible meanings, score both readings
+   separately. Report the cost of the privacy-first choice. Never count the
+   two readings as independent samples.
+
+## Queued experiments
+
+### Names across languages and writing systems
+
+Extend the [timestamp study](timestamped-logs.md) with names written
+independently of Faker. Pair composed and decomposed accents, combining
+marks, mixed scripts, non-Latin names and transliterations across locales.
+Include different people whose names collapse under aggressive folding.
+Check grapheme boundaries, original UTF-16 offsets, surviving fragments,
+consistent replacements and accidental merges. Keep names outside the
+generator's vocabulary as a separate group.
+
+### Equivalent representations of the same incident
+
+Render each synthetic incident as plain text, colored terminal output,
+nested escaped JSON, a Markdown code block, a diff and a truncated trace.
+Vary escaping depth and truncation independently. Compare visible coverage
+after mapping each result to the original text. Check that the output
+still parses where applicable, keeps technical syntax and leaves bytes
+outside replacements unchanged. Distinguish lost context from formatting
+alone by comparing the same visible excerpt in every representation.
+
+### Independent evaluation before making broader claims
+
+Freeze the engine, model versions, comparison systems, scoring rules and
+failure criteria **before** collecting a new assessment set. Have a separate
+author write long, messy fictional debugging sessions without access to the
+engine's rules, generators or previous failures. Agree on annotations and
+resolve disagreements before running inference. Keep every input synthetic.
+
+Run once on the shipping workers. Report failures by incident and source
+format, including whole identities left visible, partial exposures, clean
+false alarms and damage to useful text in mixed documents. Record any
+follow-up tuning separately and retire this set to regression use. Keep the
+campaign's independent final holdout out of the optimization loop.
+
+## Questions for a possible paper
+
+The proposed focus is how to evaluate the privacy of a hybrid redaction
+pipeline from input through exported text. These are open questions, not
+claims of novelty.
+
+- **Can a better detector make the final output worse?** Replicate the
+  [disjoint prediction experiment](observations.md#removing-only-predictions-outside-the-annotations-can-expose-a-name)
+  and the [combined predictions experiment](observations.md#adding-predictions-can-reduce-the-coverage-of-the-final-replacements)
+  on new layouts and another local system. Compare removing predictions
+  before resolution with filtering the final replacement spans. Trace
+  overlaps and repeat evidence. Find conditions under which the effect
+  disappears.
+- **What do totals hide?** Report paired counts of newly exposed and newly
+  protected values. Group uncertainty estimates by independently authored
+  incident or template family. Check how results change when each family
+  gets equal weight and when the largest one is omitted.
+- **Does a laboratory result transfer to deployment?** Compare native
+  inference, WebAssembly replay and both built workers using identical
+  inputs. Check actual output and replacement ranges after incremental
+  edits, cold starts and large pastes. Follow the [timing protocol](timing.md)
+  for separate quiet measurements.
+- **How far do the findings generalize?** Review related work before
+  claiming novelty. Compare against other offline redaction systems under
+  matched entity definitions. Document unsupported types, model settings
+  and how each system treats ambiguous input. Include counterexamples and
+  the limits of synthetic data.
+
+## Completed studies and follow-up questions
+
+- [Model comparison](../evaluation/v1/README.md) and
+  [independent comparison](../comparison/README.md) measured individual
+  models and complete pipelines. Recheck deployment costs before changing
+  defaults.
+- [Precision](precision.md) and [transfer](transfer.md) measured false
+  alarms and damage in mixed documents. Carry the paired coverage checks
+  into every new study.
+- [Timestamped logs](timestamped-logs.md) compared speakers, event headings
+  and readings. A real speaker can still share a name with a measurement.
+- [Services, UI commands and technical labels](service-pairs.md) tested
+  role changes and reordered records. Next, try localized controls,
+  real-word service names in free-form chat and several intervening
+  fields. Extend the [suffix experiment](observations.md#an-unrelated-name-removed-every-remaining-false-alarm-on-a-service-record)
+  with matched token counts and independent changes to the key and value.

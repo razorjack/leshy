@@ -1,14 +1,16 @@
 # Research notebook
 
+See the [research roadmap](roadmap.md) for the next experiments and open questions.
+
 These public working notes collect evidence for a possible engineering article
 about local redaction of debugging text. A new observation should identify
 the affected pipeline, data, comparison, practical implication and a check
 that could invalidate it. If later evidence changes a conclusion, preserve
 the earlier result with its scope and explain the revision.
 
-See the [December 19 precision comparison](precision.md) and its
-[follow-up on timestamped logs](timestamped-logs.md) for combined
-results, split history, remaining regressions and reproduction commands.
+See the [precision comparison](precision.md), [timestamped logs](timestamped-logs.md)
+and [services and commands](service-pairs.md) for combined results, split
+history, remaining regressions and reproduction commands.
 
 ## Adding a resolver can move recall in either direction
 
@@ -2384,3 +2386,92 @@ measure whether it resolves the ambiguity. Reproduce the [nine rows](log-collisi
 using the [paired commands](timestamped-logs.md#reproduction) with
 `rules`, `wasm` and `demo-wasm`. Check the prediction and result digests for the two
 matching-input rows before comparing their scores.
+
+## An unrelated name removed every remaining false alarm on a service record
+
+In a [service and command study](service-pairs.md), we held the first
+record fixed and appended a field on the next line. The final desktop
+pipeline at `1a00b6f` (GLiNER X-Small, single-threaded WebAssembly)
+changed 20 of the 180 clean confirmation records. We counted a change
+only if a replacement touched the original record. Redacting the appended
+name did not count.
+
+| Appended text                        | Records changed | Original alarms cleared | New alarms |
+| ------------------------------------ | --------------: | ----------------------: | ---------: |
+| Nothing                              |              20 |                       0 |          0 |
+| Newline only                         |              20 |                       0 |          0 |
+| Newline and `retry=3`                |              12 |                       8 |          0 |
+| Newline and an unrelated `full_name` |               0 |                      20 |          0 |
+
+We [swapped the decoded predictions](../../scripts/studies/service-context.ts)
+for the common prefix between the short record and the version with a
+person's name. Each resolver run kept its own document. The longer
+document kept its suffix predictions. No predicted span crossed the join.
+In **all 20** differing pairs, the false alarm moved with the predictions
+in both directions. The original prediction list for the prefix brought
+the alarm back even with the name present. The longer input's list
+removed the alarm even after the name was gone.
+
+This localizes those changes to the effect of context on model predictions.
+It does not tell us which tokens mattered. The [suffix controls](service-suffix.json)
+show that a person is unnecessary for eight of the changes. Field name,
+value, length and token count still vary together. Neither the demo nor
+the desktop development split had a remaining clean alarm on these
+examples. The [swap results](service-swap.csv) cover ten triples of
+synthetic values per split, three spellings and six layouts. The 20 changes
+are correlated. We chose the diagnostic after seeing the aggregate result,
+then left the engine fixed.
+
+A benchmark built solely from messages that contain another identity can
+therefore miss false positives on the corresponding clean text. Test
+both versions. To challenge the explanation, vary the key and value
+independently, match token counts, and repeat with different messages and
+models. Using invented context during redaction would need its own recall
+study.
+
+Use the [local setup](service-pairs.md#reproduction) and the scripts at
+`4399180` for the two commands below. For other rows of the swap CSV, change the backend, split
+and run ID. The swap digest covers the four decisions and both prediction
+lists for each eligible pair.
+
+```sh
+LESHY_LOAD=unknown LESHY_RUN=service-swap-check \
+  node --import ./scripts/record-timing.ts scripts/studies/service-context.ts wasm confirm
+LESHY_LOAD=unknown LESHY_RUN=service-suffix-check \
+  node --import ./scripts/record-timing.ts scripts/studies/service-suffix.ts wasm confirm
+```
+
+## A service exception passed the paired cases and exposed a speaker
+
+We tried recognizing a larger set of process names in all existing
+service positions. On the [development set](../../scripts/studies/precision.ts)
+that version, together with the paired command rule, cleared 2,292 desktop
+false alarms without losing coverage of a marked offset. The independent
+[speaker regression test](../../tests/semantic-noise.test.ts) supplied this
+counterexample with both names tagged as people.
+
+```text
+[09:49] Ellie Hunter: checking
+[09:51] Job Worker: thanks
+```
+
+The trial left `Job Worker` visible. To reproduce the mechanism at
+`1a00b6f`, temporarily allow `job` as a first word in `PROCESS` in
+[operational.ts](../../src/core/detect/operational.ts) and run
+`npx vp test run tests/semantic-noise.test.ts -t "job title for a surname"`.
+The two words describe a process and can also form a person's name.
+The generators used different vocabularies for the jobs and people in
+that role, so preserving coverage on the generated cases did not settle
+this ambiguity. We rejected that expansion. The accepted version requires
+a second value consistent with an action before using the extra vocabulary
+to ignore a service in a pair. This can still be wrong for a person
+working on a real command.
+
+The opposite shortcut also failed. Treating every recognized caption
+as a company in buyer, seller or vendor fields changed `User Group`
+in the [commercial party test](../../tests/context.test.ts) and
+`vendor="Connection reset"` in the [business study](../../scripts/studies/business.ts).
+To repeat the check, let `isTradingLabel` accept `isCaption` in those
+three fields, run the commercial party test and compare the `business`
+suite with rules only. The accepted version uses narrower keys and
+phrase classes. Keep examples of both readings when adding vocabulary.
