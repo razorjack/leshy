@@ -1,3 +1,4 @@
+import { widgetCases } from "./widgets.ts";
 import { tradingFormCases } from "./trading-forms.ts";
 import { counterpartCases } from "./counterparts.ts";
 import { columnCases } from "./columns.ts";
@@ -36,6 +37,8 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ["widgets", () => widgetCases("explore")],
+  ["widgets-confirm", () => widgetCases("confirm")],
   ["development", development],
   ["validation", validation],
   ["contexts", contextProbes],
