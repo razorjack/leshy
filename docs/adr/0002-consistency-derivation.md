@@ -98,6 +98,21 @@ seed as `Ana Xu` in JSON. Leshy writes spaces as plus signs again in
 these form values. Email aliases and phone prefixes retain their own
 interpretation of a plus sign.
 
+### Nested JSON strings
+
+The same field in compact JSON and inside a stringified payload uses
+the compact field spelling for derivation. Each string wrapper doubles
+the backslashes before a quote and adds one. Leshy removes up to six
+wrappers when the delimiters match that pattern on both sides of the
+entire span. Each intermediate spelling must round-trip through the
+JSON serializer. The original source still determines the output encoding.
+
+This changes some existing pseudonyms. For example, a company containing
+literal quotes such as `Oak "Blue" GmbH` previously retained extra
+backslashes in its seed after three nested wrappers. The compact record
+keeps its existing mapping. The [regression tests](../../tests/json-payload.test.ts)
+check both spellings with two salts.
+
 ## Scrubbing the output again
 
 [Preserve rules](../../src/core/preserve.ts) recognize certain generated formats.

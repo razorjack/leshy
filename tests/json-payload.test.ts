@@ -1,6 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { resolveConfig } from "../src/core/config.ts";
 import { scrub } from "../src/core/engine.ts";
+import { compactValue } from "../src/core/detect/embedded.ts";
 import type { Span } from "../src/core/types.ts";
 
 const config = resolveConfig();
@@ -9,6 +10,37 @@ const nested = (text: string, depth: number) => {
   for (let layer = 0; layer < depth; layer++) text = wrap(text);
   return text;
 };
+
+it("derives the same company across one to six nested JSON strings under each salt", async () => {
+  for (const salt of ["", "other"]) {
+    const config = resolveConfig({}, { salt });
+    for (const organization of ['Oak "Blue" GmbH', "Beacon \\ Cloud", "Lake\tBlue AG"]) {
+      const base = JSON.stringify({ organization });
+      const result = await scrub(base, { config });
+      expect(result.replacements).toHaveLength(1);
+      for (let depth = 1; depth <= 6; depth++) {
+        const out = await scrub(nested(base, depth), { config });
+        expect(out.output).toBe(nested(result.output, depth));
+      }
+    }
+  }
+});
+
+it("only removes complete serialization layers around a whole value", () => {
+  const check = (text: string, width: number, closing = width) => {
+    const prefix = "\\".repeat(width) + '"';
+    const input = prefix + text + "\\".repeat(closing) + '"';
+    const start = prefix.length;
+    return compactValue(input, { text, start, end: start + text.length });
+  };
+  const word = 'Lake "Blue"';
+  const escaped = JSON.stringify(word).slice(1, -1);
+  expect(check(escaped, 1)).toBe(word);
+  expect(check(escaped, 1, 3)).toBe(escaped);
+  expect(check(escaped, 2)).toBe(escaped);
+  expect(check(escaped, 127)).toBe(escaped);
+  expect(check("A\\u0042", 1)).toBe("A\\u0042");
+});
 
 it("keeps all JSON layers and covers the complete escaped field at its original offsets", async () => {
   for (const organization of [

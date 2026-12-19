@@ -297,6 +297,26 @@ export const detectEmbedded = (
   return { spans, semantic: alignEncoded(input, semantic, text, offsets), syntax, keys };
 };
 
+// Each string wrapper doubles the preceding backslashes and escapes
+// the quote again. Only unwrap matching delimiters around a whole field.
+export const compactValue = (input: string, span: Pick<Span, "text" | "start" | "end">) => {
+  const source = span.text;
+  if (!source.includes("\\") || input[span.start - 1] !== '"') return source;
+  const max = 2 ** MAX_JSON_LAYERS;
+  const prefix = input.slice(Math.max(0, span.start - max - 1), span.start - 1);
+  const width = prefix.match(/\\+$/)?.[0].length ?? 0;
+  if (!width || width >= max || !Number.isInteger(Math.log2(width + 1))) return source;
+  const delimiter = input.slice(span.start - width - 1, span.start);
+  if (!input.startsWith(delimiter, span.end)) return source;
+  let value = source;
+  for (let size = width; size > 0; size = (size - 1) / 2) {
+    const inner = decode(value, "json").text;
+    if (JSON.stringify(inner).slice(1, -1) !== value) return source;
+    value = inner;
+  }
+  return value;
+};
+
 export const decodedValue = (source: string): string => decode(source).text;
 
 export const encodeFake = (source: string, fake: string): string => {

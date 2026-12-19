@@ -2,7 +2,13 @@ import { terminalSpans, unstyled, styles } from "./detect/terminal.ts";
 import type { CustomDetector, Detector, Replacement, ScrubResult, Span } from "./types.ts";
 import type { ResolvedConfig } from "./config.ts";
 import { detectByKey, scanKeyValues, type KeyValue } from "./detect/keyContext.ts";
-import { detectEmbedded, encodeFake, decodedValue, usesFormSpaces } from "./detect/embedded.ts";
+import {
+  compactValue,
+  detectEmbedded,
+  encodeFake,
+  decodedValue,
+  usesFormSpaces,
+} from "./detect/embedded.ts";
 import { detectStructural } from "./detect/structural.ts";
 import { scanRecords } from "./detect/records/index.ts";
 import type { Records } from "./detect/records/types.ts";
@@ -116,7 +122,8 @@ const generateFake = async ({
 }: GenerateFakeOptions): Promise<string> => {
   const form = usesFormSpaces(input, span);
   const text = unstyled(span.text);
-  const decoded = decodedValue(form ? text.replaceAll("+", " ") : text);
+  const compact = form ? text.replaceAll("+", " ") : unstyled(compactValue(input, span));
+  const decoded = decodedValue(compact);
   // Address locale markers need the same canonical spelling as the seed.
   const original = span.type === "address" ? decoded.normalize("NFC") : decoded;
   const numeric =
