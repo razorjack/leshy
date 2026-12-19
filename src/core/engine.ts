@@ -16,10 +16,10 @@ export interface EngineContext {
   semantic?: (input: string) => Promise<Span[]>;
 }
 
-/** Key-value pairs and record fields, minus the values that are field names. */
+/** Key-value pairs and record fields, excluding field names and types. */
 const scanFields = (input: string, records: Records): KeyValue[] => {
   const labels = sortMerged(records.labels);
-  const pairs = scanKeyValues(input).filter(
+  const pairs = scanKeyValues(input, records.typeStarts).filter(
     (pair) => !intersects(labels, { start: pair.valueStart, end: pair.valueEnd }),
   );
   return [...pairs, ...records.fields];

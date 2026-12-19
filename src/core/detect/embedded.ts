@@ -219,7 +219,8 @@ export const detectEmbedded = (
     };
 
   spans.push(...quotedPayloads(pairs, detectors));
-  const fields = [...scanKeyValues(text), ...scanRecords(text, detectors, "decoded").fields];
+  const records = scanRecords(text, detectors, "decoded");
+  const fields = [...scanKeyValues(text, records.typeStarts), ...records.fields];
   const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields)]);
   const hits = [...detectStructural(text, detectors), ...keyed];
   for (const hit of hits) {

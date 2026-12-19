@@ -151,7 +151,7 @@ const keyMatches = function* (input: string) {
   }
 };
 
-export const scanKeyValues = (input: string): KeyValue[] => {
+export const scanKeyValues = (input: string, typeStarts?: ReadonlySet<number>): KeyValue[] => {
   const keyValues: KeyValue[] = [];
   for (const match of keyMatches(input)) {
     const key = match[1]!;
@@ -159,6 +159,7 @@ export const scanKeyValues = (input: string): KeyValue[] => {
     if (!value) continue;
     const quoted = match[4] === undefined;
     const valueStart = match.index + match[0].length - value.length - Number(quoted);
+    if (!quoted && typeStarts?.has(valueStart)) continue;
     const label = fullLabel(input, match.index + match[0].indexOf(key), key);
     for (const member of expandValue(input, field(key, value, valueStart, quoted))) {
       const unwrapped = unwrapValue(input, member);
