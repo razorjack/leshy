@@ -851,3 +851,28 @@ it("separates qualified method names from semantic predictions in arguments", as
   expect(output).toMatch(/^Mail::Dispatch\.run\(description: "[^"]+"\)$/);
   expect(output).not.toContain("Winter");
 });
+
+it("recognizes compact JVM frames inside a serialized trace without hiding arguments", async () => {
+  const message = "error\n at app.Queue.add(Queue.java:21)\n at app.Queue.run(Mina Fox)";
+  const input = JSON.stringify({ message });
+  const result = await scrubbed(input, "person", "Queue", "Queue.java", "Mina Fox");
+  const parsed = JSON.parse(result);
+  expect(parsed.message).toContain("at app.Queue.add(Queue.java:21)");
+  expect(parsed.message).not.toContain("Mina Fox");
+});
+
+it("keeps build and authentication output separate from adjacent account information", async () => {
+  const cases = [
+    ["Started by timer", "timer"],
+    ["Step 2/6 : RUN npm install", "RUN npm"],
+    ["Permission denied (publickey,password)", "Permission"],
+    ["Job upload failed with exit code 1", "Job"],
+  ] as const;
+  for (const [prefix, noise] of cases) {
+    const input = prefix + '\nowner="Maya Kim"';
+    const result = await scrubbed(input, "person", noise, "Maya Kim");
+    expect(result).toContain(prefix);
+    expect(result).not.toContain("Maya Kim");
+  }
+  expect(await scrubbed("Job Leo failed", "person", "Job Leo")).not.toContain("Job Leo");
+});

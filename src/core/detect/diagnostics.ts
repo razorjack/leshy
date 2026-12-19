@@ -11,9 +11,14 @@ const PROTOCOL = [
   /\b(?:address already in use|connection (?:refused|reset by peer)|no route to host|network is unreachable)(?=[)\r\n.:,"]|\\[rn]|$)/gi,
   /\bDeadlock found when trying to get lock\b/gi,
   /\bAuthentication failed(?=: Permission denied \(publickey\b)/g,
+  /\bPermission denied(?= \(publickey(?:,[\w-]+){0,6}\))/g,
+  /\\n(?:[ \t]|\\t){0,32}at [\w$.<>]{1,200}\((?:[\w$-]{1,100}\.(?:java|kt|scala|groovy):\d{1,8}|Native Method|Unknown Source)\)/g,
 ];
 
 const BUILD = [
+  /\bRUN (?:npm|pnpm|yarn|bun|pip3?|bundle|composer) (?:install|ci|add|run|build)\b/g,
+  /\bStarted by timer(?=$|[\r\n"]|\\[rn])/g,
+  /\bJob(?= [a-z][\w-]{0,80} failed with exit code \d+\b)/g,
   /^(?:PASS|FAIL|SKIP)(?=[ \t]+[\w./-]{1,160}\.(?:test|spec)\.[cm]?[jt]sx?\b)/gm,
   /> Task (?::[\w.-]{1,80}){1,12} (?:FAILED|UP-TO-DATE|NO-SOURCE|SKIPPED|FROM-CACHE)\b/g,
   /\bExecution failed for task '(?::[\w.-]{1,80}){1,12}'/g,
