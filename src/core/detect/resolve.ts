@@ -283,6 +283,17 @@ const repeatSeeds = (spans: Span[]): Span[] => {
   for (const span of spans) {
     if (span.text.length < MIN_REPEAT_LENGTH || seedsByText.has(span.text)) continue;
     if (isUncertainWord(span)) continue;
+    // A long token identified by its key or header can recur as an
+    // unlabelled value. Avoid propagating ordinary words and short PINs.
+    if (
+      (span.type === "secret" || span.type === "api-key") &&
+      /^[a-z\d_-]{16,256}$/i.test(span.text) &&
+      /[a-z]/i.test(span.text) &&
+      /\d/.test(span.text)
+    ) {
+      seedsByText.set(span.text, span);
+      continue;
+    }
     if (span.type === "identifier" && span.text.length >= 6 && /\d/.test(span.text)) {
       seedsByText.set(span.text, span);
       continue;

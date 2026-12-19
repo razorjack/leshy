@@ -24,7 +24,7 @@ const MAIL_NAMES = [
 
 const PATTERNS = [
   // git blame and quoted replies
-  new RegExp(String.raw`^\^?[\da-f]{7,40} (?:\S+ +)?\((${NAME}) +\d{4}-\d\d-\d\d `, "dgmu"),
+  new RegExp(String.raw`^\^?[\da-f]{7,64} (?:\S+ +)?\((${NAME}) +\d{4}-\d\d-\d\d `, "dgmu"),
   new RegExp(String.raw`^>* ?On .{6,50}[,\d] (${NAME}) wrote:`, "dgmu"),
   new RegExp(String.raw`(?<!\p{L})${TITLE}\.? (${NAME})`, "dgu"),
   new RegExp(
