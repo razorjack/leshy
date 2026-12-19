@@ -1779,3 +1779,56 @@ its mechanism, remove the first table from the example and compare the
 second table's detections at `0b9df37` with and without that context.
 In that check, native Newmean predicted only `Taylor` on the second table
 in both versions of the input. Coverage of `Job` changed in the resolver.
+
+## The case of a legal suffix can expose a different occurrence
+
+Changing just `GmbH` to `GMBH` in a company field changed whether the
+rules covered a shorter name elsewhere in the input. At `34392c6`,
+252 of 400 synthetic documents with `GmbH` retained marked letters or
+digits. With `GMBH` or `gmbh` the count was 144 in each group. Each
+group used the same 16 names, five layouts, four short-name spellings
+and one unrelated-name control per name and layout.
+
+The variant matcher splits identifiers at case transitions before it
+compares tokens with a list of company endings. That splits `GmbH` into
+`Gmb` and `H`. A separate rule disallows whitespace between common words
+to avoid treating prose as an identity. Both matter in this example.
+
+```text
+actor="System Service"
+company="System Service GmbH"
+```
+
+At `4e803ed` the resolver also indexes the trading name after removing
+a distinctive legal form from the original field. A keyed company can
+supply an exact two-word technical name with spaces. It cannot turn
+`will may` into a company mention merely because both words occur in
+a company field. The rules left zero documents exposed in each of the
+three groups. That does not make every repeat correct. For example, the
+rules also covered the Maven message `BUILD SUCCESS` in the presence of
+`company: Build Success GmbH`. This cost 130 extra non-sensitive UTF-16
+units across ten development inputs in `diagnostics`.
+
+The order of evaluation matters for interpreting these results.
+
+1. Relative to `042fbd5`, the first candidate (`34392c6`) newly exposed 28
+   documents on `echoes-confirm` with both native and WebAssembly GLiNER.
+   It lost 328 marked units. The earlier development examples missed this.
+2. Allowing spaces for exact service names backed by a company field
+   recovered the 28. On the next 9,216 cases in `counterparts-confirm`,
+   this discarded intermediate version reduced the native desktop's
+   exposed count by 339 overall but newly exposed 25 documents. Native
+   Newmean newly exposed 14. These two sets became regression checks.
+3. After the suffix and technical-name fixes, neither set lost any
+   previously covered units on either native model. On 3,280 additional
+   `trading-forms-confirm` inputs with different names, frames and field
+   order, native GLiNER went from 892 exposed documents to 9, and native
+   Newmean from 1,309 to 52, with no new exposure. The layouts and names
+   are synthetic and the suffixes repeat across splits.
+
+Reproduce the case comparison with [paired.ts](../../scripts/studies/paired.ts)
+on `rules` between `34392c6` and `4e803ed` using `trading-mixed`,
+`trading-upper` and `trading-lower`. For the full comparison use
+`042fbd5` as the baseline with the suites above. The intermediate counts
+are trial observations. The [regression tests](../../tests/trading-names.test.ts)
+isolate the two mechanisms and include negative cases.
