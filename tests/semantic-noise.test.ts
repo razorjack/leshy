@@ -693,3 +693,39 @@ describe("localized diagnostic messages", () => {
     expect(await scrubbed(input, "org", name)).not.toContain(name);
   });
 });
+
+describe("ticket and conversation syntax", () => {
+  it.each([
+    ["Ticket #104 reassigned to Ada Moore", "Ticket #104", "Ada Moore"],
+    ["Task 83 processed by Sara Lee", "Task 83", "Sara Lee"],
+    ["> Please verify Oleg Stern before sending.", "Please", "Oleg Stern"],
+    ["Support: Could you contact Marta Rose?", "Could you", "Marta Rose"],
+    ["[18:21] Ola Kent: Checking.", "Checking", "Ola Kent"],
+    ["[09:51:01] Hana Lee: Got it!", "09:51:01", "Hana Lee"],
+  ])("separates fixed text from the person in %s", async (input, label, name) => {
+    const output = await scrubbed(input, "person", label, name);
+    expect(output).toContain(label);
+    for (const word of name.split(" ")) expect(output).not.toContain(word);
+  });
+
+  it("keeps a timestamped speaker when a model includes the reply", async () => {
+    const input = "[15:34] Sofia Park: Yes, thanks.";
+    const output = await scrubbed(input, "person", input);
+    expect(output).toContain("[15:34]");
+    expect(output).toContain("Yes, thanks.");
+    expect(output).not.toContain("Sofia");
+    expect(output).not.toContain("Park");
+  });
+
+  it.each([
+    ["Contact: Please Check Ltd", "Please Check Ltd"],
+    ["[11:45] Admin: John Done", "John Done"],
+    ["[14:02] Checking Mills: hello", "Checking Mills"],
+    ["customer: Checking", "Checking"],
+    ["Please Sawyer filed a request", "Please Sawyer"],
+    ["Support: Thank You LLC", "Thank You LLC"],
+    ["Case 123456789 assigned to Mila Jones", "Case 123456789"],
+  ])("does not suppress ambiguous matches in %s", async (input, text) => {
+    expect(await scrubbed(input, "org", text)).not.toContain(text);
+  });
+});
