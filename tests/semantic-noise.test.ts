@@ -594,3 +594,43 @@ describe("diagnostic messages", () => {
     expect(await scrubbed(input, "org", input)).not.toBe(input);
   });
 });
+
+describe("build tools and package names", () => {
+  it.each([
+    ["   Checking json-core v1.2.3-beta.1", "json-core", "v1.2.3"],
+    ["> Task :web:compileKotlin UP-TO-DATE", "Kotlin UP-TO-DATE"],
+    ["Execution failed for task ':core:compileJava'.", "failed", "compileJava"],
+    ["Warning: deprecated in Dart Sass 3.1.4.", "Dart Sass"],
+    ["Consumer group tasks-consumer rebalancing, generation 2", "Consumer"],
+    ["Could not find variable in host_vars or group_vars", "host_vars"],
+    ["On branch trunk\nChanges to be committed:", "On branch trunk", "Changes"],
+  ])("keeps fixed syntax in %s", async (input, ...values) => {
+    expect(await scrubbed(input, "org", ...values)).toBe(input);
+  });
+
+  it("only exempts a matching crate basename under a source directory", async () => {
+    const input = "Compiling parser v0.2.0 (/Users/Elena/src/parser)";
+    const ranges = diagnosticRanges(input);
+    expect(ranges.map(({ start, end }) => input.slice(start, end))).toEqual([
+      "Compiling parser v0.2.0",
+      "parser",
+    ]);
+    const output = await scrubbed(input, "person", "Elena");
+    expect(output).toContain("/Users/");
+    expect(output).not.toContain("Elena");
+    expect(output).toContain("/src/parser)");
+    for (const path of ["/home/parser", "/Users/parser", "/src/alice"]) {
+      const log = "Checking parser v0.2.0 (" + path + ")";
+      expect(diagnosticRanges(log)).toEqual([{ start: 0, end: "Checking parser v0.2.0".length }]);
+    }
+  });
+
+  it("leaves a company in a consumer group and a person beside a task detectable", async () => {
+    const group = "Consumer group Falcon Labs rebalancing";
+    expect(await scrubbed(group, "org", "Falcon Labs")).not.toContain("Falcon");
+    const task = "> Task :build:compileKotlin FAILED | John Moss";
+    const output = await scrubbed(task, "person", "compileKotlin FAILED | John Moss");
+    expect(output).toContain("compileKotlin FAILED | ");
+    expect(output).not.toContain("John");
+  });
+});

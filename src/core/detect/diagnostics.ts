@@ -11,6 +11,12 @@ const PROTOCOL = [
 ];
 
 const BUILD = [
+  /> Task (?::[\w.-]{1,80}){1,12} (?:FAILED|UP-TO-DATE|NO-SOURCE|SKIPPED|FROM-CACHE)\b/g,
+  /\bExecution failed for task '(?::[\w.-]{1,80}){1,12}'/g,
+  /\b(?:This will be removed in )?Dart Sass \d{1,4}\.\d{1,4}\.\d{1,6}\b/g,
+  /\bConsumer group(?= [\w.-]{1,128} (?:rebalancing|stabilized|joined)\b)/g,
+  /\b(?:inventory|host_vars) or group_vars\b/g,
+  /(?:\b|(?<=\\n))On branch (?:main|master|develop|trunk)(?=$|[\r\n]|\\[rn])/g,
   /\[(?:INFO|ERROR)\][ \t]+BUILD (?:SUCCESS|FAILURE)(?=[\r\n"]|\\[rn]|[ \t]+[|(]|$)/g,
   /\bPLAY RECAP(?=[ \t]+\*{3,})/g,
   /\b(?:Enqueued|Performing|Performed) (?:[A-Z]\w{0,63}::){0,6}[A-Z]\w{0,63}Job(?= \(Job ID: )/g,
@@ -23,12 +29,35 @@ const BUILD = [
 const TRACE_METHOD =
   /\bname(?:\\?")?[ \t]*[:=][ \t]*\\?"HTTP (?:GET|HEAD|PUT|POST|DELETE|PATCH|OPTIONS)(?=\\?")/g;
 
+// Cargo prints the crate again at the end of its checkout path. Never
+// treat intervening directories (which may include a login) as syntax.
+const CRATE =
+  /\b(?:Compiling|Checking|Downloading|Downloaded) ([a-z][a-z0-9_-]{0,63}) v\d{1,4}\.\d{1,4}\.\d{1,6}(?:-[a-zA-Z0-9.-]{1,48})?(?=[\s"\\)]|$)/g;
+const crateRanges = (input: string): Range[] => {
+  const ranges: Range[] = [];
+  for (const match of input.matchAll(CRATE)) {
+    const end = match.index + match[0].length;
+    ranges.push({ start: match.index, end });
+    const path = /^ \((\/[^\r\n()]{1,512})\)/.exec(input.slice(end, end + 516))?.[1];
+    const crate = match[1]!;
+    if (!path?.endsWith("/" + crate)) continue;
+    const parent = path.slice(0, -crate.length);
+    if (!/\/(?:app|build|crates|libs|packages|projects|repo|src|workspace)\/$/i.test(parent))
+      continue;
+    const pathEnd = end + 2 + path.length;
+    ranges.push({ start: pathEnd - crate.length, end: pathEnd });
+  }
+  return ranges;
+};
+
 const DIAGNOSTICS = [...PROTOCOL, ...BUILD, TRACE_METHOD];
 
-export const diagnosticRanges = (input: string): Range[] =>
-  DIAGNOSTICS.flatMap((pattern) =>
+export const diagnosticRanges = (input: string): Range[] => [
+  ...crateRanges(input),
+  ...DIAGNOSTICS.flatMap((pattern) =>
     Array.from(input.matchAll(pattern), (match) => ({
       start: match.index,
       end: match.index + match[0].length,
     })),
-  );
+  ),
+];
