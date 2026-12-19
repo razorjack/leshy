@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
 import { distanceReport } from "./distance-score.ts";
+import { businessCases } from "./business.ts";
 import { distanceCases } from "./distance.ts";
 import { statusCases } from "./statuses.ts";
 import { diagnosticCases } from "./diagnostics.ts";
@@ -13,6 +14,8 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const cases = (name: string): ControlledCase[] => {
+  if (name === "business") return businessCases("explore");
+  if (name === "business-confirm") return businessCases("confirm");
   if (name === "distance") return distanceCases();
   if (name === "reworded") return statusCases("reworded");
   if (name === "statuses") return statusCases("explore");
@@ -22,7 +25,7 @@ const cases = (name: string): ControlledCase[] => {
   if (name === "transfer") return transferCases();
   if (name === "explore" || name === "confirm") return precisionCases(name);
   throw new Error(
-    "Choose transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses, statuses-confirm, distance or reworded",
+    "Choose business, business-confirm, transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses, statuses-confirm, distance or reworded",
   );
 };
 
