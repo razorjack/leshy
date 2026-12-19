@@ -1352,3 +1352,69 @@ Make a second copy of `930f535`. In that copy only, change the call
 as the comparison directory and the suites `explore` and `homonyms`.
 Compare `falseAlarms`, `unsafeDocuments`, `changes.lossDocuments` and
 `changes.lost`. Use the same model assets and timing recorder for both.
+
+## Masking a type can leave its value visible
+
+In `const username: string = "cupcake27"`, a scanner that consumes the
+first value after a colon can redact `string` and leave `cupcake27`
+intact. A protobuf field number can take the same place. With the model
+disabled at `042fbd5`, Leshy changed **all 864** clean declarations in the
+[development probes](../../scripts/studies/declarations.ts). It also
+left the entire marked value visible in **420 of 504** typed initializers.
+The failures split evenly across the seven initializer layouts, with
+60 misses in 72 examples of each. In the 1,728 examples with a separate
+JSON value before or after a declaration, all marked values were covered.
+
+The same parser change improved both measurements. Leshy now recognizes
+a limited set of type and schema contexts and passes the literal default
+to the detector for the declared field. This distinction matters for
+credentials that look like types. The probes include `{"username":"string"}`
+as data.
+
+| Pipeline                    | Clean declarations changed before / after | Typed initializers with exposed values before / after |
+| --------------------------- | ----------------------------------------: | ----------------------------------------------------: |
+| Rules                       |                                  864 / 18 |                                               420 / 0 |
+| GLiNER X-Small, native      |                                  864 / 19 |                                               174 / 0 |
+| GLiNER X-Small, WebAssembly |                                  864 / 19 |                                               174 / 0 |
+| Newmean Small, native       |                                  864 / 19 |                                               316 / 0 |
+| Newmean Small, WebAssembly  |                                  864 / 19 |                                               316 / 0 |
+
+The equal GLiNER totals hide **ten disagreements** about which
+initializers were unsafe. Before the change, five were exposed only in
+native inference and five only in WebAssembly. In all 3,240 probes, 56
+complete result hashes differed between backends before the change and
+one differed afterward. Both backends used the same weights in Node.
+This comparison does not isolate a particular operator or rounding
+difference. Comparing document IDs or paired outcomes catches differences
+that an aggregate score, even a count of fully exposed values, can miss.
+
+These probes deliberately use sensitive field names in short synthetic
+snippets. They repeat twelve fields and six wrappers, so the counts do
+not represent independent samples or the prevalence of declarations in
+logs. The rules still flag some password annotations through a separate
+detector for secrets in prose. The study does not cover arbitrary
+expressions, nested schemas or truncated defaults.
+
+To reproduce, use verified local assets and set `LESHY_LOAD` according to
+the [timing protocol](timing.md). The first loop compares runtimes at a
+fixed revision. The second keeps predictions fixed across revisions.
+
+```sh
+for rev in 042fbd5 d42049c; do
+  dir=".benchmark/declarations/$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+  LESHY_RUN="runtime-$rev" node --import ./scripts/record-timing.ts \
+    scripts/studies/paired.ts desktop declarations "$dir" --compare-wasm
+done
+for model in rules desktop wasm demo demo-wasm; do
+  LESHY_RUN="defaults-$model" node --import ./scripts/record-timing.ts \
+    scripts/studies/paired.ts "$model" declarations \
+    .benchmark/declarations/042fbd5 .benchmark/declarations/d42049c
+done
+```
+
+Compare `changes.newUnsafe` and `changes.resolvedUnsafe` for the
+two directions of disagreement. The full result hash includes
+replacement metadata, so a different hash need not mean different
+coverage.

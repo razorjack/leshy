@@ -75,10 +75,11 @@ const engine = async (root: string) => {
     const out = await scrub(input, { config, semantic: async () => restore(input, predictions) });
     const prior = results.counts.unsafeDocuments;
     score(results, row, out);
-    hashes.push(digest(out));
+    const output = digest(out);
+    hashes.push(output);
     distance?.record(row, predictions, out.replacements);
     if (touchedControl(row, out.replacements)) mixed++;
-    return { spans: out.replacements, unsafe: prior !== results.counts.unsafeDocuments };
+    return { spans: out.replacements, output, unsafe: prior !== results.counts.unsafeDocuments };
   };
   return {
     run,
@@ -91,12 +92,17 @@ const engine = async (root: string) => {
   };
 };
 
-const [backend, name, baseline, candidate = "."] = process.argv.slice(2);
+const [backend, name, baseline, target = ".", ...extra] = process.argv.slice(2);
 if (!backend || !name || !baseline)
   throw new Error("Expected backend, suite, baseline directory and optional candidate directory");
+const compareWasm = target === "--compare-wasm";
+if (extra.length || (target.startsWith("--") && !compareWasm))
+  throw new Error("Choose a candidate directory or --compare-wasm");
+if (compareWasm && backend !== "desktop" && backend !== "demo")
+  throw new Error("--compare-wasm requires a native desktop or demo baseline");
 const rows = cases(name);
 const before = await engine(baseline);
-const after = await engine(candidate);
+const after = await engine(compareWasm ? baseline : target);
 const runtime = async (model: string) => {
   if (model === "wasm") return loadWasm();
   if (model === "demo" || model === "demo-wasm") return loadDemo(model === "demo-wasm");
@@ -104,14 +110,31 @@ const runtime = async (model: string) => {
 };
 const { infer, release } = await runtime(backend);
 const predictions: string[] = [];
-const changes = { lost: 0, gained: 0, damaged: 0, restored: 0, lossDocuments: 0, newUnsafe: 0 };
+const wasmPredictions: string[] = [];
+let wasm: Awaited<ReturnType<typeof runtime>> | undefined;
+const changes = {
+  lost: 0,
+  gained: 0,
+  damaged: 0,
+  restored: 0,
+  lossDocuments: 0,
+  newUnsafe: 0,
+  resolvedUnsafe: 0,
+  differentOutputs: 0,
+};
 try {
+  if (compareWasm) wasm = await runtime(backend === "desktop" ? "wasm" : "demo-wasm");
   for (const row of rows) {
     const entries = await predict(row.input, infer);
     if (!entries) throw new Error("Missing inference");
     predictions.push(digest(entries));
     const a = await before.run(row, entries);
-    const b = await after.run(row, entries);
+    const next = wasm ? await predict(row.input, wasm.infer) : entries;
+    if (!next) throw new Error("Missing WebAssembly inference");
+    if (wasm) wasmPredictions.push(digest(next));
+    const b = await after.run(row, next);
+    if (a.output !== b.output) changes.differentOutputs++;
+    if (a.unsafe && !b.unsafe) changes.resolvedUnsafe++;
     const delta = coverageDelta(row, a.spans, b.spans);
     changes.lost += delta.lost;
     changes.gained += delta.gained;
@@ -121,7 +144,7 @@ try {
     if (b.unsafe && !a.unsafe) changes.newUnsafe++;
   }
 } finally {
-  await release?.();
+  await Promise.all([release?.(), wasm?.release?.()]);
 }
 console.log(
   JSON.stringify(
@@ -130,6 +153,7 @@ console.log(
       name,
       corpus: digest(rows),
       predictions: digest(predictions),
+      wasmPredictions: compareWasm ? digest(wasmPredictions) : undefined,
       before: before.summary(),
       after: after.summary(),
       changes,
