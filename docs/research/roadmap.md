@@ -66,8 +66,15 @@ campaign's independent final holdout out of the optimization loop.
 ## Questions for a possible paper
 
 The proposed focus is how to evaluate the privacy of a hybrid redaction
-pipeline from input through exported text. These are open questions, not
-claims of novelty.
+pipeline from input through exported text. Consult the [citation guide](literature/README.md)
+and [evidence register](literature/evidence.csv) before designing a study.
+These are open questions, not claims of novelty.
+
+- **Can removing one benign prediction expose a separate identity?** Follow
+  the [single-deletion protocol](literature/README.md#can-removing-one-harmless-prediction-expose-a-different-identity).
+  Count all independently confirmed benign deletions in the ordinary sample,
+  including ones with no effect. Report hand-built stress cases separately.
+  If all losses are local overlap effects, narrow the claim accordingly.
 
 - **Can a better detector make the final output worse?** Replicate the
   [disjoint prediction experiment](observations.md#removing-only-predictions-outside-the-annotations-can-expose-a-name)
@@ -85,7 +92,7 @@ claims of novelty.
   inputs. Check actual output and replacement ranges after incremental
   edits, cold starts and large pastes. Follow the [timing protocol](timing.md)
   for separate quiet measurements.
-- **How far do the findings generalize?** Review related work before
+- **How far do the findings generalize?** Refresh the literature search before
   claiming novelty. Compare against other offline redaction systems under
   matched entity definitions. Document unsupported types, model settings
   and how each system treats ambiguous input. Include counterexamples and

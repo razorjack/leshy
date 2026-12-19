@@ -1,6 +1,8 @@
 # Research notebook
 
 See the [research roadmap](roadmap.md) for the next experiments and open questions.
+The [citation guide](literature/README.md) connects these observations to
+prior work and identifies what remains untested.
 
 These public working notes collect evidence for a possible engineering article
 about local redaction of debugging text. A new observation should identify
