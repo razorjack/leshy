@@ -1,12 +1,11 @@
-import { sgrPattern } from "../terminal.ts";
+import { printedStyle } from "../terminalStyle.ts";
 import { addRow, isHeader } from "./tables.ts";
 import type { Cell, Records, IsField } from "./types.ts";
 
 // Console output may be copied directly, serialized as JSON or printed
 // by util.inspect. Strip only style wrappers at the edges of a cell.
-const style = String.raw`(?:\x1b|\\x1[Bb]|\\u001[Bb])` + sgrPattern;
-const prefix = new RegExp("^" + style);
-const suffix = new RegExp(style + "$");
+const prefix = new RegExp("^" + printedStyle);
+const suffix = new RegExp(printedStyle + "$");
 
 const cell = (raw: string, start: number): Cell => {
   const trimmed = raw.trim();

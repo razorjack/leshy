@@ -1,3 +1,4 @@
+import { sgrPattern } from "./terminalStyle.ts";
 import { qualifiedRanges, type QualifiedRange } from "./qualified.ts";
 import { filterControlLabels } from "./controlLabels.ts";
 import type { Span } from "../types.ts";
@@ -7,9 +8,6 @@ import { diagnosticRanges } from "./diagnostics.ts";
 import type { KeyValue } from "./keyContext.ts";
 import { partyFields } from "./semanticNoise.ts";
 
-// Recognize SGR styling only. Other escapes can move the cursor or carry data.
-// Bound parameter lengths to avoid treating arbitrary numbers as colors.
-export const sgrPattern = String.raw`\[\d{0,3}(?:[;:]\d{0,3}){0,15}m`;
 const SGR = new RegExp("\x1b" + sgrPattern, "g");
 
 export const unstyled = (text: string) => (text.includes("\x1b[") ? text.replace(SGR, "") : text);

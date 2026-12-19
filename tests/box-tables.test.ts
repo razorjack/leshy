@@ -46,7 +46,7 @@ it("stops at a footer and begins again at a second header", async () => {
   );
 });
 
-it("locates names and companies in two rows of every Node table rendering", async () => {
+it("locates every marked value in two rows of each Node table rendering", async () => {
   const cases = nodeRecords("development").filter((row) =>
     row.id.startsWith("development/0/2/0/mixed/table"),
   );
@@ -57,10 +57,37 @@ it("locates names and companies in two rows of every Node table rendering", asyn
       sourceStart,
       sourceEnd,
     ]);
-    for (const { start, end, type } of row.gold) {
-      if (type === "person" || type === "org")
-        expect(ranges, row.format).toContainEqual([start, end]);
+    const expected = [...row.gold].sort((a, b) => a.start - b.start);
+    expect(ranges, row.format).toEqual(expected.map(({ start, end }) => [start, end]));
+  }
+});
+
+it("keeps terminal colors and printed quotes outside an address", async () => {
+  const styles = ["\x1b[32m", "\\x1B[32m", "\\u001b[38;2;123;123;230m", "\x1b[0;32m"];
+  for (const local of ["record0", "d'arcy", "32m'record0", "a".repeat(62), "b".repeat(64)]) {
+    const email = local + "@acorn.test";
+    const plain = (await scrub(email, { config })).output;
+    expect(plain).not.toContain(email);
+    for (const style of styles) {
+      for (const quote of ["'", ""]) {
+        const render = (text: string) => style + quote + text + quote + style;
+        const input = render(email);
+        const result = await scrub(input, { config });
+        expect(result.output, input).toBe(render(plain));
+        expect(result.replacements).toHaveLength(1);
+        const edit = result.replacements[0]!;
+        expect(input.slice(edit.sourceStart, edit.sourceEnd)).toBe(email);
+      }
     }
+  }
+});
+
+it("does not discard a valid local prefix without a complete style", async () => {
+  for (const input of ["32m'record0@acorn.test", "32Mrecord0@acorn.test", "m@acorn.test"]) {
+    const result = await scrub(input, { config });
+    expect(result.replacements).toMatchObject([
+      { sourceStart: 0, sourceEnd: input.length, detector: "email" },
+    ]);
   }
 });
 
