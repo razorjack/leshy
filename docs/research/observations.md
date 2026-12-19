@@ -3070,3 +3070,14 @@ coverage, parse failures, schema changes, exact boundaries and agreement
 on the comparable subset. Test another serializer with noncanonical
 escaping before generalizing. None of the 55 older regression suites
 contained the console table border pattern.
+
+## A system can replace delimiters even when every marked span is exact
+
+On Node console output we recovered quotes, commas and table dividers
+across 172 desktop transfer documents. Every field coverage, exactness,
+technical control and clean alarm count stayed the same. In a minimal
+example, resolving a field on the visible line left a quote and comma
+from wider raw predictions. The engine generated two additional fakes
+for those fragments. Include syntax in exact output checks and measure
+unmarked changes even on mixed documents where all marked values are
+correct. [Reproduction and scope](node-records.md#delimiters-after-resolving-a-field).

@@ -94,6 +94,23 @@ const qualifiedValues = (text: string) => {
   };
 };
 
+// Raw predictions can include a color sequence. Removing styles and
+// subtracting the matched value may leave just a delimiter.
+const printedSeparators = (text: string, fields: KeyValue[], styled: (range: Range) => boolean) => {
+  const syntax = new Set<number>();
+  for (const { quoted, valueStart, valueEnd } of fields) {
+    if (!quoted) continue;
+    const start = valueStart - 1,
+      quote = text[start];
+    if (!quote || !["'", '"', "`"].includes(quote) || text[valueEnd] !== quote) continue;
+    if (!styled({ start, end: valueEnd + 1 })) continue;
+    syntax.add(start);
+    syntax.add(valueEnd);
+    if (text[valueEnd + 1] === ",") syntax.add(valueEnd + 1);
+  }
+  return syntax;
+};
+
 // Recover fields on the visible line, then fill uncovered ranges with
 // the original detections. Reuse the single model pass on raw input.
 export const terminalSpans = (
@@ -112,6 +129,7 @@ export const terminalSpans = (
   const taken = sortMerged([...excluded, ...clean]);
   const syntax = sortMerged([...taken, ...styledLabels(text, rules.fields, styled)]);
   const syntaxValue = qualifiedValues(text);
+  const delimiters = printedSeparators(text, rules.fields, styled);
   const extra = original.spans.flatMap((span) => {
     const { start, end } = project(span);
     if (start === end) return [];
@@ -120,7 +138,9 @@ export const terminalSpans = (
     // A hit such as "0m=" ends in the field separator after a reset.
     if (value !== span.text && /^[ \t]*[=:]?[ \t]*$/.test(value)) return [];
     const blocked = span.source === "semantic" ? syntax : taken;
-    return fragments({ ...span, start, end, text: value }, blocked, text);
+    return fragments({ ...span, start, end, text: value }, blocked, text).filter(
+      (part) => part.validated || part.end - part.start !== 1 || !delimiters.has(part.start),
+    );
   });
   const kept = new Set(keep);
   const merged = [...clean, ...extra].sort((a, b) => a.start - b.start);

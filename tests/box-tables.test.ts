@@ -1,6 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { resolveConfig } from "../src/core/config.ts";
 import { scrub } from "../src/core/engine.ts";
+import type { Span } from "../src/core/types.ts";
 import { nodeRecords } from "../scripts/studies/node-records.ts";
 
 const config = resolveConfig();
@@ -8,6 +9,40 @@ const header = "│ (index) │ full_name │ status │";
 const rule = "├──┼──┼──┤";
 const line = "│ 0 │ \x1b[32m'Nina Branch'\x1b[39m │ OK │";
 const table = [header, rule, line].join("\r\n");
+
+const predicted = (input: string, parts: string[]) => async (): Promise<Span[]> =>
+  parts.map((text) => {
+    const start = input.indexOf(text);
+    if (start < 0) throw Error(text);
+    return {
+      start,
+      end: start + text.length,
+      type: "org",
+      detector: "org",
+      source: "semantic",
+      score: 0.99,
+      text,
+    };
+  });
+
+it("preserves a header separator between two model hits without exempting an unknown heading", async () => {
+  const first = "│ (index) │ company │ email │ Nina Branch │";
+  const input = [first, "├──┼──┼──┼──┤", "│ 0 │ 'Oak LLC' │ 'user@example.test' │ 4 │"].join("\n");
+  const semantic = predicted(input, ["company │ email", "Nina Branch"]);
+  const result = await scrub(input, { config, semantic });
+  expect(result.replacements.map((edit) => input.slice(edit.sourceStart, edit.sourceEnd))).toEqual([
+    "Nina Branch",
+    "Oak LLC",
+    "user@example.test",
+  ]);
+});
+
+it("does not turn a quote or comma adjacent to a colored value into a separate fake", async () => {
+  const input = "{ full_name: \x1b[32m'Nina Branch'\x1b[39m,\n  state: 'ok' }";
+  const semantic = predicted(input, ["'Nina", "39m,\n"]);
+  const result = await scrub(input, { config, semantic });
+  expect(result.output).toBe(input.replace("Nina Branch", "Muriel Kuhn"));
+});
 
 it("keeps cell quotes, colors, line endings and adjacent technical fields byte for byte", async () => {
   const expected = table.replace("Nina Branch", "Muriel Kuhn");

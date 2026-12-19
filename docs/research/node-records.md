@@ -134,3 +134,38 @@ done
 
 Substitute adjacent revisions for each stage. The timing runs shared
 the machine with other jobs and make no speed claim.
+
+## Delimiters after resolving a field
+
+Counts of covered fields, exact source spans, comparable pseudonyms,
+clean alarms and controls touched all stayed constant in a [follow-up
+comparison](node-delimiters.csv). Yet the desktop pipeline restored
+808 unmarked UTF-16 units across 184 development records and 758 across
+172 transfer records. The demo restored 36 across 18 in each pool.
+Rules alone did not change. No marked or additional unmarked unit
+changed in the opposite direction.
+
+On colored inspection output, the model could include an opening quote
+in a name and a comma in a color reset. Recovering the name on the
+visible line left a one-character detection on each side. Individually
+replacing those characters inserted two extra pseudonyms. Similarly,
+a prediction spanning two table headings could leave a box divider
+as the only surviving part after resolution. Preserve separators on
+the recognized header line, and discard single unvalidated delimiter
+fragments only at the positions of styled, quoted fields. Unrecognized
+headings can still be identities. See the [regression cases](../../tests/box-tables.test.ts).
+
+Repeat the paired commands above from `4471394` to the revision that
+adds this section. The CSV includes all fourteen formats. Digests on
+the compact JSON row cover the entire split. The same producer and
+control vocabulary limit the comparison.
+
+We also screened the 25,296 records with raw or serialized color
+sequences in the older 55-suite panel. Only `terminal-confirm` changed.
+On desktop WebAssembly the fix restored one unmarked unit in each of
+98 documents, clearing 40 clean alarms and 22 mixed control violations.
+Demo WebAssembly changed two outputs and cleared one clean alarm.
+The native desktop and demo changed 96 and two respectively. No marked
+coverage was lost on any of the five configurations. These are legacy
+regression rows. To repeat, use the same two revisions with
+`scripts/studies/paired.ts` and the suite `terminal-confirm`.

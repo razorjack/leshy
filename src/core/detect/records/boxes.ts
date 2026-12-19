@@ -60,6 +60,8 @@ const borders = (records: Records, row: Cell[], line: string, offset: number) =>
 export const scanBoxes = (input: string, records: Records, isField: IsField) => {
   if (!input.includes("┼") || !input.includes("│")) return;
   let header: Cell[] = [];
+  let headerLine = "",
+    headerOffset = 0;
   let inBody = false;
   let start = 0;
   for (const end of input.matchAll(/\n|\\n(?=[│└┌├])|$/g)) {
@@ -68,7 +70,10 @@ export const scanBoxes = (input: string, records: Records, isField: IsField) => 
     start = end.index + end[0].length;
     const separator = line.match(/├─+(?:┼─+)+┤/);
     if (separator && !line.includes("│") && header.length === separator[0].split("┼").length) {
-      if (!inBody) headerLabels(records, header, isField);
+      if (!inBody) {
+        headerLabels(records, header, isField);
+        borders(records, header, headerLine, headerOffset);
+      }
       inBody = true;
       continue;
     }
@@ -80,5 +85,7 @@ export const scanBoxes = (input: string, records: Records, isField: IsField) => 
     }
     inBody = false;
     header = isBoxHeader(row, isField) ? row : [];
+    headerLine = line;
+    headerOffset = offset;
   }
 };
