@@ -700,6 +700,8 @@ describe("ticket and conversation syntax", () => {
     ["Task 83 processed by Sara Lee", "Task 83", "Sara Lee"],
     ["> Please verify Oleg Stern before sending.", "Please", "Oleg Stern"],
     ["Support: Could you contact Marta Rose?", "Could you", "Marta Rose"],
+    ["Agent: checking\r\nfull_name=Joe West", "checking", "Joe West"],
+    ["Support: please wait.\nfull_name=Joe West", "please wait", "Joe West"],
     ["[18:21] Ola Kent: Checking.", "Checking", "Ola Kent"],
     ["[09:51:01] Hana Lee: Got it!", "09:51:01", "Hana Lee"],
   ])("separates fixed text from the person in %s", async (input, label, name) => {

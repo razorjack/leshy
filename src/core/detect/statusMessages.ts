@@ -1,5 +1,5 @@
 import { isKnownPerson } from "./names.ts";
-import { LOG_TIME, LOG_LEVEL } from "./logTime.ts";
+import { LOG_TIME, LOG_LEVEL, isPersonalTurn } from "./logLine.ts";
 import type { Range } from "./ranges.ts";
 
 // Fixed feedback from a program. Only try the phrase grammar at a
@@ -81,12 +81,42 @@ const HEADING = new RegExp(
 const BODY = new RegExp(String.raw`(${WORDS.source})([ \t]+#\d{1,10})?[ \t]*(?=\r|\n|$)`, "uy");
 const RETRY = /(?:retry|attempt|backoff)(?=(?:[ \t]+\(attempt \d{1,3}\))?[ \t]*(?:\r|\n|$))/y;
 
+// Require a unit that agrees with the label. An arbitrary number in a
+// reply from "Max Power" is insufficient evidence of a measurement.
+const MEASUREMENTS = [
+  [/^(?:(?:max|min|peak|average) (?:power|watts)|power draw)$/, /^(?:[mkMG]?W|watts?)$/],
+  [/^(?:max|min|average|peak) (?:speed|velocity)$/, /^(?:km\/h|mph|m\/s)$/],
+  [/^(?:(?:max|min|average|peak) (?:rate|frequency)|sample rate)$/, /^(?:[kMG]?Hz|[kMG]?bps)$/],
+  [/^(?:max|min|page|block|buffer|cache|window|file) (?:size|capacity)$/, /^[KMGT]?i?B$/],
+  [/^(?:max|min|page|window|image) (?:size|height|width|length)$/, /^(?:px|mm|cm|m|in)$/],
+  [/^(?:max|min|peak) (?:load|weight)$/, /^(?:g|kg|lbs?)$/],
+  [/^(?:max|min|peak) volume$/, /^(?:dB|m?L)$/],
+  [
+    /^(?:(?:grace|retry|poll|timeout|retention) (?:period|time|interval)|(?:min|max|average) (?:age|time|duration|latency))$/,
+    /^(?:ns|µs|ms|s|sec|min|h|hours?|days?)$/,
+  ],
+  [
+    /^(?:(?:max|min|mark|market|unit|average|total) (?:price|cost)|bill (?:rate|amount))$/,
+    /^(?:EUR|USD|GBP|PLN|CAD|CHF|AUD|JPY)(?:\/h)?$/,
+  ],
+] as const;
+const READING = /[+-]?\d{1,9}(?:[.,]\d{1,6})?[ \t]{0,4}([A-Za-zµ/]{1,10})[ \t]*(?=\r|\n|$)/y;
+
+const measurement = (heading: string, input: string, start: number) => {
+  READING.lastIndex = start;
+  const unit = READING.exec(input)?.[1];
+  if (!unit) return;
+  const value = heading.toLowerCase().replace(/[ \t]+/g, " ");
+  if (MEASUREMENTS.some(([label, units]) => label.test(value) && units.test(unit))) return value;
+};
+
 export const statusHeadings = (input: string) => {
   const ranges = [];
   for (const match of input.matchAll(HEADING)) {
     const heading = match[2]!;
     const start = match.index + match[0].length;
-    const value = outcome(heading);
+    if (isPersonalTurn(input, heading, start)) continue;
+    const value = outcome(heading) ?? (match[1] ? measurement(heading, input, start) : undefined);
     if (value) {
       RETRY.lastIndex = start;
       const end = RETRY.test(input) ? RETRY.lastIndex : match.indices![2]![1] + 1;

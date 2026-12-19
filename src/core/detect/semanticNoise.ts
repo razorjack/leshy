@@ -1,4 +1,3 @@
-import { isLineTime } from "./logTime.ts";
 import { statusRanges } from "./statusMessages.ts";
 import { operationalRanges } from "./operational.ts";
 import type { KeyValue } from "./keyContext.ts";
@@ -106,7 +105,7 @@ const isNoise = (span: Span, input: string): boolean => {
   if (BARE_LITERAL.test(text) && !/["']$/.test(before)) return true;
   if (/["[\]{}<>]/.test(text)) return true;
   if (COORDINATE.test(text) && /[:,[]\s*$/.test(before)) return true;
-  return TIMESTAMP.test(text) || isLineTime(input, span.start, text) || /^\d+$/.test(text);
+  return TIMESTAMP.test(text) || /^\d+$/.test(text);
 };
 
 const isFieldName = (span: Span, input: string): boolean =>

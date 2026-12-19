@@ -111,3 +111,52 @@ it("only ignores predictions confined to the clock at the start of the line", as
   }));
   expect(await matches(input, signals)).toEqual(["Nina Fox"]);
 });
+
+it("requires a complete reading in a compatible unit before exempting a label", async () => {
+  for (const value of ["12 kW", "0.5 W", "40 watts"]) {
+    expect(await matches("19:45 Max Power: " + value)).toEqual([]);
+  }
+  for (const value of ["12 kW at my house", "12", "12 kg", "Can you help me?", "I'm here"]) {
+    expect(await matches("19:45 Max Power: " + value)).toContain("Max Power");
+  }
+  const input = '19:45 Max Power: 12 kW\ncompany="Max Power LLC"';
+  expect(await matches(input)).toEqual(["Max Power", "Max Power LLC"]);
+  expect(await matches("12:03 TRACE VAN HORN: Hi there")).toEqual(["TRACE VAN HORN"]);
+});
+
+it("uses the message and the addressee to disambiguate a speaker", async () => {
+  for (const clock of ["12:34 ", "[07:32:19.042] ", "2026-03-16T13:58:20Z "]) {
+    const line = clock + "Max Power: 12 kW";
+    expect(await matches(line + "\r\nAgent: checking")).toEqual([]);
+    expect(await matches(line + "\nAgent: Hi Max!")).toContain("Max Power");
+    expect(await matches(line + "\nAgent: Hi Leo!")).not.toContain("Max Power");
+    expect(await matches(clock + "Max Power: I need a receipt")).toEqual(["Max Power"]);
+    expect(await matches(clock + "Backup Started: Could you send me the file?")).toContain(
+      "Backup Started",
+    );
+    expect(await matches(clock + "Mark Price: Ich brauche Hilfe.")).toEqual(["Mark Price"]);
+  }
+});
+
+it("retains a company made of everyday words only in a corroborated position", async () => {
+  const company = 'company="max power Ltd"';
+  const event = "2026-03-16T13:58:20Z MAX POWER: 5 kW";
+  expect(await matches(event)).toEqual([]);
+  expect(await matches(company + "\n" + event)).toEqual(["max power Ltd", "MAX POWER"]);
+  expect(await matches(company + "\nmax power")).toEqual(["max power Ltd"]);
+});
+
+it("keeps the UTC suffix out of a speaker replacement", async () => {
+  const text = "2026-03-16T13:58:20Z BILL RATE: Can you help me?";
+  const start = text.indexOf("Z");
+  const suffix: Span = {
+    start,
+    end: start + 1,
+    text: "Z",
+    detector: "person",
+    type: "person",
+    score: 0.99,
+    source: "semantic",
+  };
+  expect(await matches(text, [suffix])).toEqual(["BILL RATE"]);
+});

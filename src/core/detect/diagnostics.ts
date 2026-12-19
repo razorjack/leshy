@@ -1,3 +1,4 @@
+import { LOG_TIME } from "./logLine.ts";
 import type { Range } from "./ranges.ts";
 
 // Fixed protocol and tool output. Keep paths, connection targets, job
@@ -70,10 +71,11 @@ const crateRanges = (input: string): Range[] => {
 // addressee. Stop before the handoff verb or the object of a request.
 const CONVERSATION = [
   /\b(?:case|issue|ticket|task|job) #?\d{1,7}(?= (?:was )?(?:(?:re)?assigned to|(?:processed|created|reviewed|updated|closed|submitted) by)\b)/gi,
-  /^\[(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\](?=[ \t]+)/gm,
+  // Even a lone UTC suffix can merge into the following speaker.
+  new RegExp(String.raw`^[ \t]*${LOG_TIME}`, "gm"),
   /(?:^|(?<=[:>][ \t]))(?:[Pp]lease|Could you|Can you|Would you)(?= (?:check|look up|verify|review|send|confirm|contact|forward|call|retry|update|open|close|help|see|find|notify|resend|tell|reach|ask)\b)/gm,
   /(?:^|(?<=[:>][ \t]))Need(?= (?:a|an|the) [a-z])/gm,
-  /(?<=^(?:\[?\d{1,2}:\d\d(?::\d\d)?\]? [\p{L} .'-]{1,60}|Support|Admin|Agent|Bot):[ \t]{1,4})(?:Checking|Got it|Yes, thanks|No, thanks|Thank you|On it)(?=[.!]?[ \t]*\r?$)/gmu,
+  /(?<=^(?:\[?\d{1,2}:\d\d(?::\d\d)?\]? [\p{L} .'-]{1,60}|Support|Admin|Agent|Bot):[ \t]{1,4})(?:[Cc]hecking|[Gg]ot it|[Yy]es, thanks|[Nn]o, thanks|[Tt]hank you|[Oo]n it|[Pp]lease wait|[Oo]ne moment)(?=[.!]?[ \t]*\r?$)/gmu,
 ];
 
 const DIAGNOSTICS = [...PROTOCOL, ...BUILD, TRACE_METHOD, ...CONVERSATION];

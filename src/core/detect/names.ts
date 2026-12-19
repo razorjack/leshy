@@ -1,3 +1,4 @@
+import { isTimedHeading } from "./logLine.ts";
 import { isGivenName } from "../generate/givenNames.ts";
 import { tradingName } from "./companies.ts";
 import { isEverydayWord } from "./everydayWords.ts";
@@ -91,8 +92,17 @@ const matchesName = (input: string, parts: NamePart[], index: number, name: stri
 const declaredCompany = (seed: Span) => {
   if (seed.type !== "org" || seed.source !== "key-context" || seed.text.length > 160) return;
   const name = tradingName(seed.text);
-  const words = name.toLowerCase().split(/[ \t]+/);
-  if (words.join("").length >= 6 && !words.every(isEverydayWord)) return name;
+  if (name.replace(/[ \t]/g, "").length >= 6) return name;
+};
+
+// Even common words like "Max Power" can repeat a declared company
+// in the speaker position. Keep the stricter rule for ordinary prose.
+const companyVariant = (input: string, seed: Span, start: number, end: number) => {
+  if (isTimedHeading(input, start, end)) return true;
+  const text = input.slice(start, end);
+  return (
+    (/\p{M}/u.test(text) || /\p{M}/u.test(seed.text)) && !text.split(/[ \t]+/).every(isEverydayWord)
+  );
 };
 
 // A single word like May or Will is too ambiguous for case-insensitive
@@ -115,7 +125,7 @@ export const nameVariants = (input: string, seeds: Span[]): Span[] => {
       const start = parts[index]!.start;
       const end = parts[index + name.length - 1]!.end;
       const text = input.slice(start, end);
-      if (seed.type === "org" && !/\p{M}/u.test(text) && !/\p{M}/u.test(seed.text)) continue;
+      if (seed.type === "org" && !companyVariant(input, seed, start, end)) continue;
       if (text !== seed.text) variants.push({ ...seed, start, end, text });
     }
   }

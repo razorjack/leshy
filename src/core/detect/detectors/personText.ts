@@ -1,7 +1,7 @@
 import type { CustomDetector } from "../../types.ts";
 import { generators } from "../../generate/generators.ts";
 import { isOperationalLabel } from "../operational.ts";
-import { LOG_TIME, LOG_LEVEL } from "../logTime.ts";
+import { LOG_TIME, LOG_LEVEL, isPersonalTurn } from "../logLine.ts";
 import { isKnownPerson, mailInstructions } from "../names.ts";
 import { captures } from "./captures.ts";
 
@@ -14,11 +14,13 @@ const TITLE = String.raw`(?:Mr|Mrs|Ms|Miss|Mx|Dr|Prof|Mme|Mlle|Herrn?|Frau|Pana?
 
 const HEADING = String.raw`(?:(?:HTTP|RPC|Database|Network|Server|Client|Connection) (?:Request|Response|Connection|Error|Status|Failure)|Customer Support|Service Desk)`;
 
-// Dated and fractional timestamps occur in machine logs as well as chat.
-// A following support reply alone cannot distinguish the two.
+// TRACE can be the first name in an uppercase label such as TRACE VAN HORN.
+const LEVEL = String.raw`(?:(?!TRACE\b)${LOG_LEVEL.source})?`;
 const CHAT_TIME = /\[?\d{1,2}:\d{2}(?::\d{2})?\]? /;
+// Only add the broader date and time formats with independent evidence
+// for a speaker. A role on the next line also follows automatic events.
 const LOG_SPEAKER = new RegExp(
-  String.raw`^(?!${CHAT_TIME.source})[ \t]*${LOG_TIME}(?:${LOG_LEVEL.source})?(${FULL_NAME}):[ \t]+(?=\S)`,
+  String.raw`^(?!${CHAT_TIME.source})[ \t]*${LOG_TIME}${LEVEL}(${FULL_NAME}):[ \t]+(?=\S)`,
   "dgmu",
 );
 
@@ -49,10 +51,7 @@ const PATTERNS = [
     "dgu",
   ),
   // chat transcript with clock times
-  new RegExp(
-    String.raw`^${CHAT_TIME.source}(?:${LOG_LEVEL.source})?(?!${HEADING}: )(${FULL_NAME}): `,
-    "dgmu",
-  ),
+  new RegExp(String.raw`^${CHAT_TIME.source}${LEVEL}(?!${HEADING}: )(${FULL_NAME}): `, "dgmu"),
 ];
 
 /** Names introduced by a title, a greeting, a mail header or a commit trailer. */
@@ -65,7 +64,9 @@ export const statedPerson: CustomDetector = {
   match: (input) => [
     ...captures(input, MAIL_NAMES).filter(({ text }) => !isOperationalLabel(text)),
     ...captures(input, PATTERNS),
-    ...captures(input, [LOG_SPEAKER]).filter(({ text }) => isKnownPerson(text)),
+    ...captures(input, [LOG_SPEAKER]).filter(
+      ({ text, end }) => isKnownPerson(text) || isPersonalTurn(input, text, end + 2),
+    ),
     ...mailInstructions(input),
   ],
   generate: generators.person,
