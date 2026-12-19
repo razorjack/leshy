@@ -6,6 +6,9 @@ the affected pipeline, data, comparison, practical implication and a check
 that could invalidate it. If later evidence changes a conclusion, preserve
 the earlier result with its scope and explain the revision.
 
+See the [December 19 precision comparison](precision.md) for the combined
+results, split history, remaining regressions and reproduction commands.
+
 ## Adding a resolver can move recall in either direction
 
 In the [eleven-model benchmark](../evaluation/v1/README.md), the adapter
@@ -1832,3 +1835,68 @@ on `rules` between `34392c6` and `4e803ed` using `trading-mixed`,
 `042fbd5` as the baseline with the suites above. The intermediate counts
 are trial observations. The [regression tests](../../tests/trading-names.test.ts)
 isolate the two mechanisms and include negative cases.
+
+## The position of a name in an accessibility snapshot matters
+
+A field called `name` can identify a button, a person shown on the
+button or both. The rules at `4e803ed` changed every one of 180 clean
+controls where a button role immediately preceded a name field in a
+test query, a log or JSON. They changed none of the other 540 clean
+controls in the [same development set](../../scripts/studies/widgets.ts).
+Replacing `name` with a different spelling does not address the case
+where the accessible name is itself sensitive.
+
+```text
+role=button name="Remote Desktop" disabled=false
+role=button name="Job Walker" disabled=false
+role=button name="Remote Desktop" disabled=false
+company="Remote Desktop GmbH"
+```
+
+Try the first and second lines separately, then the last two together.
+At `e675148`, the first example stays intact. The second still changes
+and the third covers both mentions of the trading name. The filter
+requires a complete technical phrase in a recognized control. It runs
+after resolving repeats and checks for uses outside the captions.
+
+Adding this new generator also refuted a broader reading of the earlier
+suffix result. At `4e803ed` the resolver still skipped the second index
+when the token-based index discarded every distinctive word.
+`User Group Ltd` left just `User`, which was too short. On the development
+set, the desktop lost 55 marked units in five inputs compared with
+`042fbd5`. The demo lost 16 units in two inputs, one already partially
+exposed. The [short-name fix](../../tests/trading-names.test.ts) at
+`c293920` allows the complete trading name to qualify independently.
+
+Reproduce with [paired.ts](../../scripts/studies/paired.ts) on `widgets`
+and `widgets-confirm`, comparing `042fbd5` with `e675148`. The confirmation
+set changed names, controls, layouts and the organization field. On its
+720 clean controls, WebAssembly GLiNER changed 505 → 0 and Newmean
+350 → 4. Across all 3,240 documents, identifying exposures fell from
+112 to zero and from 426 to 28 respectively. Neither lost marked units.
+Both sets use a small vocabulary of common controls. Buttons showing
+arbitrary user-generated text are outside the scope of this result.
+
+## A replacement span can include styling that survives in the output
+
+On `terminal`, comparing `042fbd5` with `e675148`, WebAssembly GLiNER
+covered 1,464 additional unmarked source units across 392 documents.
+All 1,464 belonged to color commands. The ordered commands in each
+output matched the input. Counting all newly covered offsets as visible
+damage would therefore overstate the change.
+
+On `terminal-confirm`, 977 of 979 additional units were color commands.
+The other two were visible, one in each of two inputs. The result was
+different on the broader `highlight` suite. All 143 newly masked units
+were visible, even though the number of documents with altered command
+sequences fell from 6,303 to zero and visible excess fell from 41,189
+to 20,594. Comparing only totals would hide those local losses.
+
+Use the [paired comparison](precision.md#reproduction) on these three
+suites with `wasm`. Compare `changes.damaged` with
+`changes.visibleDamaged` and sum the groups in `after.terminal`. The
+[scorer](../../scripts/studies/terminal-score.ts) checks ordered SGR
+sequences with numeric and semicolon parameters. This does not test
+how a terminal renders the replacement, other escape families or
+arbitrary terminal state. The privacy check still includes every
+annotated unit.
