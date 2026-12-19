@@ -3050,3 +3050,23 @@ and Newmean Small at the original 154 / 1,536 review fraction.
 the review cost or number of fields. Each document has just one
 scored target and the directional score uses 32 extra inference runs.
 Neither ranking was shown to improve actual human review.
+
+## More serialization layers can first hide a disclosure and then create another
+
+The same Node record had a company containing a literal quote. With
+rules alone, each pool had six incomplete mixed records out of 80 at
+both one and two JSON string wrappers, zero at three and 80 at four.
+Full decoding could mistake the interior quote for a closing delimiter.
+The old limit happened to leave the right escaping at depth three.
+A detector tested at just one nesting depth can appear reliable.
+
+The [printer experiment](node-records.md#four-changes-with-different-effects)
+also found 46 desktop transfer outputs where all JSON layers parsed
+but the schema changed. Resolving the coverage problem left a further
+12 company replacements at depths three and four that disagreed with
+the same compact value. Each depth repeats one quoted company across
+six placements. The [paired results](node-records.csv) separate source
+coverage, parse failures, schema changes, exact boundaries and agreement
+on the comparable subset. Test another serializer with noncanonical
+escaping before generalizing. None of the 55 older regression suites
+contained the console table border pattern.

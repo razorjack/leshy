@@ -206,3 +206,39 @@ All timings from this session are provisional. Several CPU runs
 overlapped and the recorder also observed high system load. The local
 conditions index and raw samples are kept under `.benchmark/timings/`.
 For speed comparisons, use the [quiet rerun protocol](timing.md).
+
+## Regression panel through `4471394`
+
+We replayed the 55 suites in [service-pairs.csv](service-pairs.csv)
+at `a78653c` and `4471394`. All 275 corpus, prediction and baseline
+output digests agreed with the earlier panel's corresponding corpus,
+predictions and final outputs. Each configuration sees the same 386,633
+rows. They include near duplicates and repeated template families.
+The [paired counts](session-audit.csv) describe a regression check.
+The newer [Node](node-records.md), [ticket](ticket-scope.md) and
+[writing system](script-references.csv) probes are outside this panel.
+
+| Configuration       | Suites changed | Outputs changed | Marked units gained | Unmarked units newly masked | Unmarked units restored |
+| ------------------- | -------------: | --------------: | ------------------: | --------------------------: | ----------------------: |
+| Desktop WebAssembly |             18 |           1,277 |                 766 |                         437 |                      24 |
+| Demo WebAssembly    |              4 |              97 |                   2 |                           5 |                       0 |
+| Rules               |              2 |              83 |                   0 |                           0 |                       0 |
+| Desktop native      |             17 |           1,277 |                 769 |                         440 |                      12 |
+| Demo native         |              4 |              97 |                   2 |                           5 |                       0 |
+
+No marked source unit lost coverage. No new clean alarm or newly
+touched mixed control was recorded. Counts of wholly missed occurrences
+and unsafe documents stayed constant. Neither of the two published
+benchmark suites changed any output. The extra masking counts UTF-16
+units, including combining marks in already touched characters. See
+the [character study](script-boundaries.csv) for the distinction.
+A changed output digest includes replacement metadata and leftovers.
+The cases with forbidden fragments have no complete gold annotations
+and are excluded from offset deltas.
+
+To reproduce, archive `src/core` and `leshy.config.ts` at each endpoint
+as in the [Node study](node-records.md#reproduction). For every backend
+and suite in the CSV, run the [paired runner](../../scripts/studies/paired.ts)
+from `4471394` with that backend, suite and the two directories in
+chronological order. Check the corpus and prediction digests before
+comparing `changes` and the two summaries. Timings are under shared load.

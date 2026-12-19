@@ -40,3 +40,97 @@ Reject a candidate on any new loss of marked coverage, new broken JSON
 document or newly touched technical control. Inspect all other extra
 unmarked replacements. Never pool repeated layouts as independent
 evidence of real-world prevalence.
+
+## Results through `4471394`
+
+Each row compares 1,120 mixed and 1,120 clean documents, with 6,720
+marked values and 6,720 technical controls. An incomplete document has
+a marked source unit outside every replacement. The last column counts
+individual controls touched on either kind of document. See the
+[per-stage counts and digests](node-records.csv).
+
+| Pipeline            | Pool        | Incomplete before → after | Changed outputs | Clean alarms before and after | Controls touched before → after |
+| ------------------- | ----------- | ------------------------: | --------------: | ----------------------------: | ------------------------------: |
+| Rules               | Development |                   572 → 0 |             658 |                             0 |                           0 → 0 |
+| Rules               | Transfer    |                   572 → 0 |             658 |                             0 |                           0 → 0 |
+| Desktop WebAssembly | Development |                   193 → 0 |             653 |                           463 |                   1,680 → 1,639 |
+| Desktop WebAssembly | Transfer    |                   220 → 0 |             664 |                           524 |                   1,891 → 1,834 |
+| Demo WebAssembly    | Development |                   417 → 0 |             613 |                           162 |                       665 → 630 |
+| Demo WebAssembly    | Transfer    |                   373 → 0 |             636 |                           235 |                       913 → 862 |
+
+The older [regression panel](shipping.md#regression-panel-through-4471394)
+did not contain a single table with these box characters. On the new
+panel, no stage lost marked coverage, newly covered an unmarked unit,
+introduced a clean alarm or newly touched a technical control. Many
+commands and failure messages were already changed. Complete coverage
+on this printer and these schemas gives little evidence about free text.
+
+### Four changes with different effects
+
+1. **Tables** (`9ffe081`). A recognized header, a matching separator
+   and complete rows supply field names. On the transfer pool this
+   repaired 182 desktop, 308 demo and 480 rules-only records out of
+   480 mixed table records. An earlier attempt to trim predictions
+   before resolution damaged seven unmarked units and one additional
+   technical control on desktop development. We trim syntax after
+   overlap resolution. A model overhang could also leave a single
+   quote as a separate replacement.
+2. **Colored email** (`b5ea9d9`). In colored inspection output and
+   the two serialized colored tables, the color suffix and opening
+   quote could become part of the email. Each pool had 120 exact
+   replacements out of 360 on each backend before this change and
+   360 afterward. The number of incomplete documents stayed at zero
+   in these forms after the table fix.
+3. **Nested records** (`00dda5c`). With rules alone, one and two JSON
+   wrappers each left six mixed records incomplete per pool. Three
+   wrappers left zero and four left all 80 incomplete. Decoding too
+   far turned an escaped quote in a company into a field boundary.
+   Stopping too early hid the fields. We scan valid payloads one layer
+   at a time, retaining the permissive scan for partial records. All
+   previously produced JSON parsed, yet the desktop model had changed
+   keys in 40 development and 46 transfer documents. Preserving known
+   schema keys repaired all these changes. The test compares key lists
+   and required wrapper structure. Other changes to values can pass.
+4. **Derivation** (`4471394`). After coverage was complete, only 114
+   of 120 exactly comparable companies matched their compact pseudonym
+   at each of depths three and four, per backend and pool. Removing
+   complete wrappers [before deriving a fake](../adr/0002-consistency-derivation.md#nested-json-strings)
+   restored all 120. The six cases repeat one quoted name in each pool.
+
+All exactly comparable values agreed with compact JSON at the final
+stage. Each kind has 1,680 observations including the compact reference.
+All were comparable for rules and desktop. On the demo, 1,664 people
+and 1,661 companies were comparable in development, 1,656 and 1,669
+in transfer. All email and phone values were comparable. A covered
+field can still be split across replacements or included in a larger one.
+
+### Reproduction
+
+Use the pinned Node version, verified model assets and the
+[timing protocol](timing.md). The working tree must contain the
+[producer](../../scripts/studies/node-records.ts) and
+[paired runner](../../scripts/studies/node-study.ts) at `4471394`.
+The original runs cached synthetic predictions per backend and split
+and verified the input and prediction digests before each replay.
+A direct comparison of the two endpoints reproduced all final output
+digests. The stage CSV stores the four digests on the `json` row of
+each group. Sum neither changed outputs nor repaired documents across
+stages to estimate the endpoint difference.
+
+```sh
+for rev in ee883a3 9ffe081 b5ea9d9 00dda5c 4471394; do
+  dir=".benchmark/node-study/$rev"
+  mkdir -p "$dir"
+  git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
+done
+for backend in rules wasm demo-wasm; do
+  for pool in development transfer; do
+    LESHY_LOAD=shared LESHY_RUN="node-$backend-$pool" \
+      node --import ./scripts/record-timing.ts scripts/studies/node-study.ts \
+      "$backend" "$pool" .benchmark/node-study/ee883a3 .benchmark/node-study/4471394
+  done
+done
+```
+
+Substitute adjacent revisions for each stage. The timing runs shared
+the machine with other jobs and make no speed claim.

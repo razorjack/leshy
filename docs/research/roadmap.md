@@ -87,6 +87,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Node output](node-records.md) separated incomplete fields, damaged
+  schemas and inconsistent pseudonyms. The [55-suite replay](shipping.md#regression-panel-through-4471394)
+  barely exercised the new formats. Try other printers and check the
+  remaining command and failure-message alarms against matched identities.
+
 - [Document review budgets](review-budget.md#results) changed the
   preferred policy across eleven adapters. A score that counts probes
   adding coverage beat symmetric changes for whole misses at the primary
