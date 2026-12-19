@@ -64,7 +64,7 @@ const ACTION_OBJECT =
 const MENU_VERB =
   /^(?:download|duplicate|expand|filter|find|hide|insert|move|paste|pin|preview|print|rename|replace|sort|sync|upload)$/i;
 const MENU_OBJECT =
-  /^(?:attachment|column|database|form|image|item|list|message|options|panel|password|row|selection|sheet|table|template|text|workspace)$/i;
+  /^(?:attachment|column|database|form|image|item|link|list|message|options|panel|password|row|selection|sheet|table|template|text|workspace)$/i;
 
 const isCommand = (text: string, menu: boolean) => {
   const [verb, object, extra] = text.split(" ", 3);
@@ -87,15 +87,23 @@ export const isInterfaceLabel = (text: string, menu = false) =>
   isCommand(text, menu) || SETTING.test(text) || PAIRED_ACTIONS.test(text) || MODE.test(text);
 
 const CAPTION =
-  /(?<![\w.-])(?:action|button|label|caption|component|menu|placeholder)["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z +&-]{1,62}?)\1(?=[ \t]*(?:$|[&;,)}\]\r\n"'\\])|[ \t]+[\w.-]+=)/dgi;
+  /(?<![\w.-])(?:action|button|aria-label|label|caption|component|menu|placeholder)["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z +&-]{1,62}?)\1(?=[ \t]*(?:$|[&;,)}\]\r\n"'\\])|[ \t]+[\w.-]+=)/dgi;
+
+const CONTROL_TEXT =
+  /<(button|label|legend|menuitem|option)(?:\s[^<>]{0,256})?>[ \t]*([a-z][a-z &-]{1,62}?)[ \t]*<\/\1>/dgi;
+const CONTROL_TERM =
+  /^(?:(?:access|api|private|public|session|cache|encryption|ssh) (?:key|token)|(?:custom|hidden|input|optional|required|text|password|search) (?:box|field)|(?:audio|media|music|video) player|screen reader|(?:file|device|window|session|user|task) manager|(?:network|serial|usb|tcp|udp|open|close) port|(?:new|insert|delete|current|next|previous) line|(?:audio|video|image) (?:format|frame|quality|resolution)|(?:load|network) balancer)$/i;
 
 export const captionRanges = (input: string): Range[] => {
   const ranges = [];
-  for (const match of input.matchAll(CAPTION)) {
-    const value = match[2]!.replace(/[ +]+/g, " ");
-    if (!isOperationalLabel(value) && !isInterfaceLabel(value, true)) continue;
-    const [start, end] = match.indices![2]!;
-    ranges.push({ start, end });
+  for (const pattern of [CAPTION, CONTROL_TEXT]) {
+    for (const match of input.matchAll(pattern)) {
+      const value = match[2]!.replace(/[ +]+/g, " ");
+      if (!isServiceLabel(value) && !isInterfaceLabel(value, true) && !CONTROL_TERM.test(value))
+        continue;
+      const [start, end] = match.indices![2]!;
+      ranges.push({ start, end });
+    }
   }
   return ranges;
 };

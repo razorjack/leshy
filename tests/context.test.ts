@@ -574,3 +574,28 @@ it("retains corroborating information when an actor looks like a service", async
   const line = 'reviewer="Email Worker" note="ask Worker"';
   expect(await matches(line)).toEqual(["Worker"]);
 });
+
+it("keeps a distant surname from rewriting one word of a recognized control", async () => {
+  for (const [caption, name] of [
+    ['menu="Current Branch"', "Alex Branch"],
+    ['<button type="button">Insert Link</button>', "Ada Link"],
+    ["<label>Access Key</label>", "Mina Key"],
+    ['aria-label="Video Frame"', "Ola Frame"],
+  ] as const) {
+    const surname = name.split(" ")[1]!;
+    const padding = "\nDEBUG result=OK".repeat(75);
+    const input = caption + padding + '\nfull_name="' + name + '" note="' + surname + '"';
+    expect(await matches(input)).toEqual([name, surname]);
+  }
+});
+
+it("retains complete matches and names outside recognized captions", async () => {
+  const record = 'menu="Current Branch" full_name="current branch"';
+  expect(await matches(record)).toEqual(["Current Branch", "current branch"]);
+  const company = '<label>Media Player</label> company="Media Player LLC"';
+  expect(await matches(company)).toEqual(["Media Player", "Media Player LLC"]);
+  const input = 'message="Current Branch" full_name="Alex Branch"';
+  expect(await matches(input)).toEqual(["Branch", "Alex Branch"]);
+  const longer = '<button>Video Frame Ltd</button>\nfull_name="Nina Frame"';
+  expect(await matches(longer)).toEqual(["Frame", "Nina Frame"]);
+});

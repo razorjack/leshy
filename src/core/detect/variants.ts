@@ -1,3 +1,5 @@
+import { captionRanges } from "./operational.ts";
+import { intersects, sortMerged } from "./ranges.ts";
 import type { NamePart, Span } from "../types.ts";
 import { isEverydayWord } from "./everydayWords.ts";
 
@@ -278,6 +280,7 @@ const identityVariants = (input: string, seeds: Span[]): Span[] => {
   const identities = seeds.flatMap((seed) => identityOf(seed) ?? []);
   if (identities.length === 0) return [];
   const index = buildIndex(identities);
+  const captions = index.lone.size ? sortMerged(captionRanges(input)) : [];
   const parts = splitParts(input);
   const variants: Span[] = [];
   for (const [position, part] of parts.entries()) {
@@ -285,8 +288,12 @@ const identityVariants = (input: string, seeds: Span[]): Span[] => {
       ...compoundsAt(input, parts, position, index),
       ...gluedAt(input, part, index),
       ...loginAt(input, part, index),
-      ...loneAt(input, part, index),
     );
+    // A surname elsewhere can match one word of a caption. Retain
+    // complete name matches, including reversed and inflected forms.
+    const single = loneAt(input, part, index);
+    if (single[0]?.name?.part === "last" && intersects(captions, part)) continue;
+    variants.push(...single);
   }
   return variants;
 };
