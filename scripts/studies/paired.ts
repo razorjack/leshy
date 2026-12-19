@@ -2,6 +2,8 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
+import { distanceReport } from "./distance-score.ts";
+import { distanceCases } from "./distance.ts";
 import { statusCases } from "./statuses.ts";
 import { diagnosticCases } from "./diagnostics.ts";
 import { precisionCases } from "./precision.ts";
@@ -11,6 +13,7 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const cases = (name: string): ControlledCase[] => {
+  if (name === "distance") return distanceCases();
   if (name === "reworded") return statusCases("reworded");
   if (name === "statuses") return statusCases("explore");
   if (name === "statuses-confirm") return statusCases("confirm");
@@ -19,7 +22,7 @@ const cases = (name: string): ControlledCase[] => {
   if (name === "transfer") return transferCases();
   if (name === "explore" || name === "confirm") return precisionCases(name);
   throw new Error(
-    "Choose transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses, statuses-confirm or reworded",
+    "Choose transfer, explore, confirm, diagnostics, diagnostics-confirm, statuses, statuses-confirm, distance or reworded",
   );
 };
 
@@ -35,16 +38,26 @@ const engine = async (root: string) => {
   const results = report();
   const hashes: string[] = [];
   let mixed = 0;
+  const distance = name === "distance" ? distanceReport() : undefined;
   const run = async (row: ControlledCase, predictions: Prediction[]) => {
     const { input } = row;
     const out = await scrub(input, { config, semantic: async () => restore(input, predictions) });
     const prior = results.counts.unsafeDocuments;
     score(results, row, out);
     hashes.push(digest(out));
+    distance?.record(row, predictions, out.replacements);
     if (touchedControl(row, out.replacements)) mixed++;
     return { spans: out.replacements, unsafe: prior !== results.counts.unsafeDocuments };
   };
-  return { run, summary: () => ({ ...results.counts, mixed, outputs: digest(hashes) }) };
+  return {
+    run,
+    summary: () => ({
+      ...results.counts,
+      mixed,
+      outputs: digest(hashes),
+      distance: distance?.summary(),
+    }),
+  };
 };
 
 const [backend, name, baseline, candidate = "."] = process.argv.slice(2);
