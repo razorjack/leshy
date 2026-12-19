@@ -1,3 +1,4 @@
+import { qualifiedRanges, type QualifiedRange } from "./qualified.ts";
 import { filterControlLabels } from "./controlLabels.ts";
 import type { Span } from "../types.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
@@ -71,6 +72,29 @@ const styledLabels = (text: string, fields: KeyValue[], styled: (r: Range) => bo
   return labels.filter((range) => styled(range) && !intersects(parties, range));
 };
 
+// A color command can hide the SELECT or job prefix on the raw line.
+// The second colon of a visible qualified symbol then starts a spurious
+// field value. Only discard whole syntax, never a following argument.
+const qualifiedValues = (text: string) => {
+  const symbols = new Map<number, QualifiedRange>();
+  for (const symbol of qualifiedRanges(text)) {
+    const colon = text.indexOf("::", symbol.start) + 1;
+    // A qualified call can look like a cast. Its number may be a secret.
+    if (!symbols.has(colon)) symbols.set(colon, symbol);
+  }
+  return (start: number, end: number) => {
+    const symbol = symbols.get(start);
+    if (!symbol || end < symbol.end) return false;
+    const tail = text.slice(symbol.end, end);
+    if (!tail) return true;
+    if (symbol.kind === "cast")
+      return tail === ")" || /^:(?:varchar|char|varbit)\(\d{1,6}\)$/i.test(text.slice(start, end));
+    return (
+      symbol.kind === "call" && /^\([a-z_]\w{0,63}:$/i.test(tail) && /\s/.test(text[end] ?? "")
+    );
+  };
+};
+
 // Recover fields on the visible line, then fill uncovered ranges with
 // the original detections. Reuse the single model pass on raw input.
 export const terminalSpans = (
@@ -88,9 +112,11 @@ export const terminalSpans = (
   const clean = rules.spans.flatMap((span) => fragments(span, excluded, text));
   const taken = sortMerged([...excluded, ...clean]);
   const syntax = sortMerged([...taken, ...styledLabels(text, rules.fields, styled)]);
+  const syntaxValue = qualifiedValues(text);
   const extra = original.spans.flatMap((span) => {
     const { start, end } = project(span);
     if (start === end) return [];
+    if (span.source === "key-context" && !span.validated && syntaxValue(start, end)) return [];
     const value = text.slice(start, end);
     // A hit such as "0m=" ends in the field separator after a reset.
     if (value !== span.text && /^[ \t]*[=:]?[ \t]*$/.test(value)) return [];

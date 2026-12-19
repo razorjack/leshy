@@ -133,3 +133,43 @@ it("preserves styled fake mailboxes on a second pass", async () => {
   expect(result.output).toContain(".example");
   expect((await scrub(result.output, { config })).output).toBe(result.output);
 });
+
+it("keeps qualified syntax when a color hides a SQL or queue prefix", async () => {
+  for (const statement of [
+    "SELECT address::text, id FROM directory WHERE id = 408",
+    "select count(phone::integer) from entries",
+    "SELECT u.name::varchar(42) AS label FROM users u",
+    "Enqueued Email::Batch::RetryJob (Job ID: 098-408)",
+  ]) {
+    const input = color(statement) + '\nfull_name: "Mira Woods"';
+    const out = await scrub(input, { config });
+    expect(out.output.startsWith(color(statement) + '\nfull_name: "')).toBe(true);
+    expect(out.output).not.toContain("Mira Woods");
+  }
+});
+
+it("resumes after the reset at a call boundary and protects its arguments", async () => {
+  const symbol = color("trace: Token::Loader.run");
+  for (const prefix of ["", "id: 42, "]) {
+    const input = symbol + "(" + prefix + 'token: "lake7mud", id: 44051401359)';
+    const out = await scrub(input, { config });
+    expect(out.output.startsWith(symbol + "(" + prefix + 'token: "')).toBe(true);
+    expect(out.output).not.toContain("lake7mud");
+    expect(out.output).not.toContain("44051401359");
+  }
+});
+
+it("keeps key evidence for ambiguous double colons and numeric call arguments", async () => {
+  for (const [statement, sensitive] of [
+    ["name::Smith", "Smith"],
+    ["token::cove5pine", "cove5pine"],
+    ["return Token::varchar(123456);", "123456"],
+    ["return Password::Client::submit(oak726);", "oak726"],
+  ] as const) {
+    const out = await scrub(color(statement), { config });
+    expect(out.output).not.toContain(sensitive);
+  }
+  const input = color("SELECT address::text, id FROM users");
+  const manual = resolveConfig({}, { redact: [":text"] });
+  expect((await scrub(input, { config: manual })).output).not.toContain(":text");
+});
