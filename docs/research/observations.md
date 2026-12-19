@@ -6,7 +6,8 @@ the affected pipeline, data, comparison, practical implication and a check
 that could invalidate it. If later evidence changes a conclusion, preserve
 the earlier result with its scope and explain the revision.
 
-See the [December 19 precision comparison](precision.md) for the combined
+See the [December 19 precision comparison](precision.md) and its
+[follow-up on timestamped logs](timestamped-logs.md) for combined
 results, split history, remaining regressions and reproduction commands.
 
 ## Adding a resolver can move recall in either direction
@@ -2289,3 +2290,97 @@ Reproduce the [aggregate result](terminal-suffixes.json) using the
 and engine archives `e675148` and `af15b68`. Compare `uncovered`,
 `unsafeDocuments`, `terminal` and `splitValues`. This is a placement
 stress test with a single SGR command pair and repeated synthetic values.
+
+## A support reply can corroborate an event just as easily as a speaker
+
+A support transcript can include automatic events followed by human
+replies. We tested the consequence of extending the existing short-clock
+speaker rule to machine timestamps, including dates, fractional seconds
+and UTC offsets. On the [timeline development set](../../scripts/studies/timeline.ts),
+both candidate rules recovered every missed speaker. Only one of them
+increased false alarms.
+
+| Pipeline                  | Unsafe documents before either change | Clean alarms before | After extending the chat rule | After requiring a known name |
+| ------------------------- | ------------------------------------: | ------------------: | ----------------------------: | ---------------------------: |
+| Rules                     |                                   672 |                 267 |                           610 |                          267 |
+| Native GLiNER X-Small     |                                    62 |                 627 |                           871 |                          627 |
+| WebAssembly Newmean Small |                                   408 |                 518 |                           789 |                          518 |
+
+Every additional alarm under the broader rule occurred in the condition
+with a following `Support: checking` line. The line let an unfamiliar
+heading such as `Backup started` qualify as a name. Removing the reply
+left exactly the same timestamp, heading and detail. The [speaker
+detector](../../src/core/detect/detectors/speaker.ts) uses the next role
+as corroboration for unfamiliar names, so broadening the timestamp
+pattern also broadened the reach of that exception.
+
+These were development trials with 1,512 clean documents and 2,520
+sensitive ones. We deliberately chose recognizable given names. The
+result does not imply a name dictionary is sufficient for real users.
+The [readings study](../../scripts/studies/readings.ts) deliberately
+assigns everyday words to display names. The final implementation also
+uses first-person language and greetings addressed to the speaker.
+
+To reproduce the two intermediate implementations, use the
+[paired runner](timestamped-logs.md#reproduction) on `timeline` with
+`rules`, `desktop` and `demo-wasm`. Start both candidates from `fc064ba`
+and copy the clock patterns from `src/core/detect/logTime.ts` at
+`f99e0ba`. For the broad version, prepend
+`${LOG_TIME}(?:${LOG_LEVEL.source})?|` inside the optional clock capture
+in `FULL_TURN`, retaining the original clock as the second alternative.
+For the narrower version, leave `FULL_TURN` alone. In `statedPerson`
+add the `LOG_SPEAKER` matches from `f99e0ba` with the `isKnownPerson`
+filter, omitting the negative lookahead for short clocks. Keep the
+original short-clock detector in both versions. Neither trial includes
+the later event vocabulary. Use the same input IDs to count new alarms
+by presence of the reply.
+
+A separate failed attempt changed the identifier splitter so uppercase
+letters absorbed combining marks. On the same development set it covered
+980 additional marked UTF-16 units with native GLiNER, but also masked
+65 extra unmarked units. Some partial predictions of program text grew
+to cover the ends of words. Matching complete names from company fields
+at `fc064ba` recovered the same 980 units with no new unmarked coverage.
+Compare `bd88733` with `fc064ba`, then with a copy of `bd88733` where the
+leading `\p{Lu}+` in `PART` in `variants.ts` becomes `(?:\p{Lu}\p{M}*)+`.
+Check `gained` and `visibleDamaged` as well as clean document counts.
+
+## The same log line can be a measurement or a trading name
+
+Consider `11:16 Max Power: 3.5 kW` in a paste that also contains
+`company="Max Power LLC"`. The heading might be a meter label. It could
+also identify the business reporting a value. Even a matching unit and
+a company field together do not resolve which interpretation is correct.
+
+After freezing `598658a`, we tested 16 event and measurement headings
+with three clock formats, two capitalizations, both field orders and
+two distances. The [generator](../../scripts/studies/collisions.ts)
+rotates the company fields by eight positions to keep the distributions
+of headings and businesses fixed. We then put the matching field back.
+Finally, we scored the matching inputs again, marking the heading as a
+sensitive alias. The prediction and output digests match across the two
+interpretations. The corpus digest differs because it includes
+annotations and case IDs.
+
+| Pipeline                   | Labels touched, rotated | Labels touched, matching | Unsafe if a trading name |
+| -------------------------- | ----------------------: | -----------------------: | -----------------------: |
+| Rules                      |                  88 → 0 |                352 → 384 |                   32 → 0 |
+| WebAssembly GLiNER X-Small |                  97 → 0 |                352 → 384 |                   32 → 0 |
+| WebAssembly Newmean Small  |                 116 → 0 |                361 → 384 |                   32 → 0 |
+
+Each column has 384 cases. For the first two columns, `mixed` counts
+headings touched by any replacement. For the last column,
+`unsafeDocuments` counts cases with exposed identifying text. Every
+explicit company field was covered in both engines. Changing the
+interpretation changes the cost of masking the same characters.
+The engine favors redaction when a declared business corroborates a
+heading. This helps if the heading names the sender and costs readability
+if it is an unrelated measurement.
+
+These are deliberately constructed collisions. They say nothing about
+how often companies and readings share names. A useful follow-up would
+supply an independently labeled sender field or event category and
+measure whether it resolves the ambiguity. Reproduce the [nine rows](log-collisions.csv)
+using the [paired commands](timestamped-logs.md#reproduction) with
+`rules`, `wasm` and `demo-wasm`. Check the prediction and result digests for the two
+matching-input rows before comparing their scores.
