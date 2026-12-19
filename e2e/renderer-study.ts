@@ -28,6 +28,7 @@ import { readingCases } from "../scripts/studies/readings.ts";
 import { clockCases } from "../scripts/studies/clocks.ts";
 import { widgetCases } from "../scripts/studies/widgets.ts";
 import { precisionCases } from "../scripts/studies/precision.ts";
+import { editCases, editReport } from "../scripts/studies/worker-edits.ts";
 import { accentCases } from "../scripts/studies/accents.ts";
 import { bareLines, bareReferences } from "../scripts/studies/bare-lines.ts";
 import {
@@ -43,6 +44,10 @@ import {
 } from "../scripts/studies/localized-fields.ts";
 
 const suites = new Map<string, [() => Case[], string]>([
+  [
+    "--window-edits",
+    [editCases, "35a6a62307e6d7a777231fc27cf981e43f40018216e9d0c15598c36f0865d0dd"],
+  ],
   [
     "--accents-transfer",
     [
@@ -387,26 +392,48 @@ const changes = (before: ScrubResult[], after: ScrubResult[]) => {
 const backend = process.argv[2];
 if (backend !== "desktop" && backend !== "demo") throw new Error("Choose desktop or demo");
 const { results, ...runtime } = backend === "desktop" ? await desktop() : await demo();
-const reference = await native(backend);
-const changed = (select: (result: ScrubResult) => unknown) =>
-  results.filter((result, index) => digest(select(result)) !== digest(select(reference[index]!)))
-    .length;
-console.log(
-  JSON.stringify(
-    {
-      backend,
-      suite: requested[0]?.slice(2) ?? "fresh",
-      corpus,
-      runtime,
-      clearCache,
-      changesFromNative: changes(reference, results),
-      native: summarize(reference),
-      worker: summarize(results),
-      differentResults: changed((result) => result),
-      differentOutputs: changed((result) => result.output),
-      differentSpans: changed(spans),
-    },
-    null,
-    2,
-  ),
-);
+// Compare two worker histories directly. A native replay cannot establish
+// whether a window retained from an earlier edit affected this worker.
+if (requested[0] === "--window-edits") {
+  const worker = summarize(results);
+  if (worker.audit.violations) throw Error("Invalid edit output");
+  console.log(
+    JSON.stringify(
+      {
+        backend,
+        suite: "window-edits",
+        corpus,
+        runtime,
+        clearCache,
+        worker,
+        edits: editReport(rows, results),
+      },
+      null,
+      2,
+    ),
+  );
+} else {
+  const reference = await native(backend);
+  const changed = (select: (result: ScrubResult) => unknown) =>
+    results.filter((result, index) => digest(select(result)) !== digest(select(reference[index]!)))
+      .length;
+  console.log(
+    JSON.stringify(
+      {
+        backend,
+        suite: requested[0]?.slice(2) ?? "fresh",
+        corpus,
+        runtime,
+        clearCache,
+        changesFromNative: changes(reference, results),
+        native: summarize(reference),
+        worker: summarize(results),
+        differentResults: changed((result) => result),
+        differentOutputs: changed((result) => result.output),
+        differentSpans: changed(spans),
+      },
+      null,
+      2,
+    ),
+  );
+}
