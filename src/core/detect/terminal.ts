@@ -1,3 +1,4 @@
+import { filterStatusHeadings } from "./statusMessages.ts";
 import type { Span } from "../types.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
 import { operationalRanges } from "./operational.ts";
@@ -78,7 +79,7 @@ export const terminalSpans = (
   keep: string[],
 ) => {
   const text = unstyled(input);
-  if (text === input) return original.spans;
+  if (text === input) return filterStatusHeadings(input, original.spans);
   const { project, restore, styled } = offsets(input, text);
   const rules = scanRules(text);
   const protectedRaw = original.protectedRanges.map(project).filter((r) => r.start < r.end);
@@ -96,8 +97,8 @@ export const terminalSpans = (
     return fragments({ ...span, start, end, text: value }, blocked, text);
   });
   const kept = new Set(keep);
-  return [...clean, ...extra]
-    .sort((a, b) => a.start - b.start)
+  const merged = [...clean, ...extra].sort((a, b) => a.start - b.start);
+  return filterStatusHeadings(text, merged)
     .map(restore)
     .filter((span) => !kept.has(span.text));
 };
