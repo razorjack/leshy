@@ -144,3 +144,29 @@ it("does not treat a bare environment after a slash as a party", async () => {
   expect(await matches("Fenna Grove / dev")).toEqual([]);
   expect(await matches("Alice Reed / Fuchs-Silva")).toEqual(["Alice Reed", "Fuchs-Silva"]);
 });
+
+it("recognizes an explicit legal name when the field does not identify a party", async () => {
+  for (const [input, text] of [
+    ['{"subject":"amber port gmbh","priority":1}', "amber port gmbh"],
+    ["<label>Żółta Brama Sp. z o.o.</label>", "Żółta Brama Sp. z o.o."],
+    ["seq;detail;cost\n7;O’Neill & Lake Ltd.;15", "O’Neill & Lake Ltd."],
+    ["+ Herbst 9 GmbH\r\n- unknown", "Herbst 9 GmbH"],
+    ["Subject: System Alert LLC | ref=77", "System Alert LLC"],
+    ["Error: Aster GmbH & Co. KG\n    at send", "Aster GmbH & Co. KG"],
+  ] as const) {
+    expect(await matches(input)).toEqual([text]);
+  }
+});
+
+it("keeps codes, units, test steps and adjacent arguments separate from company names", async () => {
+  for (const value of ["Region SE", "Capacity 12 KB", "Unit 5 KG", "GmbH & Co. KG", "Pty Ltd."]) {
+    expect(await matches(JSON.stringify({ detail: value }))).toEqual([]);
+  }
+  expect(await matches("retry(4, 'Ana Martín', 'Lake LLC')")).toEqual(["Ana Martín", "Lake LLC"]);
+  expect(await matches("test.ts > should render Lake LLC | done")).toEqual([]);
+  expect(await matches('{"subject":"Sent to Lake LLC"}')).not.toContain("Sent to Lake LLC");
+  const disabled = resolveConfig();
+  disabled.detectors = disabled.detectors.filter((detector) => detector.type !== "org");
+  const input = '{"subject":"River GmbH"}';
+  expect((await scrub(input, { config: disabled })).output).toBe(input);
+});

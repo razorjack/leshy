@@ -597,5 +597,6 @@ it("retains complete matches and names outside recognized captions", async () =>
   const input = 'message="Current Branch" full_name="Alex Branch"';
   expect(await matches(input)).toEqual(["Branch", "Alex Branch"]);
   const longer = '<button>Video Frame Ltd</button>\nfull_name="Nina Frame"';
-  expect(await matches(longer)).toEqual(["Frame", "Nina Frame"]);
+  expect(await matches(longer)).toEqual(["Video Frame Ltd", "Nina Frame"]);
+  expect(await matches(longer.replace(" Ltd", " Archive"))).toEqual(["Frame", "Nina Frame"]);
 });

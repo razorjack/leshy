@@ -37,6 +37,18 @@ export const hasLegalForm = (text: string) => {
   return forms.some((form) => lower.endsWith(form));
 };
 
+// Without a party field, country codes, units and bare abbreviations
+// such as "SE", "KG" or "Co" provide too little evidence.
+const DISTINCT_FORM =
+  /[ \t](?:gmbh(?: & co\. kg)?|gbr|ohg|ll[cp]|ltda?\.?|inc\.|corp\.|sarl|sp\. z o\.o\.|s\.r\.o\.|s\.p\.a\.|s\.r\.l\.|s\.a\.r\.l\.|[bn]\.v\.)$/i;
+
+export const isExplicitCompany = (text: string) =>
+  text.length <= 160 &&
+  DISTINCT_FORM.test(text) &&
+  hasLegalForm(text) &&
+  !isLegalForm(text) &&
+  !/\b(?:for|from|by|at|to|with|is|was|the|of|via|für|bei|von|dla|przez)\b/i.test(text);
+
 const PARTNERSHIP =
   /^\p{Lu}[\p{L}\p{M}'’-]+(?:,[ \t]+\p{Lu}[\p{L}\p{M}'’-]+){0,4}[ \t]+(?:and|und|&|i|-)[ \t]+\p{Lu}[\p{L}\p{M}'’-]+$/u;
 const GROUP =

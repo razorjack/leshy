@@ -835,3 +835,12 @@ describe("units and legal forms", () => {
     expect(output).not.toContain("Velora");
   });
 });
+
+it("keeps the message prefix when an organization prediction includes it", async () => {
+  for (const prefix of ["+ ", "[09:12] Bot: ", "RuntimeError: "]) {
+    const input = prefix + "Coastal Peak GmbH";
+    const output = await scrubbed(input, "org", input);
+    expect(output.startsWith(prefix)).toBe(true);
+    expect(output).not.toContain("Coastal Peak");
+  }
+});

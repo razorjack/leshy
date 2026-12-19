@@ -1,4 +1,4 @@
-import { hasLegalForm, isAffiliation, isCompoundCompany } from "../companies.ts";
+import { hasLegalForm, isExplicitCompany, isAffiliation, isCompoundCompany } from "../companies.ts";
 import { field } from "../keyContext.ts";
 import { isPersonalName } from "../names.ts";
 import { isInterfaceLabel } from "../operational.ts";
@@ -55,8 +55,31 @@ const listedCompanies = (input: string, records: Records) => {
   }
 };
 
+// The header of a delimited table may contain no known field. Require
+// matching separators so a comparison cannot introduce a column.
+const COLUMN = /([;|\t]) *(\p{L}[\p{L}\p{M}’'&.\d -]{1,159})(?=\1)/dgu;
+// Include the prefix in syntax. Otherwise a weak prediction containing
+// it can merge into the company and take the patch marker with it.
+const MESSAGE_VALUE =
+  /^(?:[+-]|(?:\[\d\d:\d\d(?::\d\d)?\] Bot|Subject|[\w.]{0,60}(?:Error|Exception|Failure)):)[ \t]+(\p{L}[\p{L}\p{M}’'&.\d -]{1,159})(?=$|[;|])/dgmu;
+
+const explicitCompanies = (input: string, records: Records) => {
+  for (const match of input.matchAll(COLUMN)) {
+    const text = match[2]!.trimEnd();
+    if (isExplicitCompany(text)) records.fields.push(field("company", text, match.indices![2]![0]));
+  }
+  for (const match of input.matchAll(MESSAGE_VALUE)) {
+    const text = match[1]!.trimEnd();
+    if (!isExplicitCompany(text)) continue;
+    const start = match.indices![1]![0];
+    records.syntax.push({ start: match.index, end: start });
+    records.fields.push(field("company", text, start));
+  }
+};
+
 export const scanParties = (input: string, records: Records) => {
   listedCompanies(input, records);
+  explicitCompanies(input, records);
   for (const match of input.matchAll(MESSAGE)) {
     addSubject(input, records, match.index);
     records.syntax.push({ start: match.index, end: match.index + match[0].length });

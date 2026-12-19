@@ -1,4 +1,4 @@
-import { AFFILIATION_KEY } from "./companies.ts";
+import { AFFILIATION_KEY, isExplicitCompany } from "./companies.ts";
 import { isRoleLabel } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
 import { isTechnicalName } from "./codeNoise.ts";
@@ -180,6 +180,13 @@ const isRetryCount = (input: string, { quoted, value, valueEnd }: KeyValue): boo
   /^(?:retry|attempt|backoff)$/i.test(value) &&
   /^ #?\d/.test(input.slice(valueEnd, valueEnd + 3));
 
+// Only infer a missing key from a complete, delimited value. A free-text
+// message or an unquoted token can end in a legal form by coincidence.
+const inferredCompany = (pair: KeyValue, detectors: Detector[]) => {
+  if (!pair.quoted || !isExplicitCompany(pair.value)) return;
+  return detectorForField(field("company", pair.value, pair.valueStart), detectors);
+};
+
 /** Values under PII-suggesting keys become key-context spans of that detector. */
 export const detectByKey = (
   input: string,
@@ -197,7 +204,7 @@ export const detectByKey = (
     const detector =
       complete?.type === "person" || complete?.type === "org"
         ? complete
-        : detectorForField(scanned, detectors);
+        : (detectorForField(scanned, detectors) ?? inferredCompany(scanned, detectors));
     if (!detector) continue;
     // A login detector can otherwise claim just "build" in "build agent".
     if (detector.id === "username" && isRoleLabel(candidate.key, candidate.value)) continue;
