@@ -1,3 +1,4 @@
+import { tradingFormCases } from "./trading-forms.ts";
 import { counterpartCases } from "./counterparts.ts";
 import { columnCases } from "./columns.ts";
 import { revisionCases } from "./revisions.ts";
@@ -51,6 +52,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["revisions-confirm", () => revisionCases("confirm")],
   ["counterparts", () => counterpartCases("explore")],
   ["counterparts-confirm", () => counterpartCases("confirm")],
+  ["trading-forms", () => tradingFormCases("explore")],
+  ["trading-forms-confirm", () => tradingFormCases("confirm")],
   ["columns", () => columnCases("explore")],
   ["columns-confirm", () => columnCases("confirm")],
   ["clocks", () => clockCases("explore")],
