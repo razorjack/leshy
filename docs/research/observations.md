@@ -2150,3 +2150,41 @@ baseline hashes with the final [precision results](precision.csv).
 LESHY_LOAD=unknown LESHY_RUN=frequent-alarms-wasm \
   node --import ./scripts/record-timing.ts scripts/studies/frequent-alarms.ts wasm
 ```
+
+## Joining two excerpts can change coverage across a blank line
+
+We froze the engine at `af15b68`, then assembled [20 diagnostics and
+20 sensitive excerpts](../../scripts/studies/bundles.ts). We scanned each
+one alone, all ordered pairs of different diagnostics and both orders
+of each diagnostic paired with a sensitive excerpt. Each pair has a
+blank line between its two parts. This produced 1,220 inputs from 40
+source excerpts.
+
+On desktop WebAssembly the final engine replaced text in 67 of 400
+clean documents. The demo left all 400 intact. Both changed text on
+the clean side of some of the 800 mixed documents. The following
+counts compare the same excerpt scanned alone and in a mixed document
+with the same engine at `af15b68`.
+
+| WebAssembly model | Controls newly touched | Controls no longer touched | Pairs losing marked text | Marked units lost |
+| ----------------- | ---------------------: | -------------------------: | -----------------------: | ----------------: |
+| GLiNER            |                      7 |                         17 |                        5 |                51 |
+| Newmean           |                      4 |                          0 |                        1 |                 5 |
+
+The rules-only pipeline had no such changes on these pairs, but it
+left identifying content visible in 205 of the 820 sensitive inputs.
+Stable coverage under concatenation says little about absolute recall.
+
+The [results](bundles.csv) distinguish this comparison from a change of
+engine on an identical input. On desktop WebAssembly, updating the engine
+from `042fbd5` to `af15b68` reduced clean alarms from 163 to 67 and
+exposures from six to five. In the demo the alarms fell from 129 to
+zero and exposures stayed at 42. No backend lost any previously covered
+marked units when comparing engine revisions.
+
+Use the [paired instructions](precision.md#reproduction) with the runner
+from `eb45dbd` and suite `bundles`. Fields containing `joined` compare the
+isolated and combined scans within each revision. The other changes
+compare revisions. The snippets and their combinations are synthetic
+and highly dependent. In particular, five affected pairs need not
+represent five distinct people.

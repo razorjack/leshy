@@ -132,6 +132,24 @@ using the runner at `4248783`. Use no flag for `fresh`, then
 `--validation`, `--highlight` and `--terminal-symbols`. The renderer CSV
 calls the validation split `valid`.
 
+## New examples after the engine was frozen
+
+We made one more [paired comparison](bundles.csv) at the same two
+revisions after freezing `af15b68`. It includes 20 clean excerpts, all
+380 ordered pairs of different clean excerpts, 20 sensitive records and
+800 combinations of a clean excerpt and a sensitive record. Neither
+model lost any previously covered text or introduced any new clean alarms.
+
+| WebAssembly model | Alarms on 400 clean inputs | Clean excerpt touched in 800 mixed inputs | Exposures on 820 sensitive inputs |
+| ----------------- | -------------------------: | ----------------------------------------: | --------------------------------: |
+| Desktop           |                   163 → 67 |                                  181 → 70 |                             6 → 5 |
+| Demo              |                    129 → 0 |                                   144 → 4 |                           42 → 42 |
+
+These 1,220 cases are outside the 47-suite total. They reuse familiar
+formats and give many observations of the same words. The [notebook](observations.md#joining-two-excerpts-can-change-coverage-across-a-blank-line)
+explains how repeating a scan after concatenation can change the result.
+Use the paired runner from `eb45dbd` with suite `bundles`.
+
 ## Evaluation history
 
 We inspected development examples and used validation and previously
