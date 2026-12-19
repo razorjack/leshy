@@ -98,3 +98,19 @@ export const reviewReport = (rows: ReviewRow[]) => {
   });
   return { all, omitted: Object.fromEntries(omit) };
 };
+
+// Integer weights preserve the exact review fraction and let the existing
+// tie calculation handle cutoffs inside a group of identical scores.
+export const reviewMixtures = (rows: ReviewRow[]) => {
+  if (rows.length !== 1536 || rows.filter((row) => row.technical).length !== 384)
+    throw Error("Unexpected review class balance");
+  return [3, 9, 27].flatMap((technicalWeight) => {
+    const weighted = rows.flatMap((row) =>
+      row.technical ? Array<ReviewRow>(technicalWeight).fill(row) : [row],
+    );
+    return policies(weighted, (weighted.length * 154) / rows.length).map((result) => ({
+      technicalWeight,
+      ...result,
+    }));
+  });
+};

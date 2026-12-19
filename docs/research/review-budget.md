@@ -66,3 +66,17 @@ document has one scored target and three quarters contain an identity.
 That class balance could favor reviewing documents with no replacements.
 The suffix probe costs additional inference and can react to unscored
 text. Do not select a shipping policy on these inputs.
+
+## Exploratory sensitivity to the class balance
+
+After seeing the first four adapters, we added a check on the three
+quarters of inputs that contain an identity. Keep all personal examples
+and all scores fixed. Increase the weight of each technical example to
+three, nine or 27, giving identity shares of 50%, 25% or 10%. Retain the
+same review fraction of 154 / 1,536. This gives integer weighted budgets
+of 231, 462 and 1,155. Recompute the cutoff and selection probability
+at the tied score. The number of whole misses stays constant. Only the
+competition for review changes. This is a sensitivity analysis on a
+fixed panel. Extra weight gives no new independent observations. A
+technical document still has one target and a personal document still
+has one identity. Do not extrapolate to documents containing both.

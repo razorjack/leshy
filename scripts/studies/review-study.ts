@@ -7,7 +7,7 @@ import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest } from "../climb/score.ts";
 import { contextTargets, suffixes } from "./matched-context.ts";
 import { calibratedFloor } from "./matched-study.ts";
-import { reviewReport, reviewScores, type ReviewRow } from "./review-budget.ts";
+import { reviewMixtures, reviewReport, reviewScores, type ReviewRow } from "./review-budget.ts";
 
 const config = resolveConfig();
 type Infer = (input: string, index: number, condition: number) => Promise<Prediction[] | null>;
@@ -78,6 +78,7 @@ export const reviewStudy = async (model: Backend, infer: Infer) => {
     predictions: digest(predictions),
     decisions: digest(decisions),
     ...reviewReport(rows),
+    mixtures: reviewMixtures(rows),
   };
 };
 

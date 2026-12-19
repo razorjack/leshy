@@ -1,5 +1,10 @@
 import { expect, it } from "vite-plus/test";
-import { reviewReport, reviewScores, reviewSelection } from "../scripts/studies/review-budget.ts";
+import {
+  reviewMixtures,
+  reviewReport,
+  reviewScores,
+  reviewSelection,
+} from "../scripts/studies/review-budget.ts";
 
 it("ranks empty decisions explicitly and separates added coverage from other variation", () => {
   const probes = Array<string>(32).fill("1000");
@@ -50,4 +55,21 @@ it("counts whole misses without a prediction and recomputes ranks after removing
   expect(result.unreviewedWhole).toBe(0);
   expect(report.omitted["0"]![0]!.counts.whole).toBe(0);
   expect(report.omitted["1"]![0]!.selected.whole).toBeCloseTo(9.6);
+});
+
+it("changes the competition for review without changing the pool of whole misses", () => {
+  const scores = reviewScores("0", "0", [], Array<string>(32).fill("0"));
+  const rows = Array.from({ length: 1536 }, (_, i) => ({
+    scores,
+    layout: "sample",
+    targetMask: "0",
+    technical: i >= 1152,
+  }));
+  const uniform = reviewMixtures(rows).filter((r) => r.policy === "uniform");
+  expect(uniform.map((r) => r.budget)).toEqual([231, 462, 1155]);
+  for (const result of uniform) {
+    expect(result.counts.whole).toBe(1152);
+    expect(result.selected.whole).toBeCloseTo(115.5);
+  }
+  expect(() => reviewMixtures(rows.slice(1))).toThrow("balance");
 });
