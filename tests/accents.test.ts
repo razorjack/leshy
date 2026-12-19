@@ -1,5 +1,35 @@
 import { it, expect } from "vite-plus/test";
 import { accentCases } from "../scripts/studies/accents.ts";
+import { accentReport } from "../scripts/studies/accent-score.ts";
+
+it("keeps complete coverage distinct from reusing one replacement for the same name", () => {
+  const rows = accentCases("development").filter((row) => row.id.endsWith("/repeat"));
+  const report = accentReport();
+  for (const row of rows.slice(0, 2)) {
+    const [mention, field] = row.gold;
+    const spans = row.gold.map(({ start, end }, index) => ({
+      sourceStart: start,
+      sourceEnd: end,
+      fake: index ? "Lee" : "LEE",
+    }));
+    const first = { spans, output: "a", unsafe: false };
+    const split = [
+      { sourceStart: mention!.start, sourceEnd: mention!.end - 1, fake: "A" },
+      { sourceStart: mention!.end - 1, sourceEnd: mention!.end, fake: "B" },
+      { sourceStart: field!.start, sourceEnd: field!.end, fake: "Lee" },
+    ];
+    report.record(row, first, { spans: split, output: "b", unsafe: false });
+  }
+  const groups = report.summary();
+  expect(groups.repeat).toMatchObject({
+    before: { documents: 2, incomplete: 0, comparable: 2, identical: 0, sameIgnoringCase: 2 },
+    after: { documents: 2, incomplete: 0, comparable: 0 },
+    lostLink: 2,
+    gainedLink: 0,
+    changes: { lost: 0, damaged: 0 },
+  });
+  expect(groups["repeat/NFD"]!.lostLink).toBe(1);
+});
 
 it("keeps accent forms canonically equivalent and labels offsets in each actual input", () => {
   const seen = new Set<string>();
