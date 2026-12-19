@@ -53,3 +53,15 @@ or any new masking of technical text. Require evidence beyond the three
 original ticket lines. Keep numerical settings fixed and record
 negative results. The intended grouping of an ambiguous address is a
 fixture choice.
+
+### Additional test before adopting the list change
+
+On development, splitting only semantic person spans still cut into
+demo addresses. A stricter variant requires at least three complete,
+separately predicted names. Before accepting it, check what happens
+when three plausible people form a _single_ business or street name.
+The [additional controls](../../scripts/studies/list-controls.ts) mark
+the entire compound value including its punctuation. Cross 16 triples
+with three separators and six contexts, 288 per pool. This is a
+deliberately adverse reading. A partnership can also be interpreted
+as a list of partners. Keep this interpretation fixed for scoring.

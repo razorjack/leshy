@@ -1,3 +1,4 @@
+import { listControls } from "./list-controls.ts";
 import { separatorCases } from "./separators.ts";
 import { emptyLines, continuationValues, preservedContinuations } from "./empty-lines.ts";
 import { bareLines, bareReferences } from "./bare-lines.ts";
@@ -62,6 +63,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["empty-lines-transfer", () => emptyLines("transfer")],
   ["continuation-values", continuationValues],
   ["continuation-preserve", preservedContinuations],
+  ["list-controls", () => listControls("development")],
+  ["list-controls-transfer", () => listControls("transfer")],
   ["separators", () => separatorCases("development")],
   ["separators-transfer", () => separatorCases("transfer")],
   ["bare-references", bareReferences],

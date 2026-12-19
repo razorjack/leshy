@@ -50,3 +50,18 @@ it("distinguishes sufficient interventions from joint changes and cancellations"
   expect(classifySwap("00", "00", "00", "01")).toBe("cancellation");
   expect(classifySwap("00", "00", "00", "00")).toBe("stable");
 });
+
+import { listControls } from "../scripts/studies/list-controls.ts";
+
+it("marks separators inside a single compound business or address", () => {
+  const unique = new Set<string>();
+  for (const split of ["development", "transfer"] as const) {
+    for (const row of listControls(split)) {
+      unique.add(row.input);
+      const mark = row.gold[0]!;
+      const value = row.input.slice(mark.start, mark.end);
+      if (value.includes('"') || value.match(/ [/·-] /gu)?.length !== 2) throw Error(row.id);
+    }
+  }
+  expect(unique.size).toBe(576);
+});
