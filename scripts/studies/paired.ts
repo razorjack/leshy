@@ -1,3 +1,4 @@
+import { counterpartCases } from "./counterparts.ts";
 import { columnCases } from "./columns.ts";
 import { revisionCases } from "./revisions.ts";
 import { clockCases } from "./clocks.ts";
@@ -48,6 +49,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["highlight", highlightCases],
   ["revisions", () => revisionCases("explore")],
   ["revisions-confirm", () => revisionCases("confirm")],
+  ["counterparts", () => counterpartCases("explore")],
+  ["counterparts-confirm", () => counterpartCases("confirm")],
   ["columns", () => columnCases("explore")],
   ["columns-confirm", () => columnCases("confirm")],
   ["clocks", () => clockCases("explore")],
