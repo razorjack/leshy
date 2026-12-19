@@ -1,3 +1,4 @@
+import { servicePairs } from "./service-pairs.ts";
 import { collisionCases } from "./collisions.ts";
 import { readingCases } from "./readings.ts";
 import { timelineCases } from "./timeline.ts";
@@ -73,6 +74,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["collisions-rotated", () => collisionCases("rotated")],
   ["collisions-shared", () => collisionCases("shared")],
   ["collisions-alias", () => collisionCases("alias")],
+  ["service-pairs", () => servicePairs("explore")],
+  ["service-pairs-confirm", () => servicePairs("confirm")],
   ["readings", () => readingCases("explore")],
   ["readings-confirm", () => readingCases("confirm")],
   ["timeline", () => timelineCases("explore")],
