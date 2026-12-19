@@ -47,3 +47,22 @@ export const serviceReport = () => {
   };
   return { record, summary };
 };
+
+// An alarm on three spellings of the same words in one layout counts
+// once. A combination clears only if every prior alarm clears.
+export const serviceAlarmGroups = () => {
+  const prior = new Set<string>();
+  const retained = new Set<string>();
+  const record = (row: ControlledCase, before: Span[], after: Span[]) => {
+    if (row.gold.length || !before.length) return;
+    const index = row.id.split("/").at(-4);
+    if (!index) throw new Error("Missing vocabulary index " + row.id);
+    const key = index + "/" + row.format;
+    prior.add(key);
+    if (after.length) retained.add(key);
+  };
+  return {
+    record,
+    summary: () => ({ alarmGroups: prior.size, clearedGroups: prior.size - retained.size }),
+  };
+};

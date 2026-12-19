@@ -1,7 +1,7 @@
 import { programValues } from "./program-values.ts";
 import { programCases } from "./program-output.ts";
-import { serviceReport } from "./service-score.ts";
-import { serviceOrder, servicePairs } from "./service-pairs.ts";
+import { serviceAlarmGroups, serviceReport } from "./service-score.ts";
+import { serviceCells, serviceOrder, servicePairs } from "./service-pairs.ts";
 import { collisionCases } from "./collisions.ts";
 import { readingCases } from "./readings.ts";
 import { timelineCases } from "./timeline.ts";
@@ -46,6 +46,7 @@ import { loadWasm } from "./wasm-desktop.ts";
 import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ...serviceCells.map(({ name, rows }) => [`service-pairs-${name}`, rows] as const),
   ["program-values", programValues],
   ["program", programCases],
   ["widgets", () => widgetCases("explore")],
@@ -201,6 +202,7 @@ const predictions: string[] = [];
 const wasmPredictions: string[] = [];
 let wasm: Awaited<ReturnType<typeof runtime>> | undefined;
 const changes = pairedChanges();
+const grouped = name.startsWith("service-pairs-") ? serviceAlarmGroups() : undefined;
 try {
   if (compareWasm) wasm = await runtime(backend === "desktop" ? "wasm" : "demo-wasm");
   for (const row of rows) {
@@ -213,6 +215,7 @@ try {
     if (wasm) wasmPredictions.push(digest(next));
     const b = await after.run(row, next);
     changes.record(row, a, b);
+    grouped?.record(row, a.spans, b.spans);
   }
 } finally {
   await Promise.all([release?.(), wasm?.release?.()]);
@@ -228,6 +231,7 @@ console.log(
       before: before.summary(),
       after: after.summary(),
       changes: changes.counts,
+      grouped: grouped?.summary(),
     },
     null,
     2,

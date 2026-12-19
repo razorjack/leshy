@@ -171,3 +171,60 @@ export const serviceOrder = (split: Split) => {
   }
   return rows;
 };
+
+// Cross three factors independently. The older confirmation set supplies
+// the familiar levels. "Other" levels deliberately miss the old matcher.
+const otherLabels = [
+  ["Fraud Detector", "Retry Payment"],
+  ["Kafka Consumer", "Sign Out"],
+  ["Token Refresher", "Rotate Keys"],
+  ["Invoice Renderer", "Issue Refund"],
+  ["Usage Meter", "Pause Subscription"],
+  ["Certificate Authority", "Revoke Certificate"],
+  ["Webhook Receiver", "Replay Delivery"],
+  ["Spam Classifier", "Block Sender"],
+  ["Reminder Bot", "Snooze Reminder"],
+  ["Payroll Bridge", "Approve Timesheet"],
+] as const;
+
+const otherPatterns = {
+  event: 'level=info service="@" event="%" done=false',
+  change: '{"old":"%","new":"@"}',
+  tuple: 'publish(["@", "%", 348])',
+  table: 'seq;component;operation\r\n75;"@";"%"',
+  assignment: "Case 386 sent to @ (%) for approval.",
+  call: 'analytics.track("%", "@")',
+};
+
+const axes = ["familiar", "other"] as const;
+type Axis = (typeof axes)[number];
+
+export const serviceCross = (subject: Axis, operation: Axis, syntax: Axis) => {
+  const rows: PrecisionCase[] = [];
+  const templates = syntax === "familiar" ? layouts.confirm : otherPatterns;
+  for (const [index, [service, command, person]] of vocabulary.confirm.entries()) {
+    const [otherService, otherCommand] = otherLabels[index]!;
+    const actors = styles(subject === "familiar" ? service : otherService);
+    const actions = styles(operation === "familiar" ? command : otherCommand);
+    for (const [style, actor] of actors.entries()) {
+      const pairs = variants(actor, actions[style]!, styles(person)[style]!);
+      for (const [format, template] of Object.entries(templates)) {
+        if (format === "parties") continue;
+        for (const [variant, pair] of pairs.entries()) {
+          const id = [subject, operation, syntax, index, style, format, variant].join("/");
+          rows.push(render(id, format, template, pair));
+        }
+      }
+    }
+  }
+  return rows;
+};
+
+export const serviceCells = axes.flatMap((actor) =>
+  axes.flatMap((action) =>
+    axes.map((layout) => ({
+      name: [actor, action, layout].join("-"),
+      rows: () => serviceCross(actor, action, layout),
+    })),
+  ),
+);
