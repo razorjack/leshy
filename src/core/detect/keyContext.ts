@@ -1,6 +1,6 @@
 import { qualifiedRanges } from "./qualified.ts";
 import { AFFILIATION_KEY, isExplicitCompany } from "./companies.ts";
-import { isRoleLabel } from "./operational.ts";
+import { isRoleLabel, isTradingLabel } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
 import { isTechnicalName } from "./codeNoise.ts";
 import { completePersonField, extendValue, unwrapValue } from "./fieldValue.ts";
@@ -254,7 +254,8 @@ const isRetryCount = (input: string, { quoted, value, valueEnd }: KeyValue): boo
 // Only infer a missing key from a complete, delimited value. A free-text
 // message or an unquoted token can end in a legal form by coincidence.
 const inferredCompany = (pair: KeyValue, detectors: Detector[]) => {
-  if (!pair.quoted || !isExplicitCompany(pair.value)) return;
+  if (!pair.quoted || !(isExplicitCompany(pair.value) || isTradingLabel(pair.key, pair.value)))
+    return;
   return detectorForField(field("company", pair.value, pair.valueStart), detectors);
 };
 

@@ -63,10 +63,21 @@ const COLUMN = /([;|\t]) *(\p{L}[\p{L}\p{M}’'&.\d -]{1,159})(?=\1)/dgu;
 const MESSAGE_VALUE =
   /^(?:[+-]|(?:\[\d\d:\d\d(?::\d\d)?\] Bot|Subject|[\w.]{0,60}(?:Error|Exception|Failure)):)[ \t]+(\p{L}[\p{L}\p{M}’'&.\d -]{1,159})(?=$|[;|])/dgmu;
 
+// A parenthetical qualifier can name a company even when the
+// preceding assignee is a service. Require the complete legal form.
+const PARENTHETICAL = /\((\p{L}[\p{L}\p{M}’'&.\d \t-]{1,159})\)/dgu;
+
 const explicitCompanies = (input: string, records: Records) => {
   for (const match of input.matchAll(COLUMN)) {
     const text = match[2]!.trimEnd();
     if (isExplicitCompany(text)) records.fields.push(field("company", text, match.indices![2]![0]));
+  }
+  for (const match of input.matchAll(PARENTHETICAL)) {
+    const text = match[1]!.trimEnd();
+    if (!isExplicitCompany(text)) continue;
+    const [start, end] = match.indices![1]!;
+    records.fields.push(field("company", text, start));
+    records.syntax.push({ start: start - 1, end: start }, { start: end, end: end + 1 });
   }
   for (const match of input.matchAll(MESSAGE_VALUE)) {
     const text = match[1]!.trimEnd();

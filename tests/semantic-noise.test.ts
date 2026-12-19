@@ -1052,3 +1052,73 @@ describe("partial predictions on diagnostics and counters", () => {
     expect(await scrubbed(input, "person", value)).not.toContain(value);
   });
 });
+
+describe("service and command pairs", () => {
+  it.each([
+    '{"actor":"Mail Processor","object":"Open Table"}',
+    'assignee="Mail Processor" title="Open Table" ref=21',
+    'event.dispatch(["Mail Processor", "Open Table", 75])',
+    'at service.notify("Open Table", "Mail Processor")',
+    '- value: "Open Table"\r\n+ value: "Mail Processor"',
+    '{"before":"Open Table","after":"Mail Processor"}',
+    'id,owner,summary\n5,"Mail Processor","Open Table"',
+    "Request routed to Mail Processor (Open Table) for review.",
+  ])("keeps complete paired values and partial model matches in %s", async (input) => {
+    expect(await scrubbed(input, "org", "Mail Processor", "Open Table")).toBe(input);
+    expect(await scrubbed(input, "person", "Mail", "Table")).toBe(input);
+  });
+
+  it("uses the service vocabulary only with an adjacent command", async () => {
+    const input = 'dispatch(["Job Worker", "Open  Table", 73])';
+    expect(await scrubbed(input, "org", "Job Worker", "Open  Table")).toBe(input);
+    const client = 'dispatch(["Job Worker", "Stone Woodland", 73])';
+    expect(await scrubbed(client, "org", "Job Worker", "Stone Woodland")).not.toContain(
+      "Job Worker",
+    );
+    const person = 'dispatch(["Nina Kay", "Open Table", 73])';
+    expect(await scrubbed(person, "org", "Nina Kay", "Open Table")).not.toContain("Nina Kay");
+  });
+
+  it("retains a declared business across case and spacing changes", async () => {
+    const input = 'emit("Job Watcher", "Open  Table")\ncompany="open table Ltd"';
+    const result = await scrubbed(input, "org", "Job Watcher", "Open  Table");
+    expect(result).toContain("Job Watcher");
+    expect(result.toLowerCase()).not.toContain("table");
+  });
+
+  it.each([
+    'company="Mail Processor" vendor="Open Table"',
+    'actor="Mail Processor"\nobject="Open Table"',
+    'id,company,customer\n5,"Mail Processor","Open Table"',
+    'owner="Mail Processor" object="Open Table LLC"',
+    'register("Mail Processor", "Open Table")',
+  ])("does not suppress the company in %s", async (input) => {
+    expect(await scrubbed(input, "org", "Open Table")).not.toContain("Open Table");
+  });
+
+  it("keeps the parentheses around company names, including a model span crossing the bracket", async () => {
+    const input = "Ticket assigned to Nina Kay (Open Table LLC).";
+    expect(await scrubbed(input, "org", "Open Table LLC)")).toMatch(
+      /^Ticket assigned to (?!Nina Kay)[^()]+ \([^()]+\)\.$/,
+    );
+    const result = await scrub(input, { config });
+    expect(
+      result.replacements.map(({ sourceStart, sourceEnd }) => input.slice(sourceStart, sourceEnd)),
+    ).toEqual(["Nina Kay", "Open Table LLC"]);
+  });
+
+  it("distinguishes commercial parties from technical controls without a model", async () => {
+    const input = 'button="Upload File" supplier="Download File" vendor="Connection reset"';
+    const result = await scrub(input, { config });
+    expect(result.output).toMatch(
+      /^button="Upload File" supplier="(?!Download File)[^"]+" vendor="Connection reset"$/,
+    );
+  });
+
+  it("keeps repeat protection when a trading name also appears on a button", async () => {
+    const input = 'button="Download File" supplier="Download File"';
+    const result = await scrub(input, { config });
+    expect(result.replacements).toHaveLength(2);
+    expect(result.output).not.toContain("Download File");
+  });
+});

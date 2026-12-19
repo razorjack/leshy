@@ -1,5 +1,6 @@
 import type { Span } from "../types.ts";
-import type { Range } from "./ranges.ts";
+import { sortMerged, type Range } from "./ranges.ts";
+import { servicePairs } from "./servicePairs.ts";
 import { statusHeadings } from "./statusMessages.ts";
 
 type Label = Range & { value: string };
@@ -57,14 +58,15 @@ export const filterControlLabels = (input: string, spans: Span[], captions: Rang
   if (!spans.length) return spans;
   const headings = input.includes(":") ? statusHeadings(input) : [];
   const remaining = filterLabels(input, spans, headings, SPEAKERS);
-  if (!captions.length) return remaining;
-  const cells = captions.map(({ start, end }) => ({
+  const pairs = servicePairs(input);
+  if (!captions.length && !pairs.length) return remaining;
+  const cells = sortMerged([...captions, ...pairs]).map(({ start, end }) => ({
     start,
     end,
     value: input
       .slice(start, end)
       .toLowerCase()
-      .replace(/[ &-]+/g, " "),
+      .replace(/[ \t&-]+/g, " "),
   }));
   return filterLabels(input, remaining, cells, LITERALS);
 };

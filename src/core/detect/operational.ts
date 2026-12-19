@@ -13,8 +13,19 @@ const OPERATIONAL_LABEL =
 // as Branch or Walker carries no evidence of a technical label by itself.
 const ROLE =
   /^(?:customer|technical|client|support|security|release|operations|engineering|help|service|billing|system|incident|build|sales|site|migration|deployment|automated|continuous|product|project|account|test) (?:manager|operator|owner|success|support|engineer|reliability|integration|review|response|account|agent|team|administrator|department|desk|center|bot|automation|lead|admin)$/i;
-const PROCESS =
-  /^(?:access|alert|archive|audit|backup|batch|build|cache|cloud|data|deploy|deployment|download|email|event|export|file|import|inbox|local|mail|message|metrics|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|scheduler|search|service|session|storage|sync|task|upload|web|webhook) (?:adapter|agent|bot|client|collector|connector|consumer|controller|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|watcher|worker)$/i;
+const PROCESS_KIND =
+  /(?:adapter|agent|bot|client|collector|connector|consumer|controller|daemon|dispatcher|engine|handler|hook|job|listener|loader|manager|monitor|pipeline|process|processor|publisher|queue|relay|router|runner|scheduler|server|service|stage|task|watcher|worker)/;
+const PROCESS = new RegExp(
+  `^(?:access|alert|archive|audit|backup|batch|build|cache|cloud|data|deploy|deployment|download|email|event|export|file|import|inbox|local|mail|message|metrics|network|notification|offline|online|payment|pipeline|queue|relay|remote|request|routing|scheduler|search|service|session|storage|sync|task|upload|web|webhook) ${PROCESS_KIND.source}$`,
+  "i",
+);
+
+// A process name such as "Job Worker" can be a real speaker.
+// Require a paired command before treating these subjects as services.
+const PAIRED_PROCESS = new RegExp(
+  `^(?:api|application|authentication|billing|connection|database|device|document|error|image|index|job|log|media|memory|package|packet|query|report|resource|security|stream|system|token|transaction|workflow) ${PROCESS_KIND.source}$`,
+  "i",
+);
 
 const UNASSIGNED =
   /^(?:unassigned|(?:all|no) (?:users|members|contributors|reviewers?|authors?|owners?|approvers?|assignees?))$/i;
@@ -100,11 +111,39 @@ const CONTROL_TERM =
 
 const NAVIGATION =
   /^(?:(?:advanced|global|quick|saved|recent) (?:search|searches|filters?|files?|projects?|items?)|(?:save|export|download|open|run) as|(?:read|learn|show|load) more|(?:lock|home|full|welcome|start|login) screen|(?:command|color) palette|(?:active|current|open|recent) (?:connections|sessions|tabs|windows))$/i;
+const JOB_COMPONENT =
+  /^job (?:watcher|listener|handler|controller|runner|scheduler|queue|manager|worker|processor|agent|server|service)$/i;
+const SETTINGS_PANEL =
+  /^(?:(?:desktop|browser|display|device|system|network|privacy|advanced) (?:settings|options|preferences)|(?:local|remote) (?:desktop|access|admin|administrator)|(?:file|data|image|project|database) (?:export|import)|(?:package|container|image) registry)$/i;
+const TECHNICAL_CONTROL =
+  /^(?:(?:access|control|resource|security|user|consumer) group|(?:health|connection|system|permission|security) check|(?:connection|network|session|password) reset|(?:customer|data|network|web|system) services?)$/i;
+export const isProcessOrComponent = (value: string) => {
+  if (value.length > 64) return false;
+  const label = value.replace(/[ \t]+/g, " ");
+  return PROCESS.test(label) || PAIRED_PROCESS.test(label) || label.match(COMPONENT)?.[0] === label;
+};
+
 const isCaption = (value: string) =>
+  JOB_COMPONENT.test(value) ||
+  SETTINGS_PANEL.test(value) ||
+  TECHNICAL_CONTROL.test(value) ||
   isServiceLabel(value) ||
   isInterfaceLabel(value, true) ||
   CONTROL_TERM.test(value) ||
   NAVIGATION.test(value);
+
+// A complete label can also be the trading name of a supplier.
+// Placeholders and free-text values are too weak to infer a company.
+export const isTradingLabel = (key: string, text: string) => {
+  if (text.length > 64 || !/^(?:vendor|supplier|customer)$/i.test(key)) return false;
+  const label = text.replace(/[ \t]+/g, " ");
+  return (
+    isInterfaceLabel(label, true) ||
+    isProcessOrComponent(label) ||
+    NAVIGATION.test(label) ||
+    SETTINGS_PANEL.test(label)
+  );
+};
 
 export const captionRanges = (input: string): Range[] => {
   const ranges = [];
@@ -122,17 +161,13 @@ export const captionRanges = (input: string): Range[] => {
 // Parsed fields also cover table columns and markup. A category may
 // name a group, so use a narrower vocabulary there.
 const CAPTION_KEY = /^(?:button|action|menu|caption|command|label|aria-label|placeholder)$/i;
-const JOB_COMPONENT =
-  /^job (?:watcher|listener|handler|controller|runner|scheduler|queue|manager|worker|processor|agent|server|service)$/i;
 export const isCaptionKey = (key: string) => CAPTION_KEY.test(key) || /^category$/i.test(key);
 
-const SETTINGS_PANEL =
-  /^(?:(?:desktop|browser|display|device|system|network|privacy|advanced) (?:settings|options|preferences)|(?:local|remote) (?:desktop|access|admin|administrator)|(?:file|data|image|project|database) (?:export|import)|(?:package|container|image) registry)$/i;
 export const isTableCaption = (key: string, value: string) => {
   if (value.length > 64 || !isCaptionKey(key)) return false;
   const label = value.replace(/ +/g, " ");
   if (/^category$/i.test(key)) return isCommand(label, true) || JOB_COMPONENT.test(label);
-  return JOB_COMPONENT.test(label) || SETTINGS_PANEL.test(label) || isCaption(label);
+  return isCaption(label);
 };
 
 export const operationalRanges = (input: string, fields: KeyValue[]): Range[] => {

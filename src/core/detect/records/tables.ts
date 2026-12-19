@@ -1,5 +1,6 @@
 import { isDisplayName } from "../names.ts";
-import { isCaptionKey, isTableCaption } from "../operational.ts";
+import { isActionField, isServiceAction } from "../servicePairs.ts";
+import { isCaptionKey, isRoleField, isTableCaption } from "../operational.ts";
 import { isExplicitCompany } from "../companies.ts";
 import { field, isBareLiteral } from "../keyContext.ts";
 import type { Cell, IsField, Records } from "./types.ts";
@@ -91,12 +92,24 @@ const addCell = (records: Records, header: Cell, value: Cell): void => {
   records.fields.push(field(header.value, value.value, value.start));
 };
 
+const serviceColumns = (records: Records, headers: Cell[], cells: Cell[]) => {
+  for (let i = 1; i < headers.length; i++) {
+    if (!isRoleField(headers[i - 1]!.value) || !isActionField(headers[i]!.value)) continue;
+    const actor = cells[i - 1]!;
+    const action = cells[i]!;
+    if (!isServiceAction(actor.value, action.value)) continue;
+    for (const { start, value } of [actor, action])
+      records.captions.push({ start, end: start + value.length });
+  }
+};
+
 /**
  * Pairs a row with its headers. A row with a stray separator no longer lines
  * up, so every cell is read from both ends: one of the two is right.
  */
 export const addRow = (records: Records, headers: Cell[], cells: Cell[]): boolean => {
   const skew = cells.length - headers.length;
+  if (!skew) serviceColumns(records, headers, cells);
   if (Math.abs(skew) > MAX_SKEW) return false;
   for (const [index, header] of headers.entries()) {
     const fromLeft = cells[index];
