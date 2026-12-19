@@ -2970,3 +2970,40 @@ it on the other input. The demo lacked an overlapping prediction in
 32 of 36 losses. These are interventions on already decoded predictions.
 Repeat on new authored language before drawing conclusions about other
 conversations.
+
+## The resolver can amplify variation hidden by a stable model mask
+
+In the [eleven-model suffix study](matched-context.md), every target
+kept its original text, position and tokenized input length across
+32 contexts. The first context reproduced exactly on every repeat.
+GLiNER X-Small changed the decoded mask on 97 of 1,536 targets.
+The resolved mask changed on 120, only 29 of them shared with the
+first set. Exchanging only the prefix scores reproduced every final
+mask in 50 cases with fixed prefix span geometry. The label
+`Browse Catalog` crossed a resolver threshold even while its model
+span stayed fixed. Ten other pipelines had fewer varying targets
+after resolution, although some also introduced new changes.
+
+[Reproduce both stages](matched-context.md#reproduction) and count
+changes in both directions. The matched words still vary in content
+and token identity. The comparison does not locate a cause inside
+the model. It uses native benchmark adapters and a fixed resolver.
+Test whether the affected targets recur under shipping inference.
+
+## An error ranking can exclude nearly every error
+
+Under the first suffix, the `privacy` adapter had a confidence AUC of
+0.924 and a cross-context agreement AUC of 0.942 among model hits.
+Only **two of 445 incorrect masks** had a hit. Ranking the errors
+that carry scores excluded the other 443. On GLiNER X-Small the
+corresponding fraction was 352 of 353. These rankings address very
+different subsets even on identical documents.
+
+The [reference rotation](matched-context.md#error-ranking-depends-on-which-predictions-are-eligible)
+also changed which ranking looked better. For Newmean Small,
+agreement beat confidence in three of 32 raw comparisons with all
+roles and all 32 with technical labels excluded. Use a fixed review
+budget and count every unflagged identity, including those with no
+model prediction. A follow-up should identify candidate regions without
+seeing their gold positions. The current result uses synthetic targets
+and a known comparison region, so it cannot establish review utility.

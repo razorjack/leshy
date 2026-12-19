@@ -94,6 +94,12 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Equal-length suffixes on eleven models](matched-context.md)
+  separated raw mask changes from final ones. Check
+  [runtime transfer](context-runtime.md) on the same inputs. Evaluate
+  error ranking under a fixed review budget without gold locations.
+  Count silent misses even when neither model emits a prediction.
+
 - [Splitting at known ticket boundaries](ticket-scope.md#splitting-at-a-known-boundary)
   exposed dialogue references on the demo and with rules alone. Test
   layouts where record boundaries can be inferred independently. Score
@@ -149,5 +155,4 @@ These are open questions, not claims of novelty.
 - [Services, UI commands and technical labels](service-pairs.md) tested
   role changes and reordered records. Next, try localized controls,
   real-word service names in free-form chat and several intervening
-  fields. Extend the [suffix experiment](observations.md#an-unrelated-name-removed-every-remaining-false-alarm-on-a-service-record)
-  with matched token counts and independent changes to the key and value.
+  fields.
