@@ -31,7 +31,7 @@ import { precisionCases } from "./precision.ts";
 import { transferCases } from "./transfer.ts";
 import { loadDemo, loadShipping } from "./shipping.ts";
 import { loadWasm } from "./wasm-desktop.ts";
-import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
+import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
   ["development", development],
@@ -154,16 +154,7 @@ const { infer, release } = await runtime(backend);
 const predictions: string[] = [];
 const wasmPredictions: string[] = [];
 let wasm: Awaited<ReturnType<typeof runtime>> | undefined;
-const changes = {
-  lost: 0,
-  gained: 0,
-  damaged: 0,
-  restored: 0,
-  lossDocuments: 0,
-  newUnsafe: 0,
-  resolvedUnsafe: 0,
-  differentOutputs: 0,
-};
+const changes = pairedChanges();
 try {
   if (compareWasm) wasm = await runtime(backend === "desktop" ? "wasm" : "demo-wasm");
   for (const row of rows) {
@@ -175,15 +166,7 @@ try {
     if (!next) throw new Error("Missing WebAssembly inference");
     if (wasm) wasmPredictions.push(digest(next));
     const b = await after.run(row, next);
-    if (a.output !== b.output) changes.differentOutputs++;
-    if (a.unsafe && !b.unsafe) changes.resolvedUnsafe++;
-    const delta = coverageDelta(row, a.spans, b.spans);
-    changes.lost += delta.lost;
-    changes.gained += delta.gained;
-    changes.damaged += delta.damaged;
-    changes.restored += delta.restored;
-    if (delta.lost) changes.lossDocuments++;
-    if (b.unsafe && !a.unsafe) changes.newUnsafe++;
+    changes.record(row, a, b);
   }
 } finally {
   await Promise.all([release?.(), wasm?.release?.()]);
@@ -198,7 +181,7 @@ console.log(
       wasmPredictions: compareWasm ? digest(wasmPredictions) : undefined,
       before: before.summary(),
       after: after.summary(),
-      changes,
+      changes: changes.counts,
     },
     null,
     2,

@@ -36,3 +36,47 @@ export const touchedControl = (row: ControlledCase, spans: Span[]) =>
   !!row.controls?.some(({ start, end }) =>
     spans.some(({ sourceStart, sourceEnd }) => sourceStart < end && start < sourceEnd),
   );
+
+type Observation = { output: string; spans: Span[]; unsafe: boolean };
+
+export const pairedChanges = () => {
+  const counts = {
+    lost: 0,
+    gained: 0,
+    damaged: 0,
+    restored: 0,
+    lossDocuments: 0,
+    damageDocuments: 0,
+    newUnsafe: 0,
+    resolvedUnsafe: 0,
+    newAlarms: 0,
+    clearedAlarms: 0,
+    newMixed: 0,
+    clearedMixed: 0,
+    differentOutputs: 0,
+  };
+
+  const record = (row: ControlledCase, before: Observation, after: Observation) => {
+    if (before.output !== after.output) counts.differentOutputs++;
+    // Regression probes specify forbidden fragments, not a complete annotation.
+    if (row.fragments) return;
+    if (before.unsafe && !after.unsafe) counts.resolvedUnsafe++;
+    if (after.unsafe && !before.unsafe) counts.newUnsafe++;
+    if (!row.gold.length) {
+      if (!before.spans.length && after.spans.length) counts.newAlarms++;
+      if (before.spans.length && !after.spans.length) counts.clearedAlarms++;
+    }
+    const wasMixed = touchedControl(row, before.spans);
+    const nowMixed = touchedControl(row, after.spans);
+    if (!wasMixed && nowMixed) counts.newMixed++;
+    if (wasMixed && !nowMixed) counts.clearedMixed++;
+    const delta = coverageDelta(row, before.spans, after.spans);
+    counts.lost += delta.lost;
+    counts.gained += delta.gained;
+    counts.damaged += delta.damaged;
+    counts.restored += delta.restored;
+    if (delta.lost) counts.lossDocuments++;
+    if (delta.damaged) counts.damageDocuments++;
+  };
+  return { counts, record };
+};

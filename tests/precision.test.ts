@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { coverageDelta, touchedControl } from "../scripts/studies/coverage-delta.ts";
+import { coverageDelta, pairedChanges, touchedControl } from "../scripts/studies/coverage-delta.ts";
 import { precisionCases } from "../scripts/studies/precision.ts";
 
 it("keeps matched comparisons aligned and confirmation messages disjoint", () => {
@@ -59,4 +59,40 @@ it("reports offset losses even if total masked length and document risk are unch
   expect(touchedControl(row, before)).toBe(false);
   expect(touchedControl(row, after)).toBe(true);
   expect(touchedControl({ ...row, gold: [] }, after)).toBe(false);
+});
+
+it("reports offset losses and clean or mixed alarms even when totals cancel", () => {
+  const row = {
+    id: "case",
+    format: "text",
+    input: "abc def",
+    gold: [],
+    controls: [{ start: 4, end: 7 }],
+  };
+  const clean = { spans: [], unsafe: false, output: "original" };
+  const changed = { spans: [{ sourceStart: 4, sourceEnd: 7 }], unsafe: false, output: "changed" };
+  const changes = pairedChanges();
+  changes.record(row, clean, changed);
+  changes.record(row, changed, clean);
+  changes.record({ ...row, fragments: ["abc"] }, clean, changed);
+  const mixed = { ...row, gold: [{ start: 0, end: 3, type: "person" }] };
+  const covered = { spans: [{ sourceStart: 0, sourceEnd: 3 }], unsafe: false, output: "masked" };
+  const exposed = { ...changed, unsafe: true };
+  changes.record(mixed, covered, exposed);
+  changes.record(mixed, exposed, covered);
+  expect(changes.counts).toEqual({
+    gained: 3,
+    lost: 3,
+    restored: 6,
+    damaged: 6,
+    damageDocuments: 2,
+    lossDocuments: 1,
+    newUnsafe: 1,
+    resolvedUnsafe: 1,
+    newAlarms: 1,
+    clearedAlarms: 1,
+    newMixed: 1,
+    clearedMixed: 1,
+    differentOutputs: 5,
+  });
 });
