@@ -13,6 +13,7 @@ import { qualifiedCases } from "./qualified.ts";
 import { homonymCases } from "./homonyms.ts";
 import { canonicalReport } from "./canonical-score.ts";
 import { canonicalCases } from "./canonical.ts";
+import { httpCases } from "./http.ts";
 import { echoCases } from "./echoes.ts";
 import { declarationCases } from "./declarations.ts";
 import { businessCases } from "./business.ts";
@@ -41,6 +42,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["homonyms-confirm", () => homonymCases("confirm")],
   ["canonical", () => canonicalCases("explore")],
   ["canonical-confirm", () => canonicalCases("confirm")],
+  ["http", () => httpCases("explore")],
+  ["http-confirm", () => httpCases("confirm")],
   ["echoes", () => echoCases("explore")],
   ["echoes-confirm", () => echoCases("confirm")],
   ["declarations", () => declarationCases("explore")],
