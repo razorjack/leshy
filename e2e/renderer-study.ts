@@ -1,5 +1,4 @@
 import { mkdtempDisposableSync, readdirSync } from "node:fs";
-import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { _electron, chromium, type Page } from "@playwright/test";
@@ -154,15 +153,16 @@ const scan = async (page: Page, directory: string) => {
 const desktop = async () => {
   const profile = mkdtempDisposableSync(join(tmpdir(), "leshy-edition-"));
   try {
+    // Let Playwright load the local Electron package so it can attach
+    // before app readiness and window creation.
     const app = await _electron.launch({
-      executablePath: createRequire(import.meta.url)("electron"),
       args: [
         ".",
         "--user-data-dir=" + profile.path,
         "--use-mock-keychain",
         "--allow-pre-commit-input",
       ],
-      timeout: 90_000,
+      timeout: 30_000,
     });
     try {
       const page = await app.firstWindow({ timeout: 15_000 });
