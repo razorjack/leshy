@@ -5,7 +5,7 @@ import type { Detector, Span } from "../types.ts";
 import { TIMESTAMP } from "../preserve.ts";
 import { frameRanges, isCodeName } from "./codeNoise.ts";
 import { hasLegalForm, TRADING_PARTY } from "./companies.ts";
-import { isSpeaker } from "./names.ts";
+import { isKnownPerson, isSpeaker } from "./names.ts";
 import { isGivenName } from "../generate/givenNames.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
 
@@ -163,6 +163,58 @@ const partyFields = (fields: KeyValue[], input: string) => {
   return sortMerged(ranges);
 };
 
+const adjacentName = (input: string, range: Range, text: string) => {
+  if (!/^[\p{Script=Latin}\p{M}]{2,48}$/u.test(text)) return false;
+  const before = /(?<![\p{L}\p{M}\d_])[\p{Script=Latin}\p{M}]{2,40}[ \t]{1,6}$/u.exec(
+    input.slice(Math.max(0, range.start - 48), range.start),
+  )?.[0];
+  if (before && isKnownPerson(before + text)) return true;
+  const after = /^[ \t]{1,6}[\p{Script=Latin}\p{M}]{2,40}(?![\p{L}\p{M}\d_])/u.exec(
+    input.slice(range.end, range.end + 48),
+  )?.[0];
+  return !!after && (isKnownPerson(text + after) || hasLegalForm(text + after));
+};
+
+// Token classifiers can return a suffix of a word. GLiNER can also split
+// inside a name at a decomposed accent. Only extend through Latin letters
+// and marks when the complete text has independent evidence of a name.
+const completeWord = (span: Span, input: string): Span => {
+  if (span.type !== "person" && span.type !== "org") return span;
+  if (!/[\p{Script=Latin}\p{M}]/u.test((input[span.start - 1] ?? "") + (input[span.end] ?? "")))
+    return span;
+  const left = input.slice(Math.max(0, span.start - 64), span.start);
+  const right = input.slice(span.end, span.end + 64);
+  const prefix = /[\p{Script=Latin}\p{M}]+$/u.exec(left)?.[0] ?? "";
+  const suffix = /^[\p{Script=Latin}\p{M}]+/u.exec(right)?.[0] ?? "";
+  const start = span.start - (/^[\p{Script=Latin}\p{M}]/u.test(span.text) ? prefix.length : 0);
+  const end = span.end + (/[\p{Script=Latin}\p{M}]$/u.test(span.text) ? suffix.length : 0);
+  if (start === span.start && end === span.end) return span;
+  if (
+    /[\p{L}\p{M}\d_\\@]/u.test(input[start - 1] ?? "") ||
+    /[\p{L}\p{M}\d_@]/u.test(input[end] ?? "")
+  )
+    return span;
+  const text = input.slice(start, end);
+  if (!isKnownPerson(text) && !hasLegalForm(text) && !adjacentName(input, { start, end }, text))
+    return span;
+  return { ...span, start, end, text };
+};
+
+const completeNames = (input: string, spans: Span[], syntax: Range[], structural: Span[]) => {
+  let taken: Range[] | undefined;
+  return spans.map((span) => {
+    const word = completeWord(span, input);
+    if (word === span) return span;
+    // Do not steal characters from a neighboring prediction. A partial
+    // overlap can change which span survives conflict resolution.
+    taken ??= sortMerged([...spans, ...syntax, ...structural]);
+    if (word.start < span.start && intersects(taken, { start: word.start, end: span.start }))
+      return span;
+    if (word.end > span.end && intersects(taken, { start: span.end, end: word.end })) return span;
+    return word;
+  });
+};
+
 /**
  * Model output the rules know better than to trust: pure timestamps and bare
  * numbers, spans in key position (right before `:`, `=>` or `=`), and — for
@@ -193,7 +245,7 @@ export const filterSemantic = (
   const parties = partyFields(keyValues, input);
   const syntax = syntaxRanges(input, [...recordSyntax, ...labels], parties, keyValues);
 
-  return alignEscapes(semantic, input)
+  const accepted = alignEscapes(semantic, input)
     .flatMap((span) => splitCells(span, input))
     .flatMap((span) => cutAtSpeaker(span, speakers))
     .flatMap((span) => trimSyntax(span, syntax, input))
@@ -204,6 +256,7 @@ export const filterSemantic = (
       if (uncertainTypes.has(span.type)) return intersects(structuralRegions, span);
       return true;
     });
+  return completeNames(input, accepted, syntax, structural);
 };
 
 /** `Żaneta Grudzień`, `Krystian Żurawski, Koper s.c.` */
