@@ -56,7 +56,7 @@ const schemaFields = (input: string, records: Records, pattern: RegExp, containe
     // A default belongs to the declared field, not to the key "default".
     if (match.groups?.initializer && !initializer(records, match[1]!, input, end)) continue;
     records.syntax.push(context, { start, end });
-    records.typeStarts.add(match.indices![2]![0]);
+    records.syntaxStarts.add(match.indices![2]![0]);
   }
 };
 
@@ -71,7 +71,7 @@ export const scanDeclarations = (input: string, records: Records) => {
     const assigned = initializer(records, match[1]!, input, end);
     if (!context && !assigned) continue;
     if (context) records.syntax.push(context);
-    records.typeStarts.add(match.indices![2]![0]);
+    records.syntaxStarts.add(match.indices![2]![0]);
     records.syntax.push({ start, end });
   }
 };

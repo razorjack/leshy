@@ -11,8 +11,8 @@ export interface Records {
   syntax: Range[];
   /** Field names that sit in value position, as in `{"name":"phone"}`. */
   labels: Range[];
-  /** A key scanner may read a type annotation as an unquoted value. */
-  typeStarts: Set<number>;
+  /** Positions where the key scanner would read syntax as an unquoted value. */
+  syntaxStarts: Set<number>;
 }
 
 /** True when an enabled detector claims the name as a field. */

@@ -4,6 +4,7 @@ import { detectorForField, field } from "../keyContext.ts";
 import { scanAssignments } from "./assignments.ts";
 import { scanContacts, scanDirectory } from "./contacts.ts";
 import { scanDeclarations } from "./declarations.ts";
+import { scanHttp } from "./http.ts";
 import { scanLiterals } from "./literals.ts";
 import { scanMarkup } from "./markup.ts";
 import { scanPairs } from "./pairs.ts";
@@ -51,11 +52,12 @@ export const scanRecords = (
   detectors: Detector[],
   source: "raw" | "decoded" = "raw",
 ): Records => {
-  const records: Records = { fields: [], syntax: [], labels: [], typeStarts: new Set() };
+  const records: Records = { fields: [], syntax: [], labels: [], syntaxStarts: new Set() };
   const isField = fieldTest(detectors);
   scanTables(input, records, isField);
   scanSql(input, records, isField);
   scanDeclarations(input, records);
+  scanHttp(input, records);
   scanPairs(input, records, isField);
   scanMarkup(input, records, isField);
   scanContacts(input, records);
