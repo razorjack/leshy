@@ -82,6 +82,10 @@ against tuning on those outputs, but the results do not establish transfer
 to unseen words or layouts. Test those two factors separately with cases
 written independently after the engine is frozen.
 
+In the later [crossed comparison](service-cross.md) the two pipelines
+cleared no clean alarms when any one of the service, command or layout
+came from a set deliberately outside the matcher.
+
 ## Regression checks
 
 The [earlier suites](timestamped-logs.md) contain 383,021 cases per

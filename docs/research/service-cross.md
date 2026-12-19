@@ -42,3 +42,58 @@ engine in response to individual cells during this comparison.
 Use the [paired runner](service-pairs.md#reproduction) with
 `service-pairs-familiar-familiar-familiar` through
 `service-pairs-other-other-other`. The order is service, command, layout.
+
+## Results
+
+The precision gain depended on **all three factors** in this test.
+Changing any one removed the entire clean-alarm improvement. Neither
+pipeline introduced a clean alarm or lost a marked source unit in
+any cell. See the [paired results and digests](service-cross.csv).
+
+Each entry below gives alarms cleared divided by alarms before the
+change, out of 180 clean documents per cell and pipeline.
+
+| Service  | Command  | Layout   | Desktop GLiNER X-Small | Demo Newmean Small |
+| -------- | -------- | -------- | ---------------------: | -----------------: |
+| Familiar | Familiar | Familiar |              127 / 147 |            85 / 85 |
+| Familiar | Familiar | Other    |                0 / 159 |             0 / 80 |
+| Familiar | Other    | Familiar |                0 / 178 |            0 / 103 |
+| Familiar | Other    | Other    |                0 / 177 |             0 / 88 |
+| Other    | Familiar | Familiar |                0 / 166 |            0 / 134 |
+| Other    | Familiar | Other    |                0 / 168 |            0 / 103 |
+| Other    | Other    | Familiar |                0 / 174 |            0 / 136 |
+| Other    | Other    | Other    |                0 / 176 |            0 / 111 |
+
+The conclusion survives grouping the three spellings together. In the
+familiar cell, the desktop pipeline cleared every prior alarm in 47 of
+57 affected combinations, and the demo did so in 48 of 48. With all
+three factors changed, 60 combinations had alarms on desktop and 59 on
+the demo. Neither pipeline cleared any of them. Each cell has enough
+baseline alarms to apply the thresholds fixed in `4de8a28`.
+
+The four-context measure requires the right mask in the original clean
+record and in three versions with unrelated or matching declarations.
+Exact sets rose from 33 to 158 of 180 on desktop and from 90 to 180 on
+the demo in the familiar cell. The other seven cells had no change on
+that measure. Individual sensitive documents could still improve. For
+example, changing all three factors on the demo left the clean alarm
+count at 111 but resolved 28 unsafe documents. On desktop, the same
+comparison changed no output at all.
+
+A replay by identity condition explained that difference. Outside the
+familiar cell, **every** changed output came from variant 3, in which
+the command itself has a legal suffix such as `Create Account LLC`. This is a
+business in the test. The changes here protected marked text without
+improving clean-alarm counts. To reproduce the final seven CSV columns,
+tally unequal result digests by the last component of each row ID inside
+the paired loop. Variants 0 through 6 are clean, person, service with a
+legal suffix, command with a legal suffix, service declared elsewhere,
+command declared elsewhere and unrelated person.
+
+We reused decoded predictions across revisions, verified the local
+model files and ran the two WebAssembly backends under Node. This
+comparison targets the boundaries of one matcher. It does not show
+that every service outside the development set fails or that all
+rules based on word lists have this behavior. A stronger estimate
+would use logs collected from independently designed synthetic workflows,
+without selecting examples based on membership in the matcher.

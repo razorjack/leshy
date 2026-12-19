@@ -100,6 +100,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Independent changes to service, command and layout](service-cross.md)
+  removed the clean-alarm gain whenever any one factor fell outside
+  the matcher. Try naturally generated software records prepared without
+  checking vocabulary or syntax membership first.
+
 - [Single technical prediction deletions](observations.md#correcting-one-technical-prediction-can-expose-a-name-on-another-line)
   isolated repeat propagation in deliberate collisions. Collect independent
   readings of plausible names and test whether two redundant predictions

@@ -2702,3 +2702,21 @@ final return in [findRepeats](../../src/core/detect/resolve.ts) to
 digests still match. The output digest covers eligible baseline and
 deletion results in order. The witness digest covers loss IDs and
 prediction indices. No timing claims follow from these shared runs.
+
+## A service precision gain required familiar words on both sides and familiar syntax
+
+The [crossed comparison](service-cross.md) held two factors fixed while
+changing the service, command or layout. In the familiar cell, desktop
+WebAssembly cleared 127 of 147 clean alarms and the demo cleared 85 of 85. In each of the other seven cells, both pipelines cleared **zero**.
+Even changing just the layout left 159 desktop alarms and 80 demo alarms.
+Grouping three styles of each input together did not change the result.
+
+The alternative levels were deliberately outside the old matcher.
+The test isolates a dependency in these two revisions. It cannot
+estimate the probability of encountering an unsupported combination.
+The original [confirmation numbers](service-pairs.md#two-confirmation-sets)
+remain reproducible. The specific precision improvement they measure
+did not extend to these alternatives. Report vocabulary and layout
+overlap separately when evaluating a rule with several preconditions.
+The [protocol and results](service-cross.md) give the frozen revisions,
+all denominators, limitations and reproduction steps.
