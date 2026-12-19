@@ -1,5 +1,6 @@
 import { completeLetters } from "./letterClusters.ts";
 import { joinDeclaredNames } from "./declaredNames.ts";
+import { bareCompanies, completeCompanies } from "./completeCompanies.ts";
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
@@ -340,12 +341,31 @@ const occurrencesOf = (text: string, input: string, wordStarts: Map<string, numb
   return occurrences;
 };
 
+const protectCompanies = (
+  input: string,
+  spans: Span[],
+  keep: string[],
+  protectedRanges: Range[],
+) => {
+  if (!keep.length || !spans.length) return protectedRanges;
+  const kept = spans.filter((span) => keep.includes(span.text));
+  if (!kept.length) return protectedRanges;
+  const words = indexWords(input);
+  const ranges = kept.flatMap((span) => occurrencesOf(span.text, input, words));
+  return sortMerged([...protectedRanges, ...ranges]);
+};
+
 /**
  * Repeats of resolved values. A kept value is spared wherever it occurs, not
  * only where a detector found it: a repeat of `Bennett` must not rewrite part
  * of a "Maya Bennett" the user chose to keep.
  */
-const findRepeats = (spans: Span[], input: string, keep: string[], processEnds: Set<number>) => {
+const findRepeats = (
+  spans: Span[],
+  input: string,
+  context: { keep: string[]; processEnds: Set<number>; companies: Span[] },
+) => {
+  const { keep, processEnds, companies } = context;
   const references = uncasedReferences(input, spans);
   const seeds = repeatSeeds(spans);
   const variants = findVariants(
@@ -353,15 +373,17 @@ const findRepeats = (spans: Span[], input: string, keep: string[], processEnds: 
     distinctValues(spans).filter((span) => !isUncertainWord(span)),
     processEnds,
   );
-  if (!seeds.length && !variants.length && !references.length) return { references, repeats: [] };
+  if (!seeds.length && !variants.length && !references.length && !companies.length)
+    return { references, repeats: [], businesses: [] };
 
   const wordStarts = indexWords(input);
   const keptRanges = sortMerged(keep.flatMap((text) => occurrencesOf(text, input, wordStarts)));
-  const repeats = seeds.flatMap((seed) =>
-    occurrencesOf(seed.text, input, wordStarts).map((range) => ({ ...seed, ...range })),
-  );
+  const occurrences = (seed: Span) =>
+    occurrencesOf(seed.text, input, wordStarts).map((range) => ({ ...seed, ...range }));
+  const repeats = seeds.flatMap(occurrences);
   const matches = [...references, ...repeats, ...nameVariants(input, seeds), ...variants];
-  return { references, repeats: outside(keptRanges, matches) };
+  const businesses = outside(keptRanges, companies.flatMap(occurrences));
+  return { references, repeats: outside(keptRanges, matches), businesses };
 };
 
 /**
@@ -475,7 +497,13 @@ export const resolve = (
     return { ...span, type: seed.type, detector: seed.detector };
   });
   const candidates = [...structuralSpans, ...keySpans, ...consistent];
-  const protectedRanges = protectedRegions(candidates, preserveRules, keep);
+  const companies = bareCompanies(input, keySpans);
+  const protectedRanges = protectCompanies(
+    input,
+    companies,
+    keep,
+    protectedRegions(candidates, preserveRules, keep),
+  );
   const visibleCandidates = trimProtected(protectedRanges, candidates, input);
   const mergedSpans = dropWeakGuesses(mergeAdjacent(visibleCandidates, input), input, detectors);
   const allowed = (spans: Span[]): Span[] =>
@@ -483,18 +511,24 @@ export const resolve = (
 
   const settledSpans = settleOverlaps(allowed(mergedSpans), detectors, input);
   const { roles, processEnds } = serviceRoles(input, keyValues);
-  const { references, repeats } = findRepeats(settledSpans, input, keep, processEnds);
-  const eligible = repeats.filter((span) => {
+  const { references, repeats, businesses } = findRepeats(settledSpans, input, {
+    keep,
+    processEnds,
+    companies,
+  });
+  const eligible = (span: Span) => {
     if (span.type === "dob" && /^[T ]\d\d:/.test(input.slice(span.end, span.end + 4))) return false;
     const next = input.slice(span.end, span.end + 10);
     if (/^\s*=/.test(next)) return declaredHeading(input, span);
     if (!/^["']\s*[:=]/.test(next)) return true;
     return /:\s*\d/.test(next) && !/^(?:name|user|city|username|company|address)$/i.test(span.text);
-  });
+  };
   const enabled = new Set(
     detectors.filter((detector) => detector.enabled).map((detector) => detector.id),
   );
-  const repeatSpans = allowed(eligible.filter((span) => enabled.has(span.detector)));
+  const repeatSpans = allowed(
+    repeats.filter((span) => enabled.has(span.detector) && eligible(span)),
+  );
 
   const completed = completeLetters(input, settledSpans, allowed);
   const filled = fillGaps(completed, repeatSpans, input);
@@ -508,7 +542,13 @@ export const resolve = (
   const ranges = kept.length ? sortMerged([...protectedRanges, ...kept]) : protectedRanges;
   const linked = localContacts(input, linkReferences(spans, references), settledSpans, repeatSpans);
   const joined = joinDeclaredNames(input, linked, repeatSpans, settledSpans);
-  return { spans: joined, protectedRanges: ranges, fields: keyValues };
+  if (!businesses.length) return { spans: joined, protectedRanges: ranges, fields: keyValues };
+  const intact = new Set(allowed(businesses.filter(eligible)));
+  const extended = completeCompanies(
+    joined,
+    businesses.filter((span) => intact.has(span)),
+  );
+  return { spans: extended, protectedRanges: ranges, fields: keyValues };
 };
 
 // A selection is an explicit correction even if a preserve rule matched.

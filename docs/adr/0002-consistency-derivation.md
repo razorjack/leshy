@@ -113,6 +113,17 @@ backslashes in its seed after three nested wrappers. The compact record
 keeps its existing mapping. The [regression tests](../../tests/json-payload.test.ts)
 check both spellings with two salts.
 
+## Unquoted company fields
+
+A bare company field ending in a distinctive legal form can now use
+the whole name as the generator input. This changes previously partial
+mappings such as `company=Juniper Orchard LLC`. The unquoted company
+and its quoted spelling can now receive the same fake. A shorter
+mention of `Juniper` keeps its own mapping. The resolver still uses
+the first word as repeat evidence before [completing the company](../../src/core/detect/completeCompanies.ts).
+The [tests](../../tests/company-lines.test.ts) check both forms and
+the interaction with explicit keeps.
+
 ## Repeated display names
 
 When a declared full name repeats with different capitalization or
