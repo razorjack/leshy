@@ -14,6 +14,8 @@ import { predict, restore } from "../scripts/climb/evaluate.ts";
 import { loadShipping } from "../scripts/studies/shipping.ts";
 
 import type { Case } from "../scripts/climb/data.ts";
+import { bundleCases } from "../scripts/studies/bundles.ts";
+import { paragraphCases } from "../scripts/studies/paragraphs.ts";
 import { highlightCases } from "../scripts/studies/highlight.ts";
 import { terminalSymbolCases } from "../scripts/studies/terminal-symbols.ts";
 import { terminalCases } from "../scripts/studies/terminal.ts";
@@ -28,6 +30,11 @@ const suites = new Map<string, [() => Case[], string]>([
   [
     "--validation",
     [validation, "2866289bad6a2beaefa23b4e8ffb9a924e44dd1ce340a5914a8d34ea251a2558"],
+  ],
+  ["--bundles", [bundleCases, "39367cb54e2cda07f5bf24009e0c07695672becfd83b0401226e201a43af736a"]],
+  [
+    "--paragraphs",
+    [paragraphCases, "e3b21667d37f4a1c769a18f779f4c10f4ea3cdb92903a9373ef8e66aeed1b6d7"],
   ],
   [
     "--highlight",
