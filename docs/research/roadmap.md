@@ -88,9 +88,10 @@ These are open questions, not claims of novelty.
 ## Completed studies and follow-up questions
 
 - [Second-pass masks](second-pass.md#results) completed partial names
-  while expanding existing technical alarms. The [single-pass study](accents.md)
-  tests whether fragments or a full declaration can provide stronger
-  evidence without another model call.
+  while expanding existing technical alarms. [Explicit declarations](accents.md#results)
+  improved agreement without another model call. Check ambiguous
+  capitalization using both Weiss and Weiß in one document, and measure
+  how often syntax extending past a name prevents reconciliation.
 
 - The [built workers](shipping.md#checking-the-field-and-printer-repairs-in-the-built-apps)
   matched Node WebAssembly on the field and printer panels. Repeat

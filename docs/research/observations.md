@@ -3156,3 +3156,20 @@ synthetic development inputs. It did not synthesize coherent output
 from overlapping replacements. Compare untouched occurrences, offset
 losses and extensions of existing false alarms separately when
 assessing a proposal that can act only on earlier decisions.
+
+## Two occurrences can be fully covered and disagree about identity
+
+In the [heading controls](accents.md#two-distinct-mechanisms), an
+assignment filter had blocked full-name propagation before decorative
+equals signs. Fixing the filter completed all 432 name pairs per
+pipeline. Desktop still had 39 pairs without two matching full-span
+pseudonyms, and demo had 37. A model fragment plus the remainder
+filled by a rule could create a composite of unrelated fakes.
+
+Reusing the eligible full declaration inside exact replacement edges
+restored agreement on all of these examples under two salts. In the
+larger transfer pool, all 24 remaining desktop disagreements concentrated
+in a single spelling contrast, Weiß and WEISS. Count names and layouts
+as well as documents. The study assumes the two mentions are the same
+person. An explicit company conflict blocks reconciliation, but two people
+can share an identical spelling.
