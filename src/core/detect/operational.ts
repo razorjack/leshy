@@ -1,3 +1,4 @@
+import type { KeyValue } from "./keyContext.ts";
 import type { Range } from "./ranges.ts";
 
 export const COMPONENT =
@@ -64,15 +65,16 @@ const ACTION_OBJECT =
 const MENU_VERB =
   /^(?:download|duplicate|expand|filter|find|hide|insert|move|paste|pin|preview|print|rename|replace|sort|sync|upload)$/i;
 const MENU_OBJECT =
-  /^(?:attachment|column|database|form|image|item|link|list|message|options|panel|password|row|selection|sheet|table|template|text|workspace)$/i;
+  /^(?:archive|attachment|column|connection|database|device|directory|form|image|item|link|list|message|options|panel|password|row|search|selection|sheet|table|template|text|workspace)$/i;
 
 const isCommand = (text: string, menu: boolean) => {
   const [verb, object, extra] = text.split(" ", 3);
   if (!verb || !object || extra !== undefined) return false;
-  return (
-    (ACTION_VERB.test(verb) || (menu && MENU_VERB.test(verb))) &&
-    (ACTION_OBJECT.test(object) || (menu && MENU_OBJECT.test(object)))
-  );
+  if (!ACTION_VERB.test(verb) && !(menu && MENU_VERB.test(verb))) return false;
+  if (ACTION_OBJECT.test(object)) return true;
+  if (!menu) return false;
+  const singular = object.replace(/s$/i, "");
+  return MENU_OBJECT.test(object) || MENU_OBJECT.test(singular) || ACTION_OBJECT.test(singular);
 };
 const SETTING =
   /^(?:account|admin|application|background|billing|browser|button|cache|connection|current|custom|dark|database|debug|default|destination|disk|display|email|error|file|font|footer|header|home|light|local|login|main|memory|network|page|password|profile|remote|request|scroll|security|server|session|source|storage|system|text|trace|user|window) (?:access|address|branch|color|console|details|directory|file|folder|format|group|health|height|history|icon|layout|level|limit|mode|name|options|page|panel|path|permissions|preferences|profile|properties|screen|session|settings|size|speed|state|status|style|theme|timeout|type|usage|view|width)$/i;
@@ -87,20 +89,27 @@ export const isInterfaceLabel = (text: string, menu = false) =>
   isCommand(text, menu) || SETTING.test(text) || PAIRED_ACTIONS.test(text) || MODE.test(text);
 
 const CAPTION =
-  /(?<![\w.-])(?:action|button|aria-label|label|caption|component|menu|placeholder)["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z +&-]{1,62}?)\1(?=[ \t]*(?:$|[&;,)}\]\r\n"'\\])|[ \t]+[\w.-]+=)/dgi;
+  /(?<![\w.-])(?:action|button|aria-label|label|caption|command|component|menu|placeholder)(?:[-_](?:name|label|text|item))?["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z +&-]{1,62}?)\1(?=[ \t]*(?:$|[&;,)}\]\r\n"'\\])|[ \t]+[\w.-]+=)/dgi;
 
 const CONTROL_TEXT =
-  /<(button|label|legend|menuitem|option)(?:\s[^<>]{0,256})?>[ \t]*([a-z][a-z &-]{1,62}?)[ \t]*<\/\1>/dgi;
+  /<(action|button|caption|command|label|legend|menu|menuitem|option)(?:\s[^<>]{0,256})?>[ \t]*([a-z][a-z &-]{1,62}?)[ \t]*<\/\1>/dgi;
 const CONTROL_TERM =
   /^(?:(?:access|api|private|public|session|cache|encryption|ssh) (?:key|token)|(?:custom|hidden|input|optional|required|text|password|search) (?:box|field)|(?:audio|media|music|video) player|screen reader|(?:file|device|window|session|user|task) manager|(?:network|serial|usb|tcp|udp|open|close) port|(?:new|insert|delete|current|next|previous) line|(?:audio|video|image) (?:format|frame|quality|resolution)|(?:load|network) balancer)$/i;
+
+const NAVIGATION =
+  /^(?:(?:advanced|global|quick|saved|recent) (?:search|searches|filters?|files?|projects?|items?)|(?:save|export|download|open|run) as|(?:read|learn|show|load) more|(?:lock|home|full|welcome|start|login) screen|(?:command|color) palette|(?:active|current|open|recent) (?:connections|sessions|tabs|windows))$/i;
+const isCaption = (value: string) =>
+  isServiceLabel(value) ||
+  isInterfaceLabel(value, true) ||
+  CONTROL_TERM.test(value) ||
+  NAVIGATION.test(value);
 
 export const captionRanges = (input: string): Range[] => {
   const ranges = [];
   for (const pattern of [CAPTION, CONTROL_TEXT]) {
     for (const match of input.matchAll(pattern)) {
       const value = match[2]!.replace(/[ +]+/g, " ");
-      if (!isServiceLabel(value) && !isInterfaceLabel(value, true) && !CONTROL_TERM.test(value))
-        continue;
+      if (!isCaption(value)) continue;
       const [start, end] = match.indices![2]!;
       ranges.push({ start, end });
     }
@@ -108,8 +117,19 @@ export const captionRanges = (input: string): Range[] => {
   return ranges;
 };
 
-export const operationalRanges = (input: string): Range[] => {
+// Parsed fields also cover table columns and markup. A category may
+// name a group, so only a command supplies evidence in that field.
+const CAPTION_KEY = /^(?:button|action|menu|caption|command|label|aria-label|placeholder)$/i;
+export const operationalRanges = (input: string, fields: KeyValue[]): Range[] => {
   const ranges = captionRanges(input);
+  for (const { key, value, valueStart, valueEnd, quoted } of fields) {
+    if (!quoted || value.length > 64) continue;
+    const label = value.replace(/ +/g, " ");
+    const control = /^category$/i.test(key)
+      ? isCommand(label, true)
+      : CAPTION_KEY.test(key) && isCaption(label);
+    if (control) ranges.push({ start: valueStart, end: valueEnd });
+  }
   for (const match of input.matchAll(LABEL)) {
     if (!isServiceLabel(match[2]!)) continue;
     const [start, end] = match.indices![2]!;

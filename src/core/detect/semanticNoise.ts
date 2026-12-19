@@ -13,12 +13,17 @@ import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
 const SYNTAX =
   /https?:\/\/[^\s/?"']+|["'][\p{L}\d_.[\]-]+["']\s*[:=]|(?:^|[?&\s])[\w.%[\]-]+(?==)|<\/?[\w:-]+>|\$\d+\b/gu;
 
-const syntaxRanges = (input: string, recordSyntax: Range[], parties: Range[]): Range[] => {
+const syntaxRanges = (
+  input: string,
+  recordSyntax: Range[],
+  parties: Range[],
+  fields: KeyValue[],
+): Range[] => {
   const matches = Array.from(input.matchAll(SYNTAX), (match) => ({
     start: match.index,
     end: match.index + match[0].length,
   }));
-  const labels = [...operationalRanges(input), ...statusRanges(input)];
+  const labels = [...operationalRanges(input, fields), ...statusRanges(input)];
   const controls = labels.filter((range) => !intersects(parties, range));
   return sortMerged([...recordSyntax, ...frameRanges(input), ...controls, ...matches]);
 };
@@ -139,18 +144,21 @@ interface SemanticContext {
   keyValues: KeyValue[];
 }
 
-// A trading name can be identical to an interface label. Trust a model
-// match inside such a field even when a diagnostic uses the same words.
-const partyFields = (fields: KeyValue[]) => {
+// A trading name can be identical to an interface label. Let a model
+// match survive in party fields, including unquoted multi-word values.
+const PARTY = /^\p{L}[\p{L}\p{M}’'-]*(?: +\p{L}[\p{L}\p{M}’'-]*){1,5}$/u;
+const partyFields = (fields: KeyValue[], input: string) => {
   const ranges = [];
-  for (const { key, value, valueStart, valueEnd } of fields) {
+  for (const { key, value, valueStart, quoted } of fields) {
     if (!TRADING_PARTY.test(key) && !/^(?:client|customer)$/i.test(key)) continue;
-    if (
-      value.length > 120 ||
-      !/^\p{L}[\p{L}\p{M}’'-]*(?: +\p{L}[\p{L}\p{M}’'-]*){1,5}$/u.test(value)
-    )
-      continue;
-    ranges.push({ start: valueStart, end: valueEnd });
+    if (value.length > 120) continue;
+    let text = value;
+    if (!quoted) {
+      const rest = input.slice(valueStart, valueStart + 121);
+      text = rest.split(/[;|,\r\n\t)}\]]/, 1)[0]!.trimEnd();
+    }
+    if (!PARTY.test(text) || text.length > 120) continue;
+    ranges.push({ start: valueStart, end: valueStart + text.length });
   }
   return sortMerged(ranges);
 };
@@ -182,8 +190,8 @@ export const filterSemantic = (
       labels.push({ start: span.start - 1, end: span.end + 1 });
     else speakers.push(span);
   }
-  const parties = partyFields(keyValues);
-  const syntax = syntaxRanges(input, [...recordSyntax, ...labels], parties);
+  const parties = partyFields(keyValues, input);
+  const syntax = syntaxRanges(input, [...recordSyntax, ...labels], parties, keyValues);
 
   return alignEscapes(semantic, input)
     .flatMap((span) => splitCells(span, input))

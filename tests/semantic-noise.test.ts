@@ -908,3 +908,28 @@ it("keeps SQL syntax in technical examples even when the key looks like a party"
   const input = 'vendor="SELECT COALESCE"';
   expect(await scrubbed(input, "org", "SELECT COALESCE")).toBe(input);
 });
+
+describe("interface phrases and party fields", () => {
+  it.each([
+    ['button_label="Open Projects"', "Projects"],
+    ["<menuitem>Recent Files</menuitem>", "Recent Files"],
+    ['category="Edit  Profile"', "Edit"],
+    ['action="Save As"', "Save As"],
+    ["<caption>Advanced Search</caption>", "Advanced Search"],
+    ['id,action,owner\n1,"Open  Tables",null', "Tables"],
+  ])("recognizes complete controls in %s", async (input, value) => {
+    expect(await scrubbed(input, "org", value)).toBe(input);
+  });
+
+  it.each([
+    ["vendor: Read Only\ncode: 200", "Read Only"],
+    ["customer: User Group | ref=3", "User Group"],
+    ['customer="Open Projects"', "Open Projects"],
+    ['supplier="Advanced Search"', "Advanced Search"],
+    ["<owner>Edit  Page</owner>", "Edit  Page"],
+    ['category="Harbour Works"', "Harbour Works"],
+    ['button_label="Recent Files Inc."', "Recent Files Inc."],
+  ])("does not suppress the corresponding name in %s", async (input, value) => {
+    expect(await scrubbed(input, "org", value)).not.toContain(value);
+  });
+});
