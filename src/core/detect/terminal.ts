@@ -9,7 +9,8 @@ import { partyFields } from "./semanticNoise.ts";
 
 // Recognize SGR styling only. Other escapes can move the cursor or carry data.
 // Bound parameter lengths to avoid treating arbitrary numbers as colors.
-const SGR = new RegExp("\x1b" + String.raw`\[\d{0,3}(?:[;:]\d{0,3}){0,15}m`, "g");
+export const sgrPattern = String.raw`\[\d{0,3}(?:[;:]\d{0,3}){0,15}m`;
+const SGR = new RegExp("\x1b" + sgrPattern, "g");
 
 export const unstyled = (text: string) => (text.includes("\x1b[") ? text.replace(SGR, "") : text);
 export const styles = (text: string) =>

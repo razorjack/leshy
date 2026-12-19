@@ -150,7 +150,7 @@ const measureCells = (input: string, records: Records, header: Row, row: Row) =>
   return found;
 };
 
-const isHeader = (cells: Cell[], isField: IsField): boolean => {
+export const isHeader = (cells: Cell[], isField: IsField): boolean => {
   const named = cells.filter((column) => column.value !== "");
   return (
     named.length >= 2 &&

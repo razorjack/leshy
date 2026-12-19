@@ -3,6 +3,7 @@ import type { Detector } from "../../types.ts";
 import { isRoleLabel } from "../operational.ts";
 import { detectorForField, field } from "../keyContext.ts";
 import { scanAssignments } from "./assignments.ts";
+import { scanBoxes } from "./boxes.ts";
 import { scanContacts, scanDirectory } from "./contacts.ts";
 import { scanDeclarations } from "./declarations.ts";
 import { scanHttp } from "./http.ts";
@@ -56,12 +57,14 @@ export const scanRecords = (
   const records: Records = {
     fields: [],
     syntax: [],
+    printedSyntax: [],
     captions: [],
     labels: [],
     syntaxStarts: new Set(),
   };
   const isField = fieldTest(detectors);
   scanTables(input, records, isField);
+  if (source === "raw") scanBoxes(input, records, isField);
   scanWidgets(input, records);
   scanSql(input, records, isField);
   scanDeclarations(input, records);

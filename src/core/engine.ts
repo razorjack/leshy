@@ -6,7 +6,7 @@ import { detectEmbedded, encodeFake, decodedValue, usesFormSpaces } from "./dete
 import { detectStructural } from "./detect/structural.ts";
 import { scanRecords } from "./detect/records/index.ts";
 import type { Records } from "./detect/records/types.ts";
-import { intersects, sortMerged } from "./detect/ranges.ts";
+import { intersects, sortMerged, subtract, type Range } from "./detect/ranges.ts";
 import { resolve, applySelections } from "./detect/resolve.ts";
 import { makeContext, type SeedCache } from "./generate/context.ts";
 import { findLeftovers } from "./leftovers.ts";
@@ -41,7 +41,24 @@ const scan = (input: string, config: ResolvedConfig, semanticSpans: Span[]) => {
     ...records.labels,
     ...embedded.syntax,
   ]);
-  return { ...result, captions: records.captions };
+  return { ...result, captions: records.captions, printedSyntax: records.printedSyntax };
+};
+
+// Cutting a prediction before resolving overlaps can expose an adjacent
+// value or change repeat evidence. Trim only the final model fragments.
+const trimPrintedSyntax = (input: string, spans: Span[], syntax: Range[], keep: string[]) => {
+  if (!syntax.length) return spans;
+  const ranges = sortMerged(syntax);
+  const kept = new Set(keep);
+  return spans.flatMap((span) => {
+    if (!intersects(ranges, span)) return [span];
+    // The visible scan may claim the whole value, leaving a lone
+    // opening or closing quote from a wider match on the colored line.
+    if (span.source !== "semantic" && !/^["'`]$/.test(span.text)) return [span];
+    return subtract(ranges, span)
+      .map(({ start, end }) => ({ ...span, start, end, text: input.slice(start, end) }))
+      .filter((part) => !kept.has(part.text));
+  });
 };
 
 /** Returns non-overlapping source ranges in document order, including manual selections. */
@@ -54,7 +71,8 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
     (text) => scan(text, context.config, []),
     context.config.keep,
   );
-  return applySelections(input, spans, context.config.redact);
+  const values = trimPrintedSyntax(input, spans, original.printedSyntax, context.config.keep);
+  return applySelections(input, values, context.config.redact);
 };
 
 // Generator output may never contain these — they would corrupt the surrounding
