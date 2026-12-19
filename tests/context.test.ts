@@ -670,3 +670,12 @@ it("retains opaque multiline values and user labels that resemble assignments", 
   expect(await matches('Company:\n  "Anna": "employee"')).toEqual(["Anna"]);
   expect(await matches("Name:\n  Violet Park")).toEqual(["Violet Park"]);
 });
+
+it("reads an assignment after a diagnostic prefix even when both share a line", async () => {
+  expect(await matches('Network Error: full_name="Lina Berg"')).toEqual(["Lina Berg"]);
+  expect(await matches("08:33 Payment rejected: username=river84")).toEqual(["river84"]);
+  expect(await matches('Info: password="abc123"')).toEqual(["abc123"]);
+  expect(await matches("secret: user=tomjones")).toEqual(["user=tomjones"]);
+  expect(await matches("password: id=abc")).toEqual(["id=abc"]);
+  expect(await matches('message: owner="Build Worker"')).toEqual([]);
+});

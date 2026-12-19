@@ -136,10 +136,13 @@ const NEXT_FIELD = /(["']?)([\w.-]{1,120})\1[ \t]*(?::(?=[ \t\r\n"'[{])|=(?!=))/
 const fieldAfterHeading = (input: string, match: RegExpExecArray, end: number) => {
   const value = match[4] ?? match[3] ?? match[2]!;
   const offset = end - value.length - (match[4] === undefined ? 2 : 0);
-  if (!/:\s*[\r\n][ \t]*$/.test(input.slice(match.index, offset))) return;
+  const prefix = input.slice(match.index, offset);
+  const inline = match[4] !== undefined && /:[ \t]+$/.test(prefix) && value.includes("=");
+  if (!inline && !/:\s*[\r\n][ \t]*$/.test(prefix)) return;
   NEXT_FIELD.lastIndex = offset;
   const child = NEXT_FIELD.exec(input);
   if (!child || !CHILD.test(child[2]!)) return;
+  if (inline) return { offset, container: ARGUMENT_LABEL.test(match[1]!) };
   // A password can itself look like an assignment. Keep the outer
   // match unless it covers just a field label or technical metadata.
   const syntax = NEXT_FIELD.lastIndex >= end || METADATA.test(value);
@@ -149,7 +152,7 @@ const fieldAfterHeading = (input: string, match: RegExpExecArray, end: number) =
 // A namespace or an argument label can consume the first argument of
 // the call. Resume scanning before the argument's own key.
 const keyMatches = function* (input: string) {
-  const headings = /:[ \t]*[\r\n]/.test(input);
+  const headings = /:[ \t]*[\r\n]|:[ \t]+[\w.-]{1,120}=/.test(input);
   if (
     !headings &&
     !input.includes("::") &&
