@@ -1,4 +1,5 @@
 import { fieldReadings, localizedFields } from "./localized-fields.ts";
+import { localizedReport } from "./localized-score.ts";
 import { reportedSpeech } from "./reported-speech.ts";
 import { scriptReferences } from "./script-references.ts";
 import { scriptReport, scriptChanges } from "./script-score.ts";
@@ -223,6 +224,8 @@ const predictions: string[] = [];
 const wasmPredictions: string[] = [];
 let wasm: Awaited<ReturnType<typeof runtime>> | undefined;
 const changes = pairedChanges();
+const localized =
+  name.startsWith("localized") || name === "field-readings" ? localizedReport() : undefined;
 const clusters = name.startsWith("scripts") ? scriptChanges() : undefined;
 const grouped = name.startsWith("service-pairs-") ? serviceAlarmGroups() : undefined;
 try {
@@ -237,6 +240,7 @@ try {
     if (wasm) wasmPredictions.push(digest(next));
     const b = await after.run(row, next);
     changes.record(row, a, b);
+    localized?.record(row, a, b);
     grouped?.record(row, a.spans, b.spans);
     clusters?.record(row, a.spans, b.spans);
   }
@@ -254,6 +258,7 @@ console.log(
       before: before.summary(),
       after: after.summary(),
       changes: changes.counts,
+      localized: localized?.summary(),
       grouped: grouped?.summary(),
       clusters: clusters?.counts,
     },

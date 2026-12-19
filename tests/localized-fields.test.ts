@@ -1,5 +1,6 @@
 import { expect, it } from "vite-plus/test";
 import { fieldReadings, localizedFields } from "../scripts/studies/localized-fields.ts";
+import { localizedReport } from "../scripts/studies/localized-score.ts";
 
 it("keeps local label and name variants aligned in UTF-16 source coordinates", () => {
   const a = localizedFields("development"),
@@ -25,6 +26,37 @@ it("keeps local label and name variants aligned in UTF-16 source coordinates", (
   const controls = localizedFields("controls");
   expect(controls).toHaveLength(100);
   expect(controls.every((r) => !r.gold.length)).toBe(true);
+});
+
+it("separates a complete mask from exact boundaries and counts added message damage", () => {
+  const report = localizedReport();
+  const [name, message] = fieldReadings();
+  const { start, end } = name!.gold[0]!;
+  const initial = {
+    output: "a",
+    unsafe: true,
+    spans: [{ sourceStart: start, sourceEnd: start + 1 }],
+  };
+  const final = {
+    output: "b",
+    unsafe: false,
+    spans: [...initial.spans, { sourceStart: start + 1, sourceEnd: end }],
+  };
+  report.record(name!, initial, final);
+  const messageEnd = message!.input.length;
+  report.record(
+    message!,
+    { ...initial, unsafe: false },
+    {
+      ...final,
+      spans: [{ sourceStart: start, sourceEnd: messageEnd }],
+    },
+  );
+  const groups = report.summary();
+  expect(groups.name!.before).toMatchObject({ incomplete: 1, whole: 0 });
+  expect(groups.name!.after).toMatchObject({ incomplete: 0, exact: 0, excess: 0 });
+  expect(groups.message!.changes).toMatchObject({ newAlarms: 0, damaged: messageEnd - start - 1 });
+  expect(groups.all!.changes.resolvedUnsafe).toBe(1);
 });
 
 it("compares the same record context with a personal or a message value", () => {
