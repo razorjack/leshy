@@ -1,3 +1,4 @@
+import { completeLetters } from "./letterClusters.ts";
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
@@ -484,8 +485,17 @@ export const resolve = (
   );
   const repeatSpans = allowed(repeats.filter((span) => enabled.has(span.detector)));
 
-  const spans = filterServices(input, fillGaps(settledSpans, repeatSpans, input), roles);
-  return { spans, protectedRanges, fields: keyValues };
+  const completed = completeLetters(input, settledSpans, allowed);
+  const filled = fillGaps(completed, repeatSpans, input);
+  // Reserve kept clusters through gap filling, even inside a longer word.
+  const values = new Set(keep);
+  const kept =
+    values.size && completed !== settledSpans
+      ? completed.filter((span) => values.has(span.text))
+      : [];
+  const spans = filterServices(input, kept.length ? outside(kept, filled) : filled, roles);
+  const ranges = kept.length ? sortMerged([...protectedRanges, ...kept]) : protectedRanges;
+  return { spans, protectedRanges: ranges, fields: keyValues };
 };
 
 // A selection is an explicit correction even if a preserve rule matched.

@@ -2780,3 +2780,83 @@ For the matched columns count unsafe cases with `format === "person"`
 and IDs ending in `/0`. The [unit tests](../../tests/addressed-names.test.ts)
 check the two-person case and distinguish an addressed name from
 a month, a button, a verb and code.
+
+## Repairing character boundaries too early can expose a name
+
+A model can predict the consonant in `தா` and leave the vowel mark behind.
+A replacement then attaches the mark to the fake. Expanding every raw
+prediction to the surrounding grapheme seems safe because no prediction
+shrinks. It can still remove coverage. In `[11:05] கவிதா: ready.` expansion
+puts the end of the prediction next to the colon. The resolver can now
+reject the prediction as a field key. The [regression test](../../tests/letter-clusters.test.ts)
+injects the partial span directly.
+
+The [fixture](../../scripts/studies/script-references.ts) puts a two-part
+person field before or after a short message. Either component occurs
+in dialogue or as technical text. Each split has four invented names
+per writing system, twelve systems, six dialogue layouts, four technical
+layouts, two distances and both orders. Add a decomposed mention only
+when its encoding differs. This gives 4,920 development and 4,880 transfer
+rows. Transfer uses other names and dialogue, with the same technical
+templates. Both generators were visible. These rows repeat the same
+names in English contexts and do not estimate recall in twelve languages.
+
+Moving expansion through the resolver produced different development
+failures with the same predictions.
+
+- Expanding before semantic filtering lost 56 marked UTF-16 units on
+  desktop WebAssembly and one on demo WebAssembly. Sixteen desktop rows
+  became unsafe.
+- Expanding after that filter but before overlap resolution lost no marked
+  units. It newly touched technical controls in nine demo rows. For example,
+  a detached Bengali vowel mark in `const x = ঘোষ.run();` would normally
+  be discarded because it contains no letter or number. Expansion promoted
+  the mark to a letter.
+- Waiting until after repeats had filled gaps left split characters in
+  60 desktop rows and one demo row. Some fragments already had neighbors
+  inside the same character.
+
+The [repair](../../src/core/detect/letterClusters.ts) uses the original
+accepted spans to infer repeats, then completes letter clusters before
+filling the gaps. A higher-priority span or a protected range can block
+expansion. This keeps the original letter as evidence without letting the
+completed spelling propagate to other places. The generator is unchanged.
+An expanded source value can produce a different pseudonym.
+
+| WebAssembly backend | Set         | Rows splitting a grapheme | Completely covered references | Extra unmarked UTF-16 units |
+| ------------------- | ----------- | ------------------------: | ----------------------------: | --------------------------: |
+| Desktop             | Development |                   346 → 0 |                 2,060 → 2,264 |                          86 |
+| Desktop             | Transfer    |                  329 → 13 |                 2,125 → 2,246 |                          57 |
+| Demo                | Development |                    75 → 0 |                 2,290 → 2,310 |                          40 |
+| Demo                | Transfer    |                  127 → 20 |                 2,082 → 2,101 |                          60 |
+
+See [paired counts](script-boundaries.csv) and [groups by script and
+encoding](script-boundary-groups.csv). There are 2,952 references in
+development and 2,928 in transfer. Rules alone did not change and still
+split graphemes in 40 transfer rows. The repair only applies to semantic
+predictions. No marked offset lost coverage and no previously untouched
+control grapheme was masked. The additional units count real changes to
+technical text within an already partly replaced character.
+
+The general [climb scorer](../evaluation/climbing.md) rejects the desktop
+development result. It counts combining marks as non-identifying and
+ranks excess units ahead of exact boundaries. Desktop development
+therefore gained 204 marked units without reducing the 688 unsafe
+documents. We kept the repair as a character integrity fix on the
+paired evidence above. The scorer and the acceptance rules for automated
+search are unchanged. Compare both code units and graphemes when assessing
+a similar trade-off. Splits are sensitive to the segmentation implementation.
+
+Run the [paired comparison](service-pairs.md#reproduction) using `632c6f1`
+and the commit adding this section with `scripts` and `scripts-transfer`.
+Use `rules`, `wasm` and `demo-wasm`. The [character scorer](../../scripts/studies/script-score.ts)
+counts a split if either edge of any replacement lies inside a grapheme
+in the source. It uses the pinned Node runtime's `Intl.Segmenter`.
+
+As a regression check, filter the [previous 55 suites](service-pairs.csv)
+to rows matching `/[\p{M}\p{Lo}\u{10000}-\u{10ffff}]/u` (22,591 of 386,633).
+Of these, 1,186 desktop WebAssembly outputs changed and seven demo
+WebAssembly outputs changed. The native counts were 1,189 and seven.
+Every changed output repaired a split. Scoring the entire input as a
+control for grapheme comparisons found no newly touched characters.
+Desktop WebAssembly still replaced 437 more unmarked UTF-16 units.

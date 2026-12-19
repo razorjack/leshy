@@ -100,6 +100,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Character boundaries](observations.md#repairing-character-boundaries-too-early-can-expose-a-name)
+  improved when semantic predictions were expanded after filtering and
+  overlap resolution. Diagnose splits that survive without a model.
+  Compare grapheme boundaries across the shipped runtimes.
+
 - [Direct references and name order](observations.md#reversing-a-name-can-reveal-a-hidden-weakness-in-a-precision-check)
   improved the demo and rules in short exchanges. Test alternative name
   orders and technical referents in languages without capitalization.
