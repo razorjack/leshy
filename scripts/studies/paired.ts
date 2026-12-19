@@ -1,3 +1,4 @@
+import { readingCases } from "./readings.ts";
 import { timelineCases } from "./timeline.ts";
 import { bundleCases, bundleReport } from "./bundles.ts";
 import { terminalSuffixCases, terminalSymbolCases } from "./terminal-symbols.ts";
@@ -68,6 +69,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["trading-forms-confirm", () => tradingFormCases("confirm")],
   ["columns", () => columnCases("explore")],
   ["columns-confirm", () => columnCases("confirm")],
+  ["readings", () => readingCases("explore")],
+  ["readings-confirm", () => readingCases("confirm")],
   ["timeline", () => timelineCases("explore")],
   ["timeline-confirm", () => timelineCases("confirm")],
   ["clocks", () => clockCases("explore")],
