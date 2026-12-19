@@ -1,7 +1,10 @@
+import { statusRanges } from "./statusMessages.ts";
+import { operationalRanges } from "./operational.ts";
+import type { KeyValue } from "./keyContext.ts";
 import type { Detector, Span } from "../types.ts";
 import { TIMESTAMP } from "../preserve.ts";
 import { frameRanges, isCodeName } from "./codeNoise.ts";
-import { hasLegalForm } from "./companies.ts";
+import { hasLegalForm, TRADING_PARTY } from "./companies.ts";
 import { isSpeaker } from "./names.ts";
 import { isGivenName } from "../generate/givenNames.ts";
 import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
@@ -10,12 +13,14 @@ import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
 const SYNTAX =
   /https?:\/\/[^\s/?"']+|["'][\p{L}\d_.[\]-]+["']\s*[:=]|(?:^|[?&\s])[\w.%[\]-]+(?==)|<\/?[\w:-]+>|\$\d+\b/gu;
 
-const syntaxRanges = (input: string, recordSyntax: Range[]): Range[] => {
+const syntaxRanges = (input: string, recordSyntax: Range[], parties: Range[]): Range[] => {
   const matches = Array.from(input.matchAll(SYNTAX), (match) => ({
     start: match.index,
     end: match.index + match[0].length,
   }));
-  return sortMerged([...recordSyntax, ...frameRanges(input), ...matches]);
+  const labels = [...operationalRanges(input), ...statusRanges(input)];
+  const controls = labels.filter((range) => !intersects(parties, range));
+  return sortMerged([...recordSyntax, ...frameRanges(input), ...controls, ...matches]);
 };
 
 // A token can start at the n of a JSON newline or end at the backslash.
@@ -90,7 +95,7 @@ const COORDINATE = /^[,\s+-]*\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)?$/;
 const isNoise = (span: Span, input: string): boolean => {
   const { text } = span;
   const before = input.slice(Math.max(0, span.start - 10), span.start);
-  if (FIXED_PHRASE.test(text)) return true;
+
   if (RETRY_COUNT.test(text) && /: *$/.test(before.slice(-2))) return true;
   if (BARE_LITERAL.test(text) && !/["']$/.test(before)) return true;
   if (/["[\]{}<>]/.test(text)) return true;
@@ -131,7 +136,24 @@ const corroboratedTypes = (detectors: Detector[]): Set<string> => {
 interface SemanticContext {
   input: string;
   recordSyntax: Range[];
+  keyValues: KeyValue[];
 }
+
+// A trading name can be identical to an interface label. Trust a model
+// match inside such a field even when a diagnostic uses the same words.
+const partyFields = (fields: KeyValue[]) => {
+  const ranges = [];
+  for (const { key, value, valueStart, valueEnd } of fields) {
+    if (!TRADING_PARTY.test(key) && !/^(?:client|customer)$/i.test(key)) continue;
+    if (
+      value.length > 120 ||
+      !/^\p{L}[\p{L}\p{M}’'-]*(?: +\p{L}[\p{L}\p{M}’'-]*){1,5}$/u.test(value)
+    )
+      continue;
+    ranges.push({ start: valueStart, end: valueEnd });
+  }
+  return sortMerged(ranges);
+};
 
 /**
  * Model output the rules know better than to trust: pure timestamps and bare
@@ -145,7 +167,7 @@ export const filterSemantic = (
   semantic: Span[],
   structural: Span[],
   detectors: Detector[],
-  { input, recordSyntax }: SemanticContext,
+  { input, recordSyntax, keyValues }: SemanticContext,
 ): Span[] => {
   if (semantic.length === 0) return [];
   const uncertainTypes = corroboratedTypes(detectors);
@@ -160,13 +182,15 @@ export const filterSemantic = (
       labels.push({ start: span.start - 1, end: span.end + 1 });
     else speakers.push(span);
   }
-  const syntax = syntaxRanges(input, [...recordSyntax, ...labels]);
+  const parties = partyFields(keyValues);
+  const syntax = syntaxRanges(input, [...recordSyntax, ...labels], parties);
 
   return alignEscapes(semantic, input)
     .flatMap((span) => splitCells(span, input))
     .flatMap((span) => cutAtSpeaker(span, speakers))
     .flatMap((span) => trimSyntax(span, syntax, input))
     .filter((span) => {
+      if (FIXED_PHRASE.test(span.text) && !intersects(parties, span)) return false;
       if (isNoise(span, input) || isCodeName(span, input)) return false;
       if (isFieldName(span, input)) return false;
       if (uncertainTypes.has(span.type)) return intersects(structuralRegions, span);

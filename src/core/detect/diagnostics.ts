@@ -1,4 +1,3 @@
-import { statusRanges } from "./statusMessages.ts";
 import type { Range } from "./ranges.ts";
 
 // Fixed protocol and tool output. Keep paths, connection targets, job
@@ -72,7 +71,6 @@ const CONVERSATION = [
 const DIAGNOSTICS = [...PROTOCOL, ...BUILD, TRACE_METHOD, ...CONVERSATION];
 
 export const diagnosticRanges = (input: string): Range[] => [
-  ...statusRanges(input),
   ...crateRanges(input),
   ...DIAGNOSTICS.flatMap((pattern) =>
     Array.from(input.matchAll(pattern), (match) => ({

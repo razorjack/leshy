@@ -1,7 +1,7 @@
 import { qualifiedRanges } from "./qualified.ts";
 import { isLegalForm } from "./companies.ts";
 import { diagnosticRanges } from "./diagnostics.ts";
-import { COMPONENT, operationalRanges } from "./operational.ts";
+import { COMPONENT } from "./operational.ts";
 import type { Span } from "../types.ts";
 import type { Range } from "./ranges.ts";
 
@@ -87,7 +87,6 @@ export const frameRanges = (input: string): Range[] => [
   ...diagnosticRanges(input),
   ...qualifiedRanges(input),
   ...componentRanges(input),
-  ...operationalRanges(input),
   ...enumRanges(input),
   ...FRAMES.flatMap((frame) =>
     Array.from(input.matchAll(frame), (match) => ({

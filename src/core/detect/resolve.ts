@@ -428,6 +428,7 @@ export const resolve = (
   const semanticSpans = filterSemantic(spansFrom("semantic"), structuralSpans, detectors, {
     input,
     recordSyntax,
+    keyValues,
   });
 
   const keyed = new Map(keySpans.map((span) => [span.text, span]));

@@ -876,3 +876,35 @@ it("keeps build and authentication output separate from adjacent account informa
   }
   expect(await scrubbed("Job Leo failed", "person", "Job Leo")).not.toContain("Job Leo");
 });
+
+describe("status words in business fields", () => {
+  it.each([
+    "<vendor>Access Denied</vendor>",
+    "<customer>Access Denied</customer>",
+    "ref;vendor;id\n1;Access Denied;4",
+    "ref;status;customer\n2;ready;Access Denied",
+    "ref;customer;id\n1;other;5\n2;Access Denied;6",
+  ])("retains a company prediction in %s", async (input) => {
+    expect(await scrubbed(input, "org", "Access Denied")).not.toContain("Access Denied");
+  });
+
+  it.each([
+    '<span class="warning">Access Denied</span>',
+    '<button aria-label="Access Denied">OK</button>',
+    "ref;status;id\n1;waiting;2\n3;Access Denied;4",
+  ])("preserves the diagnostic in %s", async (input) => {
+    expect(await scrubbed(input, "org", "Access Denied")).toBe(input);
+  });
+});
+
+it("retains the markup when a prediction covers both element and trading name", async () => {
+  const input = "<vendor>Access Denied</vendor>";
+  const output = await scrubbed(input, "org", input);
+  expect(output).toMatch(/^<vendor>[^<>]+<\/vendor>$/);
+  expect(output).not.toContain("Access Denied");
+});
+
+it("keeps SQL syntax in technical examples even when the key looks like a party", async () => {
+  const input = 'vendor="SELECT COALESCE"';
+  expect(await scrubbed(input, "org", "SELECT COALESCE")).toBe(input);
+});
