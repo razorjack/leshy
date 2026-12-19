@@ -1,3 +1,4 @@
+import { separateNames } from "./detect/nameLists.ts";
 import { terminalSpans, unstyled, styles } from "./detect/terminal.ts";
 import type { CustomDetector, Detector, Replacement, ScrubResult, Span } from "./types.ts";
 import type { ResolvedConfig } from "./config.ts";
@@ -82,7 +83,8 @@ export const detect = async (input: string, context: EngineContext): Promise<Spa
     context.config.keep,
   );
   const values = trimPrintedSyntax(input, spans, original.printedSyntax, context.config.keep);
-  return applySelections(input, values, context.config.redact);
+  const lists = separateNames(input, values, predictions, context.config.keep);
+  return applySelections(input, lists, context.config.redact);
 };
 
 // Generator output may never contain these — they would corrupt the surrounding

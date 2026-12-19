@@ -57,6 +57,17 @@ then tries a deterministic numeric or `redacted_` placeholder. If that also
 fails, the scan fails. Retrying changes the linked seed too. A collision can
 therefore break a name/email link or change a replacement between documents.
 
+### Lists of separately predicted people
+
+When the model supplies each complete name and the resolver joins
+at least three on a standalone line across the same spaced slash, dash
+or middle dot, [restore the individual spans](../../src/core/detect/nameLists.ts)
+after acceptance. Each name gets its own existing person mapping.
+Previously one fake could replace the entire list. Preserve a merged
+prediction if any prediction touches a separator or a part lacks a
+separate full-name prediction. This changes mappings for those lists
+without changing how Leshy derives a seed from one name.
+
 ### Two-part names in uncased scripts
 
 For two components made of Unicode other letters (`Lo`) with optional
