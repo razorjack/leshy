@@ -6,24 +6,69 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## Next session · Localizing review evidence
+## Next session · Finish three interrupted experiments in about one hour
+
+Keep the three original comparisons separate. The first two test frozen
+engines. Only the separator trial proposes a production change.
+
+**Minutes 0–5.** Check for live jobs and newer results before resuming.
+The December 19 checkpoints are local to `.benchmark/dec19/`. Verify the
+engine, model, input order and prediction digests before reusing them.
+The old launchers check a stop file and an expired deadline. Give new
+runs their own deadline, stop file and [timing records](timing.md).
+Preserve the previous results. Start the remaining ticket batches first.
+
+**Minutes 5–45.** Run the worker histories and screen the separator
+candidate while inference finishes. Record concurrent runs as shared.
+Use completed batches to score each comparison as soon as it is ready.
+
+1. **Long tickets.** The uncompressed desktop run saved 270 of 288
+   batches of 16. Resume at input 4,320 after validation. The demo saved
+   all 4,608 inputs. Match the long rows to the original condensed
+   predictions by ID and input. Use the [compression scorer](../../scripts/studies/ticket-compression.ts)
+   with the engine at `17b1fe7`. Require 2,304 pairs per backend and
+   the [alignment and cache checks](ticket-scope.md#follow-up-on-the-repeated-diagnostic-block).
+   Report raw and resolved target changes by order, role and token count
+   change. Check gains and losses on declarations separately.
+2. **Worker edits.** Both [normal histories](worker-edits.md#partial-results-with-the-normal-cache)
+   finished. Run only the matching Electron and Chromium histories with
+   `--window-edits --forget` at `79c087b`. Check all 576 results per app,
+   including undo in each of 96 histories. Compare full output digests
+   within each app. If they differ, isolate the first differing revision
+   before attributing any change to caching.
+3. **Colored assignment separators.** The trial preserves a styled
+   `=` immediately between a field key and an unquoted value. It saved
+   103 of 275 suite and backend combinations. Verify the candidate
+   against the saved source before resuming the other 172. The screen
+   selects only rows containing both an ANSI escape introducer and
+   `=`. Report how many rows actually qualify and change. Test a genuine
+   assignment alongside the same syntax embedded in a sensitive value.
+   Reject the candidate if it exposes a marked position, adds a clean
+   alarm or damages styling. Require a demonstrated benefit and a
+   regression test before adoption.
+
+**Minutes 45–60.** Reserve time for verification and commits. Record
+paired results, limitations and any rejection in the notebook and link
+them here. Run `npm run check` and `npm run test`. For a detection change,
+also require a passing spike and [release probes](../evaluation/release-audit.md).
+If a run remains incomplete, record its last verified batch and leave
+the candidate out of production.
+
+## Queued experiments
+
+After this closeout, use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
+to guide the next longer session. Try spending 40% of the time finding
+failures in independently authored incidents and real program output
+with synthetic values, 35% fixing shared causes and 25% testing research
+questions. Track rejected ideas too. Keep the final holdout separate.
+
+### Localizing review evidence
 
 Test whether scoring each field or line independently keeps unrelated
 replacements from displacing useful review suggestions. Hold the
 original masks fixed first, then repeat with actual model runs. Charge
 for the number of excerpts and the amount of text a reviewer must read.
 Compare extra inference with reviewing more documents.
-
-## Queued experiments
-
-- Finish the [worker edit comparison](worker-edits.md#partial-results-with-the-normal-cache)
-  with the cache cleared. Both normal histories completed before the
-  session stopped. The [ticket compression study](ticket-scope.md)
-  finished demo inference and 4,320 of 4,608 uncompressed desktop
-  inputs. Finish both arms before interpreting differences.
-- The colored assignment separator trial stopped during the regression
-  screen. Check embedded sensitive values and style sequences before
-  adopting a change. The trial did not change production code.
 
 ### Names across languages and writing systems
 

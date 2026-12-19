@@ -3309,3 +3309,49 @@ target, comparing positions relative to the name. Undo reproduced the
 entire original output in both built apps. These warm runs do not
 distinguish window placement from cache reuse. The cache-cleared
 comparison remains open.
+
+## Are returns diminishing on familiar examples?
+
+The December 19 session suggests that further vocabulary exceptions
+have limited reach. It also shows why the old regression panel alone
+cannot tell us whether progress has slowed.
+
+On the [same 386,633 synthetic rows](shipping.md#regression-panel-through-4471394),
+the first nine engine changes through `4471394` changed 1,277 desktop
+WebAssembly outputs without reducing the number of unsafe documents.
+By [the last change](shipping.md#full-regression-panel-through-the-name-list-change)
+at `61f546e`, that count had fallen from 21,127 to 20,963. The reduction
+was **0.78% of previously unsafe documents**. Two terminal suites
+accounted for 148 of the 164 gains. No marked position lost coverage.
+This measure misses improvements to replacement consistency and syntax.
+It also misses disclosures through linked replacements.
+
+Two experiments help interpret that concentration.
+
+- We retested an earlier [service rule](service-cross.md#results) with
+  the engine frozen. It cleared 127 of 147 desktop alarms on familiar
+  inputs and none in any of the seven other combinations. We deliberately
+  chose services, commands and layouts outside the matcher. This shows
+  which conditions the rule needs. It cannot tell us how often users
+  encounter them.
+- Late in the session, a scanner change recovered fields swallowed by
+  [empty assignments](empty-lines.md#results). Among 8,064 marked fields
+  in the transfer set, incomplete fields fell from 1,504 to zero on
+  desktop and from 2,340 to four on demo. All 3,456 clean controls kept
+  their previous outputs. Both sets shared layouts visible to the author.
+  These are variations of one bug. The older panel excluded this study.
+
+The later checkpoint still produced substantial gains on a newly tested
+failure. We cannot estimate a trend in improvements per hour from one
+session with overlapping jobs and changing test coverage.
+
+For future sessions, record elapsed time including rejected trials.
+Count a mechanism once when a minimal failing example, a causal change
+and a regression test explain the repair. Group spelling and layout
+variants under the same cause. Report mechanisms fixed per hour alongside
+distinct incidents helped or harmed, newly exposed positions, clean
+alarms and damage to useful text. Record review and mapping changes
+separately. Compare sessions with similar time budgets and machine load.
+If vocabulary changes consistently help as many independently authored
+incidents per hour as structural fixes without extra damage, revisit the
+priority given to structural work.
