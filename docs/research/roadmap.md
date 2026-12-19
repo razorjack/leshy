@@ -88,8 +88,10 @@ These are open questions, not claims of novelty.
 
 - [Empty assignments](empty-lines.md#results) hid child fields. A
   second reading also introduced preserve rules inside some sensitive
-  values. Check [where bare values end](bare-lines.md) before extending
-  coverage to the remaining multiword addresses and companies.
+  values. [Extending company fields](bare-lines.md#results) after repeat
+  resolution preserved abbreviated mentions. Test whether abbreviations
+  refer to the same organization before linking their fakes. A trailing
+  number alone could not distinguish addresses from retry counts.
 
 - [Second-pass masks](second-pass.md#results) completed partial names
   while expanding existing technical alarms. [Explicit declarations](accents.md#results)

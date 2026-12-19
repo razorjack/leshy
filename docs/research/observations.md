@@ -3206,3 +3206,19 @@ Skipping redundant nested readings preserved the baseline on every
 continuation control while retaining all observed gains on child fields.
 Test preserve rules as part of the output whenever a parser starts
 emitting overlapping fields.
+
+## Extending one field can remove a reference on another line
+
+A [company boundary experiment](bare-lines.md#counting-the-cost-of-a-missing-short-mention)
+compared early and late extension. A partial company field can be
+the only seed for a short reference. Early extension gained 3,200
+marked units but lost 688 in 120 rules-only documents. The old
+detector had captured the first word of the business, which then
+disappeared as a repeat seed. Desktop also gained 188 and lost 13
+in two documents.
+
+Completing only after resolving repeats eliminated those losses and
+improved full-name agreement. The short form still uses its own
+mapping. The test deliberately labels the abbreviation as sensitive.
+Measure actual ambiguity and linkage quality separately before
+equating the short form with the full business name.
