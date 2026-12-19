@@ -1,19 +1,21 @@
 import { LOCALES } from "./locales.ts";
 
-let knownNames: Set<string> | undefined;
-
-/** Every first name in the locales Leshy ships, built on first use. */
-const givenNames = (): Set<string> => {
-  if (knownNames) return knownNames;
-  knownNames = new Set();
-  for (const { chain } of Object.values(LOCALES)) {
-    for (const locale of chain) {
-      for (const names of Object.values(locale.person?.first_name ?? {})) {
-        for (const name of names ?? []) knownNames.add(name.toLowerCase());
+const vocabulary = (kind: "first_name" | "last_name") => {
+  let words: Set<string> | undefined;
+  return (word: string): boolean => {
+    if (!words) {
+      words = new Set();
+      for (const { chain } of Object.values(LOCALES)) {
+        for (const locale of chain) {
+          for (const names of Object.values(locale.person?.[kind] ?? {})) {
+            for (const name of names ?? []) words.add(name.toLowerCase());
+          }
+        }
       }
     }
-  }
-  return knownNames;
+    return words.has(word.toLowerCase());
+  };
 };
 
-export const isGivenName = (word: string): boolean => givenNames().has(word.toLowerCase());
+export const isGivenName = vocabulary("first_name");
+export const isSurname = vocabulary("last_name");

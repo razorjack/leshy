@@ -1,5 +1,6 @@
+import { isGivenName, isSurname } from "../generate/givenNames.ts";
 import { isRoleLabel } from "./operational.ts";
-import { isMailName, isTechnicalLabel } from "./names.ts";
+import { isPersonalName, isMailName, isTechnicalLabel } from "./names.ts";
 import type { EntityType } from "../types.ts";
 import type { KeyValue } from "./keyContext.ts";
 
@@ -77,7 +78,6 @@ const DATE_WORDS =
 
 /** Multi-word shapes a bare value of this type may take. */
 const SHAPES: Record<string, RegExp> = {
-  person: NAME,
   city: NAME,
   dob: DATE_WORDS,
   phone: /^(?:\+|00)?\(?\d(?:[ ()./\u00a0-]{0,2}\d){6,14}(?!\d)/,
@@ -105,13 +105,31 @@ const freeText = (input: string, start: number): string | undefined => {
   return undefined;
 };
 
+// Either half of a dictionary match can also be routine text ("Alice
+// disconnected", "on hold"). A new label needs evidence from both.
+export const plausibleFieldName = (text: string, requireBothNames = false): boolean => {
+  if (!isPersonalName(text)) return false;
+  if (!requireBothNames && /^\p{Lu}.* \p{Lu}\S*$/u.test(text)) return true;
+  const parts = text.split(/[ \t]+/);
+  const first = parts[0]!.normalize("NFC");
+  const last = parts.at(-1)!.normalize("NFC");
+  if (/^\p{Lu}/u.test(first) && /^\p{Ll}/u.test(last)) return false;
+  return isGivenName(first) && isSurname(last);
+};
+
+const personValue = (rest: string) => {
+  const name = rest.match(BARE_NAME)?.[0];
+  return name && plausibleFieldName(name) ? name : rest.match(NAME)?.[0];
+};
+
 /** Extends a bare value over the words that belong to it. */
 export const extendValue = (input: string, pair: KeyValue, type: EntityType): KeyValue => {
   if (pair.quoted) return pair;
   const rest = input.slice(pair.valueStart, pair.valueStart + LOOKAHEAD);
-  const extended = FREE_TEXT.has(type)
-    ? freeText(input, pair.valueStart)
-    : rest.match(SHAPES[type] ?? /(?!)/)?.[0];
+  let extended: string | undefined;
+  if (type === "person") extended = personValue(rest);
+  else if (FREE_TEXT.has(type)) extended = freeText(input, pair.valueStart);
+  else extended = rest.match(SHAPES[type] ?? /(?!)/)?.[0];
   const value = extended?.trimEnd();
   if (!value || value.length <= pair.value.length) return pair;
   return { ...pair, value, valueEnd: pair.valueStart + value.length };

@@ -3,7 +3,7 @@ import { AFFILIATION_KEY, isExplicitCompany } from "./companies.ts";
 import { isRoleLabel, isTradingLabel } from "./operational.ts";
 import type { Detector, Span } from "../types.ts";
 import { isTechnicalName } from "./codeNoise.ts";
-import { completePersonField, extendValue, unwrapValue } from "./fieldValue.ts";
+import { plausibleFieldName, completePersonField, extendValue, unwrapValue } from "./fieldValue.ts";
 
 export interface KeyValue {
   key: string;
@@ -259,6 +259,52 @@ const inferredCompany = (pair: KeyValue, detectors: Detector[]) => {
   return detectorForField(field("company", pair.value, pair.valueStart), detectors);
 };
 
+// A spaced alias can end in a word which is not a key on its own.
+// Only use the label if an active detector recognizes the full name.
+const spacedPersonField = (input: string, pair: KeyValue, detectors: Detector[]) => {
+  if (pair.label || !/^\p{L}+$/u.test(pair.key)) return;
+  const prefix = input.slice(Math.max(0, pair.valueStart - LABEL_REACH), pair.valueStart);
+  const label = prefix.match(
+    /(?<![\p{L}\p{N}_.-])(\p{L}+(?:[ \t]+\p{L}+){1,2})["']?[ \t]*(?:=>|:|=)[ \t]*["']?$/u,
+  )?.[1];
+  if (!label || label.split(/[ \t]+/).at(-1) !== pair.key) return;
+  const full = completePersonField(input, { ...pair, key: "full_name" });
+  if (!plausibleFieldName(full.value, true)) return;
+  const candidate = { ...full, key: pair.key, label: keyPath(label.replaceAll("\t", " ")) };
+  const detector = detectorForField(candidate, detectors);
+  if (detector?.id === "person") return { candidate, detector };
+};
+
+// Only skip an empty person field when the following line is known
+// metadata. A name and a colon may introduce a speaker.
+const isMetadataLine = (input: string, pair: KeyValue) => {
+  if (pair.quoted || !/^[a-z_]+:$/.test(pair.value)) return false;
+  const key = pair.value.slice(0, -1);
+  if (!CHILD.test(key)) return false;
+  const prefix = input.slice(Math.max(0, pair.valueStart - LABEL_REACH), pair.valueStart);
+  if (!/:[ \t]*\r?\n[ \t]*$/.test(prefix)) return false;
+  const value = input
+    .slice(pair.valueEnd, pair.valueEnd + LABEL_REACH)
+    .match(/^[ \t]+(\S+)[ \t]*(?:\r?\n|$)/)?.[1];
+  return !!value && METADATA.test(key + "=" + value);
+};
+
+const acceptedField = (input: string, scanned: KeyValue, detectors: Detector[]) => {
+  const candidate = AFFILIATION_KEY.test(scanned.key)
+    ? extendValue(input, scanned, "org")
+    : completePersonField(input, scanned);
+  const complete = candidate !== scanned ? detectorForField(candidate, detectors) : undefined;
+  const detector =
+    complete?.type === "person" || complete?.type === "org"
+      ? complete
+      : (detectorForField(scanned, detectors) ?? inferredCompany(scanned, detectors));
+  if (!detector) return spacedPersonField(input, scanned, detectors);
+  if (detector.id === "person" && isMetadataLine(input, scanned)) return;
+  // A login detector can otherwise claim just "build" in "build agent".
+  if (detector.id === "username" && isRoleLabel(candidate.key, candidate.value)) return;
+  return { detector, candidate: detector === complete ? candidate : scanned };
+};
+
 /** Values under PII-suggesting keys become key-context spans of that detector. */
 export const detectByKey = (
   input: string,
@@ -269,18 +315,10 @@ export const detectByKey = (
 
   for (const scanned of keyValues) {
     if (!scanned.quoted && BARE_LITERAL.test(scanned.value)) continue;
-    const candidate = AFFILIATION_KEY.test(scanned.key)
-      ? extendValue(input, scanned, "org")
-      : completePersonField(input, scanned);
-    const complete = candidate !== scanned ? detectorForField(candidate, detectors) : undefined;
-    const detector =
-      complete?.type === "person" || complete?.type === "org"
-        ? complete
-        : (detectorForField(scanned, detectors) ?? inferredCompany(scanned, detectors));
-    if (!detector) continue;
-    // A login detector can otherwise claim just "build" in "build agent".
-    if (detector.id === "username" && isRoleLabel(candidate.key, candidate.value)) continue;
-    const keyValue = extendValue(input, detector === complete ? candidate : scanned, detector.type);
+    const match = acceptedField(input, scanned, detectors);
+    if (!match) continue;
+    const { detector, candidate } = match;
+    const keyValue = extendValue(input, candidate, detector.type);
     const range = { start: keyValue.valueStart, end: keyValue.valueEnd };
     if (isTechnicalName(keyValue.label ?? keyValue.key, keyValue.value, input, range)) continue;
     if (detector.id === "username" && isRetryCount(input, keyValue)) continue;
