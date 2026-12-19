@@ -73,3 +73,42 @@ it("retains a model match when another use of the label has no detector evidence
     expect(await matches(table + "\nReferral from " + label, [label])).toContain(label);
   }
 });
+
+it("distinguishes a technical button name from the same name outside a control", async () => {
+  for (const input of [
+    'getByRole("button", { name: "Remote Desktop" })',
+    "screen.findByRole('menuitem', {name:'Remote Desktop'})",
+    'role=button name="Remote Desktop" disabled=false',
+    '{"role":"button","name":"Remote Desktop"}',
+    'button[name="Remote Desktop"]',
+    '  - button "Remote Desktop" [disabled]',
+    "button: Remote Desktop\nstate: enabled",
+    "<menuitem>Remote Desktop</menuitem>",
+  ]) {
+    expect(await matches(input, ["Remote Desktop"]), input).toEqual([]);
+  }
+  for (const input of [
+    'name="Remote Desktop"',
+    'role=admin name="Remote Desktop"',
+    'role=button\nname="Remote Desktop"',
+    '{"role":"button","customer":{"name":"Remote Desktop"}}',
+  ])
+    expect(await matches(input), input).toEqual(["Remote Desktop"]);
+});
+
+it("keeps dynamic identities and their short forms in accessible names", async () => {
+  expect(await matches('role=button name="Job Walker"')).toEqual(["Job Walker"]);
+  expect(await matches('- button "North Bridge Ltd" [disabled]')).toEqual(["North Bridge Ltd"]);
+  expect(await matches("menu: Open Table GmbH")).toEqual(["Open Table GmbH"]);
+  const input = 'role=button name="Remote Desktop"\ncompany="Remote Desktop GmbH"';
+  expect(await matches(input)).toEqual(["Remote Desktop", "Remote Desktop GmbH"]);
+  expect(await matches('role=button name="Print Preview"\nfull_name="Ada Walker"')).toEqual([
+    "Ada Walker",
+  ]);
+});
+
+it("keeps caption ranges in source order across tables and widget descriptions", async () => {
+  const input =
+    'role=button name="Remote Desktop"\nid,button,active\n42,"Job Watcher",true\n- button "Zoom Out"';
+  expect(await matches(input, ["Job Watcher", "Zoom Out"])).toEqual([]);
+});

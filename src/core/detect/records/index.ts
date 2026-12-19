@@ -1,3 +1,4 @@
+import { scanWidgets } from "./widgets.ts";
 import type { Detector } from "../../types.ts";
 import { isRoleLabel } from "../operational.ts";
 import { detectorForField, field } from "../keyContext.ts";
@@ -61,6 +62,7 @@ export const scanRecords = (
   };
   const isField = fieldTest(detectors);
   scanTables(input, records, isField);
+  scanWidgets(input, records);
   scanSql(input, records, isField);
   scanDeclarations(input, records);
   scanHttp(input, records);
