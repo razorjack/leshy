@@ -1,14 +1,15 @@
 import { resolveConfig } from "../../src/core/config.ts";
 import { scrub } from "../../src/core/engine.ts";
+import type { Case } from "../climb/data.ts";
 import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
 import { precisionCases, type PrecisionCase } from "./precision.ts";
 import { loadDemo, loadShipping } from "./shipping.ts";
 import { loadWasm } from "./wasm-desktop.ts";
 
-const config = resolveConfig();
+const defaults = resolveConfig();
 
-export const observe = async (row: PrecisionCase, entries: Prediction[]) => {
+export const observe = async (row: Case, entries: Prediction[], config = defaults) => {
   const { input } = row;
   const result = await scrub(input, { config, semantic: async () => restore(input, entries) });
   const audit = report();
@@ -21,7 +22,7 @@ export const observe = async (row: PrecisionCase, entries: Prediction[]) => {
   };
 };
 
-const runtime = async (backend: string) => {
+export const replayRuntime = async (backend: string) => {
   if (backend === "wasm") return loadWasm();
   if (backend === "desktop") return { infer: await loadShipping(backend), release: undefined };
   if (backend === "demo" || backend === "demo-wasm") return loadDemo(backend === "demo-wasm");
@@ -36,7 +37,7 @@ export const runReplay = async (
   const [backend, split, ...other] = process.argv.slice(2);
   if (!backend || (split !== "explore" && split !== "confirm") || other.length)
     throw new Error("Expected a backend and explore or confirm");
-  const { infer, release } = await runtime(backend);
+  const { infer, release } = await replayRuntime(backend);
   try {
     const study = await compare(precisionCases(split), (input) => predict(input, infer));
     console.log(JSON.stringify({ backend, split, ...study }, null, 2));
