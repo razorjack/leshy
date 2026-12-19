@@ -4,6 +4,7 @@ import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
 import { distanceReport } from "./distance-score.ts";
 import { qualifiedCases } from "./qualified.ts";
+import { homonymCases } from "./homonyms.ts";
 import { businessCases } from "./business.ts";
 import { distanceCases } from "./distance.ts";
 import { statusCases } from "./statuses.ts";
@@ -19,6 +20,8 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["qualified-first", () => qualifiedCases("explore", "first")],
   ["qualified-second", () => qualifiedCases("explore", "second")],
   ["qualified-confirm", () => qualifiedCases("confirm")],
+  ["homonyms", () => homonymCases("explore")],
+  ["homonyms-confirm", () => homonymCases("confirm")],
   ["business", () => businessCases("explore")],
   ["business-confirm", () => businessCases("confirm")],
   ["distance", distanceCases],
