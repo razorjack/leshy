@@ -123,10 +123,38 @@ const LOG_LABEL = /^(?:trace|debug|info|warn|error|message|statement|query|sql)$
 const ARGUMENT_LABEL = /^(?:args|arguments|params|parameters)$/i;
 const NESTED_KEY = /^[\p{L}_][\p{L}\d_.-]{0,120}(?:=(?!=)|:(?!:))/u;
 
+// A heading can consume the first field of a diagnostic block. Require
+// a known child key so a name before a colon can still identify a speaker.
+const SECTION =
+  /^(?:account|address|author|client|company|contact|customer|employee|location|organization|owner|patient|recipient|reviewer|sender|user)$/i;
+const CHILD =
+  /^(?:full_name|display_name|first_name|last_name|name|user(?:name)?|login|author|owner|assignee|reviewer|company|organization|email|address|phone|tel|password|session(?:_id)?|token|dob|birth_date|seq|count|attempt|retry|retries|offset|limit|version|size|status|state|mode|branch|enabled|active|valid|environment|level)$/i;
+const METADATA =
+  /^(?:(?:seq|count|attempt|retry|retries|offset|limit|version|size)=\d{1,8}|[a-z_]+=(?:true|false|null)|(?:status|state)=(?:ready|pending|active|inactive|ok|failed|online|offline)|mode=(?:sync|async)|branch=(?:main|master|develop|trunk))$/i;
+const NEXT_FIELD = /(["']?)([\w.-]{1,120})\1[ \t]*(?::(?=[ \t\r\n"'[{])|=(?!=))/y;
+
+const fieldAfterHeading = (input: string, match: RegExpExecArray, end: number) => {
+  const value = match[4] ?? match[3] ?? match[2]!;
+  const offset = end - value.length - (match[4] === undefined ? 2 : 0);
+  if (!/:\s*[\r\n][ \t]*$/.test(input.slice(match.index, offset))) return;
+  NEXT_FIELD.lastIndex = offset;
+  const child = NEXT_FIELD.exec(input);
+  if (!child || !CHILD.test(child[2]!)) return;
+  // A password can itself look like an assignment. Keep the outer
+  // match unless it covers just a field label or technical metadata.
+  const syntax = NEXT_FIELD.lastIndex >= end || METADATA.test(value);
+  return { offset, container: syntax && SECTION.test(match[1]!) };
+};
+
 // A namespace or an argument label can consume the first argument of
 // the call. Resume scanning before the argument's own key.
 const keyMatches = function* (input: string) {
-  if (!input.includes("::") && !/\b(?:args|arguments|params|parameters)\b/i.test(input)) {
+  const headings = /:[ \t]*[\r\n]/.test(input);
+  if (
+    !headings &&
+    !input.includes("::") &&
+    !/\b(?:args|arguments|params|parameters)\b/i.test(input)
+  ) {
     yield* input.matchAll(KV);
     return;
   }
@@ -134,6 +162,12 @@ const keyMatches = function* (input: string) {
   const pattern = new RegExp(KV);
   let match;
   while ((match = pattern.exec(input))) {
+    const nested = headings ? fieldAfterHeading(input, match, pattern.lastIndex) : undefined;
+    if (nested !== undefined) {
+      if (!nested.container) yield match;
+      pattern.lastIndex = nested.offset;
+      continue;
+    }
     const key = match[1]!;
     const start = match.index + match[0].indexOf(key);
     const value = match[4];

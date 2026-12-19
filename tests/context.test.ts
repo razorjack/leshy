@@ -639,3 +639,34 @@ it("reads the first nested key following a plain argument label", async () => {
   expect(await matches('Arguments: username: "rose4"')).toEqual(["rose4"]);
   expect(await matches('token="params: username=rose4"')).toEqual(["params: username=rose4"]);
 });
+
+it("reads the first field under a heading, keeping the heading and indented syntax", async () => {
+  const name = "Lina Berg";
+  for (const body of [
+    'Details:\n  full_name: "Lina Berg"\n  status: active',
+    'Patient:\r\n\t"full_name": "Lina Berg"\r\n\t"active": true',
+    "Changes not staged for commit:\nfull_name=Lina Berg",
+    "Error:\n  Context:\n    full_name: 'Lina Berg'",
+    "Company:\n  seq=9\n  full_name: Lina Berg",
+    "User:\n  status: online\n  full_name: Lina Berg",
+  ])
+    expect(await matches(body), body).toEqual([name]);
+  expect(await matches("Address:\n  enabled=true\n  version: 5")).toEqual([]);
+});
+
+it("retains opaque multiline values and user labels that resemble assignments", async () => {
+  for (const value of [
+    "Cedar=lake91",
+    "id=alice",
+    "created_at=2025-01-01",
+    "username=Alice92",
+    "token=abc123",
+  ]) {
+    expect(await matches("password:\n  " + value), value).toEqual([value]);
+  }
+  expect(await matches("session_id:\nAmber:rose284")).toEqual(["Amber:rose284"]);
+  expect(await matches("User:\n  id=alice")).toEqual(["id=alice"]);
+  expect(await matches("User:\n  cole82: Good morning!")).toEqual(["cole82:"]);
+  expect(await matches('Company:\n  "Anna": "employee"')).toEqual(["Anna"]);
+  expect(await matches("Name:\n  Violet Park")).toEqual(["Violet Park"]);
+});
