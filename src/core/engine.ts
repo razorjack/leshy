@@ -41,7 +41,11 @@ const scan = (input: string, config: ResolvedConfig, semanticSpans: Span[]) => {
     ...records.labels,
     ...embedded.syntax,
   ]);
-  return { ...result, captions: records.captions, printedSyntax: records.printedSyntax };
+  return {
+    ...result,
+    captions: records.captions,
+    printedSyntax: [...records.printedSyntax, ...embedded.keys],
+  };
 };
 
 // Cutting a prediction before resolving overlaps can expose an adjacent
