@@ -105,18 +105,9 @@ export const emptyLines = (split: Split) =>
 
 // Here the entire continuation is a sensitive value even when it also
 // looks like a field.
-export const continuationValues = () => {
+const continuations = (values: string[]) => {
   const rows: PrecisionCase[] = [];
-  for (const [index, value] of [
-    "state=ready",
-    "count=13",
-    "name=Bee",
-    "full_name=Sky",
-    "mode=sync",
-    "branch=main",
-    "john:next",
-    "api_key=plum62",
-  ].entries()) {
+  for (const [index, value] of values.entries()) {
     for (const parent of ["password", "token", "secret", "session_id"]) {
       for (const [operator, separator] of Object.entries(separators)) {
         for (const [style, gap] of breaks.entries()) {
@@ -137,3 +128,29 @@ export const continuationValues = () => {
   }
   return rows;
 };
+
+export const continuationValues = () =>
+  continuations([
+    "state=ready",
+    "count=13",
+    "name=Bee",
+    "full_name=Sky",
+    "mode=sync",
+    "branch=main",
+    "john:next",
+    "api_key=plum62",
+  ]);
+
+// Follow-up after a regression test exposed a preserve rule inside a
+// password. Reuse the same parents, separators and line breaks.
+export const preservedContinuations = () =>
+  continuations([
+    "id=alice",
+    "user_id=Delta33",
+    "uuid=maple377",
+    "order_id=4918",
+    "timestamp=2025-01-01",
+    "created_at=2025-01-01",
+    "host=demo.example",
+    "ip=127.0.0.1",
+  ]);

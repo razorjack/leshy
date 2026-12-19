@@ -1,5 +1,9 @@
 import { expect, it } from "vite-plus/test";
-import { continuationValues, emptyLines } from "../scripts/studies/empty-lines.ts";
+import {
+  continuationValues,
+  emptyLines,
+  preservedContinuations,
+} from "../scripts/studies/empty-lines.ts";
 
 it("keeps the marked child identical across parent operators, indentation and quote forms", () => {
   const seen = new Set<string>();
@@ -30,8 +34,9 @@ it("keeps the marked child identical across parent operators, indentation and qu
 });
 
 it("marks the full continuation when a field-like value is itself sensitive", () => {
-  const rows = continuationValues();
-  expect(rows).toHaveLength(384);
+  const rows = [...continuationValues(), ...preservedContinuations()];
+  expect(rows).toHaveLength(768);
+  expect(new Set(rows.map(({ input }) => input)).size).toBe(768);
   for (const { input, gold, id } of rows) {
     const { start, end } = gold[0]!;
     if (!/^[a-z_]+[:=].+$/u.test(input.slice(start, end)) || input.slice(end) !== "\nseq=17")

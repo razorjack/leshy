@@ -1,4 +1,4 @@
-import { emptyLines, continuationValues } from "./empty-lines.ts";
+import { emptyLines, continuationValues, preservedContinuations } from "./empty-lines.ts";
 import { bannerCases } from "./banners.ts";
 import { accentCases } from "./accents.ts";
 import { accentReport } from "./accent-score.ts";
@@ -59,6 +59,7 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["empty-lines", () => emptyLines("development")],
   ["empty-lines-transfer", () => emptyLines("transfer")],
   ["continuation-values", continuationValues],
+  ["continuation-preserve", preservedContinuations],
   ["banner-person", () => bannerCases("person")],
   ["banner-technical", () => bannerCases("technical")],
   ["banner-key", () => bannerCases("key")],
