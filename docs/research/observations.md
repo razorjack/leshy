@@ -2044,8 +2044,11 @@ earlier in a pipeline that merges predictions.
 
 The [results](disjoint.csv) use the same cached predictions, corpus and
 baseline output hashes as the [precision comparison](precision.csv).
-We inspected development examples and used only aggregate confirmation
-results. These two sets share a generation method. The counts do not
+Fresh Newmean inference reproduced the complete confirmation result.
+We stopped an optional repeat of GLiNER inference before it finished and
+used only the completed cached replay for that comparison. We inspected
+development examples and used only aggregate confirmation results.
+These two sets share a generation method. The counts do not
 estimate rates on pasted logs. To reproduce at `9d6662a`, run the
 following for `wasm` and `demo-wasm` with `explore` and `confirm`.
 
@@ -2053,3 +2056,48 @@ following for `wasm` and `demo-wasm` with `explore` and `confirm`.
 LESHY_LOAD=unknown LESHY_RUN=disjoint-demo-confirm \
   node --import ./scripts/record-timing.ts scripts/studies/disjoint.ts demo-wasm confirm
 ```
+
+## Coloring a statement can turn a SQL cast into a sensitive value
+
+In a terminal log, the visible line `SELECT address::text, id FROM directory`
+did not change when we added color. The raw input acquired a letter
+immediately before `SELECT`. The final `m` of the opening SGR command
+removed the word boundary that identified the SQL clause. The field
+scanner could then interpret `address` as a key and `:text` as its value.
+The visible-text scan recognized the cast, but the engine also retained
+the raw detection as a precaution.
+
+We held the visible text fixed and moved the color codes in
+[1,056 synthetic examples](../../scripts/studies/terminal-symbols.ts).
+Each placement has the same 192 clean controls. The other 864 examples
+have a marked value in a call or on the next line. The table counts
+clean documents with any replacement at `e675148` and `af15b68`.
+
+| Placement                             | Rules only | Desktop WebAssembly | Demo WebAssembly |
+| ------------------------------------- | ---------: | ------------------: | ---------------: |
+| No color                              |      0 → 0 |               1 → 1 |            3 → 3 |
+| Before the symbol, reset at its start |     24 → 0 |              24 → 1 |           25 → 5 |
+| Symbol only                           |     24 → 0 |              24 → 0 |           24 → 0 |
+| Whole input                           |    120 → 4 |            140 → 24 |          120 → 7 |
+
+The [terminal pass](../../src/core/detect/terminal.ts) now checks whether
+the raw field hit starts on the second colon and ends within recognized
+syntax on the visible line. The first attempt treated a numeric argument
+to `return Token::varchar(123456);` as a column width. We rejected it.
+The [revised check](../../tests/terminal.test.ts) distinguishes casts
+from calls and keeps the raw evidence for that argument.
+
+All five backends covered all 3,456 marks at both revisions. The sequence
+of SGR commands was unchanged. On sensitive inputs, the desktop still
+touched the qualified symbol in 11 cases and the demo in 37, down from
+763 and 778. A clean-only metric would miss these edits. The type labels
+follow the [earlier qualified-call study](../../scripts/studies/qualified.ts).
+For instance, a token labeled `token` and replaced as `secret` counts
+as inexact even when fully covered.
+
+These are variants of eight layouts. They do not measure arbitrary
+terminal escapes or language syntax. The earlier `highlight` suite
+informed the fix. To reproduce the [two comparisons](terminal-symbols.csv),
+follow the [paired instructions](precision.md#reproduction) with
+`e675148` and `af15b68`. Use `terminal-symbols` and inspect
+`before.terminal` and `after.terminal` for the placement breakdown.

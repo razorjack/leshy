@@ -1,7 +1,7 @@
 # Reducing false alarms in debugging text
 
 The December 19 comparison holds each model and its predictions fixed and
-changes the shared engine from `042fbd5` to `e675148`. On the 600 documents
+changes the shared engine from `042fbd5` to `af15b68`. On the 600 documents
 from [benchmark edition one](../evaluation/v1/README.md), desktop false
 alarms fell from 96 to 66 and demo false alarms from 60 to 30. Both
 replaced less text outside the annotations. Across all 47 suites and
@@ -78,14 +78,14 @@ a problem occurs in production.
 
 | Comparison across all suites                | Desktop WebAssembly | Demo WebAssembly |
 | ------------------------------------------- | ------------------: | ---------------: |
-| Clean documents changed                     |     42,319 → 19,735 |  26,456 → 11,728 |
+| Clean documents changed                     |     42,319 → 19,702 |  26,456 → 11,692 |
 | Previously clean documents newly changed    |                  37 |              121 |
-| Previous alarms cleared                     |              22,621 |           14,849 |
+| Previous alarms cleared                     |              22,654 |           14,885 |
 | Documents with an identifying exposure      |     39,027 → 22,287 |  83,491 → 58,962 |
 | Previously covered marked UTF-16 units lost |                   0 |                0 |
 | Extra visible units newly masked            |               2,923 |            4,035 |
 | Documents with any such new masking         |                 235 |              234 |
-| Extra visible units restored                |             910,642 |          534,831 |
+| Extra visible units restored                |             914,586 |          538,865 |
 
 All new clean alarms for both WebAssembly models were on
 `clocks-confirm`. In the rules-only path 136 appeared there and five on
@@ -101,6 +101,22 @@ punctuation. A newly covered surname cannot cancel out a newly uncovered
 first name. We also checked for newly unsafe documents, errors and
 integrity violations. No comparison introduced any. This says nothing
 about missed annotations or unseen input. Manual review remains necessary.
+
+## Follow-up on colored code
+
+A final adjustment from `e675148` to `af15b68` keeps colored SQL casts,
+job names and method names intact. Only `highlight` changed in the
+47-suite comparison. The desktop cleared another 33 alarms and the
+demo cleared another 36. Neither lost coverage. The [additional
+comparison](terminal-symbols.csv) isolates that change on `highlight`
+and a separate 4,224-case challenge, `terminal-symbols`. We kept the new
+challenge out of the totals above. It varies color placement in 1,056
+examples that share eight layouts.
+
+Each model covered all 3,456 marked values on this challenge. The
+desktop changed 189 of 768 clean cases before the adjustment and 26
+afterward. The demo went from 172 to 15. The [notebook](observations.md#coloring-a-statement-can-turn-a-sql-cast-into-a-sensitive-value)
+includes a counterexample to an earlier version of this filter.
 
 ## Evaluation history
 
@@ -146,7 +162,7 @@ runs of the same suite across backends are comparisons on the same inputs.
 ## Reproduction
 
 Use the [shipping prerequisites](shipping.md#reproduction), pinned Node
-and local model files. Run the study scripts from `eb827c9` with these
+and local model files. Run the study scripts from `77a6882` with these
 two archived engines. The [runner](../../scripts/studies/paired.ts)
 computes predictions once per input and gives them to both engines.
 The session cached the same predictions locally for reuse across trials.
@@ -155,18 +171,24 @@ the three sets of counters under `before`, `after` and `changes` and the
 four digests. Both error and violation counts must be zero.
 
 ```sh
-for rev in 042fbd5 e675148; do
+for rev in 042fbd5 af15b68; do
   dir=".benchmark/precision-$rev"
   mkdir -p "$dir"
   git archive "$rev" src/core leshy.config.ts | tar -xf - -C "$dir"
 done
 LESHY_LOAD=unknown LESHY_RUN=precision-wasm-fresh \
   node --import ./scripts/record-timing.ts scripts/studies/paired.ts \
-  wasm fresh .benchmark/precision-042fbd5 .benchmark/precision-e675148
+  wasm fresh .benchmark/precision-042fbd5 .benchmark/precision-af15b68
 ```
 
-We reran this procedure on `wasm fresh`, `demo-wasm terminal-confirm`,
+For the additional comparison, use `e675148` and `af15b68` as the two
+revisions and select `highlight` or `terminal-symbols`. The latter
+ran with fresh inference on all four model backends and with rules only.
+
+We originally reran this procedure with the runner from `eb827c9` and
+the engines at `042fbd5` and `e675148` on `wasm fresh`, `demo-wasm terminal-confirm`,
 `desktop validation`, `demo fresh` and `rules widgets-confirm`. Every
-field in the five rows reproduced. The [timing protocol](timing.md)
+field in the five rows reproduced. The final replay at `af15b68` kept
+all five rows unchanged. The [timing protocol](timing.md)
 classifies these overlapping runs as shared. We did not measure
 interactive speed or choose a model based on elapsed time.
