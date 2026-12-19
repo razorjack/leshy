@@ -3027,3 +3027,26 @@ Include cases where even a human reader cannot distinguish the two.
 The [counts](reported-speech.csv) describe a deliberately constructed
 stress test with visible templates. They do not measure error rates
 in everyday logs.
+
+## The best review signal changed with the review budget
+
+On [1,536 synthetic documents per adapter](review-budget.md#results),
+we ranked whole documents without giving the ranker the annotated
+positions. We counted completely uncovered identities among selected
+documents and assigned equal probabilities to ties at the cutoff.
+Counting the probes that added coverage selected more misses than
+counting all probes that changed coverage on each of eleven adapters
+at 154 reviews. Changes that remove coverage can point to false alarms
+instead. On GLiNER X-Small the symmetric score selected an expected
+72.9 overwritten technical targets, compared with 19.0 for the
+directional score.
+
+With 77 reviews, the directional score led nine adapters. With 307,
+a check for documents with no replacements led ten. Its advantage
+depended on the concentration of personal examples. Reweighting the
+same technical documents reversed the comparison for GLiNER X-Small
+and Newmean Small at the original 154 / 1,536 review fraction.
+[Reproduce the ranking](review-budget.md#reproduction) before varying
+the review cost or number of fields. Each document has just one
+scored target and the directional score uses 32 extra inference runs.
+Neither ranking was shown to improve actual human review.

@@ -6,13 +6,13 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## Next session · What would a reviewer catch?
+## Next session · Review mixed documents
 
-A stable prediction can still be wrong. [Score every document](review-budget.md)
-under a fixed review budget, including documents with no detected spans.
-Use content available before showing the document to a reviewer. Keep
-the annotations out of the ranking functions. Check sensitivity to the
-balance of personal and technical inputs and to the cost of each review.
+Test the [review policies](review-budget.md) on documents with several
+fields. Add a reliably detected unrelated identity and measure whether
+it conceals other errors from the ranking. Check false alarms and whole
+misses separately. Compare the cost of extra inference with reviewing
+more documents, including a one-pass baseline.
 
 ## Queued experiments
 
@@ -87,6 +87,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Document review budgets](review-budget.md#results) changed the
+  preferred policy across eleven adapters. A score that counts probes
+  adding coverage beat symmetric changes for whole misses at the primary
+  budget. Recheck on mixed documents and measure review time.
+
 - [Matching surname interventions](ticket-scope.md#which-prediction-changes-explain-the-losses)
   separated label, score and endpoint failures. Four proposed
   [conversational rules](ticket-scope.md#the-original-controls-missed-the-cost-of-the-new-rule)
@@ -95,9 +100,8 @@ These are open questions, not claims of novelty.
 
 - [Equal-length suffixes on eleven models](matched-context.md)
   separated raw mask changes from final ones. Check
-  [runtime transfer](context-runtime.md) on the same inputs. Evaluate
-  error ranking under a fixed review budget without gold locations.
-  Count silent misses even when neither model emits a prediction.
+  [runtime transfer](context-runtime.md) on the same inputs. See the
+  [review study](review-budget.md) for rankings without gold locations.
 
 - [Splitting at known ticket boundaries](ticket-scope.md#splitting-at-a-known-boundary)
   exposed dialogue references on the demo and with rules alone. Test
