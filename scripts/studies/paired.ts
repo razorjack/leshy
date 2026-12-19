@@ -1,3 +1,4 @@
+import { terminalSymbolCases } from "./terminal-symbols.ts";
 import { widgetCases } from "./widgets.ts";
 import { tradingFormCases } from "./trading-forms.ts";
 import { counterpartCases } from "./counterparts.ts";
@@ -50,6 +51,7 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["headings-first", () => headingCases("explore", "first")],
   ["headings-second", () => headingCases("explore", "second")],
   ["headings-confirm", () => headingCases("confirm")],
+  ["terminal-symbols", terminalSymbolCases],
   ["highlight", highlightCases],
   ["revisions", () => revisionCases("explore")],
   ["revisions-confirm", () => revisionCases("confirm")],
