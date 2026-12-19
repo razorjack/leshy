@@ -24,6 +24,13 @@ export const phone: StructuralDetector = {
     const digits = main.replace(/\D/g, "");
     if (digits.length < 9 || digits.length > 15) return false;
     if (/^\d{4}-\d{2}-\d{2}/.test(text)) return false;
+    // The last digits of an object ID and a file mode form a
+    // plausible phone number on a Git diff's index line.
+    if (/^\d{3,4} (?:100644|100755|120000|160000)$/.test(text)) {
+      const end = start + text.length;
+      const line = input.slice(Math.max(0, start - 144), end + 1);
+      if (/(?:^|[\r\n])index [a-f\d]{7,64}\.\.[a-f\d]{7,64} \d{6}[\r\n]?$/.test(line)) return false;
+    }
     return !/\d:\d/.test(input.slice(Math.max(0, start - 1), start + text.length + 1));
   },
   generate: generators.phone,

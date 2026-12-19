@@ -12,7 +12,16 @@ import type { Range } from "./ranges.ts";
 
 // Text a tool prints in a fixed form. Only that part is claimed, so an error
 // message on the same line is still read.
+const ENTRY_POINT = String.raw`(?:app|client|config|index|lib|main|server)\.(?:c|cpp|go|java|js|jsx|php|py|rb|rs|ts|tsx)`;
 const FRAMES = [
+  new RegExp(String.raw`^diff --git a/(${ENTRY_POINT}) b/\1$`, "gm"),
+  new RegExp(String.raw`^(?:--- a/|\+\+\+ b/)${ENTRY_POINT}$`, "gm"),
+  // Git object IDs are syntax only in their documented positions.
+  // Leave branch names, paths, authors and commit messages to the detectors.
+  /^(?:(?:commit|parent|tree) |(?:GIT_COMMIT|CI_COMMIT_SHA)=)(?:[a-f\d]{40}|[a-f\d]{64})(?=$| \()/gm,
+  /^commit (?:[a-f\d]{40}|[a-f\d]{64}) \(HEAD(?= -> |,|\))/gm,
+  /^\^?(?:[a-f\d]{40}|[a-f\d]{64})(?= (?:\S+ +)?\([^\r\n()]{1,96} +\d{4}-\d\d-\d\d )/gm,
+  /^index [a-f\d]{7,64}\.\.[a-f\d]{7,64}(?: (?:100644|100755|120000|160000))?$/gm,
   // JS and Java: `at OrderList.render (/app/src/OrderList.tsx:42:13)`
   /^[ \t]*at (?:async |new )?[\w$.<>[\]/ #-]{1,200}\((?:[^()\n,'"]{1,300}:\d+(?::\d+)?|native|<anonymous>|Unknown Source|Native Method)?\)/gm,
   /^[ \t]*at [^\s()]+:\d+(?::\d+)?$/gm,
