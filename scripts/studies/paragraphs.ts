@@ -104,6 +104,15 @@ export const combinePredictions = (whole: Prediction[], parts: Prediction[]) => 
   return [...unique.values()].sort((a, b) => a.start - b.start);
 };
 
+// Only demand an overlapping prediction of the same type. Preserve the
+// original boundaries and score even if the second pass differs.
+export const supportedPredictions = (whole: Prediction[], parts: Prediction[]) =>
+  whole.filter((entry) =>
+    parts.some(
+      (part) => part.type === entry.type && part.start < entry.end && entry.start < part.end,
+    ),
+  );
+
 const track = () => ({
   changes: pairedChanges(),
   outputs: [] as string[],
@@ -126,13 +135,18 @@ const summarize = ({
 });
 
 export const compareParagraphs = async (rows: PrecisionCase[], infer: Infer) => {
-  const tracks = { whole: track(), split: track(), union: track() };
+  const tracks = { whole: track(), split: track(), union: track(), supported: track() };
   for (const row of rows) {
     const whole = await infer(row.input);
     const split = await byParagraph(row.input, infer);
     const baseline = await observe(row, whole);
-    const candidates = { whole, split, union: combinePredictions(whole, split) };
-    for (const mode of ["whole", "split", "union"] as const) {
+    const candidates = {
+      whole,
+      split,
+      union: combinePredictions(whole, split),
+      supported: supportedPredictions(whole, split),
+    };
+    for (const mode of ["whole", "split", "union", "supported"] as const) {
       const entries = candidates[mode];
       const result = mode === "whole" ? baseline : await observe(row, entries);
       const group = tracks[mode];
@@ -150,6 +164,7 @@ export const compareParagraphs = async (rows: PrecisionCase[], infer: Infer) => 
     whole: summarize(tracks.whole),
     split: summarize(tracks.split),
     union: summarize(tracks.union),
+    supported: summarize(tracks.supported),
   };
 };
 

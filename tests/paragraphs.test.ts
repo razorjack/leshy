@@ -4,6 +4,7 @@ import {
   combinePredictions,
   compareParagraphs,
   paragraphCases,
+  supportedPredictions,
 } from "../scripts/studies/paragraphs.ts";
 
 const company = { start: 0, end: 12, type: "org", detector: "org", score: 0.91 };
@@ -63,4 +64,11 @@ it("uses the same words for controls and companies under different headings", ()
     );
   expect(values("org").size).toBe(20);
   expect(values("")).toEqual(values("org"));
+});
+
+it("requires overlapping evidence of the same type without truncating the prediction", () => {
+  const inner = { ...company, start: 1, end: 3, score: 0.43 };
+  expect(supportedPredictions([company], [inner])).toEqual([company]);
+  expect(supportedPredictions([company], [{ ...inner, type: "person" }])).toEqual([]);
+  expect(supportedPredictions([company], [{ ...inner, start: 12, end: 14 }])).toEqual([]);
 });
