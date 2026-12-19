@@ -1,3 +1,4 @@
+import { headingCases } from "./headings.ts";
 import { terminalCases } from "./terminal.ts";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -35,6 +36,10 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["encodings", encodingProbes],
   ["terminal", () => terminalCases("explore")],
   ["terminal-confirm", () => terminalCases("confirm")],
+  ["headings", () => headingCases("explore")],
+  ["headings-first", () => headingCases("explore", "first")],
+  ["headings-second", () => headingCases("explore", "second")],
+  ["headings-confirm", () => headingCases("confirm")],
   ["fresh", debugCorpus],
   ["original", () => corpus("test")],
   ["qualified", () => qualifiedCases("explore")],
