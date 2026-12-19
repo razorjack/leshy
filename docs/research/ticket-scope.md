@@ -365,3 +365,85 @@ to technical controls, including spelling changes to already covered
 controls. Reject any new damage or new link on the explicit technical
 cases. Keep the ambiguous trade-off separate. Report the affected names
 and layouts. The repeated cases are correlated.
+
+### The original controls missed the cost of the new rule
+
+We rejected all four versions. The [paired results](reported-speech.csv)
+use the engine at `ee883a3` and WebAssembly replay in Node. Each pair
+of numbers below shows **additional fully covered personal references**
+and **previously untouched software references newly masked**. There
+are 576 matching declarations per role. No output changed on the 1,440
+rotated cases per backend. No candidate lost marked coverage.
+
+| Rule         | Rules alone | Desktop |      Demo |
+| ------------ | ----------: | ------: | --------: |
+| Conversation |   288 / 384 | 55 / 70 | 177 / 242 |
+| Speaking     |   192 / 256 | 37 / 50 | 109 / 151 |
+| Subject      |     128 / 0 |  24 / 0 |    68 / 0 |
+| Possessive   |     224 / 0 |  42 / 0 |   136 / 0 |
+
+Conversation covered every matching personal reference in the earlier
+ticket study. That study used a button and a service field for its
+technical examples. They could not exercise the conversational rule.
+Here the same words occur as direct objects in sentences about software.
+On desktop, conversation changed the ranges or replacement spelling
+at **298** software mentions, including 228 that already had some
+coverage. On the demo it changed 384, including 142 that already had
+coverage. In both cases the affected inputs spanned 16 names and all
+12 software layouts. Spelling changes are not necessarily new links.
+
+After seeing these failures, we restricted the grammatical subject or
+required possessive wording. Both versions left the explicit software
+layouts unchanged. Each still changed 64 of 288 ambiguous references
+on rules and the demo, and 57 on desktop. Among those, 64, 41 and 12
+respectively went from uncovered to covered. Those changes help if
+the word denotes a person and harm fidelity if it denotes a system.
+
+The zero in the explicit software column depended on the authorship
+of the templates. The examples about software used subjects such as
+`The worker` or `Both servers` before the speaking verbs. As a further
+check after selection, consider the following synthetic input.
+
+```text
+full_name="Alma Jenkins"
+We talked to Jenkins again over HTTP.
+```
+
+Rules alone previously kept the second line intact. Both later trials
+changed it to `We talked to Rau again over HTTP.` We reproduced the
+same problem with `Petra Docker` and `We talked to Docker after restarting the daemon.`
+These are counterexamples, not estimates of prevalence. Adding more
+verbs or service names to a list would not settle who is being discussed.
+
+### Recreate the rejected variants
+
+Use the [paired runner](../../scripts/studies/paired.ts) with
+`speech-personal`, `speech-technical` and `speech-ambiguous` on
+`rules`, `wasm` and `demo-wasm`. Copy the baseline engine to a new
+directory for each variant. Keep all existing tests in `loneAt`.
+In `addPerson`, immediately before returning for an everyday surname,
+call `addAddressed(index.addressed, surname, identity.seed, "last")`
+when the seed source is `key-context`. In `loneAt`, just before
+`addressedSpan`, require the following extra conditions only for
+`addressed.part === "last"`. Match case insensitively at word
+boundaries with intervening spaces or tabs.
+
+- **Conversation** accepts `spoke`, `speak`, `talk` or `talked` followed
+  by `to` or `with`, or the verb `tell` or `told`, immediately before
+  the name. **Speaking** excludes the last two verbs.
+- **Subject** requires `I`, `we`, `he`, `she` or `they` followed by
+  `spoke` or `talked` and `to` or `with`.
+- **Possessive** accepts the subject condition or a preceding `tell`
+  or `told` with `about` or `to` and one verb after the name,
+  followed by `his`, `her` or `their`. The two accepted continuations
+  are exemplified by `about their appointment` and `to bring their passport`.
+
+For the CSV, group the fixture by the role, arm and layout in its ID.
+`fullA` and `fullB` count fully covered mentions. `wholeA` and `wholeB`
+count completely visible mentions. `hitNew` counts newly touched ones.
+Compare the ordered source offsets and fake strings overlapping the
+mention for `mentionChanged`. The declaration always counts as sensitive.
+The ambiguous arm uses the software reading for the unmarked-unit
+counter. Use the same masks for the alternative reading. The first
+row per backend and variant has hashes for the complete fixture,
+cached predictions and paired result digests. The rules cache is empty.

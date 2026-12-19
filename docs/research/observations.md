@@ -3007,3 +3007,23 @@ budget and count every unflagged identity, including those with no
 model prediction. A follow-up should identify candidate regions without
 seeing their gold positions. The current result uses synthetic targets
 and a known comparison region, so it cannot establish review utility.
+
+## Technical controls need to exercise the proposed rule
+
+A proposed surname rule recovered all remaining matching dialogue
+references in the [ticket fixture](ticket-scope.md), including 466
+on the demo. No button or service control changed. None of those
+layouts put a name after a speaking verb. When the [new controls](ticket-scope.md#the-original-controls-missed-the-cost-of-the-new-rule)
+did, the same rule changed 384 of 576 technical mentions on the demo,
+242 of them previously untouched. Across 24 names the effect appeared
+on 16 names and all 12 technical layouts.
+
+Restricting the grammatical subject restored a zero on the new
+controls. A single first-person example about talking to Jenkins over
+HTTP broke that result. We rejected all four trials. For a future
+comparison, cross the same subjects and verbs with human and software
+referents, and hold the role constant when swapping the subject.
+Include cases where even a human reader cannot distinguish the two.
+The [counts](reported-speech.csv) describe a deliberately constructed
+stress test with visible templates. They do not measure error rates
+in everyday logs.

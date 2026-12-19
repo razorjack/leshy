@@ -6,20 +6,13 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## Next session · When does a declaration contradict a prediction?
+## Next session · What would a reviewer catch?
 
-A [matching remote surname](ticket-scope.md#a-matching-declaration-can-reduce-coverage)
-made seven dialogue targets disappear on desktop WebAssembly. In six,
-the model still marked every source position. The [prediction substitutions](ticket-scope.md#which-prediction-changes-explain-the-losses)
-recovered those six by changing the label. The demo mostly lacked
-predictions to adjust.
-
-Test whether the engine can recover the reference without teaching it
-the fixture vocabulary. Include personal conversations about products,
-services addressed as people, technical commands, and multiple possible
-owners. Change the question and the name separately. Count new links to
-technical controls as well as lost coverage and corrected references.
-Keep a separate comparison for the effect of compressing repeated rows.
+A stable prediction can still be wrong. [Score every document](review-budget.md)
+under a fixed review budget, including documents with no detected spans.
+Use content available before showing the document to a reviewer. Keep
+the annotations out of the ranking functions. Check sensitivity to the
+balance of personal and technical inputs and to the cost of each review.
 
 ## Queued experiments
 
@@ -93,6 +86,12 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [Matching surname interventions](ticket-scope.md#which-prediction-changes-explain-the-losses)
+  separated label, score and endpoint failures. Four proposed
+  [conversational rules](ticket-scope.md#the-original-controls-missed-the-cost-of-the-new-rule)
+  failed on software references. Cross grammatical subject and implied
+  recipient in independently written text before reconsidering them.
 
 - [Equal-length suffixes on eleven models](matched-context.md)
   separated raw mask changes from final ones. Check
