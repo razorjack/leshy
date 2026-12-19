@@ -44,7 +44,7 @@ const maskState = (row: ControlledCase, ranges: Range[]) => {
     }
     return false;
   });
-  return { untouched, controls, unsafe, alarm: !row.gold.length && !!ranges.length };
+  return { mask, untouched, controls, unsafe, alarm: !row.gold.length && !!ranges.length };
 };
 
 const added = (before: boolean[], after: boolean[]) =>
@@ -57,6 +57,13 @@ export const secondDelta = (row: ControlledCase, original: Range[], next: Range[
   const newControls = added(before.controls, after.controls);
   const newWhole = added(before.untouched, after.untouched);
   const recoveredWhole = added(after.untouched, before.untouched);
+  // An alarm can get worse without increasing the number of alarms.
+  const extendedControls = (row.controls ?? []).filter(({ start, end }, index) => {
+    if (!before.controls[index]) return false;
+    for (let offset = start; offset < end; offset++)
+      if (!before.mask[offset] && after.mask[offset]) return true;
+    return false;
+  }).length;
   return {
     documents: 1,
     clean: Number(!row.gold.length),
@@ -69,12 +76,16 @@ export const secondDelta = (row: ControlledCase, original: Range[], next: Range[
     newUnsafe: Number(!before.unsafe && after.unsafe),
     recovered: Number(before.unsafe && !after.unsafe),
     newAlarms: Number(!before.alarm && after.alarm),
+    extendedAlarms: Number(before.alarm && damaged > 0),
+    extraOnExistingAlarms: before.alarm ? damaged : 0,
     clearedAlarms: Number(before.alarm && !after.alarm),
     newWhole,
     recoveredWhole,
     newWholeDocuments: Number(newWhole > 0),
     recoveredWholeDocuments: Number(recoveredWhole > 0),
     newControls,
+    extendedControls,
+    extendedControlDocuments: Number(extendedControls > 0),
     clearedControls: added(after.controls, before.controls),
     newControlDocuments: Number(newControls > 0),
     lost,

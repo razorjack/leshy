@@ -66,3 +66,25 @@ it("changes word initials without moving offsets or consulting annotations", () 
   expect(titled.length).toBe(input.length);
   expect(secondInput(input, "nfc")).toBe(input.replace("a\u0301", "á"));
 });
+
+it("detects wider false alarms even when the document and control already had one", () => {
+  const row = {
+    input: "État Initial",
+    id: "label",
+    format: "label",
+    gold: [],
+    controls: [{ start: 0, end: 4 }],
+  };
+  expect(secondDelta(row, [interval(0, 1)], [interval(0, 4)])).toMatchObject({
+    newAlarms: 0,
+    newControls: 0,
+    extendedAlarms: 1,
+    extraOnExistingAlarms: 3,
+    extendedControls: 1,
+    extendedControlDocuments: 1,
+  });
+  expect(secondDelta(row, [interval(0, 4)], [interval(0, 1)])).toMatchObject({
+    extendedAlarms: 0,
+    extendedControls: 0,
+  });
+});
