@@ -42,6 +42,8 @@ export const hasLegalForm = (text: string) => {
 const DISTINCT_FORM =
   /[ \t](?:gmbh(?: & co\. kg)?|gbr|ohg|ll[cp]|ltda?\.?|inc\.|corp\.|sarl|sp\. z o\.o\.|s\.r\.o\.|s\.p\.a\.|s\.r\.l\.|s\.a\.r\.l\.|[bn]\.v\.)$/i;
 
+export const tradingName = (text: string) => text.replace(DISTINCT_FORM, "").trimEnd();
+
 export const isExplicitCompany = (text: string) =>
   text.length <= 160 &&
   DISTINCT_FORM.test(text) &&

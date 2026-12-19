@@ -1,4 +1,5 @@
-import { captionRanges, isProcessActor } from "./operational.ts";
+import { tradingName } from "./companies.ts";
+import { captionRanges, isProcessActor, isServiceLabel } from "./operational.ts";
 import { intersects, sortMerged } from "./ranges.ts";
 import type { NamePart, Span } from "../types.ts";
 import { isEverydayWord } from "./everydayWords.ts";
@@ -66,6 +67,20 @@ const identityOf = (seed: Span): Identity | undefined => {
     return distinctive ? { seed, kind: "compound", words } : undefined;
   }
   return undefined;
+};
+
+// Splitting identifiers turns GmbH into Gmb and H. Also index the
+// complete business name before stripping individual suffix tokens.
+const identityForms = (seed: Span): Identity[] => {
+  const identity = identityOf(seed);
+  if (!identity) return [];
+  if (seed.type !== "org" || seed.source !== "key-context" || seed.text.length > 160)
+    return [identity];
+  const stem = tradingName(seed.text);
+  const words = wordsOf(stem);
+  if (words.length < 2 || words.join("").length < 6 || words.join(" ") === identity.words.join(" "))
+    return [identity];
+  return [identity, { seed, kind: "compound", words }];
 };
 
 /** Case endings: `Piotra Chrzanowskiego` is `Piotr Chrzanowski`. */
@@ -172,9 +187,22 @@ const buildIndex = (identities: Identity[]): Index => {
   return index;
 };
 
-/** Whether the parts from `position` on spell `words` in order. */
-const spelledAt = (input: string, parts: Part[], position: number, words: string[]): boolean => {
-  const allowedGap = words.every((word) => isEverydayWord(word)) ? JOINED_GAP : GAP;
+const TECHNICAL_WORD = /^(?:admin|client|server|service|system|user|test|data|default)$/;
+
+// A company such as "System Service LLC" can sign a message with
+// its short name. Require an organization field and both exact words.
+const isTradingLabel = ({ identity, words }: Form) =>
+  identity.seed.type === "org" &&
+  identity.seed.source === "key-context" &&
+  words.length === 2 &&
+  (isServiceLabel(words.join(" ")) || words.every((word) => TECHNICAL_WORD.test(word)));
+
+/** Whether the parts from position on spell the identity's words in order. */
+const spelledAt = (input: string, parts: Part[], position: number, form: Form): boolean => {
+  const { words } = form;
+  const common = words.every(isEverydayWord);
+  const company = common && isTradingLabel(form);
+  const allowedGap = common ? JOINED_GAP : GAP;
   let spaced = true;
   let exact = true;
   for (let offset = 0; offset < words.length; offset++) {
@@ -185,10 +213,10 @@ const spelledAt = (input: string, parts: Part[], position: number, words: string
     if (part.folded !== word && !isInflected(part.folded, word)) return false;
     if (offset === 0) continue;
     const gap = input.slice(parts[position + offset - 1]!.end, part.start);
-    if (!allowedGap.test(gap)) return false;
+    if (!allowedGap.test(gap) && !(company && SPACE.test(gap))) return false;
     spaced &&= SPACE.test(gap);
   }
-  return exact || spaced;
+  return exact || (!common && spaced);
 };
 
 const namePartAt = (position: number, form: Form): NamePart => {
@@ -225,7 +253,7 @@ const candidateForms = (index: Index, part: Part, next: Part | undefined): Form[
 
 const compoundsAt = (input: string, parts: Part[], position: number, index: Index): Span[] => {
   const candidates = candidateForms(index, parts[position]!, parts[position + 1]);
-  const form = candidates.find(({ words }) => spelledAt(input, parts, position, words));
+  const form = candidates.find((candidate) => spelledAt(input, parts, position, candidate));
   if (!form) return [];
   const { seed, kind } = form.identity;
   const matched = parts.slice(position, position + form.words.length);
@@ -277,7 +305,7 @@ const loginAt = (input: string, part: Part, index: Index): Span[] => {
 };
 
 const identityVariants = (input: string, seeds: Span[], processEnds: Set<number>): Span[] => {
-  const identities = seeds.flatMap((seed) => identityOf(seed) ?? []);
+  const identities = seeds.flatMap(identityForms);
   if (identities.length === 0) return [];
   const index = buildIndex(identities);
   const captions = index.lone.size ? sortMerged(captionRanges(input)) : [];
