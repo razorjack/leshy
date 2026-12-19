@@ -49,3 +49,9 @@ it("keeps every word in the trading name before the legal form", async () => {
   const input = 'company="Control Group GmbH"\nReceived by CONTROL GROUP';
   expect(await matches(input)).toEqual(["Control Group GmbH", "CONTROL GROUP"]);
 });
+
+it("indexes a short multiword trading name even when no individual word is distinctive", async () => {
+  const input = '<button aria-label="User  Group"></button>\ncompany="User Group Ltd"';
+  expect(await matches(input)).toEqual(["User  Group", "User Group Ltd"]);
+  expect(await matches('company="User Group Ltd"\nuser logged in')).toEqual(["User Group Ltd"]);
+});

@@ -73,14 +73,17 @@ const identityOf = (seed: Span): Identity | undefined => {
 // complete business name before stripping individual suffix tokens.
 const identityForms = (seed: Span): Identity[] => {
   const identity = identityOf(seed);
-  if (!identity) return [];
-  if (seed.type !== "org" || seed.source !== "key-context" || seed.text.length > 160)
-    return [identity];
-  const stem = tradingName(seed.text);
-  const words = wordsOf(stem);
-  if (words.length < 2 || words.join("").length < 6 || words.join(" ") === identity.words.join(" "))
-    return [identity];
-  return [identity, { seed, kind: "compound", words }];
+  const forms = identity ? [identity] : [];
+  if (seed.type !== "org" || seed.source !== "key-context" || seed.text.length > 160) return forms;
+  const words = wordsOf(tradingName(seed.text));
+  // "User Group Ltd" leaves only "User" in the token-based index.
+  if (
+    words.length >= 2 &&
+    words.join("").length >= 6 &&
+    words.join(" ") !== identity?.words.join(" ")
+  )
+    forms.push({ seed, kind: "compound", words });
+  return forms;
 };
 
 /** Case endings: `Piotra Chrzanowskiego` is `Piotr Chrzanowski`. */
