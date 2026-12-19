@@ -2,6 +2,18 @@ import { it, expect } from "vite-plus/test";
 import { accentCases } from "../scripts/studies/accents.ts";
 import { accentReport } from "../scripts/studies/accent-score.ts";
 
+it("reports whole-document replacement even when it covers every identifying character", () => {
+  const row = accentCases("development")[0]!;
+  const report = accentReport();
+  const spans = [{ sourceStart: 0, sourceEnd: row.input.length, fake: "address" }];
+  report.record(
+    row,
+    { output: "a", spans: [], unsafe: true },
+    { output: "b", spans, unsafe: false },
+  );
+  expect(report.summary().all!.after).toMatchObject({ incomplete: 0, unsafe: 0, blanket: 1 });
+});
+
 it("keeps complete coverage distinct from reusing one replacement for the same name", () => {
   const rows = accentCases("development").filter((row) => row.id.endsWith("/repeat"));
   const report = accentReport();

@@ -10,6 +10,7 @@ const measure = (row: ControlledCase, observation: Observation) => {
   for (const edit of spans) mask.fill(1, edit.sourceStart, edit.sourceEnd);
   const target = row.gold[0];
   const covered = target && mask.subarray(target.start, target.end);
+  const marked = row.gold.reduce((sum, mark) => sum + mark.end - mark.start, 0);
   const exact = row.gold.map(
     ({ start, end }) =>
       spans.find((edit) => edit.sourceStart === start && edit.sourceEnd === end)?.fake,
@@ -18,6 +19,7 @@ const measure = (row: ControlledCase, observation: Observation) => {
   return {
     documents: 1,
     unsafe: Number(unsafe),
+    blanket: Number(!!target && marked < mask.length && !mask.includes(0)),
     incomplete: Number(!!covered?.includes(0)),
     whole: Number(!!covered && !covered.includes(1)),
     exact: Number(exact[0] !== undefined),
