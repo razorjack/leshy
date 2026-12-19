@@ -31,21 +31,33 @@ const demoAsset = (file: string) => {
   return bytes;
 };
 
-// Match the demo worker's label order, windowing and detector selection.
-// Run native ONNX on the CPU so an accuracy study can run outside a browser.
-const loadDemo = async (): Promise<Inference> => {
+const demoRuntime = async (web: boolean) => {
+  const weights = demoAsset("model_q4.onnx");
+  if (!web) {
+    const session = await ort.InferenceSession.create(weights, { intraOpNumThreads: 1 });
+    return { session, makeTensor: tensor };
+  }
+  const wasm = await import("onnxruntime-web/wasm");
+  wasm.env.wasm.numThreads = 1;
+  const session = await wasm.InferenceSession.create(weights, { executionProviders: ["wasm"] });
+  const makeTensor = (ids: number[]) =>
+    new wasm.Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]);
+  return { session, makeTensor };
+};
+
+// Match the demo worker's label order, windowing and detector selection
+// with either native ONNX or single-threaded WebAssembly in Node.
+export const loadDemo = async (web: boolean) => {
   const read = (file: string) => JSON.parse(demoAsset(file).toString("utf8"));
   const labels: unknown = read("config.json").tags;
   if (!Array.isArray(labels) || !labels.every((tag) => typeof tag === "string"))
     throw new Error("Invalid demo labels");
   const tokenizer = new Tokenizer(read("tokenizer.json"), read("tokenizer_config.json"));
-  const session = await ort.InferenceSession.create(demoAsset("model_q4.onnx"), {
-    intraOpNumThreads: 1,
-  });
+  const { session, makeTensor } = await demoRuntime(web);
   const infer = async (ids: number[]) => {
     const output = await session.run({
-      input_ids: tensor(ids),
-      attention_mask: tensor(ids.map(() => 1)),
+      input_ids: makeTensor(ids),
+      attention_mask: makeTensor(ids.map(() => 1)),
     });
     const logits = output.logits?.data;
     if (!(logits instanceof Float32Array)) throw new Error("Missing logits");
@@ -56,18 +68,19 @@ const loadDemo = async (): Promise<Inference> => {
       .detectors.filter((detector) => detector.enabled && detector.kind === "semantic")
       .map((detector) => detector.id),
   );
-  return async (input) => {
+  const detect: Inference = async (input) => {
     const condensed = condense(input);
     const { ids, units } = newmeanTokens(condensed.text, tokenizer);
     const logits = await classifyWindows(ids, labels.length, infer, async () => {});
     const spans = decode(condensed.text, units, logits, labels);
     return condensed.expand(spans.filter((span) => enabled.has(span.detector)));
   };
+  return { infer: detect, release: () => session.release() };
 };
 
 export const loadShipping = async (backend: string): Promise<Inference> => {
   if (backend === "rules") return async () => [];
-  if (backend === "demo") return loadDemo();
+  if (backend === "demo") return (await loadDemo(false)).infer;
   if (backend !== "desktop") throw new Error("Choose desktop, demo or rules");
   const config = resolveConfig();
   if (config.semantic.model !== "gliner-x-small") throw new Error("Desktop model changed");

@@ -1,5 +1,11 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { development, validation } from "../race/corpus.ts";
+import { corpus } from "../benchmark/corpus.ts";
+import { debugCorpus } from "../benchmark/v1/debug.ts";
+import { contextProbes } from "./contexts.ts";
+import { neighborProbes } from "./neighbors.ts";
+import { encodingProbes } from "./encodings.ts";
 import { predict, restore, type Prediction } from "../climb/evaluate.ts";
 import { digest, report, score } from "../climb/score.ts";
 import { distanceReport } from "./distance-score.ts";
@@ -11,11 +17,18 @@ import { statusCases } from "./statuses.ts";
 import { diagnosticCases } from "./diagnostics.ts";
 import { precisionCases } from "./precision.ts";
 import { transferCases } from "./transfer.ts";
-import { loadShipping } from "./shipping.ts";
+import { loadDemo, loadShipping } from "./shipping.ts";
 import { loadWasm } from "./wasm-desktop.ts";
 import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
 
 const suites = new Map<string, () => ControlledCase[]>([
+  ["development", development],
+  ["validation", validation],
+  ["contexts", contextProbes],
+  ["neighbors", neighborProbes],
+  ["encodings", encodingProbes],
+  ["fresh", debugCorpus],
+  ["original", () => corpus("test")],
   ["qualified", () => qualifiedCases("explore")],
   ["qualified-first", () => qualifiedCases("explore", "first")],
   ["qualified-second", () => qualifiedCases("explore", "second")],
@@ -81,8 +94,12 @@ if (!backend || !name || !baseline)
 const rows = cases(name);
 const before = await engine(baseline);
 const after = await engine(candidate);
-const wasm = backend === "wasm" ? await loadWasm() : undefined;
-const infer = wasm?.infer ?? (await loadShipping(backend));
+const runtime = async (model: string) => {
+  if (model === "wasm") return loadWasm();
+  if (model === "demo" || model === "demo-wasm") return loadDemo(model === "demo-wasm");
+  return { infer: await loadShipping(model), release: undefined };
+};
+const { infer, release } = await runtime(backend);
 const predictions: string[] = [];
 const changes = { lost: 0, gained: 0, damaged: 0, restored: 0, lossDocuments: 0, newUnsafe: 0 };
 try {
@@ -101,7 +118,7 @@ try {
     if (b.unsafe && !a.unsafe) changes.newUnsafe++;
   }
 } finally {
-  await wasm?.release();
+  await release?.();
 }
 console.log(
   JSON.stringify(
