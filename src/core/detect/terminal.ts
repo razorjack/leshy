@@ -1,0 +1,103 @@
+import type { Span } from "../types.ts";
+import { intersects, sortMerged, subtract, type Range } from "./ranges.ts";
+import { operationalRanges } from "./operational.ts";
+import { diagnosticRanges } from "./diagnostics.ts";
+import type { KeyValue } from "./keyContext.ts";
+import { partyFields } from "./semanticNoise.ts";
+
+// Recognize SGR styling only. Other escapes can move the cursor or carry data.
+// Bound parameter lengths to avoid treating arbitrary numbers as colors.
+const SGR = new RegExp("\x1b" + String.raw`\[\d{0,3}(?:[;:]\d{0,3}){0,15}m`, "g");
+
+export const unstyled = (text: string) => (text.includes("\x1b[") ? text.replace(SGR, "") : text);
+export const styles = (text: string) =>
+  text.includes("\x1b[") ? (text.match(SGR)?.join("") ?? "") : "";
+
+interface Scan {
+  spans: Span[];
+  protectedRanges: Range[];
+  fields: KeyValue[];
+}
+
+// Map raw boundaries to visible boundaries. Map individual code units
+// in reverse so a reset immediately after a value stays outside its span.
+const offsets = (source: string, text: string) => {
+  const raw = new Uint32Array(text.length);
+  const visible = new Uint32Array(source.length + 1);
+  let i = 0;
+  let j = 0;
+  const copy = (end: number) => {
+    while (i < end) {
+      raw[j] = i;
+      visible[i] = j;
+      i++;
+      j++;
+    }
+  };
+  for (const match of source.matchAll(SGR)) {
+    copy(match.index);
+    i += match[0].length;
+    visible.fill(j, match.index, i);
+  }
+  copy(source.length);
+  visible[i] = j;
+  const project = ({ start, end }: Range) => ({ start: visible[start]!, end: visible[end]! });
+  const restore = (span: Span) => {
+    const start = raw[span.start]!,
+      end = raw[span.end - 1]! + 1;
+    return { ...span, start, end, text: source.slice(start, end) };
+  };
+  const styled = ({ start, end }: Range) => {
+    const left = start ? raw[start - 1]! + 1 : 0;
+    const right = raw[end] ?? source.length;
+    return right - left > end - start;
+  };
+  return { project, restore, styled };
+};
+
+const fragments = (span: Span, excluded: Range[], text: string) =>
+  subtract(excluded, span).map(({ start, end }) => ({
+    ...span,
+    start,
+    end,
+    text: text.slice(start, end),
+  }));
+
+const styledLabels = (text: string, fields: KeyValue[], styled: (r: Range) => boolean) => {
+  const parties = partyFields(fields, text);
+  const labels = [...operationalRanges(text, fields), ...diagnosticRanges(text)];
+  return labels.filter((range) => styled(range) && !intersects(parties, range));
+};
+
+// Recover fields on the visible line, then fill uncovered ranges with
+// the original detections. Reuse the single model pass on raw input.
+export const terminalSpans = (
+  input: string,
+  original: Scan,
+  scanRules: (text: string) => Scan,
+  keep: string[],
+) => {
+  const text = unstyled(input);
+  if (text === input) return original.spans;
+  const { project, restore, styled } = offsets(input, text);
+  const rules = scanRules(text);
+  const protectedRaw = original.protectedRanges.map(project).filter((r) => r.start < r.end);
+  const excluded = sortMerged([...rules.protectedRanges, ...protectedRaw]);
+  const clean = rules.spans.flatMap((span) => fragments(span, excluded, text));
+  const taken = sortMerged([...excluded, ...clean]);
+  const syntax = sortMerged([...taken, ...styledLabels(text, rules.fields, styled)]);
+  const extra = original.spans.flatMap((span) => {
+    const { start, end } = project(span);
+    if (start === end) return [];
+    const value = text.slice(start, end);
+    // A hit such as "0m=" ends in the field separator after a reset.
+    if (value !== span.text && /^[ \t]*[=:]?[ \t]*$/.test(value)) return [];
+    const blocked = span.source === "semantic" ? syntax : taken;
+    return fragments({ ...span, start, end, text: value }, blocked, text);
+  });
+  const kept = new Set(keep);
+  return [...clean, ...extra]
+    .sort((a, b) => a.start - b.start)
+    .map(restore)
+    .filter((span) => !kept.has(span.text));
+};

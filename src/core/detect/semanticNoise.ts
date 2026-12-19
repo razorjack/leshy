@@ -147,7 +147,7 @@ interface SemanticContext {
 // A trading name can be identical to an interface label. Let a model
 // match survive in party fields, including unquoted multi-word values.
 const PARTY = /^\p{L}[\p{L}\p{M}’'-]*(?: +\p{L}[\p{L}\p{M}’'-]*){1,5}$/u;
-const partyFields = (fields: KeyValue[], input: string) => {
+export const partyFields = (fields: KeyValue[], input: string) => {
   const ranges = [];
   for (const { key, value, valueStart, quoted } of fields) {
     if (!TRADING_PARTY.test(key) && !/^(?:client|customer)$/i.test(key)) continue;

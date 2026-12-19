@@ -420,7 +420,7 @@ const filterServices = (input: string, spans: Span[], roles: Map<number, number>
 
 /**
  * Turns raw detector output into a non-overlapping, precedence-resolved span
- * list ready for substitution. Validated in the spike (scripts/spike).
+ * list. Return protected ranges and fields for the terminal text pass.
  */
 export const resolve = (
   detectedSpans: Span[],
@@ -430,7 +430,7 @@ export const resolve = (
   scannedKeyValues?: KeyValue[],
   keep: string[] = [],
   recordSyntax: Range[] = [],
-): Span[] => {
+) => {
   const keyValues = scannedKeyValues ?? scanKeyValues(input);
   const preserveRules = preserve.filter((rule) => rule.enabled);
   const spansFrom = (source: Span["source"]): Span[] =>
@@ -471,7 +471,8 @@ export const resolve = (
   );
   const repeatSpans = allowed(repeats.filter((span) => enabled.has(span.detector)));
 
-  return filterServices(input, fillGaps(settledSpans, repeatSpans, input), roles);
+  const spans = filterServices(input, fillGaps(settledSpans, repeatSpans, input), roles);
+  return { spans, protectedRanges, fields: keyValues };
 };
 
 // A selection is an explicit correction even if a preserve rule matched.

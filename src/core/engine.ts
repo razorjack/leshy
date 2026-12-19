@@ -1,3 +1,4 @@
+import { terminalSpans, unstyled, styles } from "./detect/terminal.ts";
 import type { CustomDetector, Detector, Replacement, ScrubResult, Span } from "./types.ts";
 import type { ResolvedConfig } from "./config.ts";
 import { detectByKey, scanKeyValues, type KeyValue } from "./detect/keyContext.ts";
@@ -25,26 +26,32 @@ const scanFields = (input: string, records: Records): KeyValue[] => {
   return [...pairs, ...records.fields];
 };
 
-/** Returns non-overlapping source ranges in document order, including manual selections. */
-export const detect = async (input: string, context: EngineContext): Promise<Span[]> => {
-  const detectors = context.config.detectors;
+const scan = (input: string, config: ResolvedConfig, semanticSpans: Span[]) => {
+  const detectors = config.detectors;
   const records = scanRecords(input, detectors);
   const keyValues = scanFields(input, records);
 
   const structuralSpans = detectStructural(input, detectors);
   const keySpans = detectByKey(input, detectors, keyValues);
-  const semanticSpans = context.semantic ? await context.semantic(input) : [];
   const embedded = detectEmbedded(input, detectors, keyValues, semanticSpans);
   const detectedSpans = [...structuralSpans, ...embedded.spans, ...keySpans, ...embedded.semantic];
 
-  const spans = resolve(
-    detectedSpans,
+  return resolve(detectedSpans, input, detectors, config.preserve, keyValues, config.keep, [
+    ...records.syntax,
+    ...records.labels,
+    ...embedded.syntax,
+  ]);
+};
+
+/** Returns non-overlapping source ranges in document order, including manual selections. */
+export const detect = async (input: string, context: EngineContext): Promise<Span[]> => {
+  const predictions = context.semantic ? await context.semantic(input) : [];
+  const original = scan(input, context.config, predictions);
+  const spans = terminalSpans(
     input,
-    detectors,
-    context.config.preserve,
-    keyValues,
+    original,
+    (text) => scan(text, context.config, []),
     context.config.keep,
-    [...records.syntax, ...records.labels, ...embedded.syntax],
   );
   return applySelections(input, spans, context.config.redact);
 };
@@ -85,12 +92,12 @@ const generateFake = async ({
   seedCache,
 }: GenerateFakeOptions): Promise<string> => {
   const form = usesFormSpaces(input, span);
-  const decoded = decodedValue(form ? span.text.replaceAll("+", " ") : span.text);
+  const text = unstyled(span.text);
+  const decoded = decodedValue(form ? text.replaceAll("+", " ") : text);
   // Address locale markers need the same canonical spelling as the seed.
   const original = span.type === "address" ? decoded.normalize("NFC") : decoded;
   const numeric =
-    NUMBER.test(span.text) &&
-    /[:[,]\s*$/.test(input.slice(Math.max(0, span.start - 64), span.start));
+    NUMBER.test(text) && /[:[,]\s*$/.test(input.slice(Math.max(0, span.start - 64), span.start));
   for (let retry = 0; retry <= MAX_RETRIES + 1; retry++) {
     const generateContext = await makeContext({
       original,
@@ -119,7 +126,7 @@ const generateFake = async ({
     if (owner !== undefined && owner !== generateContext.normalized) continue;
     fakeOwners.set(fake, generateContext.normalized);
     if (form) return encodeURIComponent(fake).replaceAll("%20", "+");
-    return encodeFake(span.text, fake);
+    return encodeFake(text, fake);
   }
   throw new Error("Could not generate a safe replacement");
 };
@@ -134,7 +141,7 @@ export const scrub = async (input: string, context: EngineContext): Promise<Scru
     context.config.detectors.map((detector) => [detector.id, detector]),
   );
   if (context.config.redact.length) detectorsById.set(manual.id, manual);
-  const originals = new Set(spans.map((span) => span.text));
+  const originals = new Set(spans.map((span) => unstyled(span.text)));
   const fakeOwners = new Map<string, string>();
   const seedCache: SeedCache = new Map();
 
@@ -146,7 +153,7 @@ export const scrub = async (input: string, context: EngineContext): Promise<Scru
     const detector = detectorsById.get(span.detector);
     if (!detector) continue;
 
-    const fake = await generateFake({
+    const generated = await generateFake({
       input,
       originals,
       span,
@@ -155,6 +162,9 @@ export const scrub = async (input: string, context: EngineContext): Promise<Scru
       fakeOwners,
       seedCache,
     });
+    // Keep an internal style change after the replacement so it still
+    // applies to the following text without splitting the new identity.
+    const fake = span.detector === manual.id ? generated : generated + styles(span.text);
     output += input.slice(sourceCursor, span.start);
     const start = output.length;
     output += fake;

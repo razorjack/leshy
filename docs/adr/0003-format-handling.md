@@ -27,6 +27,14 @@ records both input and output ranges because replacements can change length.
   HTML and JSON escapes for up to three passes. It maps offsets back to the
   source before replacement. The separate [Base64 detector](../../src/core/detect/detectors/encodedText.ts)
   replaces the entire encoded value when its decoded text looks sensitive.
+- For [terminal colors](../../src/core/detect/terminal.ts), rules also scan
+  the text without recognized SGR escape sequences. The model still reads
+  the original input once. Both passes contribute coverage in source
+  coordinates. An automatic replacement uses the visible value for its seed
+  and emits any internal style changes in order at the end of the replacement.
+  The new value can therefore have one color where the original had several.
+  The next character retains its original styling. Other terminal commands
+  and literal backslash escapes are outside this handling.
 - The [model](../../src/core/detect/semantic/detect.ts) reads windows of 250
   words with a 40-word overlap. The splitter counts punctuation so minified
   JSON also gets divided. Predictions map back to original offsets, and exact
