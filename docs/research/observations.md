@@ -1616,3 +1616,49 @@ at `35b382b` using exported engine directories for `e01a00c` and
 `35b382b` in that order. Run each backend on `headings-first` and
 `headings-second`. The unseparated `headings` suite also reports
 source-offset losses, which were zero on all five backends.
+
+## Terminal colors can hide values even when applied only to keys
+
+In a [paired terminal study](../../scripts/studies/terminal.ts), adding
+SGR codes around the key alone increased the number of documents with an
+exposed identifying letter or digit from 48 to 623 of 864 with GLiNER
+WebAssembly. The visible strings and the sensitive values were identical.
+The rules-only pipeline went from 97 to 672, so model behavior alone
+cannot explain this difference. When the reset separates `full_name` from
+`=`, the assignment scanner no longer sees a complete key. A prediction
+can also include the end of the reset and the separator, such as `0m=`.
+
+We varied the color placement for 1,248 inputs, including 384 clean
+controls. Each row gives the counts at `35b382b` and `672dc1c`. Both
+model columns use WebAssembly. A value interrupted by a style change has
+two gold ranges. The document score remains comparable across placements.
+
+| Colored part       | GLiNER exposed | Newmean exposed | Rules exposed | GLiNER clean alarms | Newmean clean alarms |
+| ------------------ | -------------: | --------------: | ------------: | ------------------: | -------------------: |
+| None               |        48 → 48 |         15 → 15 |       97 → 97 |               7 → 7 |              15 → 15 |
+| Diagnostic message |        94 → 94 |           3 → 3 |       96 → 96 |            110 → 85 |                7 → 0 |
+| Key                |       623 → 78 |        238 → 11 |      672 → 97 |            122 → 23 |              17 → 17 |
+| Value              |       383 → 96 |        340 → 70 |      384 → 97 |             105 → 8 |                8 → 8 |
+| Prefix of value    |       480 → 89 |        480 → 97 |      480 → 97 |             14 → 10 |               11 → 9 |
+
+The additional [rules pass](../../src/core/detect/terminal.ts) sees
+visible text. It maps source detections into those coordinates, keeps
+uncovered evidence and maps the combined spans back. The model still
+reads the original input. The large residual difference between coloring
+the message and leaving it plain shows the limits of fixing the field
+scanner alone.
+
+Measure style preservation separately. The [terminal scorer](../../scripts/studies/terminal-score.ts)
+compares the ordered list of SGR commands in input and output. GLiNER
+changed the list in 2,117 documents before and zero after. Newmean went
+from 1,350 to zero and rules from 1,344 to zero. A reset inside a name
+is now emitted after its replacement. The ordinary excess metric still
+counts the reset as covered. Excluding control sequences, GLiNER covered
+4,478 → 3,177 non-sensitive UTF-16 units and Newmean 2,052 → 1,875.
+Neither version masked visible non-sensitive units with rules alone.
+
+Reproduce with `scripts/studies/paired.ts` at `672dc1c`, running
+`wasm`, `demo-wasm` and `rules` on `terminal` with the two engine
+directories above. Inspect `before.terminal` and `after.terminal`.
+This is a development experiment with repeated templates. It tests SGR
+styling, not cursor motion, terminal emulation or rendered pixel equality.
