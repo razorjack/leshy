@@ -1084,3 +1084,55 @@ done
 LESHY_RUN=worker-clear node --import ./scripts/record-timing.ts e2e/renderer-study.ts desktop --forget
 LESHY_RUN=node-wasm node --import ./scripts/record-timing.ts scripts/studies/wasm.ts
 ```
+
+## A false positive can protect part of an unrelated identity
+
+In the rules-only path, `reviewer="Email Worker" category="Reef Works"`
+produced two replacements in the [development study](../../scripts/studies/precision.ts).
+The person detector mistook the service label for a name. The
+[variant matcher](../../src/core/detect/variants.ts) then treated `Works`
+as an inflection of `Worker`. Rejecting the label in the person detector
+exposed the rest of the company. The document already leaked `Reef`, so
+the count of unsafe documents stayed the same.
+
+We compared two placements of the same role check on 51,840 synthetic
+development records, including 10,368 clean controls. Each cell gives
+the baseline, rejection during detection and rejection after resolving
+repeats, in that order. Both models used native CPU inference. Each
+comparison reused the same predictions across the three engines.
+
+| Pipeline       | Clean documents changed | Documents with identifying text left | Entirely exposed mentions |
+| -------------- | ----------------------: | -----------------------------------: | ------------------------: |
+| GLiNER X-Small |   6,674 / 5,892 / 5,960 |                     5,286 throughout |     4,365 / 4,365 / 4,365 |
+| Newmean Small  |   4,311 / 3,465 / 3,593 |                    17,795 throughout |  18,283 / 18,289 / 18,283 |
+| Rules          |     1,678 / 802 / 1,096 |                    28,894 throughout |  34,610 / 34,628 / 34,610 |
+
+Early rejection exposed 30 previously covered UTF-16 code units with
+Newmean and 90 with rules. Late rejection exposed zero across all three.
+It retained some false alarms, including labels with independent evidence
+of an identity. We kept the late check. For filters that change the seeds
+available to a second detector, compare source offsets within each mention.
+Even a per-document comparison of which documents leaked would have missed
+these losses. Preserving an incidental match still leaves a partial leak.
+The constructed vocabulary includes near collisions, so these frequencies
+do not estimate their prevalence in user logs.
+
+To reproduce, use the [paired runner](../../scripts/studies/paired.ts) with
+the local dependencies and verified model assets. In an empty directory
+under `.benchmark`, stage `src/core` and `leshy.config.ts` from `042fbd5`
+as `base` and from `ab4ef6f` as `late`, using `git archive`. Copy `late` to
+`early`, restore `src/core/detect/resolve.ts` from `4439a93` there and import
+`isRoleLabel` alongside `isOperationalLabel` in `detect/detectors/person.ts`.
+In `acceptsRole`, reject when `isOperationalLabel(value) || isRoleLabel(key, value)`.
+The remaining role field helper extraction has no effect on the predicate.
+Run from the project root, substituting the stage paths and setting
+`LESHY_LOAD` per the [timing protocol](timing.md).
+
+```sh
+for model in rules desktop demo; do
+  for stage in early late; do
+    LESHY_RUN="roles-$model-$stage" node --import ./scripts/record-timing.ts \
+      scripts/studies/paired.ts "$model" explore .benchmark/roles/base ".benchmark/roles/$stage"
+  done
+done
+```

@@ -1,0 +1,83 @@
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { predict, restore, type Prediction } from "../climb/evaluate.ts";
+import { digest, report, score } from "../climb/score.ts";
+import { precisionCases } from "./precision.ts";
+import { transferCases } from "./transfer.ts";
+import { loadShipping } from "./shipping.ts";
+import { loadWasm } from "./wasm-desktop.ts";
+import { coverageDelta, touchedControl, type ControlledCase } from "./coverage-delta.ts";
+
+const cases = (name: string): ControlledCase[] => {
+  if (name === "transfer") return transferCases();
+  if (name === "explore" || name === "confirm") return precisionCases(name);
+  throw new Error("Choose transfer, explore or confirm");
+};
+
+// Each engine resolves its own defaults. This study assumes unchanged
+// model selection, prompts, tokenization and inference thresholds.
+const engine = async (root: string) => {
+  const file = (path: string) => pathToFileURL(resolve(root, "src/core", path)).href;
+  const { scrub }: typeof import("../../src/core/engine.ts") = await import(file("engine.ts"));
+  const { resolveConfig }: typeof import("../../src/core/config.ts") = await import(
+    file("config.ts")
+  );
+  const config = resolveConfig();
+  const results = report();
+  const hashes: string[] = [];
+  let mixed = 0;
+  const run = async (row: ControlledCase, predictions: Prediction[]) => {
+    const { input } = row;
+    const out = await scrub(input, { config, semantic: async () => restore(input, predictions) });
+    const prior = results.counts.unsafeDocuments;
+    score(results, row, out);
+    hashes.push(digest(out));
+    if (touchedControl(row, out.replacements)) mixed++;
+    return { spans: out.replacements, unsafe: prior !== results.counts.unsafeDocuments };
+  };
+  return { run, summary: () => ({ ...results.counts, mixed, outputs: digest(hashes) }) };
+};
+
+const [backend, name, baseline, candidate = "."] = process.argv.slice(2);
+if (!backend || !name || !baseline)
+  throw new Error("Expected backend, suite, baseline directory and optional candidate directory");
+const rows = cases(name);
+const before = await engine(baseline);
+const after = await engine(candidate);
+const wasm = backend === "wasm" ? await loadWasm() : undefined;
+const infer = wasm?.infer ?? (await loadShipping(backend));
+const predictions: string[] = [];
+const changes = { lost: 0, gained: 0, damaged: 0, restored: 0, lossDocuments: 0, newUnsafe: 0 };
+try {
+  for (const row of rows) {
+    const entries = await predict(row.input, infer);
+    if (!entries) throw new Error("Missing inference");
+    predictions.push(digest(entries));
+    const a = await before.run(row, entries);
+    const b = await after.run(row, entries);
+    const delta = coverageDelta(row, a.spans, b.spans);
+    changes.lost += delta.lost;
+    changes.gained += delta.gained;
+    changes.damaged += delta.damaged;
+    changes.restored += delta.restored;
+    if (delta.lost) changes.lossDocuments++;
+    if (b.unsafe && !a.unsafe) changes.newUnsafe++;
+  }
+} finally {
+  await wasm?.release();
+}
+console.log(
+  JSON.stringify(
+    {
+      backend,
+      name,
+      corpus: digest(rows),
+      predictions: digest(predictions),
+      before: before.summary(),
+      after: after.summary(),
+      changes,
+    },
+    null,
+    2,
+  ),
+);

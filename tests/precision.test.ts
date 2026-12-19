@@ -1,4 +1,5 @@
 import { expect, it } from "vite-plus/test";
+import { coverageDelta, touchedControl } from "../scripts/studies/coverage-delta.ts";
 import { precisionCases } from "../scripts/studies/precision.ts";
 
 it("keeps matched comparisons aligned and confirmation messages disjoint", () => {
@@ -34,4 +35,28 @@ it("keeps matched comparisons aligned and confirmation messages disjoint", () =>
   }
   expect(inputs.size).toBe(103680);
   expect(ids.size).toBe(inputs.size);
+});
+
+it("reports offset losses even if total masked length and document risk are unchanged", () => {
+  const row = {
+    id: "repeat",
+    format: "test",
+    input: "🪵 Lee / Lee",
+    gold: [
+      { start: 3, end: 6, type: "person" as const },
+      { start: 9, end: 12, type: "person" as const },
+    ],
+    controls: [{ start: 6, end: 9 }],
+  };
+  const before = [{ sourceStart: 2, sourceEnd: 6 }];
+  const after = [{ sourceStart: 8, sourceEnd: 12 }];
+  expect(coverageDelta(row, before, after)).toEqual({
+    lost: 3,
+    gained: 3,
+    restored: 1,
+    damaged: 1,
+  });
+  expect(touchedControl(row, before)).toBe(false);
+  expect(touchedControl(row, after)).toBe(true);
+  expect(touchedControl({ ...row, gold: [] }, after)).toBe(false);
 });
