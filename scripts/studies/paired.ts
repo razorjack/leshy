@@ -1,3 +1,4 @@
+import { directDistractors, directReferences } from "./direct-reference.ts";
 import { programValues } from "./program-values.ts";
 import { programCases } from "./program-output.ts";
 import { serviceAlarmGroups, serviceReport } from "./service-score.ts";
@@ -47,6 +48,10 @@ import { pairedChanges, touchedControl, type ControlledCase } from "./coverage-d
 
 const suites = new Map<string, () => ControlledCase[]>([
   ...serviceCells.map(({ name, rows }) => [`service-pairs-${name}`, rows] as const),
+  ["direct", () => directReferences("explore")],
+  ["direct-transfer", () => directReferences("transfer")],
+  ["direct-distractors", directDistractors],
+  ["direct-swapped", () => directDistractors(true)],
   ["program-values", programValues],
   ["program", programCases],
   ["widgets", () => widgetCases("explore")],
