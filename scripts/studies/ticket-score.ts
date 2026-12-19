@@ -9,7 +9,7 @@ export type TicketResult = {
   split?: TicketEdit[];
 };
 
-const mask = ({ start, end }: Range, spans: Range[]) => {
+export const mask = ({ start, end }: Range, spans: Range[]) => {
   const values = new Uint8Array(end - start);
   for (const span of spans) {
     const from = Math.max(start, span.start);
@@ -71,9 +71,16 @@ const observe = (counts: ReturnType<typeof outcome>, row: Ticket, edits: TicketE
   return { value, declarations };
 };
 
-const differences = () => ({ pairs: 0, changed: 0, lossRows: 0, gainRows: 0, lost: 0, gained: 0 });
+export const differences = () => ({
+  pairs: 0,
+  changed: 0,
+  lossRows: 0,
+  gainRows: 0,
+  lost: 0,
+  gained: 0,
+});
 
-const compare = (counts: ReturnType<typeof differences>, before: string, after: string) => {
+export const compare = (counts: ReturnType<typeof differences>, before: string, after: string) => {
   if (before.length !== after.length) throw Error("Different source ranges");
   counts.pairs++;
   if (before === after) return;
