@@ -3120,3 +3120,21 @@ were no target-mask differences on exact repeats. The experiment
 uses synthetic inputs and Node on one machine. It separates changes
 in the model's coverage from changes after score-dependent resolution.
 It cannot attribute differences to a particular numerical operation.
+
+## An organization threshold changed coverage of people but no businesses
+
+On the [matched desktop conditions](context-runtime.md#moving-the-cutoff),
+changing the standalone organization cutoff from 0.50 to 0.51 removed
+42 runtime disagreements and introduced 41. WebAssembly replaced less
+technical text in 69 conditions but exposed some previously covered
+text in 15 personal conditions. Across all nine settings, the business
+targets never changed coverage. Only people whose names were everyday
+words gained or lost coverage. A prediction with the wrong entity type
+can still be the only thing covering a name.
+
+Single-score interventions in both directions reproduced all 136
+score-only disagreements. The organization cutoff explained 130 and
+the address cutoff explained six. These were post hoc tests on the
+same templates and one engine. The cutoffs apply to isolated guesses
+after merging. Other evidence can exempt a span. Measure cross-type
+losses and individual changes even when total disagreement barely moves.

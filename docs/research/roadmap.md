@@ -92,9 +92,11 @@ These are open questions, not claims of novelty.
   the checks on another CPU architecture and with edited documents
   that reuse only some of the previous inference windows.
 
-- [Runtime comparison](context-runtime.md#results) found little overlap
-  between decoded and final differences on desktop. Check whether
-  moving a decision threshold simply changes which examples disagree.
+- The [runtime comparison](context-runtime.md#results) and
+  [score interventions](context-runtime.md#what-changed-when-we-exchanged-scores)
+  traced 136 differences to individual cutoffs. Changing the organization
+  cutoff affected personal coverage. Check cross-type dependencies on
+  richer forms and businesses without a legal suffix.
 
 - [Localized name fields](localized-fields.md#results) improved coverage,
   mostly for names present in both dictionaries. The first-name controls
