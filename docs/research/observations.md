@@ -1520,3 +1520,55 @@ unset. Compare the resulting worker digests with `after.outputs` from
 `scripts/studies/paired.ts` on `fresh` and `validation` with `wasm` or
 `demo-wasm`. The builds and workers use local assets. This comparison
 does not measure interactive latency.
+
+## Adding predictions can reduce the coverage of the final replacements
+
+On 4,389 synthetic development documents that change under NFC, a
+second GLiNER X-Small pass recovered hundreds of cases. Keeping every
+original prediction and adding the new ones still reduced coverage of
+some marked values. On native inference, for example, the resolver
+covered the decomposed first name in `ENTRY: lukáš benda` before the
+union and only `luka` afterward. The surname was already exposed, so
+counting newly unsafe documents missed the loss of the letter `s`.
+
+At `ad18c84` we held the input to the rules, resolver and generators
+fixed. We ran inference on both the original and its NFC form, then
+[projected](../../scripts/studies/projection.ts) normalized predictions
+back to the original grapheme boundaries. The union kept the original
+prediction when offsets and detector matched. The containment variant
+added only projected spans enclosing an original hit from the same
+detector. Both variants resolved the combined candidates once.
+
+| GLiNER runtime | Predictions | Newly safe | Newly unsafe | Documents losing coverage | Marked units lost | Clean alarms cleared / added | Extra unmarked units covered |
+| -------------- | ----------- | ---------: | -----------: | ------------------------: | ----------------: | ---------------------------: | ---------------------------: |
+| Native         | NFC alone   |        507 |           29 |                        77 |               530 |                      68 / 39 |                        1,169 |
+| Native         | Union       |        485 |            0 |                         7 |                13 |                       0 / 26 |                          708 |
+| Native         | Containment |        290 |            0 |                         0 |                 0 |                        0 / 4 |                          234 |
+| WebAssembly    | NFC alone   |        502 |           31 |                        76 |               530 |                      66 / 39 |                        1,261 |
+| WebAssembly    | Union       |        478 |            0 |                         5 |                11 |                       0 / 25 |                          689 |
+| WebAssembly    | Containment |        287 |            0 |                         0 |                 0 |                        0 / 4 |                          225 |
+
+Safe means no identifying letters or digits remained under the climbing
+scorer. Lost and extra UTF-16 units are counted at their original offsets
+without subtracting gains elsewhere. Some lost units are separators or
+combining marks. The comparison shows that the resolver can change
+earlier boundaries when given additional candidates. It does not isolate
+a single resolver stage. An alternative worth testing is to extend the
+resolved intervals directly, subject to the same preservation rules.
+
+The sample deliberately overrepresents decomposed text. It draws from
+development (excluding regression probes), contexts, transfer, statuses,
+precision and canonical spelling cases. These are correlated templates,
+not independent users. We kept the single pass. Even containment added
+false alarms, and the experiment did not measure the latency of a second
+inference pass on a quiet machine.
+
+Reproduce at `ad18c84` with the local model assets. The input digest
+is `c4aa0fa2ee0184eb2b30c6d45793f790ce2a4fb981b8d65448c494d76b427892`.
+
+```sh
+for model in desktop wasm; do
+  LESHY_LOAD=shared LESHY_RUN="projection-$model" node --import ./scripts/record-timing.ts \
+    scripts/studies/project-inference.ts "$model"
+done
+```
