@@ -1,3 +1,5 @@
+import { terminalReport } from "./terminal-score.ts";
+import { highlightCases } from "./highlight.ts";
 import { headingCases } from "./headings.ts";
 import { terminalCases } from "./terminal.ts";
 import { resolve } from "node:path";
@@ -40,6 +42,7 @@ const suites = new Map<string, () => ControlledCase[]>([
   ["headings-first", () => headingCases("explore", "first")],
   ["headings-second", () => headingCases("explore", "second")],
   ["headings-confirm", () => headingCases("confirm")],
+  ["highlight", highlightCases],
   ["fresh", debugCorpus],
   ["original", () => corpus("test")],
   ["qualified", () => qualifiedCases("explore")],
@@ -88,6 +91,8 @@ const engine = async (root: string) => {
   const hashes: string[] = [];
   let mixed = 0;
   const canonical = name?.startsWith("canonical") ? canonicalReport() : undefined;
+  const terminal =
+    name?.startsWith("terminal") || name === "highlight" ? terminalReport() : undefined;
   const distance = name === "distance" ? distanceReport() : undefined;
   const run = async (row: ControlledCase, predictions: Prediction[]) => {
     const { input } = row;
@@ -95,6 +100,7 @@ const engine = async (root: string) => {
     const prior = results.counts.unsafeDocuments;
     score(results, row, out);
     const unsafe = prior !== results.counts.unsafeDocuments;
+    terminal?.record(row, out, unsafe);
     canonical?.record(row, predictions, row.gold.length > 0 ? unsafe : out.replacements.length > 0);
     const output = digest(out);
     hashes.push(output);
@@ -108,6 +114,7 @@ const engine = async (root: string) => {
       ...results.counts,
       mixed,
       outputs: digest(hashes),
+      terminal: terminal?.summary(),
       distance: distance?.summary(),
       canonical: canonical?.summary(),
     }),

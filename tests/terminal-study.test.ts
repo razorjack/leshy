@@ -1,3 +1,4 @@
+import { terminalReport } from "../scripts/studies/terminal-score.ts";
 import { expect, it } from "vite-plus/test";
 import { terminalCases } from "../scripts/studies/terminal.ts";
 
@@ -32,4 +33,42 @@ it("keeps visible values identical across terminal styles and excludes control b
   }
   expect(inputs.size).toBe(12480);
   expect(ids.size).toBe(inputs.size);
+});
+
+it("distinguishes a copied reset inside a replacement from a lost reset", () => {
+  const report = terminalReport();
+  const row = terminalCases("explore").find((item) => item.gold.length === 2)!;
+  const start = row.gold[0]!.start;
+  const end = row.gold[1]!.end;
+  const reset = row.input.slice(row.gold[0]!.end, row.gold[1]!.start);
+  for (const fake of ["alias" + reset, "alias"]) {
+    report.record(
+      row,
+      {
+        output: row.input.slice(0, start) + fake + row.input.slice(end),
+        replacements: [
+          {
+            fake,
+            start,
+            end: start + fake.length,
+            sourceStart: start,
+            sourceEnd: end,
+            type: "person",
+            detector: "person",
+            label: "Person",
+          },
+        ],
+        leftovers: [],
+      },
+      false,
+    );
+  }
+  expect(report.summary().inside).toEqual({
+    documents: 2,
+    clean: 0,
+    alarms: 0,
+    unsafe: 0,
+    changedStyles: 1,
+    visibleExcess: 0,
+  });
 });
