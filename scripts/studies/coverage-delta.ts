@@ -1,3 +1,4 @@
+import { styleSequences } from "./terminal-score.ts";
 import type { Case } from "../climb/data.ts";
 
 type Span = { sourceStart: number; sourceEnd: number };
@@ -14,21 +15,34 @@ const coverage = (length: number, spans: Span[]) => {
 export const coverageDelta = (row: ControlledCase, before: Span[], after: Span[]) => {
   const old = coverage(row.input.length, before);
   const next = coverage(row.input.length, after);
-  const sensitive = new Uint8Array(row.input.length);
-  for (const mark of row.gold) sensitive.fill(1, mark.start, mark.end);
+  const kind = new Uint8Array(row.input.length);
+  const marked = 1,
+    style = 2;
+  for (const sequence of styleSequences(row.input))
+    kind.fill(style, sequence.index, sequence.index + sequence[0].length);
+  // A style sequence can fall inside an annotated name. Coverage checks
+  // still apply to every marked unit, including the escape sequence.
+  for (const mark of row.gold) kind.fill(marked, mark.start, mark.end);
   let lost = 0,
     gained = 0,
     damaged = 0,
-    restored = 0;
+    restored = 0,
+    visibleDamaged = 0,
+    visibleRestored = 0;
   for (let index = 0; index < old.length; index++) {
     if (old[index] === next[index]) continue;
-    if (sensitive[index]) {
+    if (kind[index] === marked) {
       if (old[index]) lost++;
       else gained++;
-    } else if (old[index]) restored++;
-    else damaged++;
+    } else if (old[index]) {
+      restored++;
+      if (kind[index] !== style) visibleRestored++;
+    } else {
+      damaged++;
+      if (kind[index] !== style) visibleDamaged++;
+    }
   }
-  return { lost, gained, damaged, restored };
+  return { lost, gained, damaged, restored, visibleDamaged, visibleRestored };
 };
 
 export const touchedControl = (row: ControlledCase, spans: Span[]) =>
@@ -45,6 +59,9 @@ export const pairedChanges = () => {
     gained: 0,
     damaged: 0,
     restored: 0,
+    visibleDamaged: 0,
+    visibleRestored: 0,
+    visibleDamageDocuments: 0,
     lossDocuments: 0,
     damageDocuments: 0,
     newUnsafe: 0,
@@ -75,6 +92,9 @@ export const pairedChanges = () => {
     counts.gained += delta.gained;
     counts.damaged += delta.damaged;
     counts.restored += delta.restored;
+    counts.visibleDamaged += delta.visibleDamaged;
+    counts.visibleRestored += delta.visibleRestored;
+    if (delta.visibleDamaged) counts.visibleDamageDocuments++;
     if (delta.lost) counts.lossDocuments++;
     if (delta.damaged) counts.damageDocuments++;
   };

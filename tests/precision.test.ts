@@ -55,6 +55,8 @@ it("reports offset losses even if total masked length and document risk are unch
     gained: 3,
     restored: 1,
     damaged: 1,
+    visibleDamaged: 1,
+    visibleRestored: 1,
   });
   expect(touchedControl(row, before)).toBe(false);
   expect(touchedControl(row, after)).toBe(true);
@@ -85,6 +87,9 @@ it("reports offset losses and clean or mixed alarms even when totals cancel", ()
     lost: 3,
     restored: 6,
     damaged: 6,
+    visibleDamaged: 6,
+    visibleRestored: 6,
+    visibleDamageDocuments: 2,
     damageDocuments: 2,
     lossDocuments: 1,
     newUnsafe: 1,
@@ -94,5 +99,42 @@ it("reports offset losses and clean or mixed alarms even when totals cancel", ()
     newMixed: 1,
     clearedMixed: 1,
     differentOutputs: 5,
+  });
+});
+
+it("separates style bytes from visible damage without exempting any marked unit", () => {
+  const row = {
+    id: "styled",
+    format: "text",
+    input: "A\x1b[31mB\x1b[0m!",
+    gold: [{ start: 0, end: 7, type: "person" }],
+  };
+  const full = [{ sourceStart: 0, sourceEnd: 12 }];
+  const letters = [
+    { sourceStart: 0, sourceEnd: 1 },
+    { sourceStart: 6, sourceEnd: 7 },
+  ];
+  expect(coverageDelta(row, letters, full)).toEqual({
+    gained: 5,
+    lost: 0,
+    damaged: 5,
+    visibleDamaged: 1,
+    restored: 0,
+    visibleRestored: 0,
+  });
+  expect(coverageDelta(row, full, letters)).toMatchObject({
+    lost: 5,
+    restored: 5,
+    visibleRestored: 1,
+  });
+  const changes = pairedChanges();
+  const before = { spans: [{ sourceStart: 0, sourceEnd: 7 }], output: "before", unsafe: false };
+  const after = { spans: [{ sourceStart: 0, sourceEnd: 11 }], output: "after", unsafe: false };
+  changes.record(row, before, after);
+  expect(changes.counts).toMatchObject({
+    damageDocuments: 1,
+    damaged: 4,
+    visibleDamageDocuments: 0,
+    visibleDamaged: 0,
   });
 });

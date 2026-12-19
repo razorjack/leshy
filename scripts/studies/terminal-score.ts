@@ -15,6 +15,8 @@ const totals = () => ({
 const styles = new RegExp("\x1b" + String.raw`\[[\d;]*m`, "g");
 const commands = (text: string) => text.match(styles)?.join("") ?? "";
 
+export const styleSequences = (input: string) => input.matchAll(styles);
+
 export const terminalReport = () => {
   const groups: Record<string, ReturnType<typeof totals>> = {};
   const record = (row: ControlledCase, out: ScrubResult, unsafe: boolean) => {
@@ -29,7 +31,7 @@ export const terminalReport = () => {
     const mask = new Uint8Array(row.input.length);
     for (const { sourceStart, sourceEnd } of out.replacements) mask.fill(1, sourceStart, sourceEnd);
     for (const { start, end } of row.gold) mask.fill(0, start, end);
-    for (const match of row.input.matchAll(styles))
+    for (const match of styleSequences(row.input))
       mask.fill(0, match.index, match.index + match[0].length);
     group.visibleExcess += mask.reduce((sum, n) => sum + n, 0);
   };
