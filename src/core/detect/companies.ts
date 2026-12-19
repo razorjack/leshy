@@ -17,6 +17,10 @@ const suffixes = new Set([
   "Sp. komandytowa",
   "Sp. p.",
 ]);
+const formLabels = new Set([...suffixes].map((form) => form.toLowerCase().replace(/\.$/, "")));
+export const isLegalForm = (value: string) =>
+  formLabels.has(value.toLowerCase().replace(/\.$/, ""));
+
 const shortForms = new Set([...suffixes].filter((suffix) => suffix.length <= 2));
 const forms = [...suffixes]
   .filter((suffix) => suffix.length > 2)

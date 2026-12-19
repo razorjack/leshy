@@ -4,6 +4,8 @@ import type { Range } from "./ranges.ts";
 // Fixed protocol and tool output. Keep paths, connection targets, job
 // arguments and error details outside these ranges.
 const PROTOCOL = [
+  /(?:(?:^|(?<=[=:("'[;>,]))[ \t]*\d{1,8}(?:\.\d{1,4})?[ \t]+|\b(?:[Uu]nits?|size_unit|weight_unit)["']?[ \t]*[:=][ \t]*["']?)(?:[KMGTP]i?B|KG|kg|lbs?|oz|mg|mL|km|cm|mm)(?=[ \t]*(?:$|["',;)}\]\r\n|<]))/gm,
+  /\bSELECT[ \t]+(?:COALESCE|COUNT|MAX|MIN|SUM|AVG|CAST|NULLIF)(?=[ \t]*\(|["',;)}\]\r\n|<]|$)/gm,
   /\bWebSocket(?= connection to ['"]wss?:\/\/| handshake:| connection failed\b)/gi,
   /\bHTTP\/[123](?:\.\d)?[ \t]+[1-5]\d\d\b/g,
   /\b(?:address already in use|connection (?:refused|reset by peer)|no route to host|network is unreachable)(?=[)\r\n.:,"]|\\[rn]|$)/gi,

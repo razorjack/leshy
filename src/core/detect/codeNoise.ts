@@ -1,3 +1,4 @@
+import { isLegalForm } from "./companies.ts";
 import { diagnosticRanges } from "./diagnostics.ts";
 import { COMPONENT, operationalRanges } from "./operational.ts";
 import type { Span } from "../types.ts";
@@ -63,8 +64,16 @@ const ENUMS = new Map([
   ["mode", /^(?:READ_ONLY|READ_WRITE)$/],
 ]);
 
+// A legal form alone describes the entity type. Do not ignore names
+// such as "Kestrel LLC" or the same token under a company field.
+const LEGAL_FORM =
+  /(?<![\w.-])(?:legal[ _-]?(?:form|suffix|type)|entity[ _-]?type|company[ _-]?type|rechtsform|forma prawna|type|suffix)["']?[ \t]*[:=][ \t]*(["']?)([a-z][a-z. &]{0,20}?)\1(?=[ \t]*(?:$|["',;)}\]\r\n|<]))/gim;
 export const enumRanges = (input: string): Range[] => {
   const ranges = [];
+  for (const match of input.matchAll(LEGAL_FORM)) {
+    if (isLegalForm(match[2]!))
+      ranges.push({ start: match.index, end: match.index + match[0].length });
+  }
   for (const match of input.matchAll(ENUM_FIELD)) {
     const allowed = ENUMS.get(match[1]!.toLowerCase()) ?? STATES;
     if (allowed.test(match[3]!))

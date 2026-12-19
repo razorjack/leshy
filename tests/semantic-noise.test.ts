@@ -798,3 +798,40 @@ describe("quoted schema keys inside an encoded payload", () => {
     expect(Object.values(JSON.parse(JSON.parse(output).data))).toEqual([9]);
   });
 });
+
+describe("units and legal forms", () => {
+  it.each([
+    ["output: 9.5 MiB", "MiB"],
+    ["Total: 7 KG", "7 KG"],
+    ['{"weight_unit":"kg"}', "kg"],
+    ["Rechtsform: GmbH", "GmbH"],
+    ['legal_form="Sp. z o.o."', "Sp. z o.o."],
+    ["Entity type: LLC", "LLC"],
+    ["SELECT COUNT(1) FROM logs", "SELECT COUNT"],
+  ])("keeps a complete unit or type in %s", async (input, text) => {
+    expect(await scrubbed(input, "org", text)).toBe(input);
+  });
+
+  it.each([
+    ['vendor="Nova 42 KG"', "Nova 42 KG"],
+    ["Subject: Wave 48 KB", "Wave 48 KB"],
+    ["Type: Velora GmbH", "Velora GmbH"],
+    ['entity_type="Glade LLC"', "Glade LLC"],
+    ["suffix: Orange Inc.", "Orange Inc."],
+  ])("does not mistake part of a business name for a unit in %s", async (input, text) => {
+    const output = await scrub(input, { config, semantic: tagging("org", text) });
+    const start = input.indexOf(text);
+    expect(
+      output.replacements.some(
+        (span) => span.sourceStart === start && span.sourceEnd === start + text.length,
+      ),
+    ).toBe(true);
+  });
+
+  it("preserves the form and masks a nearby company", async () => {
+    const input = "Legal form: GmbH | customer: Velora Partners";
+    const output = await scrubbed(input, "org", "GmbH", "Velora Partners");
+    expect(output).toContain("Legal form: GmbH | customer: ");
+    expect(output).not.toContain("Velora");
+  });
+});
