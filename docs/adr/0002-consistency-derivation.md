@@ -113,6 +113,17 @@ backslashes in its seed after three nested wrappers. The compact record
 keeps its existing mapping. The [regression tests](../../tests/json-payload.test.ts)
 check both spellings with two salts.
 
+## Repeated display names
+
+When a declared full name repeats with different capitalization or
+Unicode composition, the model can split it or assign a different type.
+The [resolver](0004-preserve-vs-redact.md) can now use the full name for
+that occurrence. This changes existing output where several fragments
+previously produced separate fakes or an organization or address generator
+handled the repeat. The original declaration, seed derivation and generator
+stay the same. The [heading tests](../../tests/declared-heading.test.ts)
+cover a conflicting company name and explicit user choices.
+
 ## Scrubbing the output again
 
 [Preserve rules](../../src/core/preserve.ts) recognize certain generated formats.

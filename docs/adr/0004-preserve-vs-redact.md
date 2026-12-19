@@ -71,6 +71,14 @@ such as `nowak_anna.pdf` and phone numbers with different separators. Common
 words and weak lowercase predictions need extra care because one wrong match
 could otherwise spread throughout a document.
 
+After gap filling, a [repeated display name](../../src/core/detect/declaredNames.ts)
+from an explicit person field can replace a sequence of person, organization
+or address fragments. Both outer edges must already match. Only spaces,
+tabs or combining marks can separate fragments. The resolver leaves
+validated, structural and keyed detections intact. A conflicting company
+declaration or a following legal form blocks this reconciliation. A model
+prediction alone can still refer to a different entity with the same spelling.
+
 `applySelections` runs last. **Redact all matches** overrides preservation at
 every literal occurrence, including substrings. The session removes conflicting
 keep choices when the user makes a selection. The engine reports suspicious

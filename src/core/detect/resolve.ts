@@ -1,4 +1,5 @@
 import { completeLetters } from "./letterClusters.ts";
+import { joinDeclaredNames } from "./declaredNames.ts";
 import type { Detector, PreserveRule, Span } from "../types.ts";
 import { TIER } from "../types.ts";
 import { scanKeyValues, type KeyValue } from "./keyContext.ts";
@@ -506,7 +507,8 @@ export const resolve = (
   const spans = filterServices(input, kept.length ? outside(kept, filled) : filled, roles);
   const ranges = kept.length ? sortMerged([...protectedRanges, ...kept]) : protectedRanges;
   const linked = localContacts(input, linkReferences(spans, references), settledSpans, repeatSpans);
-  return { spans: linked, protectedRanges: ranges, fields: keyValues };
+  const joined = joinDeclaredNames(input, linked, repeatSpans, settledSpans);
+  return { spans: joined, protectedRanges: ranges, fields: keyValues };
 };
 
 // A selection is an explicit correction even if a preserve rule matched.
