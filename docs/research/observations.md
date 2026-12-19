@@ -3138,3 +3138,21 @@ the address cutoff explained six. These were post hoc tests on the
 same templates and one engine. The cutoffs apply to isolated guesses
 after merging. Other evidence can exempt a span. Measure cross-type
 losses and individual changes even when total disagreement barely moves.
+
+## Requiring an existing mask can hide the cost of a second pass
+
+With desktop WebAssembly, adding only resolved NFC replacements
+that enclosed a same-detector replacement recovered 268 documents.
+The new clean alarm count had to be zero because the policy required
+an existing mask. It still covered 66 additional unmarked units in
+19 already flagged clean documents. A stricter one-word variant
+recovered just two documents and added 41 unmarked units overall.
+No late containment variant recovered a wholly untouched occurrence
+on either panel. Earlier containment recovered some, but it also
+lost six covered units in the demo capitalization experiment.
+
+The [paired study](second-pass.md#results) measured source masks on
+synthetic development inputs. It did not synthesize coherent output
+from overlapping replacements. Compare untouched occurrences, offset
+losses and extensions of existing false alarms separately when
+assessing a proposal that can act only on earlier decisions.

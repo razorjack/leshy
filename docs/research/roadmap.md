@@ -87,6 +87,11 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+- [Second-pass masks](second-pass.md#results) completed partial names
+  while expanding existing technical alarms. The [single-pass study](accents.md)
+  tests whether fragments or a full declaration can provide stronger
+  evidence without another model call.
+
 - The [built workers](shipping.md#checking-the-field-and-printer-repairs-in-the-built-apps)
   matched Node WebAssembly on the field and printer panels. Repeat
   the checks on another CPU architecture and with edited documents
