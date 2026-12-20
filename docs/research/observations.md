@@ -3355,3 +3355,16 @@ separately. Compare sessions with similar time budgets and machine load.
 If vocabulary changes consistently help as many independently authored
 incidents per hour as structural fixes without extra damage, revisit the
 priority given to structural work.
+
+## A separator can acquire its own pseudonym
+
+In the [styled assignment study](styled-assignments.md), the model
+covered part of a color reset, an equals sign and part of a company.
+A rule found the full company after removing the color commands.
+Subtracting the rule's span left `=` as an organization, which the
+generator gave a second fake. Preserving every styled assignment
+separator restored 58 characters in desktop WebAssembly, but 19 edits
+also changed a wider replacement. Restricting the change to isolated
+separators next to rule-covered values retained 39 repairs and all
+other mappings on those rows. No unsafe count changed. Compare source
+offsets and pseudonyms in addition to coverage when repairing syntax.

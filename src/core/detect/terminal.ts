@@ -94,6 +94,26 @@ const qualifiedValues = (text: string) => {
   };
 };
 
+// Allow a lone "=" fragment to survive as syntax when a rule on the
+// visible text found the value. Cutting it out of a wider prediction
+// would change the seed for the remaining text.
+const assignmentSeparators = (
+  text: string,
+  fields: KeyValue[],
+  clean: Span[],
+  styled: (range: Range) => boolean,
+) => {
+  const starts = new Set(clean.map((span) => span.start));
+  const separators = new Set<number>();
+  for (const { key, quoted, valueStart } of fields) {
+    const start = valueStart - 1;
+    if (quoted || text[start] !== "=" || !starts.has(valueStart)) continue;
+    if (start < key.length || text.slice(start - key.length, start) !== key) continue;
+    if (styled({ start, end: valueStart })) separators.add(start);
+  }
+  return separators;
+};
+
 // Raw predictions can include a color sequence. Removing styles and
 // subtracting the matched value may leave just a delimiter.
 const printedSeparators = (text: string, fields: KeyValue[], styled: (range: Range) => boolean) => {
@@ -130,6 +150,7 @@ export const terminalSpans = (
   const syntax = sortMerged([...taken, ...styledLabels(text, rules.fields, styled)]);
   const syntaxValue = qualifiedValues(text);
   const delimiters = printedSeparators(text, rules.fields, styled);
+  const assignments = assignmentSeparators(text, rules.fields, clean, styled);
   const extra = original.spans.flatMap((span) => {
     const { start, end } = project(span);
     if (start === end) return [];
@@ -138,9 +159,11 @@ export const terminalSpans = (
     // A hit such as "0m=" ends in the field separator after a reset.
     if (value !== span.text && /^[ \t]*[=:]?[ \t]*$/.test(value)) return [];
     const blocked = span.source === "semantic" ? syntax : taken;
-    return fragments({ ...span, start, end, text: value }, blocked, text).filter(
-      (part) => part.validated || part.end - part.start !== 1 || !delimiters.has(part.start),
-    );
+    return fragments({ ...span, start, end, text: value }, blocked, text).filter((part) => {
+      if (part.validated || part.end - part.start !== 1) return true;
+      if (part.source === "semantic" && assignments.has(part.start)) return false;
+      return !delimiters.has(part.start);
+    });
   });
   const kept = new Set(keep);
   const merged = [...clean, ...extra].sort((a, b) => a.start - b.start);

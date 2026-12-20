@@ -83,6 +83,43 @@ it("drops a reset tagged as a name while keeping unrelated model-only evidence",
   expect(out.output).not.toContain("Ayla Roan");
 });
 
+const predictAcrossReset = async (input: string) => {
+  const start = input.indexOf(reset) + reset.length - 1;
+  const end = input.indexOf(" ", start);
+  const hit: Span = {
+    start,
+    end,
+    text: input.slice(start, end),
+    detector: "org",
+    type: "org",
+    source: "semantic",
+    score: 0.91,
+  };
+  return scrub(input, { config, semantic: async () => [hit] });
+};
+
+it("keeps the equals sign when a company rule leaves only a separator from a prediction", async () => {
+  const prefix = color("company") + "=";
+  const input = prefix + "Meadow Ridge Ltd";
+  const rules = await scrub(input, { config });
+  expect(rules.replacements).toMatchObject([
+    { sourceStart: prefix.length, sourceEnd: input.length, type: "org" },
+  ]);
+  expect(await predictAcrossReset(input)).toEqual(rules);
+});
+
+it("keeps an assignment inside a secret and leaves wider model spans intact", async () => {
+  const field = color("Aster") + "=Labs";
+  const input = field + " pending";
+  expect((await predictAcrossReset(input)).replacements).toMatchObject([
+    { sourceStart: input.indexOf("="), sourceEnd: field.length, type: "org" },
+  ]);
+  const nested = "password:\n  " + input;
+  expect((await predictAcrossReset(nested)).replacements).toMatchObject([
+    { sourceStart: nested.indexOf("Aster"), sourceEnd: nested.indexOf(" pending"), type: "secret" },
+  ]);
+});
+
 it("distinguishes a colored service from a contractor named elsewhere", async () => {
   const role = "reviewer: Sync Worker";
   expect((await scrub(color("reviewer") + ": Sync Worker", { config })).replacements).toEqual([]);

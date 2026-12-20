@@ -6,10 +6,9 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## Next session · Finish three interrupted experiments in about one hour
+## In progress · Long tickets and worker edits
 
-Keep the three original comparisons separate. The first two test frozen
-engines. Only the separator trial proposes a production change.
+Keep both comparisons on their original frozen engines.
 
 **Minutes 0–5.** Check for live jobs and newer results before resuming.
 The December 19 checkpoints are local to `.benchmark/dec19/`. Verify the
@@ -18,8 +17,7 @@ The old launchers check a stop file and an expired deadline. Give new
 runs their own deadline, stop file and [timing records](timing.md).
 Preserve the previous results. Start the remaining ticket batches first.
 
-**Minutes 5–45.** Run the worker histories and screen the separator
-candidate while inference finishes. Record concurrent runs as shared.
+**Minutes 5–45.** Run the worker histories while ticket inference finishes. Record concurrent runs as shared.
 Use completed batches to score each comparison as soon as it is ready.
 
 1. **Long tickets.** The uncompressed desktop run saved 270 of 288
@@ -36,16 +34,6 @@ Use completed batches to score each comparison as soon as it is ready.
    including undo in each of 96 histories. Compare full output digests
    within each app. If they differ, isolate the first differing revision
    before attributing any change to caching.
-3. **Colored assignment separators.** The trial preserves a styled
-   `=` immediately between a field key and an unquoted value. It saved
-   103 of 275 suite and backend combinations. Verify the candidate
-   against the saved source before resuming the other 172. The screen
-   selects only rows containing both an ANSI escape introducer and
-   `=`. Report how many rows actually qualify and change. Test a genuine
-   assignment alongside the same syntax embedded in a sensitive value.
-   Reject the candidate if it exposes a marked position, adds a clean
-   alarm or damages styling. Require a demonstrated benefit and a
-   regression test before adoption.
 
 **Minutes 45–60.** Reserve time for verification and commits. Record
 paired results, limitations and any rejection in the notebook and link
@@ -140,6 +128,11 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [Styled assignments](styled-assignments.md) recovered 39 desktop
+  WebAssembly separators without changing any other pseudonym on those
+  inputs. Test syntax repairs against genuine embedded assignments and
+  wider predictions before extending them to other delimiters.
 
 - [One exact prediction at a time](exact-additions.md#results) uncovered
   no marked units in the disjoint group. Two partial overlaps lost
