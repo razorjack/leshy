@@ -12,6 +12,7 @@ import { nodeRecords } from "./node-records.ts";
 import { programValues } from "./program-values.ts";
 import { quotedCases } from "./quoted-values.ts";
 import { scriptReferences } from "./script-references.ts";
+import { shiftCases } from "./shift.ts";
 import { terminalCases } from "./terminal.ts";
 import { variableLogs } from "./variable-logs.ts";
 import { editCases } from "./worker-edits.ts";
@@ -32,6 +33,7 @@ const alignmentCases = (): Case[] => {
 };
 
 const suites = new Map<string, () => Case[]>([
+  ["shift", shiftCases],
   ["alignment", alignmentCases],
   ["quoted", quotedCases],
   ["incidents", desktopIncidents],
