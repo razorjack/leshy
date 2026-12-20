@@ -10,23 +10,26 @@ import type { ScrubResult } from "../src/core/types.ts";
 const [study, model, suite, destination] = process.argv.slice(2);
 if (!study || !/^[a-z0-9-]+$/.test(study) || !suite || !destination)
   throw Error("Expected study directory, model, suite and output path");
-if (model !== "nym" && model !== "gliner") throw Error("Choose gliner or nym");
+if (model !== "nym" && model !== "nym-cache" && model !== "gliner")
+  throw Error("Choose gliner, nym or nym-cache");
 const root = resolve(".benchmark", study, "desktop");
 const files = readdirSync(join(root, "dist/assets")).filter((file) =>
-  model === "nym" ? file === "nym.worker.js" : /^detect\.worker-.*\.js$/.test(file),
+  model.startsWith("nym") ? file === "nym.worker.js" : /^detect\.worker-.*\.js$/.test(file),
 );
 if (files.length !== 1) throw Error("Expected exactly one worker");
 const rows = desktopCases(suite);
+type WindowCounts = { hits: number; misses: number };
+type Response = WorkerResponse & { windows?: WindowCounts };
 
 const scan = async (page: Page) =>
   page.evaluate(
-    async ({ file, inputs }) => {
+    async ({ file, inputs, reset }) => {
       const worker = new Worker("assets/" + file, { type: "module" });
       const request = (message: WorkerRequest) =>
-        new Promise<WorkerResponse>((resolve, reject) => {
+        new Promise<Response>((resolve, reject) => {
           const timeout = setTimeout(() => reject(Error("Timeout at " + message.id)), 120000);
           worker.onerror = (error) => reject(Error(error.message));
-          worker.onmessage = ({ data }: MessageEvent<WorkerResponse>) => {
+          worker.onmessage = ({ data }: MessageEvent<Response>) => {
             if (data.id !== message.id || data.kind === "progress") return;
             clearTimeout(timeout);
             if (data.kind === "error") reject(Error(data.message + " at " + message.id));
@@ -41,14 +44,18 @@ const scan = async (page: Page) =>
         const startup = performance.now() - start;
         const results: ScrubResult[] = [];
         const durations: number[] = [];
+        const windows: WindowCounts[] = [];
         for (const [id, input] of inputs.entries()) {
+          if (reset[id]) worker.postMessage({ kind: "forget", id: -2 } satisfies WorkerRequest);
           const before = performance.now();
           const response = await request({ kind: "scrub", id, input });
           durations.push(performance.now() - before);
           if (response.kind !== "result" || response.warning) throw Error("Fallback at " + id);
+          if (response.windows) windows.push(response.windows);
           results.push(response.result);
         }
         return {
+          windows,
           startup,
           durations,
           results,
@@ -59,7 +66,11 @@ const scan = async (page: Page) =>
         worker.terminate();
       }
     },
-    { file: files[0]!, inputs: rows.map((row) => row.input) },
+    {
+      file: files[0]! + (model === "nym-cache" ? "?cache" : ""),
+      inputs: rows.map((row) => row.input),
+      reset: rows.map((row) => suite === "edits" && row.format === "original"),
+    },
   );
 
 const profile = mkdtempDisposableSync(join(tmpdir(), "leshy-choice-"));

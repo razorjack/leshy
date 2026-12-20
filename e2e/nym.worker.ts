@@ -5,6 +5,7 @@ import wasmUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.wasm?url";
 import mjsUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.mjs?url";
 import { nymInference } from "../scripts/climb/nym.ts";
 import { candidate } from "../scripts/race/tracks/nym.ts";
+import { windowCache } from "../scripts/studies/nym-cache.ts";
 import { scrub } from "../src/core/engine.ts";
 import type { WorkerRequest, WorkerResponse } from "../src/worker/protocol.ts";
 
@@ -30,37 +31,61 @@ const load = async () => {
   const session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
   const tensor = (ids: number[]) =>
     new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]);
-  const infer = nymInference(tokenizer, labels, async (ids) => {
+  const run = async (ids: number[]) => {
     const outputs = await session.run({
       input_ids: tensor(ids),
       attention_mask: tensor(ids.map(() => 1)),
     });
-    return outputs.logits?.data;
-  });
+    const data = outputs.logits?.data;
+    if (!(data instanceof Float32Array)) throw Error("Missing Nym logits");
+    return data;
+  };
+  const infer = nymInference(tokenizer, labels, run);
   const probe = await infer("Please forward the report to Carol Johnson.");
   if (!probe.some((s) => s.type === "person" && s.text === "Carol Johnson"))
     throw new Error("Nym startup probe failed");
   const { config, select } = candidate.build(candidate.defaults);
-  return {
-    config,
-    semantic: async (input: string) => {
-      const spans = await infer(input);
-      return select(input, () => spans);
-    },
+  const enabled = new URL(self.location.href).searchParams.has("cache");
+  const cache = windowCache(run, enabled ? 32 : 0);
+  const scan = async (input: string) => {
+    const request = cache.begin();
+    const predict = nymInference(tokenizer, labels, request.run);
+    try {
+      const semantic = async (text: string) => {
+        const spans = await predict(text);
+        return select(text, () => spans);
+      };
+      const result = await scrub(input, { config, semantic });
+      return { result, windows: request.finish() };
+    } catch (error) {
+      cache.forget();
+      throw error;
+    }
   };
+  return { scan, forget: cache.forget };
 };
 
 let ready: ReturnType<typeof load> | undefined;
+let generation = 0;
 const execute = async (request: WorkerRequest): Promise<WorkerResponse> => {
   const { id } = request;
+  const revision = generation;
   const context = await (ready ??= load());
+  if (revision !== generation) throw Error("Stale Nym request");
   if (request.kind === "warmup") return { id, kind: "ready" };
   if (request.kind !== "scrub" || request.overrides) throw new Error("Unsupported study request");
-  return { id, kind: "result", result: await scrub(request.input, context) };
+  return { id, kind: "result", ...(await context.scan(request.input)) };
 };
 
 self.addEventListener("message", ({ data }: MessageEvent<WorkerRequest>) => {
-  if (data.kind === "forget") return;
+  if (data.kind === "forget") {
+    generation++;
+    void ready?.then(
+      (worker) => worker.forget(),
+      () => {},
+    );
+    return;
+  }
   execute(data).then(
     (response) => self.postMessage(response),
     (error: unknown) => self.postMessage({ id: data.id, kind: "error", message: String(error) }),
