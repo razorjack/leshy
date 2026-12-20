@@ -48,3 +48,22 @@ it("bounds the number and length of supplemental reads and maps repeated lines i
   expect(hits.map((hit) => hit.start)).toEqual(lines.map((line) => line.start));
   for (const hit of hits) expect(input.slice(hit.start, hit.end)).toEqual(hit.text);
 });
+
+it("keeps all possible line supplements when the raw evidence is still unknown", async () => {
+  const { possibleAddition } = await import("../scripts/studies/line-controls.ts");
+  for (const text of ["Zzqa Tobl", "Ana Cruz", "李 思", "Cloud Agent", "Aa", "x z"]) {
+    for (const score of [0.79, 0.8, 0.97, 0.98]) {
+      const line = [person(text, 0, score)];
+      const raw = [person(text.split(" ")[0]!)];
+      for (const input of ["", "\x1b[34m"]) {
+        const source = input + text;
+        const matching = raw.map((r) => person(r.text, input.length));
+        if (possibleAddition(source, line)) continue;
+        expect(supplement(source, matching, line, policy)).toEqual(matching);
+        expect(supplement(source, [], line, policy)).toEqual([]);
+      }
+    }
+  }
+  expect(possibleAddition("Zzqa Tobl", [person("Zzqa Tobl", 0, 0.8)])).toBe(true);
+  expect(possibleAddition("Ana Cruz", [person("Ana Cruz", 0, 0.79)])).toBe(false);
+});
