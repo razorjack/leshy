@@ -1,17 +1,13 @@
 /// <reference types="node" />
+import { exposure } from "./transfer-report.ts";
 import type { Case } from "../climb/data.ts";
-import { desktopCases, type DesktopOutcome } from "./desktop-choice.ts";
+import { desktopCases } from "./desktop-choice.ts";
 import { desktopReport, readDesktopPass } from "./desktop-report.ts";
 
 type Pass = ReturnType<typeof readDesktopPass>;
-type State = "whole" | "fragment" | "covered";
+type State = ReturnType<typeof exposure>;
 type Grid = Map<string, State>;
 type Pair = { type: string; left: Grid; right: Grid };
-const state = (record: DesktopOutcome, index: number): State => {
-  if (record.wholeIndexes.includes(index)) return "whole";
-  if (record.partialIndexes.includes(index)) return "fragment";
-  return "covered";
-};
 
 // A value is exposed if any one of its mentions is exposed in this rendering.
 const include = (grid: Grid, key: string, value: State) => {
@@ -28,8 +24,8 @@ const grids = (rows: Case[], a: Pass, b: Pass, byValue: boolean) => {
       const key = JSON.stringify([mark.type, value, byValue ? null : [id, j]]);
       const pair = pairs.get(key) ?? { type: mark.type, left: new Map(), right: new Map() };
       const cell = position + "/" + row.format;
-      include(pair.left, cell, state(a.records[i]!, j));
-      include(pair.right, cell, state(b.records[i]!, j));
+      include(pair.left, cell, exposure(a.records[i]!, j));
+      include(pair.right, cell, exposure(b.records[i]!, j));
       pairs.set(key, pair);
     }
   }

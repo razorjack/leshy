@@ -6,6 +6,12 @@ import { desktopReport, readDesktopPass } from "./desktop-report.ts";
 import { coverageDelta } from "./coverage-delta.ts";
 
 type Pass = ReturnType<typeof readDesktopPass>;
+export const exposure = (record: DesktopOutcome, index: number) => {
+  if (record.wholeIndexes.includes(index)) return "whole";
+  if (record.partialIndexes.includes(index)) return "partial";
+  return "covered";
+};
+
 const metrics = () => ({
   whole: 0,
   partial: 0,

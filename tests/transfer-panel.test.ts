@@ -108,3 +108,26 @@ it("distinguishes a persistent miss from changes of position and style", async (
     afterPosition: 1,
   });
 });
+
+it("compares visible positions and repeated mentions after removing only style commands", async () => {
+  const { styleEffect } = await import("../scripts/studies/transfer-style.ts");
+  const { desktopOutcome } = await import("../scripts/studies/desktop-choice.ts");
+  const { digest } = await import("../scripts/climb/score.ts");
+  const { resolveConfig } = await import("../src/core/config.ts");
+  const { scrub } = await import("../src/core/engine.ts");
+  const rows = renderPanel([item]);
+  const config = resolveConfig({}, { redact: ["Ana Ilha"] });
+  const records = await Promise.all(
+    rows.map(async (row) => {
+      if (row.format === "block")
+        return desktopOutcome(row, { output: row.input, replacements: [], leftovers: [] });
+      return desktopOutcome(row, await scrub(row.input, { config }));
+    }),
+  );
+  const pass = { suite: "sample", corpus: digest(rows), records, model: "example", outputs: "" };
+  const [block, target] = styleEffect(rows, pass);
+  expect(block).toMatchObject({ coveredWhole: 6, lost: 48, changedMask: 3 });
+  expect(target).toMatchObject({ coveredCovered: 6, lost: 0, gained: 0, changedMask: 0 });
+  const shuffled = rows.slice().reverse();
+  expect(() => styleEffect(shuffled, { ...pass, corpus: digest(shuffled) })).toThrow("style");
+});
