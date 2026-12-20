@@ -6,6 +6,20 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
+## Current priority · Desktop model selection
+
+1. Decide whether Nym Small should replace GLiNER X-Small in Leshy
+   Desktop. Keep GLiNER in production during evaluation. Compare the
+   current pipelines under the [decision protocol](desktop-choice.md).
+2. Collect reproducible evidence for **Does the Best Model Stay the Best
+   After Engineering the Pipeline?** Track changes in both directions
+   on identical inputs across engine versions. Keep selection evidence
+   separate from development and historical replays.
+
+Prefer new incident formats and structural repairs over expanding word
+lists. The other questions below support these priorities when they
+explain a difference between the two desktop candidates.
+
 ## Queued experiments
 
 Use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
