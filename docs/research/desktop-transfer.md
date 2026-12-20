@@ -141,3 +141,112 @@ dir=.benchmark/coordinate-replay
 LESHY_LOAD=unknown LESHY_RUN=coordinate-replay node --import ./scripts/record-timing.ts scripts/studies/gliner-coordinates.ts "$dir"
 node scripts/studies/desktop-table.ts fixed-grid "$dir/raw.json" "$dir/aligned.json"
 ```
+
+## Worker parity and cancellation
+
+At `9934910` both desktop candidates can use a
+[shared request handler](../../src/worker/handler.ts). Previously
+clearing the input while loading could still start an old scan.
+Clearing a cache during inference also allowed the current window to
+write into it later. The handler checks generation before starting
+inference and again before posting results. It clears the backend again
+if the old request finishes after a clear. It does not interrupt an ONNX
+call that is already executing.
+
+At `1f36194` we added configuration overrides and progress callbacks to
+the [experimental Nym worker](../../e2e/nym.worker.ts). It now yields
+between windows, including short secondary readings. The study keeps
+the trial 147 floor of 0.15. Per-label cutoffs can raise this minimum.
+The worker uses a fixed tag set, so a custom GLiNER label has no learned
+Nym equivalent. This experiment does not add a selectable shipping model.
+
+The [Electron probes](../../e2e/desktop-probes.ts) exercise both
+workers on the same sequences. They check repeated results, manual
+preservation, salt, detector toggles, rules-only operation, custom
+rules, manual replacement, supersession, clearing and Nym cache reuse.
+A separate disposable app omits Nym assets at first. The same worker
+must warn, return a rule-based result, and then load the restored
+assets without a warning. Both workers passed. On the synthetic probe,
+disabling only person detection caused GLiNER to label the name as
+an organization. Nym left it alone. Neither worker used the disabled
+person detector. Disabling all three semantic labels left the text
+unchanged in both.
+
+## Development experiment · Reading individual lines
+
+We considered a second reading of the whole visible input or up to
+eight [individual visible lines](../../scripts/studies/local-reading.ts).
+Each line must be at most 384 UTF-16 units with at least two adjacent
+words starting with an uppercase, titlecase or uncased letter.
+The second reading only adds predictions. We project complete words
+separately across style changes and leave the commands in place.
+A prediction with a style change inside a word is ineligible. An
+existing raw prediction that contains the entire word prevents a
+duplicate suggestion. The [supplement](../../scripts/studies/reading.ts)
+accepts only person spans containing two to four words.
+
+We tested four support criteria (none, overlap with a raw person
+prediction, recognized first name, either) at five score floors
+(0.8, 0.95, 0.98, 0.995, 0.999). After inspecting the short development
+grid we combined the two most useful Nym criteria. Accept a visible
+name at 0.98 or above, or at 0.8 or above with either form of support.
+The [short replay](name-readings-short.csv) includes that combination
+as `hybrid` and `line-hybrid`. These cutoffs are empirical tuning
+choices. Scores are not calibrated probabilities.
+
+On the 1,920 short cases, the Nym line combination lowered unsafe
+documents from 335 to 157 of 960 positives with no new clean alarm,
+visible damage or lost position. In 62 instances a previous
+replacement ceased to exist at the same boundaries. No intact range
+changed its type or fake. A larger recognized name can therefore change
+the old pseudonym. The whole visible combination improved coverage
+slightly more (149 unsafe), but would require reading an entire long
+document twice. GLiNER's line combination improved 324 documents
+but consumed 54 additional unmarked units.
+
+The [archived screen](name-readings-archive.csv) used fixed native
+Nym predictions and the previously checked outputs after the JSON
+repair. We verified the prediction and corpus hashes. For this screen
+only, keep the baseline record where the supplemental pass adds no
+prediction. Otherwise scrub the input again. Use a single ONNX
+intra-op thread for the additional lines. The five panels covered
+15,849 documents. The combined reading recovered two whole occurrences
+on history, 20 on the previous incidents and one on validation. It
+changed no output on the printed Node records or development panel.
+We observed no new alarm, lost position or new visible damage.
+Only 59 documents changed. These are known panels, with a different
+distribution of dialogue and technical terms from the stress panel.
+
+## Candidates frozen for the independent test
+
+The study build is `1acd460`. This selection precedes opening the
+independent fixtures and the completion of the longer development
+runs. We will not use either to choose another cutoff. Compare the
+following workers using default settings in fresh Electron processes.
+
+| Worker                          | Input and policy                                                                             |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `gliner`                        | Shipping desktop settings                                                                    |
+| `nym-cache`                     | Nym trial 147 with bounded window reuse                                                      |
+| `nym-line`                      | Same Nym worker with the combined line reading                                               |
+| `gliner-visible`, `nym-visible` | Only the semantic adapter reads the visible text                                             |
+| `gliner-blank`                  | Replace ESC with a space for inference only, preserving all other characters and raw offsets |
+
+The last condition removes a tokenless word but leaves the bracket,
+color parameters and adjoining letters in the input. It can affect
+word windows and span enumeration. It is distinct from the fixed-logit
+intervention. Verify the default workers against earlier outputs and
+check raw controls for the input interventions. Treat any regression
+as a reason to keep the corresponding change experimental.
+
+Use the [transfer report](../../scripts/studies/transfer-report.ts) to
+compare individual marked occurrences, source positions and incident
+clusters. A word is a maximal run of Unicode letters, marks or numbers.
+Count an intact word if no replacement intersects it. Include first and
+last words separately only for multiword person names. Count even short
+words and organization suffixes, so an intact word alone need not
+identify someone. For each incident, sum before and after counts across
+the included renderings and report how many incidents improved and
+worsened. The remaining incidents are tied. A person with several
+mentions can contribute several occurrences but only one distinct
+string to the count of wholly exposed values.
