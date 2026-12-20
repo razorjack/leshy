@@ -130,3 +130,17 @@ it("projects model spans through SGR without consuming flanking resets or non-SG
   expect(input.slice(projected.start, projected.end)).toBe(name);
   expect(() => project({ ...span, end: 100 })).toThrow("Invalid visible");
 });
+
+it("varies log templates while keeping each colored record paired with its plain input", async () => {
+  const { variableLogs } = await import("../scripts/studies/variable-logs.ts");
+  const { unstyled } = await import("../src/core/detect/terminal.ts");
+  const rows = variableLogs();
+  expect(rows).toHaveLength(384);
+  expect(new Set(rows.map((r) => r.input)).size).toBe(384);
+  for (const [i, row] of rows.entries()) {
+    if (i % 2) expect(unstyled(row.input)).toBe(rows[i - 1]!.input);
+    for (const mark of row.gold) expect(mark.start).toBeGreaterThan(0);
+    const lines = row.input.split("\n").filter((l) => l.startsWith("[runner]"));
+    expect(new Set(lines.map((l) => l.replace(/\d+/g, "0"))).size).toBe(30);
+  }
+});

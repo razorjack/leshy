@@ -212,3 +212,27 @@ for step in a-gliner a-nym-cache a-nym b-nym b-nym-cache b-gliner; do
 done
 node scripts/studies/desktop-latency.ts "$dir"/{a-gliner,a-nym-cache,a-nym,b-nym,b-nym-cache,b-gliner}-edits.json
 ```
+
+## Variable logs · Follow-up frozen before scoring
+
+The edit study repeats a handful of filler words. The incident study
+has short examples. Test transfer to 30 distinct log lines with
+interleaved synthetic data, where even normalized line templates
+differ. The [new panel](../../scripts/studies/variable-logs.ts)
+uses 16 new names, 16 controls, three layouts, two insertion positions
+and a pair of renderings with and without SGR around each target.
+This gives 96 positive instances and 96 controls before styling, or
+384 documents. It is an additional same-author check after observing
+the color effect. It cannot provide an independent population estimate.
+
+Use the repaired `fc51c0b` desktop build and trial 147 Nym. Count
+whole misses, unsafe documents and alarms separately by layout and
+style. Verify coverage and output digests with and without caching
+for Nym. Check for whole misses across distinct names. Compare the
+direction of differences across styles. These are separate inputs
+with repeated prefixes, so do not treat them as independent timing
+samples or infer typing latency. Freeze both candidates. Do not tune
+on this panel.
+
+Fixture digest is
+`0a6576bf375010796b4fbed6294c19382b497adfed9ffc551464a6d0dd2bde5a`.

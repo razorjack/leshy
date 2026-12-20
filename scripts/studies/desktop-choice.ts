@@ -13,6 +13,7 @@ import { programValues } from "./program-values.ts";
 import { quotedCases } from "./quoted-values.ts";
 import { scriptReferences } from "./script-references.ts";
 import { terminalCases } from "./terminal.ts";
+import { variableLogs } from "./variable-logs.ts";
 import { editCases } from "./worker-edits.ts";
 
 const alignmentCases = (): Case[] => {
@@ -46,6 +47,7 @@ const suites = new Map<string, () => Case[]>([
   ["scripts", () => scriptReferences("explore")],
   ["empty", () => emptyLines("development")],
   ["edits", editCases],
+  ["variable", variableLogs],
 ]);
 
 export const desktopCases = (suite: string): Case[] => {
