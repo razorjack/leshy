@@ -7,6 +7,7 @@ import { styles } from "../src/core/detect/terminal.ts";
 import { digest } from "../scripts/climb/score.ts";
 import { desktopCases, desktopOutcome } from "../scripts/studies/desktop-choice.ts";
 import type { WorkerRequest, WorkerResponse } from "../src/worker/protocol.ts";
+import type { Prediction } from "../scripts/climb/evaluate.ts";
 import type { ScrubResult } from "../src/core/types.ts";
 
 const [study, model, suite, destination] = process.argv.slice(2);
@@ -15,6 +16,8 @@ if (!study || !/^[a-z0-9-]+$/.test(study) || !suite || !destination)
 const variants = new Map([
   ["gliner", ""],
   ["nym", ""],
+  ["gliner-trace", "?gliner&trace"],
+  ["nym-trace", "?cache&trace"],
   ["nym-cache", "?cache"],
   ["nym-visible", "?visible"],
   ["nym-line", "?cache&line"],
@@ -23,6 +26,8 @@ const variants = new Map([
   ["gliner-visible", "?gliner&visible"],
 ]);
 if (!model || !variants.has(model)) throw Error("Unknown study model");
+const capture = model.endsWith("-trace");
+if (capture && suite !== "independent") throw Error("Trace only the fixed synthetic panel");
 const root = resolve(".benchmark", study, "desktop");
 const files = readdirSync(join(root, "dist/assets")).filter((file) =>
   model === "gliner" ? /^detect\.worker-.*\.js$/.test(file) : file === "nym.worker.js",
@@ -30,7 +35,7 @@ const files = readdirSync(join(root, "dist/assets")).filter((file) =>
 if (files.length !== 1) throw Error("Expected exactly one worker");
 const rows = desktopCases(suite);
 type WindowCounts = { hits: number; misses: number };
-type Response = WorkerResponse & { windows?: WindowCounts };
+type Response = WorkerResponse & { windows?: WindowCounts; trace?: Prediction[] };
 
 const scan = async (page: Page) =>
   page.evaluate(
@@ -56,6 +61,7 @@ const scan = async (page: Page) =>
         const results: ScrubResult[] = [];
         const durations: number[] = [];
         const windows: WindowCounts[] = [];
+        const trace: Prediction[][] = [];
         for (const [id, input] of inputs.entries()) {
           if (reset[id]) worker.postMessage({ kind: "forget", id: -2 } satisfies WorkerRequest);
           const before = performance.now();
@@ -63,9 +69,11 @@ const scan = async (page: Page) =>
           durations.push(performance.now() - before);
           if (response.kind !== "result" || response.warning) throw Error("Fallback at " + id);
           if (response.windows) windows.push(response.windows);
+          if (response.trace) trace.push(response.trace);
           results.push(response.result);
         }
         return {
+          trace,
           windows,
           startMs: performance.timeOrigin + start,
           endMs: performance.timeOrigin + performance.now(),
@@ -123,7 +131,7 @@ try {
         battery: powerMonitor.isOnBatteryPower(),
       }));
     const before = await power();
-    const { results, ...timing } = await scan(page);
+    const { results, trace, ...timing } = await scan(page);
     const after = await power();
     const runtime = await app.evaluate(({ app }) => ({
       version: process.versions.electron,
@@ -133,6 +141,7 @@ try {
         .map((m) => m.memory.peakWorkingSetSize),
     }));
     if (results.length !== rows.length) throw Error("Missing worker result");
+    if (trace.length !== (capture ? rows.length : 0)) throw Error("Unexpected adapter trace");
     const records = rows.map((row, i) => {
       const result = results[i]!;
       const record = desktopOutcome(row, result);
@@ -152,6 +161,8 @@ try {
         after,
         timing,
         outputs,
+        trace: capture ? trace : undefined,
+        traceDigest: capture ? digest(trace) : undefined,
         records,
       }),
       { flag: "wx" },

@@ -11,6 +11,8 @@ import { modelView } from "../scripts/studies/style-projection.ts";
 import { resolveConfig } from "../src/core/config.ts";
 import userConfig from "../leshy.config.ts";
 import type { Inference } from "../scripts/benchmark/v1/inference.ts";
+import type { Prediction } from "../scripts/climb/evaluate.ts";
+import type { Span } from "../src/core/types.ts";
 import type { Backend } from "../src/worker/backend.ts";
 import { workerHandler } from "../src/worker/handler.ts";
 import type { ResolvedConfig } from "../src/core/config.ts";
@@ -42,11 +44,25 @@ const withView =
     return (await infer(view.text)).map(view.project);
   };
 
+let trace: Prediction[] | undefined;
+const observed = (spans: Span[]) => {
+  if (options.has("trace"))
+    trace = spans.map(({ start, end, detector, type, score }) => ({
+      start,
+      end,
+      detector,
+      type,
+      score,
+    }));
+  return spans;
+};
+
 const policies = new WeakMap<ResolvedConfig, ReturnType<typeof desktopNym>["select"]>();
 let windows: { hits: number; misses: number } | undefined;
 
 const configure = (overrides?: ScrubOverrides) => {
   windows = undefined;
+  trace = undefined;
   if (options.has("gliner")) return resolveConfig(userConfig, overrides);
   const { config, select } = desktopNym(userConfig, overrides);
   policies.set(config, select);
@@ -59,7 +75,7 @@ const loadGliner = async (): Promise<Backend> => {
   return {
     clear: backend.clear,
     detect: (input, config, onWindow) =>
-      withView((text) => backend.detect(text, config, onWindow))(input),
+      withView(async (text) => observed(await backend.detect(text, config, onWindow)))(input),
   };
 };
 
@@ -102,7 +118,7 @@ const loadNym = async (): Promise<Backend> => {
     const request = cache.begin();
     const predict = nymInference(tokenizer, labels, request.run, onWindow);
     try {
-      const semantic = withView(async (text) => select(text, await predict(text)));
+      const semantic = withView(async (text) => select(text, observed(await predict(text))));
       const spans = await semantic(input);
       windows = request.finish();
       return spans;
@@ -118,7 +134,8 @@ const handle = workerHandler({
   configure,
   loadBackend: options.has("gliner") ? loadGliner : loadNym,
   post: (response) => {
-    if (response.kind === "result" && windows) self.postMessage({ ...response, windows });
+    if (response.kind === "result" && trace) self.postMessage({ ...response, windows, trace });
+    else if (response.kind === "result" && windows) self.postMessage({ ...response, windows });
     else self.postMessage(response);
   },
 });
