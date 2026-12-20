@@ -6,41 +6,11 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## In progress · Long tickets and worker edits
+## In progress · Long tickets
 
-Keep both comparisons on their original frozen engines.
-
-**Minutes 0–5.** Check for live jobs and newer results before resuming.
-The December 19 checkpoints are local to `.benchmark/dec19/`. Verify the
-engine, model, input order and prediction digests before reusing them.
-The old launchers check a stop file and an expired deadline. Give new
-runs their own deadline, stop file and [timing records](timing.md).
-Preserve the previous results. Start the remaining ticket batches first.
-
-**Minutes 5–45.** Run the worker histories while ticket inference finishes. Record concurrent runs as shared.
-Use completed batches to score each comparison as soon as it is ready.
-
-1. **Long tickets.** The uncompressed desktop run saved 270 of 288
-   batches of 16. Resume at input 4,320 after validation. The demo saved
-   all 4,608 inputs. Match the long rows to the original condensed
-   predictions by ID and input. Use the [compression scorer](../../scripts/studies/ticket-compression.ts)
-   with the engine at `17b1fe7`. Require 2,304 pairs per backend and
-   the [alignment and cache checks](ticket-scope.md#follow-up-on-the-repeated-diagnostic-block).
-   Report raw and resolved target changes by order, role and token count
-   change. Check gains and losses on declarations separately.
-2. **Worker edits.** Both [normal histories](worker-edits.md#partial-results-with-the-normal-cache)
-   finished. Run only the matching Electron and Chromium histories with
-   `--window-edits --forget` at `79c087b`. Check all 576 results per app,
-   including undo in each of 96 histories. Compare full output digests
-   within each app. If they differ, isolate the first differing revision
-   before attributing any change to caching.
-
-**Minutes 45–60.** Reserve time for verification and commits. Record
-paired results, limitations and any rejection in the notebook and link
-them here. Run `npm run check` and `npm run test`. For a detection change,
-also require a passing spike and [release probes](../evaluation/release-audit.md).
-If a run remains incomplete, record its last verified batch and leave
-the candidate out of production.
+Compare raw and resolved masks for the repeated diagnostic block using
+the [frozen protocol](ticket-scope.md#follow-up-on-the-repeated-diagnostic-block).
+Check the original condensed counts separately by role.
 
 ## Queued experiments
 
@@ -128,6 +98,11 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [Worker edit histories](worker-edits.md#clearing-the-window-cache)
+  reproduced every result with the window cache cleared. Vary window
+  placement while holding the text fixed. Test cancellation separately
+  before generalizing to rapid edits.
 
 - [Styled assignments](styled-assignments.md) recovered 39 desktop
   WebAssembly separators without changing any other pseudonym on those

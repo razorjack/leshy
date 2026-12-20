@@ -35,8 +35,7 @@ names come from the earlier accent panel. No latency conclusion follows.
 ## Partial results with the normal cache
 
 Both [normal worker histories](worker-edits-warm.csv) completed at
-`79c087b`. The session stopped before the cache-cleared comparisons.
-**No conclusion about cache equivalence follows from these runs.**
+`79c087b`. The [cache comparison](#clearing-the-window-cache) used the same builds.
 
 Undo reproduced the complete original result in every one of 96
 histories per app. All 96 desktop target names stayed covered in
@@ -51,6 +50,27 @@ the same names across edits. On the original version 83 targets were
 fully covered and ten were completely untouched. The other three
 were partially covered. The demo uses a different tokenizer, so the
 desktop window positions cannot explain its changes directly.
+
+## Clearing the window cache
+
+Sending `forget` before each request reproduced the normal history in
+both apps. The [paired digests](worker-cache.csv) match within each
+runtime across all 576 ordered results, including offsets, fakes and
+leftovers. The 90 groups per app in the [original breakdown](worker-edits-warm.csv)
+also matched exactly. Undo reproduced the original result in all 96
+histories per app in both modes. Electron used version 44.12.2 and
+Chromium used 153.0.8010.12.
+
+The desktop mapping changes persisted with an empty window cache.
+Clearing it would not fix those changes on this panel. Word insertions
+can move the target within a window, unlike the two fixed-count edits.
+This experiment does not isolate window placement from other context
+effects. The demo has no desktop window cache. Its coverage losses also
+persisted. The comparison tests sequential revisions on one machine.
+It does not cover cancellation or overlapping requests. The worker and
+model remain loaded across requests in both conditions.
+
+## Reproduction
 
 Follow the [worker build instructions](shipping.md#checking-the-field-and-printer-repairs-in-the-built-apps)
 at `79c087b`. Run `node e2e/renderer-study.ts desktop --window-edits`

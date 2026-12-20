@@ -3306,9 +3306,10 @@ On [long edited logs](worker-edits.md#partial-results-with-the-normal-cache),
 all 96 Electron targets stayed fully covered after a one-word prefix
 insertion. Nine changed the range, type or fake associated with the
 target, comparing positions relative to the name. Undo reproduced the
-entire original output in both built apps. These warm runs do not
-distinguish window placement from cache reuse. The cache-cleared
-comparison remains open.
+entire original output in both built apps. [Clearing the cache](worker-edits.md#clearing-the-window-cache)
+before every request reproduced the full sequence of 576 results per
+app. The mapping changes persisted. Vary window placement independently
+of the edit before attributing the changes to a boundary.
 
 ## Are returns diminishing on familiar examples?
 
