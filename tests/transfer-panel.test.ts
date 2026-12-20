@@ -24,3 +24,38 @@ it("rejects mixed roles, missing markers and duplicate source instances", () => 
   expect(() => renderPanel([{ ...item, clean: item.positive }])).toThrow("role");
   expect(() => renderPanel([{ ...item, positive: "plain" }])).toThrow("annotations");
 });
+
+it("counts a repeated identity once by value but at each occurrence and rendering", async () => {
+  const { comparePanel } = await import("../scripts/studies/transfer-report.ts");
+  const { desktopOutcome } = await import("../scripts/studies/desktop-choice.ts");
+  const { digest } = await import("../scripts/climb/score.ts");
+  const { resolveConfig } = await import("../src/core/config.ts");
+  const { scrub } = await import("../src/core/engine.ts");
+  const rows = renderPanel([item]);
+  const records = rows.map((row) =>
+    desktopOutcome(row, { output: row.input, replacements: [], leftovers: [] }),
+  );
+  const left = { suite: "sample", corpus: digest(rows), records, model: "original", outputs: "" };
+  const config = resolveConfig({}, { redact: ["Ana Ilha"] });
+  const right = {
+    ...left,
+    model: "edited",
+    records: await Promise.all(
+      rows.map(async (row) => desktopOutcome(row, await scrub(row.input, { config }))),
+    ),
+  };
+  const all = comparePanel(rows, left, right).find((row) => row.group === "all")!;
+  expect(all).toMatchObject({
+    incidents: 1,
+    persons: 18,
+    organizations: 9,
+    multiwordPeople: 18,
+    wholeBetter: 1,
+    unsafeBetter: 0,
+    recoveredWhole: 18,
+  });
+  expect(all).toHaveProperty("beforeWholeValues", 2);
+  expect(all).toHaveProperty("afterPersonWithWord", 0);
+  expect(all).toHaveProperty("afterOrgWithWord", 9);
+  expect(() => comparePanel(rows, left, { ...right, records: [] })).toThrow("unpaired");
+});

@@ -17,7 +17,7 @@ export {
   trimDelimiter,
 } from "./nym.ts";
 
-const nymSmall = async (): Promise<Inference> => {
+export const nymSmall = async (intraOpNumThreads?: number): Promise<Inference> => {
   const ort = await import("onnxruntime-node");
   const { tensor } = await import("../benchmark/classifier.ts");
   const dir = directory("nym-small") + "/";
@@ -25,7 +25,10 @@ const nymSmall = async (): Promise<Inference> => {
   const tokenizer = new Tokenizer(read("tokenizer"), read("tokenizer_config"));
   const labels = Object.values(read<{ id2label: Record<string, string> }>("config").id2label);
   const weights = backends["nym-small"].files.find((file) => file.endsWith(".onnx"))!;
-  const session = await ort.InferenceSession.create(dir + basename(weights));
+  const session = await ort.InferenceSession.create(
+    dir + basename(weights),
+    intraOpNumThreads === undefined ? {} : { intraOpNumThreads },
+  );
   return nymInference(tokenizer, labels, async (ids) => {
     const result = await session.run({
       input_ids: tensor(ids),
