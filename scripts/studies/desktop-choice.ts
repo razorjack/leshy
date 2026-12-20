@@ -1,3 +1,4 @@
+import { styles } from "../../src/core/detect/terminal.ts";
 import type { ScrubResult } from "../../src/core/types.ts";
 import type { Case } from "../climb/data.ts";
 import { digest, report, score } from "../climb/score.ts";
@@ -5,7 +6,7 @@ import { comparisonCases } from "../comparison/corpus.ts";
 import { development, validation } from "../race/corpus.ts";
 import { accentCases } from "./accents.ts";
 import { bareLines } from "./bare-lines.ts";
-import { desktopIncidents } from "./desktop-incidents.ts";
+import { desktopIncidents, plainInspect } from "./desktop-incidents.ts";
 import { emptyLines } from "./empty-lines.ts";
 import { nodeRecords } from "./node-records.ts";
 import { programValues } from "./program-values.ts";
@@ -33,6 +34,7 @@ const suites = new Map<string, () => Case[]>([
   ["alignment", alignmentCases],
   ["quoted", quotedCases],
   ["incidents", desktopIncidents],
+  ["plain-inspect", plainInspect],
   ["history", comparisonCases],
   ["develop", development],
   ["validation", validation],
@@ -46,7 +48,9 @@ const suites = new Map<string, () => Case[]>([
   ["edits", editCases],
 ]);
 
-export const desktopCases = (suite: string) => {
+export const desktopCases = (suite: string): Case[] => {
+  if (suite.startsWith("styled-"))
+    return desktopCases(suite.slice(7)).filter((row) => styles(row.input));
   const cases = suites.get(suite);
   if (!cases) throw Error("Unknown desktop suite: " + suite);
   return cases();

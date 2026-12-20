@@ -160,3 +160,24 @@ Do not tune on these cases.
 
 Node 24.18.0 fixture digest before inference is
 `43aa269b6d2a1afa32346522394c526a72ac755c235926d58816befff1edb178`.
+
+## Diagnostic interventions after opening the incident results
+
+A clean change of representation asks what would happen if the user
+removed terminal colors before pasting. Compare the ANSI rows with
+their plain originals. Remove only SGR from the Node inspection rows,
+keeping the exact quoting and line breaks. Score both workers again on
+`plain-inspect`. This changes the input seen by every detector.
+
+To separate the model input from the rest of the pipeline, run
+[three native variants](../../scripts/studies/style-trials.ts) on the
+colorized incidents and on records from Node. Give the model raw
+text, give it only visible text, or supply both sets of predictions to
+the resolver. Map visible offsets through the style commands. Always
+pass the original input to the engine. Keep Nym's policy after
+inference on the respective view. Compare exact masks, damage, clean
+alarms, whole misses and preservation of the sequence of style commands.
+Reject a candidate on a lost position, a new alarm or visible damage,
+an integrity failure or a change to the sequence of commands. These
+are post hoc diagnostics on known inputs. Keep the original incident
+result intact. Do not select or tune on the output of this test.

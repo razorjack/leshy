@@ -158,3 +158,22 @@ export const desktopIncidents = () => {
   }
   return rows;
 };
+
+// A post hoc diagnostic. Remove only emitted SGR commands, leaving line
+// breaks, quoting and indentation from inspect intact.
+export const plainInspect = () =>
+  desktopIncidents()
+    .filter((row) => row.format === "inspect")
+    .map((row) => {
+      const strip = (text: string) => text.replace(new RegExp("\\x1b" + "\\[[0-9;]*m", "g"), "");
+      const input = strip(row.input);
+      const gold = row.gold.map((mark) => {
+        const start = strip(row.input.slice(0, mark.start)).length;
+        const end = strip(row.input.slice(0, mark.end)).length;
+        if (input.slice(start, end) !== row.input.slice(mark.start, mark.end))
+          throw Error("Changed payload");
+        return { ...mark, start, end };
+      });
+      if (input === row.input) throw Error("Expected colored input");
+      return { ...row, input, gold };
+    });

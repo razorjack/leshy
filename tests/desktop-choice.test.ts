@@ -109,3 +109,24 @@ it("retains the same ordered occurrences across six representations of each inci
   }
   expect(bySource.size).toBe(384);
 });
+
+it("projects model spans through SGR without consuming flanking resets or non-SGR commands", async () => {
+  const { modelView } = await import("../scripts/studies/style-projection.ts");
+  const name = "Ana\x1b[0m Muñoz";
+  const input = "🧪 \x1b[38;5;64m" + name + "\x1b[m!\x1b[2J";
+  const { text, project } = modelView(input);
+  expect(text).toBe("🧪 Ana Muñoz!\x1b[2J");
+  const span = {
+    start: 3,
+    end: 12,
+    text: "Ana Muñoz",
+    type: "person",
+    detector: "person",
+    score: 1,
+    source: "semantic" as const,
+  };
+  const projected = project(span);
+  expect(projected.text).toBe(name);
+  expect(input.slice(projected.start, projected.end)).toBe(name);
+  expect(() => project({ ...span, end: 100 })).toThrow("Invalid visible");
+});
