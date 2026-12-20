@@ -588,3 +588,54 @@ For the worker table use [the paired table script](../../scripts/studies/desktop
 with label, before and after triples. Compare the earlier repaired
 incident runs to the first two runs above. For the independent controls
 compare `gliner` to `gliner-control` and `nym` to `nym-cache`.
+
+## Repeated edits in Electron
+
+The [six passes](desktop-line-latency.csv) repeat the
+[earlier long edits](desktop-choice.md) on an Apple M1 Pro. Each
+fresh process used an isolated profile, local WASM with six threads,
+a warmup probe, then 96 sequences of six requests. Clear the cache
+before each original. Time the worker round trip without UI debounce.
+The table reports the 480 subsequent edits in each pass. The CSV
+also includes warmup, all requests, peak renderer working set and
+individual edit types.
+
+| Worker        | Median ms, forward / reverse |        p95 ms |        p99 ms |
+| ------------- | ---------------------------: | ------------: | ------------: |
+| GLiNER        |                1,071 / 1,070 | 1,101 / 1,088 | 1,135 / 1,104 |
+| Cached Nym    |                    345 / 345 |     451 / 447 |     467 / 471 |
+| Nym plus line |                    347 / 346 |     450 / 447 |     463 / 455 |
+
+Every reverse pass reproduced the output digest. Every undo restored
+the original output. Both baseline workers reproduced the previous
+edit study. GLiNER left 26 unsafe requests with no whole miss.
+Nym's line reading changed 54 outputs and reduced unsafe requests
+from 95 to 44. There were no losses or new visible damage, but
+all 36 whole misses remained. They were the same synthetic name,
+`Tõnu Mägi`, repeated across six positions and six revisions.
+
+The extra reading added 576 window requests per pass. Of these,
+480 hit the cache. The test edits the log prefix while keeping
+the name line unchanged. Similar median times for these two Nym
+policies therefore tell us little about editing the line itself.
+
+We scheduled no other benchmark jobs during the six passes. Across
+passes, CPU idle fractions in the preceding 15 seconds ranged from
+88.2% to 94.1%. Power was AC and thermal state nominal at both ends.
+Other host work and energy mode were unknown. The ordering repeated
+on this machine. Retain the timing classification of `unknown`
+pending quiet replication on a second machine. Renderer peak memory
+is process memory, not model size.
+
+```sh
+export LESHY_SAMPLE_BASELINE=1
+edits=()
+for step in a-gliner a-nym-cache a-nym-line b-nym-line b-nym-cache b-gliner; do
+  file="$dir/$step-edits.json"
+  runDesktopStudy "$step-edits" e2e/desktop-choice.ts "$study" "${step#*-}" edits "$file"
+  edits+=("$file")
+done
+node scripts/studies/desktop-latency.ts "${edits[@]}"
+node scripts/studies/desktop-report.ts "$dir"/a-{nym-cache,nym-line}-edits.json
+unset LESHY_SAMPLE_BASELINE
+```
