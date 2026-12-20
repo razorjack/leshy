@@ -181,3 +181,34 @@ Reject a candidate on a lost position, a new alarm or visible damage,
 an integrity failure or a change to the sequence of commands. These
 are post hoc diagnostics on known inputs. Keep the original incident
 result intact. Do not select or tune on the output of this test.
+
+## Worker timings
+
+Run `edits` in a fresh Electron process and profile for each worker.
+Use the desktop build at `fc51c0b` with its corresponding Nym study
+worker. Run `gliner`, `nym-cache`, `nym`, then reverse that order.
+Set `LESHY_SAMPLE_BASELINE=1` for a 15-second system CPU sample before
+each launch. Retain the [timing records](timing.md), power and thermal
+readings at the start and end, and all per-request durations. An idle
+sample alone cannot establish that the full run was quiet.
+
+This is a worker request round trip, including structured cloning.
+Exclude app startup and the editor debounce. Warmup starts after
+constructing the worker and includes its model probe. The renderer peak
+includes the shell, inputs, and the runner's accumulated results, so
+it cannot isolate model memory. Each of the 96 sequences begins with
+`forget`, then an original log and five successive revisions including
+undo. [The edits](../../scripts/studies/worker-edits.ts) change a word,
+padding and token count. Cache hits are exact token ID matches within
+this request or its immediate predecessor. The study retains at most
+32 Nym windows per revision in memory. Report nearest-rank percentiles
+and separate medians per revision because a pooled median depends on
+how frequently each type of edit occurs.
+
+```sh
+export LESHY_SAMPLE_BASELINE=1
+for step in a-gliner a-nym-cache a-nym b-nym b-nym-cache b-gliner; do
+  runDesktopStudy "$step-edits" e2e/desktop-choice.ts "$study" "${step#*-}" edits "$dir/$step-edits.json"
+done
+node scripts/studies/desktop-latency.ts "$dir"/{a-gliner,a-nym-cache,a-nym,b-nym,b-nym-cache,b-gliner}-edits.json
+```

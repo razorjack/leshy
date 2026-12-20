@@ -1,5 +1,6 @@
 import { mkdtempDisposableSync, readdirSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { cpus, tmpdir } from "node:os";
+import { setTimeout as delay } from "node:timers/promises";
 import { join, resolve } from "node:path";
 import { _electron, type Page } from "@playwright/test";
 import { digest } from "../scripts/climb/score.ts";
@@ -56,6 +57,8 @@ const scan = async (page: Page) =>
         }
         return {
           windows,
+          startMs: performance.timeOrigin + start,
+          endMs: performance.timeOrigin + performance.now(),
           startup,
           durations,
           results,
@@ -73,6 +76,23 @@ const scan = async (page: Page) =>
     },
   );
 
+// Sample before launching Electron so that warmup does not count towards
+// the estimate of CPU activity from other work on the machine.
+const ticks = () =>
+  cpus().reduce(
+    ({ idle, total }, { times }) => ({
+      idle: idle + times.idle,
+      total: total + times.user + times.nice + times.sys + times.idle + times.irq,
+    }),
+    { idle: 0, total: 0 },
+  );
+const baseline = async () => {
+  const start = ticks();
+  await delay(15000);
+  const end = ticks();
+  return (end.idle - start.idle) / (end.total - start.total);
+};
+const idle = process.env.LESHY_SAMPLE_BASELINE === "1" ? await baseline() : undefined;
 const profile = mkdtempDisposableSync(join(tmpdir(), "leshy-choice-"));
 try {
   const app = await _electron.launch({
@@ -87,7 +107,14 @@ try {
   try {
     const page = await app.firstWindow({ timeout: 30000 });
     await page.waitForURL("app://leshy/");
+    const power = () =>
+      app.evaluate(({ powerMonitor }) => ({
+        thermal: process.platform === "darwin" ? powerMonitor.getCurrentThermalState() : "unknown",
+        battery: powerMonitor.isOnBatteryPower(),
+      }));
+    const before = await power();
     const { results, ...timing } = await scan(page);
+    const after = await power();
     const runtime = await app.evaluate(({ app }) => ({
       version: process.versions.electron,
       rendererPeakKiB: app
@@ -100,7 +127,18 @@ try {
     const outputs = digest(records.map((record) => record.output));
     writeFileSync(
       destination,
-      JSON.stringify({ model, suite, corpus: digest(rows), runtime, timing, outputs, records }),
+      JSON.stringify({
+        model,
+        suite,
+        corpus: digest(rows),
+        runtime,
+        idle,
+        before,
+        after,
+        timing,
+        outputs,
+        records,
+      }),
       { flag: "wx" },
     );
     console.log(model, suite, records.length, outputs);
