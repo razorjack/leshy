@@ -3567,3 +3567,24 @@ rates describe the test panels and their repeated layouts. They are
 unsuitable for estimating real review burden. Check against a simple
 adjacency rule and measure actual reviews per identity found before
 adding a warning.
+
+## A style byte outside the final name can still affect linked replacements
+
+A [mapping audit](desktop-transfer.md#unchanged-boundaries-can-still-produce-different-pseudonyms)
+found two changed pseudonyms on retained source ranges in one
+independent incident. The detector had included the final `m` of the
+opening color command in a name used to derive earlier name parts.
+The projected full-name range excluded that character. The two
+mentions therefore used different identities during generation.
+
+A [controlled replication](desktop-style-identity.csv) injected a
+prediction on the second mention of 16 names, with and without a
+middle word, under two salts. Moving its start one character earlier
+to include the `m` produced different outer words for the two
+mentions in all 64 styled cases. All mentions remained covered.
+With exact boundaries, three cases still had different outer words
+after an apostrophe caused a retry. Middle words could also differ
+because their sub-seeds depend on the whole span or the component.
+All 64 plain pairs agreed. The study deliberately repeats identities
+and uses a single generator locale. Measure linkage independently of
+span coverage, including cases with clean offsets and a retry.

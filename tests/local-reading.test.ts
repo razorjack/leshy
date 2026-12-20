@@ -67,3 +67,39 @@ it("keeps all possible line supplements when the raw evidence is still unknown",
   expect(possibleAddition("Zzqa Tobl", [person("Zzqa Tobl", 0, 0.8)])).toBe(true);
   expect(possibleAddition("Ana Cruz", [person("Ana Cruz", 0, 0.79)])).toBe(false);
 });
+
+it("distinguishes preserved boundaries, expansion, new splits and lost characters", async () => {
+  const { compareMappings } = await import("../scripts/studies/line-mappings.ts");
+  const mapping = (sourceStart: number, sourceEnd: number, fake = "Ana") => ({
+    sourceStart,
+    sourceEnd,
+    type: "person" as const,
+    fake,
+  });
+  const old = [mapping(1, 4), mapping(6, 9), mapping(10, 14), mapping(15, 18)];
+  const next = [
+    mapping(1, 4, "Mary"),
+    mapping(5, 9),
+    mapping(10, 12),
+    mapping(12, 14),
+    mapping(15, 17),
+    mapping(20, 25),
+  ];
+  expect(compareMappings(old, next)).toEqual({
+    oldRanges: 4,
+    sameRange: 1,
+    sameRangeChanged: 1,
+    expanded: 1,
+    resegmented: 1,
+    lostCoverage: 1,
+    newRanges: 1,
+  });
+});
+
+it("measures repeated-name agreement separately from coverage", async () => {
+  const { repeatedName } = await import("../scripts/studies/style-identity.ts");
+  const plain = await repeatedName("Erik Møller", "plain", "leshy-v1");
+  const exact = await repeatedName("Erik Møller", "exact", "leshy-v1");
+  expect(plain).toMatchObject({ covered: 1, different: 0 });
+  expect(exact).toMatchObject({ covered: 1, different: 0, wrongOwner: 0 });
+});

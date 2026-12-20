@@ -42,12 +42,16 @@ that the adapter never emitted.
    literal bracket in code. Keep label and syntax controls. Reject
    lost marked positions, new clean alarms, extra mixed damage and
    unexplained mapping changes even if the unsafe count falls.
-3. Before reconsidering the model, obtain fresh incidents with
+3. Audit [linked name ownership](desktop-transfer.md#unchanged-boundaries-can-still-produce-different-pseudonyms)
+   through terminal projection. Compare visible owners, component
+   generation and retry behavior under at least two salts. Establish
+   which mappings a repair would change before touching derivation.
+4. Before reconsidering the model, obtain fresh incidents with
    independent authorship, new layouts, multilingual names and matched
    technical values. Repeat the controlled edit comparison on a second
    quiet machine. Vary how many lines change and where the eligible
    lines occur. Include the startup and memory costs.
-4. For the article, show both the paired ranking reversal and the
+5. For the article, show both the paired ranking reversal and the
    failures to reverse. Report sensitivity to the scenario mix and
    separate the effect of replacing a model from changing its inputs.
    The [trace](desktop-transfer.md#the-engine-reversed-the-order-on-the-same-proposed-spans)

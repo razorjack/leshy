@@ -1,0 +1,13 @@
+words,salt,form,documents,covered,linked,wrongOwner,different,apostropheRetry,differentOuter,differentMiddleOnly
+2,leshy-v1,plain,16,16,0,0,0,1,0,0
+2,leshy-v1,exact,16,16,16,0,1,1,1,0
+2,leshy-v1,preceding,16,16,16,16,16,1,16,0
+2,second-study-salt,plain,16,16,0,0,0,1,0,0
+2,second-study-salt,exact,16,16,16,0,1,1,1,0
+2,second-study-salt,preceding,16,16,16,16,16,1,16,0
+3,leshy-v1,plain,16,16,0,0,0,0,0,0
+3,leshy-v1,exact,16,16,16,0,16,0,0,16
+3,leshy-v1,preceding,16,16,16,16,16,0,16,0
+3,second-study-salt,plain,16,16,0,0,0,1,0,0
+3,second-study-salt,exact,16,16,16,0,16,1,1,15
+3,second-study-salt,preceding,16,16,16,16,16,1,16,0

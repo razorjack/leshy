@@ -928,3 +928,71 @@ done
 node scripts/studies/review-neighbors.ts "${references[@]}"
 node scripts/studies/review-cutoffs.ts "${observations[@]}"
 ```
+
+## Unchanged boundaries can still produce different pseudonyms
+
+We replayed both workers' changed results with native Nym, requiring
+the exact same result digest and scored record at each step. The
+[mapping audit](desktop-line-mappings.csv) includes eight panels.
+The counts describe the scope of the audit. Panels overlap in design
+and are not independent samples. Of 15,776 comparisons, 837 changed
+results. These contained 544 previous replacement ranges. The line
+reading expanded 359 and retained 185 at the original offsets.
+It left no previously replaced character uncovered.
+
+Two of the 185 retained ranges changed pseudonym. Both came from
+the independently authored `authorization/button/alone/positive/target`
+case. One mention of `Lívia Sá Barreto` influenced an earlier mention.
+The first two words kept the same input offsets and detector type.
+The owner of the linked parts changed from `mLívia Sá` to
+`mLívia Sá Barreto`. The middle word had previously been treated as
+the last word. The leading `m` came from the end of the style command.
+Terminal projection corrected the visible span but the linked parts
+still referred to the raw text. In both runs the two mentions received
+inconsistent pseudonyms. The extra reading exposed this problem in
+the audit. The original worker already had it.
+
+To reproduce, pass alternating baseline and line result files to
+[the mapping script](../../scripts/studies/line-mappings.ts). It
+compares source offsets, type and generated text, and prints owner
+changes on retained ranges to standard error. The remaining panels
+use the same input pairs as the worker tables.
+
+```sh
+runDesktopStudy mappings scripts/studies/line-mappings.ts "$dir"/{nym-cache,nym-line}-independent.json
+node scripts/studies/style-identity.ts
+```
+
+### Holding the second prediction fixed
+
+The [controlled probe](../../scripts/studies/style-identity.ts)
+repeats a name twice and supplies one semantic prediction for the
+second occurrence. It uses 16 accented names from development and
+the same names with an inserted middle word, two synthetic salts,
+and an English generator. Compare plain input, both occurrences
+styled with an exact prediction, and the same styled input with the
+prediction starting one character early on the final `m` of the
+opening command. No model is run.
+
+All 192 documents preserved style commands and covered both mentions.
+The [linkage results](desktop-style-identity.csv) differ.
+
+- On plain input both pseudonyms matched in all 64 cases.
+- With styling and an exact prediction, two of 32 two-word pairs
+  differed. All 32 three-word pairs differed, 31 only in the middle.
+  In all three cases where an outer word differed, the initial
+  full-name draw included an apostrophe. The whole-name generator
+  retried. The linked components made separate generation decisions.
+- With the extra `m`, all 64 owners differed from the visible name
+  and all 64 pairs disagreed on at least one outer word.
+
+The [generation context](../../src/core/generate/context.ts) derives
+the shared person seed from name tokens. The middle-name sub-seed in
+[the generator](../../src/core/generate/generators.ts) depends on the
+particular original span, so one component and a whole name can yield
+different middle words even with the same owner. The three-word
+probe uses the same middle word in every example. These counts test
+a mechanism, not its prevalence. Do not silently change derivation.
+A repair needs an [ADR-0002](../adr/0002-consistency-derivation.md)
+mapping review, tests for previously consistent names and a fresh
+evaluation outside this panel.
