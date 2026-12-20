@@ -75,6 +75,7 @@ export const nymSpans = async (
 ) => {
   const { ids, tokens } = encoded;
   const units = nymUnits(input, tokens);
+  if (ids.length <= 256) await onWindow(0, 1);
   const logits =
     ids.length > 256
       ? await classifyWindows(ids, labels.length, infer, onWindow)

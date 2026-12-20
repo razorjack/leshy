@@ -6,7 +6,8 @@ import type { Span } from "../../../src/core/types.ts";
 import { isGivenName } from "../../../src/core/generate/givenNames.ts";
 import { generators } from "../../../src/core/generate/generators.ts";
 
-import { cutoff, nymPolicy, type Candidate } from "../pipeline.ts";
+import { policy } from "../../climb/target.ts";
+import { cutoff, type Candidate, type Pipeline, type Parameters } from "../pipeline.ts";
 
 const humanName = /^\p{L}[\p{L}\p{M}’'-]{1,35}(?:[ \t]+\p{L}[\p{L}\p{M}.’'-]{0,40}){1,4}$/u;
 const technicalSuffix =
@@ -248,7 +249,7 @@ const extendConfig = (config: ResolvedConfig) => {
       kind: "custom",
       type,
       label: "Contextual " + type,
-      enabled: true,
+      enabled: config.detectors.some((detector) => detector.id === type && detector.enabled),
       heuristic: true,
       match: (input: string) => {
         const matches = [
@@ -475,14 +476,16 @@ const formNames = (input: string) => {
   return matches;
 };
 
+export const nymPipeline = (settings: Parameters, base?: ResolvedConfig): Pipeline => {
+  const { config, filter } = policy("nym-small", base);
+  extendConfig(config);
+  return {
+    config,
+    select: (input, read) => normalize(input, filter(cutoff(read("nym"), settings.floor!))),
+  };
+};
+
 export const candidate: Candidate = {
   defaults: { floor: 0.15 },
-  build: (settings) => {
-    const { config, filter } = nymPolicy();
-    extendConfig(config);
-    return {
-      config,
-      select: (input, read) => normalize(input, filter(cutoff(read("nym"), settings.floor!))),
-    };
-  },
+  build: nymPipeline,
 };

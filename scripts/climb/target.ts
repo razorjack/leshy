@@ -1,6 +1,6 @@
 import { scanKeyValues } from "../../src/core/detect/keyContext.ts";
 import { generators } from "../../src/core/generate/generators.ts";
-import { resolveConfig } from "../../src/core/config.ts";
+import { resolveConfig, type ResolvedConfig } from "../../src/core/config.ts";
 import { isEverydayWord } from "../../src/core/detect/everydayWords.ts";
 import { isGivenName } from "../../src/core/generate/givenNames.ts";
 import type { Span } from "../../src/core/types.ts";
@@ -161,16 +161,17 @@ const mailboxNames = (input: string) => {
 
 // Candidate policy runs after the cache. Use the desktop defaults for GLiNER
 // and the edition-one score floor for the experimental Nym adapters.
-export const policy = (model: Model) => {
-  const config =
+export const policy = (model: Model, base?: ResolvedConfig) => {
+  const defaults = () =>
     model === "nym-small" ? resolveConfig({ semantic: { threshold: 0.15 } }) : resolveConfig();
+  const config = base ? { ...base, detectors: [...base.detectors] } : defaults();
   if (model === "nym-small") {
     config.detectors.push({
       id: "record-person",
       kind: "custom",
       type: "person",
       label: "Person in a record",
-      enabled: true,
+      enabled: config.detectors.some((detector) => detector.id === "person" && detector.enabled),
       heuristic: true,
       match: (input: string) => [
         ...displayNames(input),

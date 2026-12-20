@@ -4,16 +4,17 @@ import * as ort from "onnxruntime-web";
 import wasmUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.wasm?url";
 import mjsUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.mjs?url";
 import { nymInference } from "../scripts/climb/nym.ts";
-import { candidate } from "../scripts/race/tracks/nym.ts";
+import { desktopNym } from "../scripts/studies/nym-config.ts";
 import { windowCache } from "../scripts/studies/nym-cache.ts";
 import { modelView } from "../scripts/studies/style-projection.ts";
 import { resolveConfig } from "../src/core/config.ts";
 import userConfig from "../leshy.config.ts";
 import type { Inference } from "../scripts/benchmark/v1/inference.ts";
-import { scrub } from "../src/core/engine.ts";
-import type { WorkerRequest, WorkerResponse } from "../src/worker/protocol.ts";
+import type { Backend } from "../src/worker/backend.ts";
+import { workerHandler } from "../src/worker/handler.ts";
+import type { ResolvedConfig } from "../src/core/config.ts";
+import type { WorkerRequest, ScrubOverrides } from "../src/worker/protocol.ts";
 
-// Study-only worker for sequential requests with default detector settings.
 // Keep Nym assets and experimental policies out of the shipping bundle.
 const asset = async (name: string) => {
   const response = await fetch("/models/nym-small/" + name);
@@ -30,19 +31,28 @@ const withView =
     return (await infer(view.text)).map(view.project);
   };
 
-const loadGliner = async () => {
+const policies = new WeakMap<ResolvedConfig, ReturnType<typeof desktopNym>["select"]>();
+let windows: { hits: number; misses: number } | undefined;
+
+const configure = (overrides?: ScrubOverrides) => {
+  windows = undefined;
+  if (options.has("gliner")) return resolveConfig(userConfig, overrides);
+  const { config, select } = desktopNym(userConfig, overrides);
+  policies.set(config, select);
+  return config;
+};
+
+const loadGliner = async (): Promise<Backend> => {
   const { loadBackend } = await import("../src/worker/glinerBackend.ts");
-  const config = resolveConfig(userConfig);
-  const backend = await loadBackend(config.semantic.model);
-  const semantic = withView((input) => backend.detect(input, config, async () => {}));
+  const backend = await loadBackend(resolveConfig(userConfig).semantic.model);
   return {
-    scan: async (input: string) => ({ result: await scrub(input, { config, semantic }) }),
-    forget: () => backend.clear?.(),
+    clear: backend.clear,
+    detect: (input, config, onWindow) =>
+      withView((text) => backend.detect(text, config, onWindow))(input),
   };
 };
 
-const load = async () => {
-  if (options.has("gliner")) return loadGliner();
+const loadNym = async (): Promise<Backend> => {
   ort.env.wasm.wasmPaths = { wasm: wasmUrl, mjs: mjsUrl };
   if (self.crossOriginIsolated)
     ort.env.wasm.numThreads = Math.min(6, Math.ceil(navigator.hardwareConcurrency * 0.6));
@@ -66,53 +76,39 @@ const load = async () => {
     return data;
   };
   const infer = nymInference(tokenizer, labels, run);
-  const probe = await infer("Please forward the report to Carol Johnson.");
-  if (!probe.some((s) => s.type === "person" && s.text === "Carol Johnson"))
-    throw new Error("Nym startup probe failed");
-  const { config, select } = candidate.build(candidate.defaults);
-  const enabled = options.has("cache");
-  const cache = windowCache(run, enabled ? 32 : 0);
-  const scan = async (input: string) => {
+  try {
+    const probe = await infer("Please forward the report to Carol Johnson.");
+    if (!probe.some((s) => s.type === "person" && s.text === "Carol Johnson"))
+      throw new Error("Nym startup probe failed");
+  } catch (error) {
+    await session.release();
+    throw error;
+  }
+  const cache = windowCache(run, options.has("cache") ? 32 : 0);
+  const detect: Backend["detect"] = async (input, config, onWindow) => {
+    const select = policies.get(config);
+    if (!select) throw Error("Missing Nym policy");
     const request = cache.begin();
-    const predict = nymInference(tokenizer, labels, request.run);
+    const predict = nymInference(tokenizer, labels, request.run, onWindow);
     try {
-      const semantic = async (text: string) => {
-        const spans = await predict(text);
-        return select(text, () => spans);
-      };
-      const result = await scrub(input, { config, semantic: withView(semantic) });
-      return { result, windows: request.finish() };
+      const semantic = withView(async (text) => select(text, await predict(text)));
+      const spans = await semantic(input);
+      windows = request.finish();
+      return spans;
     } catch (error) {
       cache.forget();
       throw error;
     }
   };
-  return { scan, forget: cache.forget };
+  return { detect, clear: cache.forget };
 };
 
-let ready: ReturnType<typeof load> | undefined;
-let generation = 0;
-const execute = async (request: WorkerRequest): Promise<WorkerResponse> => {
-  const { id } = request;
-  const revision = generation;
-  const context = await (ready ??= load());
-  if (revision !== generation) throw Error("Stale study request");
-  if (request.kind === "warmup") return { id, kind: "ready" };
-  if (request.kind !== "scrub" || request.overrides) throw new Error("Unsupported study request");
-  return { id, kind: "result", ...(await context.scan(request.input)) };
-};
-
-self.addEventListener("message", ({ data }: MessageEvent<WorkerRequest>) => {
-  if (data.kind === "forget") {
-    generation++;
-    void ready?.then(
-      (worker) => worker.forget(),
-      () => {},
-    );
-    return;
-  }
-  execute(data).then(
-    (response) => self.postMessage(response),
-    (error: unknown) => self.postMessage({ id: data.id, kind: "error", message: String(error) }),
-  );
+const handle = workerHandler({
+  configure,
+  loadBackend: options.has("gliner") ? loadGliner : loadNym,
+  post: (response) => {
+    if (response.kind === "result" && windows) self.postMessage({ ...response, windows });
+    else self.postMessage(response);
+  },
 });
+self.addEventListener("message", ({ data }: MessageEvent<WorkerRequest>) => handle(data));
