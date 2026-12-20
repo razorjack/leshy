@@ -250,3 +250,32 @@ the included renderings and report how many incidents improved and
 worsened. The remaining incidents are tied. A person with several
 mentions can contribute several occurrences but only one distinct
 string to the count of wholly exposed values.
+
+### Stability and sensitivity to the mix of formats
+
+Before running the independent workers we added a
+[stability analysis](../../scripts/studies/transfer-stability.ts).
+Collapse each of the 229 authored mentions across nine renderings and
+record whether the scorer found a whole miss every time, some of the
+time or never. Count a mention as consistently covered only if it never
+has a whole or partial miss. Repeat by exact value and type, taking the
+worst result among repeated mentions in each rendering. This leaves 139
+person and 65 organization strings. An exposure on all nine versions of
+one name is a recurring problem, with only one distinct name as evidence.
+
+For each mention, ask whether its state (covered, partial or whole)
+changes with style at any fixed position. Separately count changes with
+position at any fixed style. The two counts can overlap. They exclude
+changes within a state, so two different surviving fragments count as
+the same state. The scorer ignores punctuation and some organization
+connectors when deciding whether text identifies someone. The separate
+offset comparison includes these characters.
+
+To examine sensitivity to the document mix, give each position the
+same weight. Let the fraction of styled inputs vary from zero to one,
+splitting it equally between block and target styles. The three styles
+contain the same number of marks and positives. For each measure the
+weighted difference is therefore a straight line between the plain
+difference and the mean of the two styled differences. Also examine
+the endpoints using only block or only target styling. These are
+hypothetical mixtures. We have no telemetry about actual use.

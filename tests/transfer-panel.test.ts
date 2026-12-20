@@ -69,3 +69,42 @@ it("reproduces the frozen independent panel without leaking highlights into the 
   expect(rows.flatMap((r) => r.gold)).toHaveLength(2061);
   expect(rows.every((r, i) => unstyled(r.input) === rows[i - (i % 3)]!.input)).toBe(true);
 });
+
+it("distinguishes a persistent miss from changes of position and style", async () => {
+  const { stability } = await import("../scripts/studies/transfer-stability.ts");
+  const { desktopOutcome } = await import("../scripts/studies/desktop-choice.ts");
+  const { digest } = await import("../scripts/climb/score.ts");
+  const rows = renderPanel([item]);
+  const records = rows.map((row) =>
+    desktopOutcome(row, { output: row.input, replacements: [], leftovers: [] }),
+  );
+  const left = { suite: "sample", corpus: digest(rows), records, model: "original", outputs: "" };
+  const right = {
+    ...left,
+    model: "edited",
+    records: records.map((record, i) => {
+      const row = rows[i]!;
+      if (!row.gold.length) return record;
+      const wholeIndexes = [1];
+      if (row.format === "block") wholeIndexes.push(0);
+      if (row.id.includes("/late/")) wholeIndexes.push(2);
+      return { ...record, wholeIndexes, whole: wholeIndexes.length };
+    }),
+  };
+  const [people, companies, names] = stability(rows, left, right);
+  expect(people).toMatchObject({
+    total: 2,
+    beforeAlwaysWhole: 2,
+    afterSometimesWhole: 2,
+    afterStyle: 1,
+    afterPosition: 1,
+  });
+  expect(companies).toMatchObject({ total: 1, bothAlwaysWhole: 1 });
+  expect(names).toMatchObject({
+    total: 1,
+    beforeAlwaysWhole: 1,
+    afterSometimesWhole: 1,
+    afterStyle: 1,
+    afterPosition: 1,
+  });
+});
