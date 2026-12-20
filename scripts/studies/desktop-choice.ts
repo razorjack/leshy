@@ -12,6 +12,7 @@ import { nodeRecords } from "./node-records.ts";
 import { programValues } from "./program-values.ts";
 import { quotedCases } from "./quoted-values.ts";
 import { scriptReferences } from "./script-references.ts";
+import { lineEdits } from "./line-edits.ts";
 import { shiftCases } from "./shift.ts";
 import { terminalCases } from "./terminal.ts";
 import { transferPanel } from "./transfer-panel.ts";
@@ -36,6 +37,7 @@ const alignmentCases = (): Case[] => {
 const suites = new Map<string, () => Case[]>([
   ["independent", transferPanel],
   ["shift", shiftCases],
+  ["line-edits", lineEdits],
   ["shift-short", () => shiftCases().filter((row) => row.id.startsWith("short/"))],
   ["alignment", alignmentCases],
   ["quoted", quotedCases],

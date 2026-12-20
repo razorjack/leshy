@@ -1,6 +1,6 @@
 import type { Case } from "../climb/data.ts";
 
-const subjects = [
+export const shiftSubjects = [
   ["Erik Møller", "Start Session"],
   ["María Belén", "Host Settings"],
   ["Lucie Svobodová", "Runtime Trace"],
@@ -66,7 +66,7 @@ export const shiftCases = () => {
     ["early", 3],
     ["late", 21],
   ] as const) {
-    for (const [index, pair] of subjects.entries()) {
+    for (const [index, pair] of shiftSubjects.entries()) {
       const lines = position === "short" ? [] : context(index);
       for (const [layout, positive, clean] of layouts) {
         for (const [role, value] of pair.entries()) {

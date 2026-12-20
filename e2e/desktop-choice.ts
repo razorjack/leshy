@@ -90,7 +90,9 @@ const scan = async (page: Page) =>
     {
       file: files[0]! + variants.get(model)!,
       inputs: rows.map((row) => row.input),
-      reset: rows.map((row) => suite === "edits" && row.format === "original"),
+      reset: rows.map(
+        (row) => (suite === "edits" || suite === "line-edits") && row.format === "original",
+      ),
     },
   );
 
