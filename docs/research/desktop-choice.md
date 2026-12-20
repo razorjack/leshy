@@ -102,3 +102,33 @@ The [scorer](../../scripts/studies/desktop-report.ts) counts inference
 failures and invalid results separately. Only valid pairs contribute
 to transition counts. Exclude fragment-only regression probes from
 offset and clean counts.
+
+## Development experiment · Quoted names
+
+All five remaining whole misses on Nym's fixed development replay were
+in JSON Lines. A generic field contained a name written in lower case,
+upper case or with irregular spacing. Test whether title casing the
+complete value helps. Ask Nym about the value alone, the full document
+with only that value transformed, or require both to agree. Project
+only an exact person prediction back to the original offsets. Limit the
+probe to four candidate values per document. This tests additional
+evidence, with the original predictions retained.
+
+Run on the 6,496 development examples and a [new development
+panel](../../scripts/studies/quoted-values.ts) of matched technical
+phrases and names in four JSON layouts. Reject any variant that causes a
+new clean alarm, loses a marked offset, increases damage or fails a scan
+or integrity check. Require fewer whole misses on both panels. Do not
+adjust the criterion or the lists after scoring. Any qualifying idea
+still needs broader regression tests before it can join trial 147.
+Keep the fresh comparison on the frozen desktop candidates.
+
+```sh
+for suite in quoted develop; do
+  out="$dir/probe-$suite"
+  runDesktopStudy "probe-$suite" scripts/studies/quoted-run.ts "$suite" "$out"
+  for strategy in isolated contextual both; do
+    node scripts/studies/desktop-report.ts "$out/unchanged.json" "$out/$strategy.json"
+  done
+done
+```

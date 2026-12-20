@@ -9,11 +9,12 @@ interface Pass {
   suite: string;
   corpus: string;
   model: string;
+  predictions?: string;
   outputs: string;
   records: (DesktopOutcome | null)[];
 }
 
-const read = (file: string): Pass => {
+export const readDesktopPass = (file: string): Pass => {
   const pass: Pass = JSON.parse(readFileSync(file, "utf8"));
   if (pass.outputs !== digest(pass.records.map((r) => r?.output ?? digest(null))))
     throw Error("Output digest mismatch");
@@ -129,7 +130,7 @@ export const desktopReport = (rows: Case[], a: Pass, b: Pass) => {
 };
 
 if (import.meta.main) {
-  const first = read(process.argv[2]!);
-  const second = read(process.argv[3]!);
+  const first = readDesktopPass(process.argv[2]!);
+  const second = readDesktopPass(process.argv[3]!);
   console.log(JSON.stringify(desktopReport(desktopCases(first.suite), first, second)));
 }

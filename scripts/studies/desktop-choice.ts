@@ -8,6 +8,7 @@ import { bareLines } from "./bare-lines.ts";
 import { emptyLines } from "./empty-lines.ts";
 import { nodeRecords } from "./node-records.ts";
 import { programValues } from "./program-values.ts";
+import { quotedCases } from "./quoted-values.ts";
 import { scriptReferences } from "./script-references.ts";
 import { terminalCases } from "./terminal.ts";
 import { editCases } from "./worker-edits.ts";
@@ -29,6 +30,7 @@ const alignmentCases = (): Case[] => {
 
 const suites = new Map<string, () => Case[]>([
   ["alignment", alignmentCases],
+  ["quoted", quotedCases],
   ["history", comparisonCases],
   ["develop", development],
   ["validation", validation],

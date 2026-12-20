@@ -64,3 +64,31 @@ it("excludes failed scans and invalid nested records from coverage comparisons",
   expect(report.candidate.invalid).toBe(1);
   expect(report.delta.validPairs).toBe(0);
 });
+
+it("projects only complete person labels on JSON values, even after Unicode expansion", async () => {
+  const { quotedEvidence } = await import("../scripts/studies/quoted-values.ts");
+  const input = '{"debug log":"ßeta   abel","tail":"done"}';
+  const results = await quotedEvidence(input, async (value) => {
+    const text = "SSeta Abel";
+    const start = value.indexOf(text);
+    expect(start).toBeGreaterThanOrEqual(0);
+    return [
+      {
+        text,
+        start,
+        end: start + text.length,
+        score: 1,
+        source: "semantic",
+        detector: "person",
+        type: "person",
+      },
+    ];
+  });
+  const expected = { start: 14, end: 25, text: "ßeta   abel" };
+  expect(results).toMatchObject([{ isolated: expected, contextual: expected }]);
+  expect(
+    await quotedEvidence('{"key":"two words"', async () => {
+      throw Error("invalid");
+    }),
+  ).toEqual([]);
+});
