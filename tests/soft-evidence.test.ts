@@ -36,6 +36,7 @@ it("ranks only visible tokens with letters, using labels after selection", () =>
   });
   const reduced = suggestion(row, { ...outcome, ranges: [[17, 21]] }, units, scores);
   expect(reduced).toMatchObject({ highest: 0.05, eligible: 2, located: true, random: 1 });
+  expect(review([reduced, item], 0.08)[0]).toMatchObject({ flagged: 1, located: 0 });
   expect(review([reduced, item])[1]).toMatchObject({
     flaggedWithMiss: 2,
     located: 1,

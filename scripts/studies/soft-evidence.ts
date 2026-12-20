@@ -63,17 +63,21 @@ export const suggestion = (row: Case, result: DesktopOutcome, units: Unit[], sco
   };
 };
 
-export const review = (records: ReturnType<typeof suggestion>[]) => {
+export const review = (records: ReturnType<typeof suggestion>[], cutoff?: number) => {
   const selected = records
     .filter((r) => r.eligible)
     .sort((a, b) => b.highest - a.highest || a.id.localeCompare(b.id));
   const misses = records.filter((r) => r.missed);
-  return [0.1, 1].map((share) => {
-    const rows = selected.slice(0, Math.floor(records.length * share));
+  const budgets = cutoff === undefined ? [0.1, 1] : [undefined];
+  return budgets.map((share) => {
+    const rows =
+      share === undefined
+        ? selected.filter((r) => r.highest >= cutoff!)
+        : selected.slice(0, Math.floor(records.length * share));
     const hits = rows.filter((r) => r.located);
     const random = rows.reduce((sum, r) => sum + r.random, 0);
     return {
-      share,
+      share: share ?? "fixed",
       documents: records.length,
       eligible: selected.length,
       withMiss: misses.length,

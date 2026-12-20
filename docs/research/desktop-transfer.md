@@ -763,3 +763,40 @@ node scripts/studies/line-latency.ts timing "${batch[@]}"
 node scripts/studies/line-latency.ts quality "${batch[0]}" "${batch[1]}"
 unset LESHY_SAMPLE_BASELINE
 ```
+
+## Exploratory review without another inference pass
+
+After the trace we tested whether Nym's unused scores could help
+locate exposed names. The [native probe](../../scripts/studies/nym-review.ts)
+reproduced every raw Nym Electron record on the independent panel.
+It reused the original classifier logits, checking that the analysis
+requested no new window. This still requires additional computation.
+
+For each aligned token, sum the softmax mass of both BIO tags for
+given names, surnames and company names. Exclude tokens without
+letters and tokens touching a style command or replacement. Choose
+the highest remaining score in the document, breaking ties in source
+order. Rank documents by that score. Consult annotations only after
+choosing the location. A hit means that the suggested token overlaps
+a letter in a wholly missed mark. Separately count hits on partial
+misses. This can include a single word fragment. We did not test a
+review UI or whether a human would recognize the identity.
+
+The [results](desktop-review.csv) distinguish two tasks. Of 1,728
+documents, 422 contained a whole miss. The top 172 by score included
+83 such documents, against an expectation of 42 for random document
+selection. The proposed location actually hit a whole miss in 44,
+spanning 25 of the original incidents. Choosing a uniformly random
+eligible token within those same 172 documents would yield 8.17 hits
+in expectation. Another 103 suggestions hit a partial miss only.
+Twenty-one flagged documents were clean. At this budget the location
+found only 44 of 422 documents with a whole miss. Suggesting one
+location in every document raised that count to 315, at the cost of
+flagging all 864 clean controls too.
+
+The top tenth of the panel sets a score cutoff of
+`0.36288116449407076`. Carry that value unchanged to the previous
+incident, variable and printed Node panels to test flag volume. Use
+the same active model and preserve class balance within each panel.
+The synthetic cases were previously opened, and neither this score
+nor the chosen budget is calibrated for real documents.

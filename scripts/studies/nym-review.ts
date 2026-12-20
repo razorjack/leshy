@@ -19,9 +19,14 @@ const [reference, destination] = process.argv.slice(2);
 if (!reference || !destination)
   throw Error("Supply the raw Nym Electron reference and a new output file");
 const pass = readDesktopPass(reference);
-const rows = desktopCases("independent");
-if (pass.model !== "nym-cache" || desktopReport(rows, pass, pass).delta.validPairs !== rows.length)
-  throw Error("Expected complete cached Nym reference");
+if (!["independent", "incidents", "variable", "printed"].includes(pass.suite))
+  throw Error("Unexpected review panel");
+const rows = desktopCases(pass.suite);
+if (
+  !["nym", "nym-cache"].includes(pass.model) ||
+  desktopReport(rows, pass, pass).delta.validPairs !== rows.length
+)
+  throw Error("Expected complete Nym reference");
 await verifyWeights("nym-small");
 const dir = directory("nym-small") + "/";
 const read = <T>(name: string): T => JSON.parse(readFileSync(dir + name + ".json", "utf8"));
@@ -67,7 +72,9 @@ try {
     const scores = units.map(({ position: p }) =>
       identityMass(labels, logits.subarray(p * labels.length, (p + 1) * labels.length)),
     );
-    observations.push(suggestion(row, result, units, scores));
+    const point = suggestion(row, result, units, scores);
+    if (pass.suite === "incidents") point.incident = row.id.split("/").slice(0, 2).join("/");
+    observations.push(point);
     if ((i + 1) % 192 === 0)
       console.error(
         i + 1,
@@ -82,9 +89,10 @@ try {
 }
 writeFileSync(destination, JSON.stringify(observations), { flag: "wx" });
 let header = true;
-for (const style of ["all", "plain", "block", "target"]) {
-  const subset = observations.filter((r) => style === "all" || r.format === style);
-  for (const entry of review(subset)) {
+const original = pass.suite === "independent";
+for (const style of original ? ["all", "plain", "block", "target"] : [pass.suite]) {
+  const subset = observations.filter((r) => !original || style === "all" || r.format === style);
+  for (const entry of review(subset, original ? undefined : 0.36288116449407076)) {
     const summary = { style, different, ...entry };
     if (header) console.log(Object.keys(summary).join(","));
     header = false;
