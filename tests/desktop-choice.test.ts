@@ -92,3 +92,20 @@ it("projects only complete person labels on JSON values, even after Unicode expa
     }),
   ).toEqual([]);
 });
+
+it("retains the same ordered occurrences across six representations of each incident", async () => {
+  const { desktopIncidents } = await import("../scripts/studies/desktop-incidents.ts");
+  const rows = desktopIncidents();
+  expect(rows.length).toBe(12 * 16 * 2 * 6);
+  expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
+  const bySource = new Map<string, string[]>();
+  for (const row of rows) {
+    const key = row.id.split("/").slice(0, 3).join("/");
+    const marks = row.gold.map((g) => g.type + "/" + row.input.slice(g.start, g.end));
+    expect(marks.length === 0).toBe(key.endsWith("/clean"));
+    expect(marks).toEqual(bySource.get(key) ?? marks);
+    bySource.set(key, marks);
+    if (row.format === "event") expect(JSON.parse(JSON.parse(row.input).raw).detail).toBeTruthy();
+  }
+  expect(bySource.size).toBe(384);
+});

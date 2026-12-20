@@ -132,3 +132,31 @@ for suite in quoted develop; do
   done
 done
 ```
+
+## Fresh transfer check · Frozen before scoring
+
+Use the Electron workers from `9787791`, with shipping GLiNER and
+trial 147 Nym without the experimental cache or the quoted-value probe.
+Run each on [12 new debugging scenarios](../../scripts/studies/desktop-incidents.ts)
+crossed with 16 groups of fictional parties and paired technical controls.
+These are 192 positive instances, 192 controls and six representations
+of each, for 2,304 inputs and 2,784 annotated occurrences. Repeated
+mentions count separately. The 12 scripts and 16 groups are reused.
+I wrote the incidents with knowledge of the implementation after
+freezing both pipelines. This is a same-author transfer test. Neither
+campaign final is involved.
+
+Score plain text, terminal color, a JSON string inside JSON, a Markdown
+fence, a unified diff and actual Node `util.inspect` output. Use the
+existing paired scorer. Also count positive instances that lose a whole
+value in **any** representation and the number of layouts with a net
+advantage in each direction. For each marked occurrence, check whether
+it switches between completely exposed and at least partially covered
+across representations. Show new losses and recoveries against plain
+text. Inspect per-layout aggregates before interpreting pooled totals.
+If a pipeline has errors or invalid outputs, keep the failure count
+visible and exclude the affected comparisons from coverage claims.
+Do not tune on these cases.
+
+Node 24.18.0 fixture digest before inference is
+`43aa269b6d2a1afa32346522394c526a72ac755c235926d58816befff1edb178`.
