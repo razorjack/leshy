@@ -1,3 +1,4 @@
+import { joinParts } from "../joinParts.ts";
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { Tokenizer } from "@huggingface/tokenizers";
@@ -52,18 +53,7 @@ const nymTokens = (input: string, tokenizer: Tokenizer) => {
   return { ids, units };
 };
 
-export const joinParts = (input: string, spans: Span[]) => {
-  const joined: Span[] = [];
-  for (const span of spans) {
-    const last = joined.at(-1);
-    if (last && span.type === last.type && /^\s*$/.test(input.slice(last.end, span.start))) {
-      last.end = span.end;
-      last.score = Math.min(last.score, span.score);
-      last.text = input.slice(last.start, last.end);
-    } else joined.push({ ...span });
-  }
-  return joined;
-};
+export { joinParts };
 
 const tokenizerFor = (id: Backend) => {
   if (id === "baltic") return balticTokens;

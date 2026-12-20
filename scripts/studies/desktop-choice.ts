@@ -1,0 +1,66 @@
+import type { ScrubResult } from "../../src/core/types.ts";
+import type { Case } from "../climb/data.ts";
+import { digest, report, score } from "../climb/score.ts";
+import { comparisonCases } from "../comparison/corpus.ts";
+import { development, validation } from "../race/corpus.ts";
+import { accentCases } from "./accents.ts";
+import { bareLines } from "./bare-lines.ts";
+import { emptyLines } from "./empty-lines.ts";
+import { nodeRecords } from "./node-records.ts";
+import { programValues } from "./program-values.ts";
+import { scriptReferences } from "./script-references.ts";
+import { terminalCases } from "./terminal.ts";
+import { editCases } from "./worker-edits.ts";
+
+const suites = new Map<string, () => Case[]>([
+  ["history", comparisonCases],
+  ["develop", development],
+  ["validation", validation],
+  ["printed", () => nodeRecords("development")],
+  ["program", programValues],
+  ["bare", () => bareLines("development")],
+  ["terminal", () => terminalCases("explore")],
+  ["accents", () => accentCases("development")],
+  ["scripts", () => scriptReferences("explore")],
+  ["empty", () => emptyLines("development")],
+  ["edits", editCases],
+]);
+
+export const desktopCases = (suite: string) => {
+  const cases = suites.get(suite);
+  if (!cases) throw Error("Unknown desktop suite: " + suite);
+  return cases();
+};
+
+// Match the original comparison's nested parse check. An invalid output
+// must remain visible in the report even if the detector covered every mark.
+const embeddedInvalid = (row: Case, result: ScrubResult) => {
+  if (row.format !== "event") return false;
+  try {
+    const outer = JSON.parse(result.output);
+    if (typeof outer.raw !== "string") return true;
+    JSON.parse(outer.raw);
+    return false;
+  } catch {
+    return true;
+  }
+};
+
+export const desktopOutcome = (row: Case, result: ScrubResult) => {
+  const audit = report();
+  score(audit, row, result);
+  const indexes = (kind: string) =>
+    audit.issues.filter((issue) => issue.kind === kind).map((issue) => issue.index);
+  return {
+    ...audit.counts,
+    nested: Number(embeddedInvalid(row, result)),
+    wholeIndexes: indexes("whole"),
+    partialIndexes: indexes("fragment"),
+    ranges: result.replacements.map(
+      ({ sourceStart, sourceEnd }) => [sourceStart, sourceEnd] as const,
+    ),
+    output: digest(result),
+  };
+};
+
+export type DesktopOutcome = ReturnType<typeof desktopOutcome>;

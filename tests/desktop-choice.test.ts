@@ -1,0 +1,66 @@
+import { expect, it } from "vite-plus/test";
+import { digest } from "../scripts/climb/score.ts";
+import { desktopOutcome } from "../scripts/studies/desktop-choice.ts";
+import { desktopReport } from "../scripts/studies/desktop-report.ts";
+import type { Case } from "../scripts/climb/data.ts";
+import { resolveConfig } from "../src/core/config.ts";
+import { scrub } from "../src/core/engine.ts";
+
+const row: Case = {
+  id: "pair",
+  format: "plain",
+  input: "Zyla and Petra",
+  gold: [
+    { start: 0, end: 4, type: "person" },
+    { start: 9, end: 14, type: "person" },
+  ],
+};
+
+const observation = async (start: number, end: number) => {
+  const result = await scrub(row.input, {
+    config: resolveConfig(),
+    semantic: async () => [
+      {
+        start,
+        end,
+        text: row.input.slice(start, end),
+        score: 0.99,
+        type: "person",
+        detector: "person",
+        source: "semantic",
+      },
+    ],
+  });
+  return desktopOutcome(row, result);
+};
+
+it("counts a newly exposed and a recovered occurrence even when the totals match", async () => {
+  const base = { suite: "pair", model: "test", corpus: digest([row]), outputs: "" };
+  const first = { ...base, records: [await observation(0, 4)] };
+  const second = { ...base, records: [await observation(9, 14)] };
+  const report = desktopReport([row], first, second);
+  expect(report.delta).toMatchObject({
+    newWhole: 1,
+    recoveredWhole: 1,
+    lost: 4,
+    gained: 5,
+    newUnsafe: 0,
+    resolvedUnsafe: 0,
+  });
+  expect(() => desktopReport([], first, second)).toThrow("unpaired");
+});
+
+it("excludes failed scans and invalid nested records from coverage comparisons", () => {
+  const event = { ...row, format: "event", input: '{"raw":"{}"}', gold: [] };
+  const broken = desktopOutcome(event, { output: '{"raw":"x"}', replacements: [], leftovers: [] });
+  expect(broken.nested).toBe(1);
+  const base = { suite: "event", model: "test", corpus: digest([event]), outputs: "" };
+  const report = desktopReport(
+    [event],
+    { ...base, records: [null] },
+    { ...base, records: [broken] },
+  );
+  expect(report.baseline.errors).toBe(1);
+  expect(report.candidate.invalid).toBe(1);
+  expect(report.delta.validPairs).toBe(0);
+});

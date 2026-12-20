@@ -36,3 +36,69 @@ For the article, test whether the ordering changes on the same fixtures
 with the same scorer. A ranking change across two different corpora
 alone cannot answer this question. Compare the pipelines as implemented,
 without attributing the difference to weights alone.
+
+## Reproducing the paired runs
+
+Use the pinned Node version, [benchmark assets](../evaluation/climbing.md#start-a-session)
+and the [local Electron test setup](../development.md). Keep all inputs
+synthetic. Use a new directory per code revision, model or configuration.
+The study runner validates each batch against its fixture and prediction
+digests. Those checks cannot tell whether an old cache used the right
+code. Keep the run recipe, hashes and [load records](timing.md) together.
+
+For native Node, collect both sets of predictions once. Replay `gliner`
+(shipping policy), `original` (December 17 Nym) and `nym` (trial 147).
+The following commands use the historical corpus. Substitute a suite
+from the [registry](../../scripts/studies/desktop-choice.ts) to repeat
+on other panels. Set the load classification for the actual machine.
+
+```sh
+study=choice-replay
+dir=".benchmark/$study"
+suite=history
+export LESHY_LOAD=unknown
+runDesktopStudy() {
+  LESHY_RUN="$study-$1" node --import ./scripts/record-timing.ts "${@:2}"
+}
+runner=scripts/studies/desktop-replay.ts
+runDesktopStudy "cache-$suite" "$runner" "$dir/$suite" "$suite" collect
+for pipeline in gliner original nym; do
+  runDesktopStudy "$pipeline-$suite" "$runner" "$dir/$suite" "$suite" "$pipeline" "$dir/$pipeline-$suite.json"
+done
+node scripts/studies/desktop-report.ts "$dir/gliner-$suite.json" "$dir/nym-$suite.json"
+```
+
+For Electron, build a disposable copy of the desktop shell at the
+recorded engine revision, then add a separate Nym study worker to that
+copy only. It shares the tokenizer alignment, overlapping windows,
+name recovery and policy with the native experiment. It uses local
+WebAssembly and a startup check. The study sends sequential revisions
+with default settings. It does not implement detector overrides,
+cancellation or the production fallback path. The GLiNER runs use the
+unmodified shipping worker. A fallback or worker error stops the run.
+
+```sh
+app="$dir/desktop"
+mkdir -p "$app"
+git archive f36b103 | tar -xf - -C "$app"
+ln -s "$PWD/node_modules" "$app/node_modules"
+cp -R public/models "$app/public/"
+(cd "$app" && npm run desktop:build)
+node scripts/studies/nym-build.ts "$study"
+unset ELECTRON_RUN_AS_NODE
+for model in gliner nym; do
+  runDesktopStudy "electron-$model-$suite" e2e/desktop-choice.ts "$study" "$model" "$suite" "$dir/worker-$model-$suite.json"
+done
+node scripts/studies/desktop-report.ts "$dir/worker-gliner-$suite.json" "$dir/worker-nym-$suite.json"
+```
+
+Read each paired report from the first pipeline to the second. New
+whole misses and recoveries refer to individual annotated occurrences.
+Newly unsafe documents and resolved documents include partial exposures.
+A recovered whole miss may still leave a fragment. A clean alarm means
+any replacement on an unmarked document. Lost and gained positions are
+UTF-16 units. Damage and restoration exclude terminal style sequences.
+The [scorer](../../scripts/studies/desktop-report.ts) counts inference
+failures and invalid results separately. Only valid pairs contribute
+to transition counts. Exclude fragment-only regression probes from
+offset and clean counts.
