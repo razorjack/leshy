@@ -141,12 +141,13 @@ const restorePayload = (pair: KeyValue, offsets: number[], hits: Span[]) =>
 // into the end of the field. Read one serialization layer at a time
 // and keep the original permissive scan for partial logs.
 const MAX_JSON_LAYERS = 6;
+export type PayloadSyntax = Range & { control?: true };
 
 const payloadFields = (
   pair: KeyValue,
   detectors: Detector[],
   depth: number,
-  keys: Range[],
+  syntax: PayloadSyntax[],
 ): Span[] => {
   if (depth >= MAX_JSON_LAYERS || !/^\s*[[{]/.test(pair.value)) return [];
   const { text, offsets } = decode(pair.value, "json");
@@ -156,27 +157,32 @@ const payloadFields = (
   } catch {
     return [];
   }
-  const innerKeys: Range[] = [];
+  const innerSyntax: PayloadSyntax[] = [];
+  for (const match of text.matchAll(STRING_ESCAPE)) {
+    if (JSON_CONTROLS.has(match[0]))
+      innerSyntax.push({ start: match.index, end: match.index + match[0].length, control: true });
+  }
   for (const match of text.matchAll(/(?<!\\)"([a-z][a-z0-9_]{0,62})"\s*:/g)) {
     const key = match[1]!;
     if (!detectorForField(field(key, "", 0), detectors, false)) continue;
-    innerKeys.push({ start: match.index + 1, end: match.index + 1 + key.length });
+    innerSyntax.push({ start: match.index + 1, end: match.index + 1 + key.length });
   }
   const fields = scanKeyValues(text, undefined, detectors);
   const hits = detectByKey(text, detectors, fields);
   for (const field of fields) {
     if (field.quoted && field.value.includes('\\"'))
-      hits.push(...payloadFields(field, detectors, depth + 1, innerKeys));
+      hits.push(...payloadFields(field, detectors, depth + 1, innerSyntax));
   }
-  for (const range of innerKeys)
-    keys.push({
+  for (const range of innerSyntax)
+    syntax.push({
+      ...range,
       start: pair.valueStart + offsets[range.start]!,
       end: pair.valueStart + offsets[range.end]!,
     });
   return restorePayload(pair, offsets, hits);
 };
 
-const quotedPayloads = (pairs: KeyValue[], detectors: Detector[], keys: Range[]) => {
+const quotedPayloads = (pairs: KeyValue[], detectors: Detector[], syntax: PayloadSyntax[]) => {
   const spans: Span[] = [];
   for (const pair of pairs) {
     if (!pair.quoted || !pair.value.includes('\\"') || !/[:=]/.test(pair.value)) continue;
@@ -184,7 +190,7 @@ const quotedPayloads = (pairs: KeyValue[], detectors: Detector[], keys: Range[])
     if (!offsets) continue;
     const hits = detectByKey(text, detectors, scanKeyValues(text, undefined, detectors));
     spans.push(...restorePayload(pair, offsets, hits));
-    spans.push(...payloadFields(pair, detectors, 0, keys));
+    spans.push(...payloadFields(pair, detectors, 0, syntax));
   }
   return spans;
 };
@@ -274,11 +280,11 @@ export const detectEmbedded = (
       spans: [...spans, ...detectByKey(input, detectors, nestedFields(pairs, detectors))],
       semantic,
       syntax: [],
-      keys: [],
+      printedSyntax: [],
     };
 
-  const keys: Range[] = [];
-  spans.push(...quotedPayloads(pairs, detectors, keys));
+  const printedSyntax: PayloadSyntax[] = [];
+  spans.push(...quotedPayloads(pairs, detectors, printedSyntax));
   const records = scanRecords(text, detectors, "decoded");
   const fields = [...scanKeyValues(text, records.syntaxStarts, detectors), ...records.fields];
   const keyed = detectByKey(text, detectors, [...fields, ...nestedFields(fields, detectors)]);
@@ -294,7 +300,7 @@ export const detectEmbedded = (
     start: offsets[start]!,
     end: offsets[end]!,
   }));
-  return { spans, semantic: alignEncoded(input, semantic, text, offsets), syntax, keys };
+  return { spans, semantic: alignEncoded(input, semantic, text, offsets), syntax, printedSyntax };
 };
 
 // Each string wrapper doubles the preceding backslashes and escapes

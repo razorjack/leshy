@@ -9,11 +9,12 @@ import {
   encodeFake,
   decodedValue,
   usesFormSpaces,
+  type PayloadSyntax,
 } from "./detect/embedded.ts";
 import { detectStructural } from "./detect/structural.ts";
 import { scanRecords } from "./detect/records/index.ts";
 import type { Records } from "./detect/records/types.ts";
-import { intersects, sortMerged, subtract, type Range } from "./detect/ranges.ts";
+import { intersects, sortMerged, subtract } from "./detect/ranges.ts";
 import { resolve, applySelections } from "./detect/resolve.ts";
 import { makeContext, type SeedCache } from "./generate/context.ts";
 import { findLeftovers } from "./leftovers.ts";
@@ -51,15 +52,35 @@ const scan = (input: string, config: ResolvedConfig, semanticSpans: Span[]) => {
   return {
     ...result,
     captions: records.captions,
-    printedSyntax: [...records.printedSyntax, ...embedded.keys],
+    printedSyntax: [...records.printedSyntax, ...embedded.printedSyntax],
   };
+};
+
+// Inside a serialized JSON string, a prediction starting on the n of
+// a newline leaves an invalid escape. Preserve cut controls while allowing
+// a complete value, including any interior controls, to keep its seed.
+const cutSyntax = (syntax: PayloadSyntax[], spans: Span[]) => {
+  if (!syntax.some((range) => range.control)) return syntax;
+  const edges = new Set(
+    spans.filter((span) => span.source === "semantic").flatMap((span) => [span.start, span.end]),
+  );
+  return syntax.filter(({ control, start, end }) => {
+    if (!control) return true;
+    for (let i = start + 1; i < end; i++) if (edges.has(i)) return true;
+    return false;
+  });
 };
 
 // Cutting a prediction before resolving overlaps can expose an adjacent
 // value or change repeat evidence. Trim only the final model fragments.
-const trimPrintedSyntax = (input: string, spans: Span[], syntax: Range[], keep: string[]) => {
+const trimPrintedSyntax = (
+  input: string,
+  spans: Span[],
+  syntax: PayloadSyntax[],
+  keep: string[],
+) => {
   if (!syntax.length) return spans;
-  const ranges = sortMerged(syntax);
+  const ranges = sortMerged(cutSyntax(syntax, spans));
   const kept = new Set(keep);
   return spans.flatMap((span) => {
     if (!intersects(ranges, span)) return [span];

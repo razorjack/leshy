@@ -108,3 +108,54 @@ it("preserves recognized nested schema words while leaving personal dictionary k
   ]);
   expect(result.output).toContain("organization");
 });
+
+const prediction = (input: string, text: string): Span => {
+  const start = input.indexOf(text);
+  if (start < 0) throw Error("Missing test prediction");
+  return {
+    start,
+    end: start + text.length,
+    text,
+    type: "person",
+    detector: "person",
+    source: "semantic",
+    score: 0.99,
+  };
+};
+
+it("keeps the entire nested control escape when a semantic span begins on its final letter", async () => {
+  for (const control of ["\n", "\r", "\t", "\f", "\b"]) {
+    const suffix = JSON.stringify(control).at(-2)!;
+    const render = (name: string) => JSON.stringify({ detail: "done" + control + name + " / end" });
+    for (const depth of [1, 2, 3, 6]) {
+      const input = nested(render("Keira Moon"), depth);
+      const semantic = async () => [prediction(input, suffix + "Keira Moon")];
+      const { output, replacements } = await scrub(input, { config, semantic });
+      expect(replacements).toHaveLength(1);
+      expect(output).toBe(nested(render(replacements[0]!.fake), depth));
+    }
+  }
+});
+
+it("preserves a nested escape at a right edge but keeps a complete interior escape in the value", async () => {
+  const render = (name: string) => wrap(JSON.stringify({ detail: name + "\nticket" }));
+  const name = "Uma Ray";
+  const input = render(name);
+  const end = async () => [prediction(input, name + "\\\\")];
+  const result = await scrub(input, { config, semantic: end });
+  expect(result.replacements).toHaveLength(1);
+  expect(result.output).toBe(render(result.replacements[0]!.fake));
+  const through = async () => [prediction(input, name + "\\\\nticket")];
+  const both = await scrub(input, { config, semantic: through });
+  expect(both.replacements).toHaveLength(1);
+  expect(both.output).toBe(wrap(JSON.stringify({ detail: both.replacements[0]!.fake })));
+});
+
+it("does not mistake a literal backslash before a name for a control character", async () => {
+  const render = (name: string) => wrap(JSON.stringify({ detail: "dir\\" + name }));
+  const input = render("nora june");
+  const semantic = async () => [prediction(input, "nora june")];
+  const result = await scrub(input, { config, semantic });
+  expect(result.replacements).toHaveLength(1);
+  expect(result.output).toBe(render(result.replacements[0]!.fake));
+});
