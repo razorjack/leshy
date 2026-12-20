@@ -279,3 +279,67 @@ weighted difference is therefore a straight line between the plain
 difference and the mean of the two styled differences. Also examine
 the endpoints using only block or only target styling. These are
 hypothetical mixtures. We have no telemetry about actual use.
+
+## Full development results
+
+The [native replay](name-readings.csv) contains 45 settings for each
+model across all 5,760 documents. Each row has 2,880 positives and
+2,880 controls. Eight of every ten documents use styling, including
+one condition where the two words are separate marks. The panel
+repeats only 24 names. Compare counts within this panel.
+
+| Native reading                        | Unsafe | Clean alarms | Lost marked units | Newly damaged visible units |
+| ------------------------------------- | -----: | -----------: | ----------------: | --------------------------: |
+| GLiNER raw                            |  2,283 |        1,819 |                 0 |                           0 |
+| GLiNER visible only                   |    600 |        1,832 |               193 |                      15,878 |
+| GLiNER raw plus line                  |  1,332 |        1,819 |                 0 |                         119 |
+| Nym raw                               |  1,241 |           27 |                 0 |                           0 |
+| Nym visible only                      |    636 |           97 |               927 |                         516 |
+| Nym raw plus whole visible supplement |    443 |           27 |                 0 |                           0 |
+| Nym raw plus line                     |    590 |           27 |                 0 |                           0 |
+
+Both supplements use the combined cutoff. The whole visible supplement
+runs only when styling changes the text. Reading the entire document
+again recovered more here. The selected line policy recovered 712 whole
+misses and resolved 651 unsafe documents. It displaced 189 original
+mappings without changing the fake or type on any preserved range.
+The same clean alarm count alone would have hidden the extra damage
+on mixed GLiNER inputs. Taking all visible Nym predictions in addition
+to raw ones also retained every marked position, but introduced 71
+alarms and 516 units of visible damage.
+
+The [Electron baselines](shift-workers.csv) used the earlier workers.
+GLiNER left 2,284 positives unsafe and changed 1,823 controls. Nym
+left 1,241 unsafe and changed 27 controls. Switching recovered 1,034
+whole misses and introduced 68. Nym reproduced the native output
+digest. GLiNER differed from native on 1,146 outputs. Its net change
+of four clean alarms concealed 73 new alarms and 69 cleared ones.
+The native and Electron comparisons answer separate questions.
+
+To repeat the development screen, follow the
+[local setup](desktop-choice.md#reproducing-the-paired-runs) and use a new directory.
+The short split is the first 1,920 rows of the full cache. All batches
+contain 64 paired predictions and the loader checks their digests.
+
+```sh
+study=shift-replay
+dir=".benchmark/$study"
+export LESHY_LOAD=unknown
+runShift() {
+  LESHY_RUN="$study-$1" node --import ./scripts/record-timing.ts "${@:2}"
+}
+runShift collect scripts/studies/desktop-replay.ts "$dir/raw" shift collect
+runShift lines scripts/studies/line-cache.ts shift "$dir/local.json"
+for suite in shift-short shift; do
+  runShift "$suite" scripts/studies/shift-trials.ts "$dir/raw" "$suite" "$dir/$suite" "$dir/local.json" > "$dir/$suite.csv"
+done
+```
+
+For the archive screen use the same paired cache format for each of
+`history`, `incidents`, `printed`, `develop` and `validation`. Replay
+the `nym` policy on each with the repaired engine. Run
+[the line screen](../../scripts/studies/line-screen.ts) with a new
+destination directory followed by the five alternating pairs of cache
+directory and reference JSON file. The reference must have the same
+prediction digest. See [the earlier study](desktop-choice.md) for the
+source of the archived predictions.
