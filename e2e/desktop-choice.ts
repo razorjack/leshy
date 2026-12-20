@@ -11,11 +11,18 @@ import type { ScrubResult } from "../src/core/types.ts";
 const [study, model, suite, destination] = process.argv.slice(2);
 if (!study || !/^[a-z0-9-]+$/.test(study) || !suite || !destination)
   throw Error("Expected study directory, model, suite and output path");
-if (model !== "nym" && model !== "nym-cache" && model !== "gliner")
-  throw Error("Choose gliner, nym or nym-cache");
+const variants = new Map([
+  ["gliner", ""],
+  ["nym", ""],
+  ["nym-cache", "?cache"],
+  ["nym-visible", "?visible"],
+  ["gliner-control", "?gliner"],
+  ["gliner-visible", "?gliner&visible"],
+]);
+if (!model || !variants.has(model)) throw Error("Unknown study model");
 const root = resolve(".benchmark", study, "desktop");
 const files = readdirSync(join(root, "dist/assets")).filter((file) =>
-  model.startsWith("nym") ? file === "nym.worker.js" : /^detect\.worker-.*\.js$/.test(file),
+  model === "gliner" ? /^detect\.worker-.*\.js$/.test(file) : file === "nym.worker.js",
 );
 if (files.length !== 1) throw Error("Expected exactly one worker");
 const rows = desktopCases(suite);
@@ -70,7 +77,7 @@ const scan = async (page: Page) =>
       }
     },
     {
-      file: files[0]! + (model === "nym-cache" ? "?cache" : ""),
+      file: files[0]! + variants.get(model)!,
       inputs: rows.map((row) => row.input),
       reset: rows.map((row) => suite === "edits" && row.format === "original"),
     },

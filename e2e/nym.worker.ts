@@ -6,6 +6,10 @@ import mjsUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.mjs?url";
 import { nymInference } from "../scripts/climb/nym.ts";
 import { candidate } from "../scripts/race/tracks/nym.ts";
 import { windowCache } from "../scripts/studies/nym-cache.ts";
+import { modelView } from "../scripts/studies/style-projection.ts";
+import { resolveConfig } from "../src/core/config.ts";
+import userConfig from "../leshy.config.ts";
+import type { Inference } from "../scripts/benchmark/v1/inference.ts";
 import { scrub } from "../src/core/engine.ts";
 import type { WorkerRequest, WorkerResponse } from "../src/worker/protocol.ts";
 
@@ -17,7 +21,28 @@ const asset = async (name: string) => {
   return response;
 };
 
+const options = new URL(self.location.href).searchParams;
+const withView =
+  (infer: Inference): Inference =>
+  async (input) => {
+    if (!options.has("visible")) return infer(input);
+    const view = modelView(input);
+    return (await infer(view.text)).map(view.project);
+  };
+
+const loadGliner = async () => {
+  const { loadBackend } = await import("../src/worker/glinerBackend.ts");
+  const config = resolveConfig(userConfig);
+  const backend = await loadBackend(config.semantic.model);
+  const semantic = withView((input) => backend.detect(input, config, async () => {}));
+  return {
+    scan: async (input: string) => ({ result: await scrub(input, { config, semantic }) }),
+    forget: () => backend.clear?.(),
+  };
+};
+
 const load = async () => {
+  if (options.has("gliner")) return loadGliner();
   ort.env.wasm.wasmPaths = { wasm: wasmUrl, mjs: mjsUrl };
   if (self.crossOriginIsolated)
     ort.env.wasm.numThreads = Math.min(6, Math.ceil(navigator.hardwareConcurrency * 0.6));
@@ -45,7 +70,7 @@ const load = async () => {
   if (!probe.some((s) => s.type === "person" && s.text === "Carol Johnson"))
     throw new Error("Nym startup probe failed");
   const { config, select } = candidate.build(candidate.defaults);
-  const enabled = new URL(self.location.href).searchParams.has("cache");
+  const enabled = options.has("cache");
   const cache = windowCache(run, enabled ? 32 : 0);
   const scan = async (input: string) => {
     const request = cache.begin();
@@ -55,7 +80,7 @@ const load = async () => {
         const spans = await predict(text);
         return select(text, () => spans);
       };
-      const result = await scrub(input, { config, semantic });
+      const result = await scrub(input, { config, semantic: withView(semantic) });
       return { result, windows: request.finish() };
     } catch (error) {
       cache.forget();
@@ -71,7 +96,7 @@ const execute = async (request: WorkerRequest): Promise<WorkerResponse> => {
   const { id } = request;
   const revision = generation;
   const context = await (ready ??= load());
-  if (revision !== generation) throw Error("Stale Nym request");
+  if (revision !== generation) throw Error("Stale study request");
   if (request.kind === "warmup") return { id, kind: "ready" };
   if (request.kind !== "scrub" || request.overrides) throw new Error("Unsupported study request");
   return { id, kind: "result", ...(await context.scan(request.input)) };

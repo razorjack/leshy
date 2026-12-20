@@ -21,6 +21,7 @@ for (const path of backends[model].files) {
 }
 await build({
   configFile: false,
+  mode: "desktop",
   publicDir: false,
   build: {
     outDir: dist,
