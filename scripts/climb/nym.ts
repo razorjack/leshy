@@ -22,6 +22,10 @@ const fallback = (tokens: string[], position: number) => {
 };
 
 export const nymUnits = (input: string, tokens: string[]) => {
+  // The tokenizer conflates literal metaspace with spaces and encodes
+  // lone surrogates as U+FFFD. Compare in that alphabet without moving
+  // offsets or changing the text used to construct the decoded spans.
+  const aligned = input.replaceAll("▁", " ").replace(/\p{Cs}/gu, "�");
   const units: Unit[] = [];
   let cursor = 0;
   for (let position = 1; position < tokens.length - 1; position++) {
@@ -31,14 +35,14 @@ export const nymUnits = (input: string, tokens: string[]) => {
       : { text: token.replaceAll("▁", " "), count: 1 };
     const piece = text.trim();
     if (piece) {
-      while (/\s/.test(input.charAt(cursor))) cursor++;
-      if (!input.startsWith(piece, cursor)) throw new Error("Nym token mismatch");
+      while (/\s/.test(aligned.charAt(cursor))) cursor++;
+      if (!aligned.startsWith(piece, cursor)) throw new Error("Nym token mismatch");
       units.push({ position, start: cursor, end: cursor + piece.length });
       cursor += piece.length;
     }
     position += count - 1;
   }
-  if (input.slice(cursor).trim()) throw new Error("Nym truncation");
+  if (aligned.slice(cursor).trim()) throw new Error("Nym truncation");
   return units;
 };
 

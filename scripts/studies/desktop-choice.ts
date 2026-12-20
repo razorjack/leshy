@@ -12,7 +12,23 @@ import { scriptReferences } from "./script-references.ts";
 import { terminalCases } from "./terminal.ts";
 import { editCases } from "./worker-edits.ts";
 
+const alignmentCases = (): Case[] => {
+  const rows: Case[] = [];
+  for (const [index, marker] of ["▁▂▃▄▅▆▇█", "a▁b", "▁", "\ud800", "\udfff", "🌲"].entries()) {
+    for (const name of ["Zoë Navarro", "Lena Birch", "José Abreu", "Ewa Kurek"]) {
+      const field = "full_name=" + JSON.stringify(name);
+      for (const [side, input] of [marker + "\n" + field, field + "\n" + marker].entries()) {
+        const start = input.indexOf(name);
+        const gold = [{ start, end: start + name.length, type: "person" }];
+        rows.push({ id: [index, name, side].join("/"), input, format: "alignment", gold });
+      }
+    }
+  }
+  return rows;
+};
+
 const suites = new Map<string, () => Case[]>([
+  ["alignment", alignmentCases],
   ["history", comparisonCases],
   ["develop", development],
   ["validation", validation],

@@ -414,3 +414,17 @@ it("recognizes mailbox names after an unpunctuated label without claiming plain 
     expect(await rules(field)).toBe(field);
   }
 });
+
+it("aligns literal metaspace and unpaired surrogates without shifting the original text", () => {
+  const input = "▁Ava▁▁\ud800 Lee▁";
+  const tokens = ["<bos>", "▁Ava", "▁▁", "<0xEF>", "<0xBF>", "<0xBD>", "▁Lee", "▁", "<eos>"];
+  const units = nymUnits(input, tokens);
+  expect(
+    units.map(({ start, end, position }) => [position, start, input.slice(start, end)]),
+  ).toEqual([
+    [1, 1, "Ava"],
+    [3, 6, "\ud800"],
+    [6, 8, "Lee"],
+  ]);
+  expect(() => nymUnits("▁Ava▁Lane", ["<bos>", "▁Ava", "<eos>"])).toThrow("truncation");
+});
