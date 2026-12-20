@@ -97,13 +97,20 @@ const replay = async (directory: string, suite: string, rows: Case[], pipeline: 
   };
 };
 
-const [directory, suite, action, destination] = process.argv.slice(2);
-if (!directory || !suite) throw Error("Expected cache directory and suite");
-const rows = desktopCases(suite);
-if (action === "collect") await collect(directory, rows);
-else {
-  const pipeline = pipelines.find((name) => action === name);
-  if (!pipeline || !destination)
-    throw Error("Expected one of " + pipelines.join(", ") + " and output file");
-  save(destination, await replay(directory, suite, rows, pipeline));
+export const pairedBatches = function* (directory: string, rows: Case[]) {
+  for (let i = 0; i < rows.length; i += batchSize)
+    yield* load(join(directory, i + ".json"), rows.slice(i, i + batchSize));
+};
+
+if (import.meta.main) {
+  const [directory, suite, action, destination] = process.argv.slice(2);
+  if (!directory || !suite) throw Error("Expected cache directory and suite");
+  const rows = desktopCases(suite);
+  if (action === "collect") await collect(directory, rows);
+  else {
+    const pipeline = pipelines.find((name) => action === name);
+    if (!pipeline || !destination)
+      throw Error("Expected one of " + pipelines.join(", ") + " and output file");
+    save(destination, await replay(directory, suite, rows, pipeline));
+  }
 }

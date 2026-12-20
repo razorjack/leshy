@@ -3,6 +3,7 @@ import { cpus, tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { join, resolve } from "node:path";
 import { _electron, type Page } from "@playwright/test";
+import { styles } from "../src/core/detect/terminal.ts";
 import { digest } from "../scripts/climb/score.ts";
 import { desktopCases, desktopOutcome } from "../scripts/studies/desktop-choice.ts";
 import type { WorkerRequest, WorkerResponse } from "../src/worker/protocol.ts";
@@ -16,6 +17,8 @@ const variants = new Map([
   ["nym", ""],
   ["nym-cache", "?cache"],
   ["nym-visible", "?visible"],
+  ["nym-line", "?cache&line"],
+  ["gliner-blank", "?gliner&blank"],
   ["gliner-control", "?gliner"],
   ["gliner-visible", "?gliner&visible"],
 ]);
@@ -130,7 +133,12 @@ try {
         .map((m) => m.memory.peakWorkingSetSize),
     }));
     if (results.length !== rows.length) throw Error("Missing worker result");
-    const records = rows.map((row, i) => desktopOutcome(row, results[i]!));
+    const records = rows.map((row, i) => {
+      const result = results[i]!;
+      const record = desktopOutcome(row, result);
+      if (styles(row.input) !== styles(result.output)) record.violations++;
+      return record;
+    });
     const outputs = digest(records.map((record) => record.output));
     writeFileSync(
       destination,
