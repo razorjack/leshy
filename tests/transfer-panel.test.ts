@@ -59,3 +59,13 @@ it("counts a repeated identity once by value but at each occurrence and renderin
   expect(all).toHaveProperty("afterOrgWithWord", 9);
   expect(() => comparePanel(rows, left, { ...right, records: [] })).toThrow("unpaired");
 });
+
+it("reproduces the frozen independent panel without leaking highlights into the source", async () => {
+  const { transferPanel } = await import("../scripts/studies/transfer-panel.ts");
+  const { digest } = await import("../scripts/climb/score.ts");
+  const rows = transferPanel();
+  expect(digest(rows)).toBe("1af03e068ace2365c69f3657d080d2048558a515f135d59bbb1fcfb6b74e83c0");
+  expect(new Set(rows.map((r) => r.input)).size).toBe(1728);
+  expect(rows.flatMap((r) => r.gold)).toHaveLength(2061);
+  expect(rows.every((r, i) => unstyled(r.input) === rows[i - (i % 3)]!.input)).toBe(true);
+});

@@ -1,0 +1,578 @@
+[
+  {
+    "id": "hush",
+    "family": "chat",
+    "positive": "> {{person|Lina O'Rell}}: On a fresh tab I get two chimes.\nI hear the second one only if {{person|Benji Cairn}} is also in the call.\nCan we mute {{person|Benji Cairn}} from the mixer and try again?",
+    "clean": "> {{tech|Live preview}}: On a fresh tab I get two chimes.\nI hear the second one only if {{tech|the monitor}} is on.\nCan we mute {{tech|the return}} from the mixer and try again?"
+  },
+  {
+    "id": "otworz",
+    "family": "chat",
+    "positive": "{{person|Iga Wójczyk}} pisze, że po kliknięciu „Otwórz ponownie” znika cała rozmowa\n– na telefonie?\n– tak, ale tylko w {{org|Kropla i Głaz}}. Na koncie demo bez zmian.",
+    "clean": "po kliknięciu „{{tech|Otwórz ponownie}}” znika cała rozmowa\n– na telefonie?\n– tak, ale tylko w widoku „{{tech|Moje sprawy}}”. Na wersji demo bez zmian."
+  },
+  {
+    "id": "kana",
+    "family": "chat",
+    "positive": "さっきの文字化け、{{person|森瀬千秋}}さんの環境で再現したよ\n{{org|株式会社ほたる坂}}の帳票だけ？\nうん。{{person|浦橋直登}}さんが送った見本は正常だった",
+    "clean": "さっきの文字化け、{{tech|縦書きモード}}で再現したよ\n{{tech|注文一覧}}の帳票だけ？\nうん。{{tech|納品書テンプレート}}の見本は正常だった"
+  },
+  {
+    "id": "charniere",
+    "family": "chat",
+    "positive": "retour de {{person|Maëlys du Préval}} sur le tiroir latéral :\n« Ça se replie avant même que je touche au clavier »\nje transmets tel quel à {{org|Givre et Lin}} ?",
+    "clean": "retour arrière sur le {{tech|tiroir latéral}} :\n« Fermer avant de quitter le {{tech|mode édition}} »\nje garde ce texte pour la bulle d’aide ?"
+  },
+  {
+    "id": "capa",
+    "family": "chat",
+    "positive": "{{person|João Bento de Assis}} entrou na sala\náudio ok\n{{person|Rute Caldeirinha}} compartilhou a tela\naí travou até a legenda do {{person|João Bento de Assis}}",
+    "clean": "{{tech|modo de ensaio}} ativado\náudio ok\n{{tech|compartilhamento de tela}} iniciado\naí travou até a {{tech|legenda automática}}"
+  },
+  {
+    "id": "vorschau",
+    "family": "chat",
+    "positive": "[kopiert aus dem Verlauf]\n{{person|Nora-Luise Vogtner}} → {{person|Hauke Drewsig}}: falsche Vorschau im Papierkorb\n↳ auch nach „Leeren“?\n↳ ja, Screenshot folgt",
+    "clean": "[kopiert aus dem Verlauf]\n{{tech|Archiv}} → {{tech|Papierkorb}}: falsche Vorschau im Kontextmenü\n↳ auch nach „Leeren“?\n↳ ja, Screenshot folgt"
+  },
+  {
+    "id": "overlay",
+    "family": "chat",
+    "positive": "الزر يختفي عند {{person|سلمى بنت نادر الخزمي}} بعد التكبير\nطيب، جرّبنا العرض من اليمين لليسار؟\n{{person|فيصل دروان}} يقول حتى بالإنجليزي يختفي",
+    "clean": "الزر يختفي في {{tech|شاشة الطلبات}} بعد التكبير\nطيب، جرّبنا العرض من اليمين لليسار؟\nحتى بالإنجليزي يختفي عند {{tech|فتح القائمة}}"
+  },
+  {
+    "id": "mouse",
+    "family": "chat",
+    "positive": "回放里是谁点了两次？\n不是双击。{{person|徐沐岚}}点了保存，{{person|邵澄宇}}也点了保存\n两个人用的都是「{{org|白栎云舟科技}}」这个空间",
+    "clean": "回放里为什么点了两次？\n不是双击。先点了{{tech|保存}}，再点了{{tech|保存副本}}\n两次都是从「{{tech|最近打开}}」这个页面进去的"
+  },
+  {
+    "id": "swap",
+    "family": "chat",
+    "positive": "ok this is weird\nthe invite says \"{{person|April Vale}}\" and the pill underneath says \"{{person|Will Major}}\"\nswap the sort order & it's {{person|April Vale}} twice 😬",
+    "clean": "ok this is weird\nthe button says \"{{tech|May Repeat}}\" and the pill underneath says \"{{tech|Will Retry}}\"\nswap the sort order & it's {{tech|May Repeat}} twice 😬"
+  },
+  {
+    "id": "yukle",
+    "family": "chat",
+    "positive": "— {{org|Kıyı Çark Yazılım}} için de geri alma açık mı?\n— {{person|İlke Çağıl}} dün kapattı sanıyordum\n— yok, yüklemenin tam ortasında geri alabiliyorum",
+    "clean": "— {{tech|çevrimdışı kip}} için de geri alma açık mı?\n— dün {{tech|ayarı}} kapattık sanıyordum\n— yok, yüklemenin tam ortasında geri alabiliyorum"
+  },
+  {
+    "id": "jitter",
+    "family": "chat",
+    "positive": "[ред.] {{person|Мирослава Тесленко}} бачить стрибок на другій секунді\nв мене чисто\nскиньте ще запис від {{org|Мідна Хвиля}}, там інший кодек",
+    "clean": "[ред.] у {{tech|прев’ю}} видно стрибок на другій секунді\nв мене чисто\nскиньте ще запис з {{tech|емулятора}}, там інший кодек"
+  },
+  {
+    "id": "fold",
+    "family": "chat",
+    "positive": "oye, a {{person|Luz del Mar Ferral}} se le juntan las dos columnas al imprimir\n¿en horizontal también?\nsí, nos lo acaba de confirmar {{person|Álex Ruiseco}} de {{org|Talleres Nube Baja}}",
+    "clean": "oye, se juntan las dos columnas al imprimir el {{tech|resumen anual}}\n¿en horizontal también?\nsí, lo acabo de probar en {{tech|Vista previa}} con el ajuste «{{tech|Ancho de página}}»"
+  },
+  {
+    "id": "vish",
+    "family": "chat",
+    "positive": "{{person|विहान चंदौर}}: आवाज़ बीच में कट रही है\nबस bluetooth पे?\n{{person|हिना रावले}}: नहीं, speaker पर भी। अभी फिर से हुआ।",
+    "clean": "{{tech|जाँच}}: आवाज़ बीच में कट रही है\nबस bluetooth पे?\nनहीं, {{tech|speaker}} पर भी। अभी फिर से हुआ।"
+  },
+  {
+    "id": "popout",
+    "family": "chat",
+    "positive": "{{person|박해솔}} 님이 메시지를 고정했습니다.\n“분리하면 창이 0개로 떠요”\n└ {{person|임서후}} 님도 같은 버전인데 잘 된대요",
+    "clean": "상단에 {{tech|알림}}을 고정했습니다.\n“분리하면 창이 0개로 떠요”\n└ 같은 버전인데 {{tech|전체 화면}}에서는 잘 돼요"
+  },
+  {
+    "id": "plakken",
+    "family": "chat",
+    "positive": "kun je nog even meekijken? plak speciaal geeft een lege cel\nbij {{org|Stichting Pluisbrug}} bedoel je?\nja. groet, {{person|Fien van 't Zandveld}}",
+    "clean": "kun je nog even meekijken? plak speciaal geeft een lege cel\nbij {{tech|Alleen Waarden}} bedoel je?\nja. en ook bij {{tech|Tekst Zonder Opmaak}}"
+  },
+  {
+    "id": "dim",
+    "family": "chat",
+    "positive": "{{person|Thảo Vy Nguyễn}} ơi, thanh bên tối thui sau khi đổi giao diện\n↪ bên {{org|Mây Trên Phố}} báo lỗi này hôm qua rồi\nreload là hết nha",
+    "clean": "sao {{tech|thanh bên}} tối thui sau khi đổi giao diện\n↪ {{tech|bản thử nghiệm}} bị lỗi này hôm qua rồi\nreload là hết nha"
+  },
+  {
+    "id": "rialza",
+    "family": "chat",
+    "positive": "{{person|Gioia Dall'Orto}} ha inoltrato un messaggio di {{person|Nicolò Piovasco}}\n«Se lo trascino in cima torna giù»\nmi sa che è l'ordinamento per priorità",
+    "clean": "Il {{tech|simulatore}} ha inoltrato un {{tech|evento di spostamento}}\n«Sposta in cima» seguito da «Sposta in fondo»\nmi sa che è l'ordinamento per priorità"
+  },
+  {
+    "id": "kort",
+    "family": "chat",
+    "positive": "såg nån vad som hände med kortet?\n{{person|Åsa Liljefalk}} flyttade det till Klar exakt när {{person|Bo Ekedal}} ångrade\n→ två kopior i Pågår",
+    "clean": "såg nån vad som hände med kortet?\nflytt från {{tech|Pågår}} till {{tech|Klar}} samtidigt med ångra\n→ två kopior i Pågår"
+  },
+  {
+    "id": "stuck",
+    "family": "chat",
+    "positive": "typing indicator still stuck for anyone?\n   {{person|Dee-Ann Osei}} is typing…\n   {{person|Dee-Ann Osei}} is typing…\nbeen like that since lunch, even in the transcript download",
+    "clean": "typing indicator still stuck for anyone?\n   {{tech|Connecting to Room}}…\n   {{tech|Connecting to Room}}…\nbeen like that since lunch, even in the transcript download"
+  },
+  {
+    "id": "kilat",
+    "family": "chat",
+    "positive": "baru coba dari tablet pinjaman {{org|Bengkel Awan Sore}}\n{{person|Sekar Ayuningrum}} bilang tombol kirim kedip doang\npas dicek ternyata masuk tiga kali dong",
+    "clean": "baru coba dari tablet {{tech|mode hemat daya}}\n{{tech|tombol kirim}} kedip doang waktu unggah\npas dicek ternyata masuk tiga kali dong"
+  },
+  {
+    "id": "karta",
+    "family": "chat",
+    "positive": "{{person|Eliška Hrázková}} přidala reakci 👀\n{{person|Matěj Říčný}} přidal reakci 👀\nvidíte taky jen jedno oko? u mě se počítadlo nezvedlo",
+    "clean": "přidána reakce 👀 ({{tech|online}})\npřidána reakce 👀 ({{tech|offline}})\nvidíte taky jen jedno oko? u mě se počítadlo nezvedlo"
+  },
+  {
+    "id": "rtl",
+    "family": "chat",
+    "positive": "זה מתהפך אצל {{person|נטע גבעוני}} רק כשמדביקים מהטבלה\nתבדקו עם {{person|טל ברקאי}} אם זה קורה גם בגרסת הדפדפן\nעדכון: כן",
+    "clean": "זה מתהפך {{tech|בתצוגה המקדימה}} רק כשמדביקים מהטבלה\nתבדקו אם זה קורה גם {{tech|בגרסת הדפדפן}}\nעדכון: כן"
+  },
+  {
+    "id": "scroll",
+    "family": "chat",
+    "positive": "[เสียงเป็นข้อความ] {{person|กานต์ธิดา มณีวาด}}บอกว่าเลื่อนลงสุดแล้วเด้งกลับ\nลองปิดโหมดอ่านหรือยัง\nลองแล้วค่ะ ทีม{{org|พันเมฆสตูดิโอ}}ก็เจอเหมือนกัน",
+    "clean": "[เสียงเป็นข้อความ] {{tech|เลื่อนลงสุด}}แล้วเด้งกลับ\nลองปิดโหมดอ่านหรือยัง\nลองแล้วค่ะ {{tech|หน้าแสดงตัวอย่าง}}ก็เจอเหมือนกัน"
+  },
+  {
+    "id": "branch",
+    "family": "chat",
+    "positive": "< {{person|M. A. Quillan}} > anyone still on yesterday's build?\n< {{person|Zain al-Merzi}} > yep\n< {{person|M. A. Quillan}} > pin the side panel, then try branch switch\n* {{person|Zain al-Merzi}} disconnected unexpectedly",
+    "clean": "< {{tech|debug console}} > still on yesterday's build?\n< {{tech|local replay}} > yep\n< {{tech|debug console}} > pin the side panel, then try branch switch\n* {{tech|local replay}} disconnected unexpectedly"
+  },
+  {
+    "id": "circuit",
+    "family": "trace",
+    "positive": "DEBUG circuit.open channel='{{org|Amber Kiln Labs}}' wait=8s\nWARN  offer dropped for {{person|Basil Pennyworth}}\nDEBUG circuit.half_open channel='{{org|Amber Kiln Labs}}'",
+    "clean": "DEBUG circuit.open channel='{{tech|Slow Lane}}' wait=8s\nWARN  offer dropped for {{tech|Background Refresh}}\nDEBUG circuit.half_open channel='{{tech|Slow Lane}}'"
+  },
+  {
+    "id": "bridge",
+    "family": "trace",
+    "positive": "Error: failed to reconcile \"{{person|宋雨珂}} ⇄ {{person|柳承远}}\"\n    at PairView.update (PairView.ts:63)\n    at flush (queue.ts:12)\n原因：左侧标签超出宽度",
+    "clean": "Error: failed to reconcile \"{{tech|草稿箱}} ⇄ {{tech|已发送}}\"\n    at PairView.update (PairView.ts:63)\n    at flush (queue.ts:12)\n原因：左侧标签超出宽度"
+  },
+  {
+    "id": "unterminated",
+    "family": "trace",
+    "positive": "scanRow() offset 50\n  «{{person|Inès Kerbihan}}»,«{{org|Éditions Silex Bleu}}»,«brouillon\n                                                  ^\nfin inattendue dans le dernier champ",
+    "clean": "scanRow() offset 49\n  «{{tech|État initial}}»,«{{tech|Révision provisoire}}»,«brouillon\n                                                 ^\nfin inattendue dans le dernier champ"
+  },
+  {
+    "id": "mirror",
+    "family": "trace",
+    "positive": "I/mirror: reading header\nV/mirror: from={{org|Frost Canoe Co.}}; to={{org|Harbor Pine & Reed}}\nW/mirror: both destinations resolved to local cache\nI/mirror: cancel copy",
+    "clean": "I/mirror: reading header\nV/mirror: from={{tech|Primary Volume}}; to={{tech|Read Only Mirror}}\nW/mirror: both destinations resolved to local cache\nI/mirror: cancel copy"
+  },
+  {
+    "id": "audio",
+    "family": "trace",
+    "positive": "mic: выдано слово → {{person|Лев Борисович Светловский}}\nmic: пропуск кадра (40 мс)\nmic: выдано слово → {{person|Алёна Шелестова}}\nmix: два активных канала",
+    "clean": "mic: активный вход → {{tech|Левый канал}}\nmic: пропуск кадра (40 мс)\nmic: активный вход → {{tech|Правый канал}}\nmix: два активных канала"
+  },
+  {
+    "id": "float",
+    "family": "trace",
+    "positive": "[0.01] slot(3) := \"{{person|Saori N. Wakatsuki}}\"\n[0.02] fit: 158.5 > 158\n[0.02] ellipsis: disabled by theme\n[0.03] RangeError: negative padding",
+    "clean": "[0.01] slot(3) := \"{{tech|Snap To Nearest Grid}}\"\n[0.02] fit: 158.5 > 158\n[0.02] ellipsis: disabled by theme\n[0.03] RangeError: negative padding"
+  },
+  {
+    "id": "roster",
+    "family": "trace",
+    "positive": "trace - bilet önizlemesi\n  gelen: {{person|Yağmur Gökçınar}} + {{person|Özgür İpeksi}}\n  giden: {{person|Özgür İpeksi}} + {{person|Yağmur Gökçınar}}\nassert orderPreserved failed",
+    "clean": "trace - yazdırma önizlemesi\n  gelen: {{tech|Ön Yüz}} + {{tech|Arka Yüz}}\n  giden: {{tech|Arka Yüz}} + {{tech|Ön Yüz}}\nassert orderPreserved failed"
+  },
+  {
+    "id": "fade",
+    "family": "trace",
+    "positive": "drawer.attach ┐\n  title: {{org|Duna Borostyán Kft.}}\n  subtitle: {{person|Bársony Emese}}\ndrawer.detach ┘ (transition still running)\nCannot read property 'opacity' of null",
+    "clean": "drawer.attach ┐\n  title: {{tech|Nyitott lapok}}\n  subtitle: {{tech|Összes bezárása}}\ndrawer.detach ┘ (transition still running)\nCannot read property 'opacity' of null"
+  },
+  {
+    "id": "bidi",
+    "family": "trace",
+    "positive": "WARN mixed direction in line box\ntext[0]=«ביקורת של {{person|אריאל נווהר}}»\ntext[1]=«{{org|פסגת הרקפת בע\"מ}}»\nresult=clipped-start",
+    "clean": "WARN mixed direction in line box\ntext[0]=«הצג {{tech|תצוגה מקדימה}}»\ntext[1]=«{{tech|הדפס עמוד נוכחי}}»\nresult=clipped-start"
+  },
+  {
+    "id": "rejoin",
+    "family": "trace",
+    "positive": "stream >> {\"op\":\"leave\",\"label\":\"{{person|Hollis Ashfield Jr.}}\"}\nstream << {\"err\":\"busy\"}\nstream >> {\"op\":\"join\",\"label\":\"{{person|Hollis Ashfield Jr.}}\"}\n!! duplicate seat",
+    "clean": "stream >> {\"op\":\"leave\",\"label\":\"{{tech|Side Channel}}\"}\nstream << {\"err\":\"busy\"}\nstream >> {\"op\":\"join\",\"label\":\"{{tech|Side Channel}}\"}\n!! duplicate seat"
+  },
+  {
+    "id": "flota",
+    "family": "trace",
+    "positive": "AVISO no se pudo abrir la ficha de {{org|Gruasole del Sur S.L.}}\n└─ Causa: índice incompleto\n   └─ omitido durante la carga en frío",
+    "clean": "AVISO no se pudo abrir la ficha de {{tech|Consumo en Reposo}}\n└─ Causa: índice incompleto\n   └─ omitido durante la carga en frío"
+  },
+  {
+    "id": "wrap",
+    "family": "trace",
+    "positive": "layout probe • stage two\n左端 [{{person|羽村 杏菜}}] 右端 [{{person|須ノ原 宏}}]\n残り幅 -6px\n例外: 改行候補なし",
+    "clean": "layout probe • stage two\n左端 [{{tech|印刷設定}}] 右端 [{{tech|用紙の向き}}]\n残り幅 -6px\n例外: 改行候補なし"
+  },
+  {
+    "id": "broadcast",
+    "family": "trace",
+    "positive": ">>> fanout(dry_run=True)\n  {{org|Cerâmica Rio Manso}} ... aguardando\n  {{org|Estúdio Vento de Sal}} ... aguardando\n  {{org|Casa do Vidro Fosco}} ... falhou\nTimeoutError after 5s",
+    "clean": ">>> fanout(dry_run=True)\n  {{tech|Fila de Entrada}} ... aguardando\n  {{tech|Fila de Saída}} ... aguardando\n  {{tech|Fila de Reenvio}} ... falhou\nTimeoutError after 5s"
+  },
+  {
+    "id": "glyph",
+    "family": "trace",
+    "positive": "Level=Warn Event=PrintPreview\nGlyph missing in 'حضرت {{person|ليلى أبو سنابل}} نيابة عن {{org|مؤسسة دروب القمر}}'\nFont fallback skipped for cached runs",
+    "clean": "Level=Warn Event=PrintPreview\nGlyph missing in 'اضغط {{tech|إعادة المحاولة}} بعد {{tech|انتهاء المهلة}}'\nFont fallback skipped for cached runs"
+  },
+  {
+    "id": "crossfade",
+    "family": "trace",
+    "positive": "#9  enqueue  \"interview w/ {{person|Miri Talven}}\"\n#10 enqueue  \"follow-up w/ {{person|Lake Winter}}\"\n#11 overlap  2.4 s\n#12 abort    missing pre-roll",
+    "clean": "#9  enqueue  \"take one / {{tech|Dry Signal}}\"\n#10 enqueue  \"take two / {{tech|Late Reflection}}\"\n#11 overlap  2.4 s\n#12 abort    missing pre-roll"
+  },
+  {
+    "id": "saldo",
+    "family": "trace",
+    "positive": "! Differenza di un centesimo\n  riga scartata: rimborso a {{person|Vito La Selva}} ({{org|Filo di Rame Srl}})\n  riconciliazione interrotta",
+    "clean": "! Differenza di un centesimo\n  riga scartata: {{tech|Arrotondamento}} ({{tech|Saldo Finale}})\n  riconciliazione interrotta"
+  },
+  {
+    "id": "copy",
+    "family": "support",
+    "positive": "Re: Double footer\nIf I forward the proof as a PDF, \"Prepared by {{person|Matilda Snowe}}\" appears under both signatures. The second one should be {{person|Rohan Bedi-Kapur}}.\nThanks,\n{{person|Matilda Snowe}}",
+    "clean": "Re: Double footer\nIf I export the proof as a PDF, \"{{tech|End of Section}}\" appears under both tables. The second one should be {{tech|End of Document}}.\nReproducible with this option on\n{{tech|End of Section}}"
+  },
+  {
+    "id": "voicemail",
+    "family": "support",
+    "positive": "Nota de llamada • {{person|María José del Río Navas}} ({{org|Papelera Las Nubes}})\nAl devolver la llamada, el sistema reproduce la locución de apertura en bucle. Ocurre desde el cambio de horario.",
+    "clean": "Nota de prueba • {{tech|Respuesta automática}} ({{tech|Modo nocturno}})\nAl marcar la extensión de prueba, el sistema reproduce la locución de apertura en bucle. Ocurre desde el cambio de horario."
+  },
+  {
+    "id": "staple",
+    "family": "support",
+    "positive": "הנושא: איחוד מסמכים\nבקובץ שאיחדנו מופיעים שני עמודי שער של {{org|סטודיו אדוות חול}}. אפשר להסיר אחד בלי לפרק הכול?\nתודה, {{person|עדי מרגלית}}",
+    "clean": "הנושא: איחוד מסמכים\nבקובץ שאיחדנו מופיעים שני עמודי שער מסוג {{tech|תקציר מנהלים}}. אפשר להסיר אחד בלי לפרק הכול?\nגרסה: {{tech|תצוגת הדפסה}}"
+  },
+  {
+    "id": "paper",
+    "family": "support",
+    "positive": "Czy możecie poprawić odmianę w nagłówku? Program wypisuje „Witaj, {{person|Jerzy Smyczek}}” zamiast „Witaj, {{person|Jerzy Smyczku}}”. Pozostałe pola są w porządku.",
+    "clean": "Czy możecie poprawić odmianę w nagłówku? Program wypisuje „{{tech|2 plików}}” zamiast „{{tech|2 pliki}}”. Pozostałe pola są w porządku."
+  },
+  {
+    "id": "desk",
+    "family": "support",
+    "positive": "Phản hồi về bản xem trước\nDòng “{{org|Công ty Cổ phần Sương Lá}}” bị cắt khi xuất khổ ngang. File do {{person|Trần Minh Diệp}} tạo, mở ở máy nào cũng vậy.",
+    "clean": "Phản hồi về bản xem trước\nDòng “{{tech|Chi tiết hàng tồn kho}}” bị cắt khi xuất khổ ngang. File do {{tech|trình xuất báo cáo}} tạo, mở ở máy nào cũng vậy."
+  },
+  {
+    "id": "trail",
+    "family": "support",
+    "positive": "reopening this. the breadcrumb at the top still reads\n{{org|Opal Fen}} / {{org|Westmere Loomworks}} / shared\nthe move was six days ago. can someone clear the old prefix?",
+    "clean": "reopening this. the breadcrumb at the top still reads\n{{tech|Quick Access}} / {{tech|Offline Drafts}} / shared\nthe move was six days ago. can someone clear the old prefix?"
+  },
+  {
+    "id": "mailbox",
+    "family": "support",
+    "positive": "Anfrage weitergeleitet von {{person|Özlem Weißbach}}\nBeim Antworten auf eine Notiz aus dem Team von {{person|Lutz von Mertau}} wird immer der ursprüngliche Betreff verwendet.\nErwartet wäre der neue Betreff.",
+    "clean": "Anfrage weitergeleitet aus {{tech|Offene Vorgänge}}\nBeim Antworten auf eine Notiz aus dem Ordner {{tech|Zuletzt bearbeitet}} wird immer der ursprüngliche Betreff verwendet.\nErwartet wäre der neue Betreff."
+  },
+  {
+    "id": "lines",
+    "family": "support",
+    "positive": "Bonjour,\nDans le tableau de bord de {{org|L'Atelier des Brumes}}, la courbe reste plate après midi. Je joins l'export de {{person|Noé Saint-Verdier}} qui montre bien les pics.\n{{person|Anaïs Le Guernic}}",
+    "clean": "Bonjour,\nDans le tableau de bord de {{tech|Suivi des charges}}, la courbe reste plate après midi. Je joins l'export de {{tech|Mesures brutes}} qui montre bien les pics.\n{{tech|Version mobile}}"
+  },
+  {
+    "id": "queue",
+    "family": "support",
+    "positive": "কলব্যাকের অনুরোধ\n{{person|তুলি সেনগুপ্ত}} লাইন ছেড়ে দিলেও অপেক্ষার তালিকায় নামটা থেকে যাচ্ছে। {{person|আরিফ মেহরান}} একই নম্বরে দ্বিতীয়বার কল করেছেন।",
+    "clean": "কলব্যাকের পরীক্ষা\n{{tech|প্রথম কল}} শেষ হলেও অপেক্ষার তালিকায় সেটা থেকে যাচ্ছে। {{tech|স্বয়ংক্রিয় ডায়াল}} একই নম্বরে দ্বিতীয়বার কল করেছে।"
+  },
+  {
+    "id": "dot",
+    "family": "support",
+    "positive": "제목: 도장 위치 오류\n{{org|주식회사 다홍물결}} 양식에서만 {{person|오유빈}} 님 도장이 점선 아래에 찍힙니다.\n인쇄 비율은 100%입니다.",
+    "clean": "제목: 도장 위치 오류\n{{tech|지출 결의서}} 양식에서만 {{tech|승인 완료}} 도장이 점선 아래에 찍힙니다.\n인쇄 비율은 100%입니다."
+  },
+  {
+    "id": "memo",
+    "family": "support",
+    "positive": "Poštovani, pri preuzimanju zapisnika nedostaje zadnja stranica s potpisima ({{person|Željka Šumarić}}, {{person|Ivo Grmošić}} i {{person|Đuro Prvanec}}). U pregledu je vidim.",
+    "clean": "Poštovani, pri preuzimanju zapisnika nedostaje zadnja stranica s prilozima ({{tech|Popis izmjena}}, {{tech|Sažetak}} i {{tech|Kazalo}}). U pregledu je vidim."
+  },
+  {
+    "id": "shrink",
+    "family": "support",
+    "positive": "subject // squashed logo\nplease see the two printouts. {{org|Copper Kite Brewing}} looks fine at 80%, but at actual size the bird is a line.\ncc {{person|Njeri Wafula-Price}} for artwork",
+    "clean": "subject // squashed logo\nplease see the two printouts. {{tech|Fit to Page}} looks fine at 80%, but at actual size the bird is a line.\nsee {{tech|Image Scaling}} for settings"
+  },
+  {
+    "id": "rich",
+    "family": "support",
+    "positive": "問い合わせ内容\n本文を貼ると「{{org|花筏印刷合同会社}} 御中」の直後で文字が全部太字になります。\nプレーンテキストでは起きません。\n担当　{{person|桐谷 美澄}}",
+    "clean": "問い合わせ内容\n本文を貼ると「{{tech|ご利用上の注意}}」の直後で文字が全部太字になります。\nプレーンテキストでは起きません。\n分類　{{tech|書式設定}}"
+  },
+  {
+    "id": "sale",
+    "family": "support",
+    "positive": "После отмены заказа чек по-прежнему висит в разделе «К оплате». Повторно пробивать не стали.\nТочка: {{org|ООО «Медовый Шмель»}}\nНа смене: {{person|Инесса Громова}}",
+    "clean": "После отмены заказа чек по-прежнему висит в разделе «К оплате». Повторно пробивать не стали.\nРежим: {{tech|Автономная касса}}\nОперация: {{tech|Отмена продажи}}"
+  },
+  {
+    "id": "link",
+    "family": "support",
+    "positive": "Hej! När jag öppnar inbjudan till {{org|Myrgläntan Ekonomisk Förening}} hamnar jag i en helt tom kalender. Länken i påminnelsen funkar fint.\n/{{person|Sten Åkerlind}}",
+    "clean": "Hej! När jag öppnar länken till {{tech|Kommande händelser}} hamnar jag i en helt tom kalender. Länken i påminnelsen funkar fint.\nVy: {{tech|Hel vecka}}"
+  },
+  {
+    "id": "merge",
+    "family": "support",
+    "positive": "Can we merge these two suggestions in autocomplete?\n• {{person|Judith Nyland}} ({{org|Stone Fig}}), 4 edits\n• {{person|Judy Nyland}} ({{org|Stone Fig}}), 0 edits\nSame contributor, old display name.",
+    "clean": "Can we merge these two suggestions in autocomplete?\n• {{tech|Line Height}} ({{tech|Text Style}}), 4 uses\n• {{tech|Line Spacing}} ({{tech|Text Style}}), 0 uses\nSame property, old display label."
+  },
+  {
+    "id": "ice",
+    "family": "deployment",
+    "positive": "rollout 5% → paused\n{{org|Juniper Thimble}} still has the old sidebar\n{{org|Paper Gannet}} has both sidebars\ncall {{person|Evelyn Finchley}} before resuming",
+    "clean": "rollout 5% → paused\n{{tech|Small Viewport}} still has the old sidebar\n{{tech|Tablet Landscape}} has both sidebars\nrun {{tech|Layout Smoke Test}} before resuming"
+  },
+  {
+    "id": "stamp",
+    "family": "deployment",
+    "positive": "Empaquetando versión para {{org|Lámparas Cuatro Ríos}}\n> insertar sello de {{person|Íñigo Vidal del Pozo}}\n! el recurso existe en dos capas\n> conservar la capa base",
+    "clean": "Empaquetando versión para {{tech|Pantalla Táctil}}\n> insertar sello de {{tech|Versión Preliminar}}\n! el recurso existe en dos capas\n> conservar la capa base"
+  },
+  {
+    "id": "slot",
+    "family": "deployment",
+    "positive": "切り戻しメモ（{{person|浅沼里帆}}）\n{{org|合同会社砂時計工房}}向けの差分だけ元に戻した。キャッシュの更新は{{person|鳴海壮介}}に依頼済み。",
+    "clean": "切り戻しメモ（{{tech|深夜バッチ}}）\n{{tech|集計画面}}向けの差分だけ元に戻した。キャッシュの更新は{{tech|再実行キュー}}に登録済み。"
+  },
+  {
+    "id": "stagger",
+    "family": "deployment",
+    "positive": "release journal\n  07:10 staging signed off by {{person|Kai Rowan}}\n  07:14 production held by {{person|Ali Shahveen}}\n  07:19 {{person|Kai Rowan}}: patch includes an empty language pack",
+    "clean": "release journal\n  07:10 staging passed {{tech|Cold Start}}\n  07:14 production held by {{tech|Size Check}}\n  07:19 {{tech|Cold Start}}: patch includes an empty language pack"
+  },
+  {
+    "id": "flaga",
+    "family": "deployment",
+    "positive": "Włączone na próbę dla:\n+ {{org|Spółdzielnia Złoty Motek}}\n+ {{org|Pracownia Mgła i Mech}}\nPo drugim wdrożeniu przełącznik sam wrócił na OFF.",
+    "clean": "Włączone na próbę dla:\n+ {{tech|Szybki podgląd}}\n+ {{tech|Historia zmian}}\nPo drugim wdrożeniu przełącznik sam wrócił na OFF."
+  },
+  {
+    "id": "pull",
+    "family": "deployment",
+    "positive": "[构建摘要] {{person|顾念秋}} 提交的热修复未进入灰度包。\n理由：打包时 {{person|颜子衡}} 已经锁定了发布分支。\n下一步：重新排队。",
+    "clean": "[构建摘要] {{tech|自动合并}} 提交的热修复未进入灰度包。\n理由：打包时 {{tech|版本冻结任务}} 已经锁定了发布分支。\n下一步：重新排队。"
+  },
+  {
+    "id": "handoff",
+    "family": "deployment",
+    "positive": "blauw staat weer aan, groen reageert traag\noverdracht {{person|Pim ter Zijl}} → {{person|Roos van den Elzen}}\nlaat {{org|Vlierhout Verhuur B.V.}} op blauw tot na de piek",
+    "clean": "blauw staat weer aan, groen reageert traag\nomschakeling {{tech|Oude Router}} → {{tech|Nieuwe Router}}\nlaat {{tech|Zwaar Verkeer}} op blauw tot na de piek"
+  },
+  {
+    "id": "jar",
+    "family": "deployment",
+    "positive": "Build labels after unpacking:\n  Vendor ........ {{org|Clockwork Linden GmbH}}\n  Packaged by ... {{person|Cleo M. Fenn}}\n  Compatible .... false\nSame package worked before we split the fonts.",
+    "clean": "Build labels after unpacking:\n  Variant ....... {{tech|Extended Runtime}}\n  Packed with ... {{tech|Fast Compression}}\n  Compatible .... false\nSame package worked before we split the fonts."
+  },
+  {
+    "id": "probe",
+    "family": "deployment",
+    "positive": "déploiement annulé par {{person|Assia Ben Kerroum}} à 16 h\nmotif saisi : « le voyant reste orange chez {{org|Brasserie du Pont Creux}} après deux redémarrages »",
+    "clean": "déploiement annulé par {{tech|Arrêt automatique}} à 16 h\nmotif affiché : « le voyant reste orange sur {{tech|Réplique de secours}} après deux redémarrages »"
+  },
+  {
+    "id": "pack",
+    "family": "deployment",
+    "positive": "உருவாக்கம் தோல்வி\n{{org|தென்றல் துளி பதிப்பகம்}} வெளியீட்டில் எழுத்துரு இல்லை.\n{{person|கயல்விழி செந்தூரன்}} மீண்டும் முயன்றார்.",
+    "clean": "உருவாக்கம் தோல்வி\n{{tech|அச்சு முன்னோட்டம்}} வெளியீட்டில் எழுத்துரு இல்லை.\n{{tech|தானியங்கி சோதனை}} மீண்டும் தொடங்கியது."
+  },
+  {
+    "id": "distinct",
+    "family": "database",
+    "positive": "select distinct caption from recent where pinned;\n{{person|Renée Valcourt}}\n{{person|RENEE VALCOURT}}\n(2 rows)\nThought this collation ignored accents?",
+    "clean": "select distinct caption from recent where pinned;\n{{tech|Résumé du jour}}\n{{tech|RESUME DU JOUR}}\n(2 rows)\nThought this collation ignored accents?"
+  },
+  {
+    "id": "join",
+    "family": "database",
+    "positive": "Vista previa después del JOIN\n{{org|Arcilla Norteña}} | {{person|Berta López Sierna}} | activo\n{{org|Arcilla Norteña}} | NULL | activo\n¿Por qué no se descarta la segunda fila?",
+    "clean": "Vista previa después del JOIN\n{{tech|Borrador local}} | {{tech|Vista reducida}} | activo\n{{tech|Borrador local}} | NULL | activo\n¿Por qué no se descarta la segunda fila?"
+  },
+  {
+    "id": "owner",
+    "family": "database",
+    "positive": "BEGIN\nUPDATE spaces SET title='{{org|North Ochre Collective}}' WHERE title='{{org|Russet Orchard}}';\nERROR: value too long for type character varying(20)\nROLLBACK",
+    "clean": "BEGIN\nUPDATE spaces SET title='{{tech|Recently Closed Panels}}' WHERE title='{{tech|Closed Panels}}';\nERROR: value too long for type character varying(20)\nROLLBACK"
+  },
+  {
+    "id": "idx",
+    "family": "database",
+    "positive": "naruszenie unikalności w tabeli gości\nDETAIL: Klucz (opis)=({{person|Łucja Cieńkowska}}) już istnieje.\nImport zatrzymany przy wierszu 7.",
+    "clean": "naruszenie unikalności w tabeli widoków\nDETAIL: Klucz (opis)=({{tech|Bieżące zadania}}) już istnieje.\nImport zatrzymany przy wierszu 7."
+  },
+  {
+    "id": "nested",
+    "family": "database",
+    "positive": "document before repair\n{ \"primary\": \"{{person|Nia de Klerwe}}\", \"alternates\": [\"{{person|Willem Oostdam}}\",\"{{person|Kea Naledi Duma}}\"] }\nrepair result: expected array, found string at primary",
+    "clean": "document before repair\n{ \"primary\": \"{{tech|High Contrast}}\", \"alternates\": [\"{{tech|Dim Light}}\",\"{{tech|Cool Gray}}\"] }\nrepair result: expected array, found string at primary"
+  },
+  {
+    "id": "replica",
+    "family": "database",
+    "positive": "备份还原后出现两条记录：\n主库　{{org|云杉拾光书社}}（已合并）\n从库　{{org|云杉拾光书社}}（待审核）\n怀疑是读到了旧快照。",
+    "clean": "备份还原后出现两条记录：\n主库　{{tech|月末结算}}（已合并）\n从库　{{tech|月末结算}}（待审核）\n怀疑是读到了旧快照。"
+  },
+  {
+    "id": "tuple",
+    "family": "database",
+    "positive": "ponowny odczyt pola json\n[\"{{person|Alicja Zimnowoda}}\",\"{{person|Karol Wstążka}}\"] → [\"{{person|Karol Wstążka}}\"]\npierwszy element znika po zapisie",
+    "clean": "ponowny odczyt pola json\n[\"{{tech|Przejście płynne}}\",\"{{tech|Cięcie ostre}}\"] → [\"{{tech|Cięcie ostre}}\"]\npierwszy element znika po zapisie"
+  },
+  {
+    "id": "dizi",
+    "family": "database",
+    "positive": "CSV → tablo\nilk kayıt: \"{{person|Ekin Şafaklı}}\";\"{{org|Mor Kırlangıç A.Ş.}}\";0\nson kayıt: \"{{person|Selim Atakumlu}}\";\"\";0\nBoş alan NULL olmalıydı.",
+    "clean": "CSV → tablo\nilk kayıt: \"{{tech|Günlük özet}}\";\"{{tech|Okuma modu}}\";0\nson kayıt: \"{{tech|Haftalık özet}}\";\"\";0\nBoş alan NULL olmalıydı."
+  },
+  {
+    "id": "stale",
+    "family": "database",
+    "positive": "materialized view still shows \"curated by {{person|S. K. Balasuriya}}\" for every exhibit; base table has \"curated by {{person|Maryam Noorani}}\" for the last two. incremental refresh reports 0 changes.",
+    "clean": "materialized view still shows \"mode {{tech|Soft Focus}}\" for every preset; base table has \"mode {{tech|Edge Detect}}\" for the last two. incremental refresh reports 0 changes."
+  },
+  {
+    "id": "sort",
+    "family": "database",
+    "positive": "Sıralama beklediğimiz gibi değil:\n1) {{person|Işıl Aydoğmuş}}\n2) {{person|Çınar Taşyel}}\n3) {{person|İrem Alazlı}}\nORDER BY görünen_ad ASC",
+    "clean": "Sıralama beklediğimiz gibi değil:\n1) {{tech|Işık Ayarı}}\n2) {{tech|Çizgi Türü}}\n3) {{tech|İleri Sar}}\nORDER BY görünen_ad ASC"
+  },
+  {
+    "id": "handover",
+    "family": "authorization",
+    "positive": "移管元：{{org|風待ち測量株式会社}}\n移管先：{{org|青灯台設計事務所}}\n承認者：{{person|末広 凪}}\n結果：所有権を移管する権限がありません",
+    "clean": "移管元：{{tech|一時保管領域}}\n移管先：{{tech|共有領域}}\n処理：{{tech|一括移動}}\n結果：所有権を移管する権限がありません"
+  },
+  {
+    "id": "inherit",
+    "family": "authorization",
+    "positive": "{{person|Rose Powers}} can edit all children of “Planning” but can't open “Planning” itself. {{person|Grant Fields}} sees the reverse. Both inherited View from {{org|Beacon Moss}}.",
+    "clean": "{{tech|Project Editor}} can edit all children of “Planning” but can't open “Planning” itself. {{tech|Read Only}} sees the reverse. Both inherited View from {{tech|Default Access}}."
+  },
+  {
+    "id": "offer",
+    "family": "authorization",
+    "positive": "Najpierw „{{person|Miłosz Miętus}} zaprasza do {{org|Cisowa Łąka}}”, a zaraz potem „To zaproszenie wygasło”. Nie minęła nawet sekunda.",
+    "clean": "Najpierw „{{tech|Dostęp tymczasowy}} przyznano do {{tech|Panelu testowego}}”, a zaraz potem „To zaproszenie wygasło”. Nie minęła nawet sekunda."
+  },
+  {
+    "id": "room",
+    "family": "authorization",
+    "positive": "{{person|فرهاد نیستانی}} وارد اتاق شد\n{{person|ساغر مهرآیین}} نقش مهمان را به میزبان تغییر داد\nخطا: {{person|فرهاد نیستانی}} هنوز اجازه ضبط ندارد",
+    "clean": "{{tech|اتاق موقت}} فعال شد\n{{tech|همگام‌سازی نقش}} سطح دسترسی را تغییر داد\nخطا: {{tech|اتاق موقت}} هنوز اجازه ضبط ندارد"
+  },
+  {
+    "id": "inheritance",
+    "family": "authorization",
+    "positive": "effective grants for {{person|D'Andre Caverly}}\n  via {{org|Mintbrook Events}}   read | publish\n  via {{org|Thistle Ferry Ltd}}  read\nPOST publish → 403 (missing publish)",
+    "clean": "effective grants for {{tech|Scheduled Export}}\n  via {{tech|Parent Folder}}      read | publish\n  via {{tech|Local Override}}     read\nPOST publish → 403 (missing publish)"
+  },
+  {
+    "id": "compare",
+    "family": "authorization",
+    "positive": "Odjava radi, ali ostaje natpis \"Prijavljeni ste kao {{person|Miloš Todorčić}}\".\nPosle osvežavanja opet piše {{person|Danica Vranić}}. Da li se zaglavlje kešira?",
+    "clean": "Odjava radi, ali ostaje natpis \"Uključen je {{tech|Probni režim}}\".\nPosle osvežavanja opet piše {{tech|Javni prikaz}}. Da li se zaglavlje kešira?"
+  },
+  {
+    "id": "grace",
+    "family": "authorization",
+    "positive": "Prøveperioden er utløpt for {{org|Fjordlyng Verksted AS}}, men {{person|Vår Bergsve}} kommer fortsatt inn i redigering via bokmerket.\nGjelder ikke nytt vindu.",
+    "clean": "Prøveperioden er utløpt for {{tech|Utvidet visning}}, men {{tech|Hurtigstart}} åpner fortsatt redigering via bokmerket.\nGjelder ikke nytt vindu."
+  },
+  {
+    "id": "button",
+    "family": "authorization",
+    "positive": "[repro] Entrar como {{person|Cauã Diniz Meireles}} > Abrir pasta de {{person|Lívia Sá Barreto}} > Solicitar acesso\n[obtido] “Você já tem acesso”\n[esperado] enviar pedido a {{person|Lívia Sá Barreto}}",
+    "clean": "[repro] Entrar como {{tech|Leitor local}} > Abrir pasta de {{tech|Modelos globais}} > Solicitar acesso\n[obtido] “Você já tem acesso”\n[esperado] enviar pedido para {{tech|Fila de aprovação}}"
+  },
+  {
+    "id": "veto",
+    "family": "authorization",
+    "positive": "consent revoked\n  {{person|François-Xavier Le Texier}} × {{org|Les Vergers d'Étain}}\nconsent restored on sync\n  {{person|François-Xavier Le Texier}} × {{org|Les Vergers d'Étain}}\nexpected revoked to win",
+    "clean": "consent revoked\n  {{tech|Location Access}} × {{tech|Private Mode}}\nconsent restored on sync\n  {{tech|Location Access}} × {{tech|Private Mode}}\nexpected revoked to win"
+  },
+  {
+    "id": "zhshare",
+    "family": "authorization",
+    "positive": "共享失败：“{{person|莫小苒}}”不属于当前团队。\n但成员列表中明明有{{person|莫小苒}}，而且邀请人就是{{person|翟星河}}。",
+    "clean": "共享失败：“{{tech|公共模板}}”不属于当前目录。\n但资源列表中明明有{{tech|公共模板}}，而且来源就是{{tech|默认目录}}。"
+  },
+  {
+    "id": "viewer",
+    "family": "authorization",
+    "positive": "Dettaglio permessi • {{org|Officina dei Coralli}}\n{{person|Vera Buonvento}} ........ sola lettura\n{{person|Dario Santelmo}} ........ proprietario\nEntrambi vedono il pulsante Elimina, è voluto?",
+    "clean": "Dettaglio permessi • {{tech|Spazio condiviso}}\n{{tech|Profilo base}} ........ sola lettura\n{{tech|Profilo completo}} .... proprietario\nEntrambi vedono il pulsante Elimina, è voluto?"
+  },
+  {
+    "id": "expel",
+    "family": "authorization",
+    "positive": "관리 기록\n{{person|배시은}} 님이 {{person|최다온}} 님의 초대를 취소함\n8초 뒤 {{person|최다온}} 님이 기존 링크로 참가함",
+    "clean": "관리 기록\n{{tech|자동 정리}} 작업이 {{tech|임시 초대}} 항목을 취소함\n8초 뒤 {{tech|임시 초대}} 항목이 기존 링크로 복구됨"
+  },
+  {
+    "id": "vtt",
+    "family": "other",
+    "positive": "subtitle offset repro\n00:02.000 --> 00:04.500\n{{person|Ngaire Te Manapiri}}: Can you hear the delay?\n00:04.000 --> 00:06.000\n{{person|Siân Rhydwen}}: It's about half a second.",
+    "clean": "subtitle offset repro\n00:02.000 --> 00:04.500\n{{tech|Left Input}}: Can you hear the delay?\n00:04.000 --> 00:06.000\n{{tech|Right Input}}: It's about half a second."
+  },
+  {
+    "id": "proof",
+    "family": "other",
+    "positive": "- © {{org|Hollow Fern Press}}, illustrations by {{person|Briar Hale}}\n+ © {{org|Hollow Fern Press}}, illustrations by\nPDF diff only. HTML still matches the fixture.",
+    "clean": "- © {{tech|Current Year}}, generated with {{tech|Print Layout}}\n+ © {{tech|Current Year}}, generated with\nPDF diff only. HTML still matches the fixture."
+  },
+  {
+    "id": "wheel",
+    "family": "other",
+    "positive": "บันทึกทดสอบการจับฉลาก\nหน้าจอใหญ่ขึ้นชื่อ {{person|ธันวา แสงมณี}}\nหน้าจอเล็กขึ้นชื่อ {{person|พริมพกา สายรุ้ง}}\nกดหมุนครั้งเดียว ทำไมผลไม่ตรงกัน",
+    "clean": "บันทึกทดสอบการจับฉลาก\nหน้าจอใหญ่ขึ้นคำว่า {{tech|รางวัลพิเศษ}}\nหน้าจอเล็กขึ้นคำว่า {{tech|หมุนอีกครั้ง}}\nกดหมุนครั้งเดียว ทำไมผลไม่ตรงกัน"
+  },
+  {
+    "id": "access",
+    "family": "other",
+    "positive": "Lecteur d’écran, sortie brute\n« {{person|Claude Bellefeuille}}, bouton, réduit »\n« {{person|Claude Bellefeuille}}, bouton, réduit »\n« {{person|Yara El Khourani}}, bouton, réduit »\nLe premier bouton ne reçoit le focus qu'une fois.",
+    "clean": "Lecteur d’écran, sortie brute\n« {{tech|Tout ouvrir}}, bouton, réduit »\n« {{tech|Tout ouvrir}}, bouton, réduit »\n« {{tech|Tout fermer}}, bouton, réduit »\nLe premier bouton ne reçoit le focus qu'une fois."
+  },
+  {
+    "id": "needle",
+    "family": "other",
+    "positive": "Autocomplete test in Greek locale\nπληκτρολόγηση «ξ» → {{person|Ξένια Βαθυνού}}\nπληκτρολόγηση «Ξ» → κανένα αποτέλεσμα\nίδιο πρόβλημα με {{org|Ξύλινο Σύννεφο}}",
+    "clean": "Autocomplete test in Greek locale\nπληκτρολόγηση «ξ» → {{tech|Ξεκλείδωμα}}\nπληκτρολόγηση «Ξ» → κανένα αποτέλεσμα\nίδιο πρόβλημα με {{tech|Ξεχωριστό παράθυρο}}"
+  },
+  {
+    "id": "badge",
+    "family": "other",
+    "positive": "<!-- two-line badge preview -->\n<strong>{{person|Sanaa bint Jaleel Al-Nouri}}</strong><br>\n<small>{{org|Pearl Dhow Design}}</small>\nthe second line disappears on print",
+    "clean": "<!-- two-line badge preview -->\n<strong>{{tech|All Sessions Included}}</strong><br>\n<small>{{tech|Full Day Pass}}</small>\nthe second line disappears on print"
+  },
+  {
+    "id": "narrator",
+    "family": "other",
+    "positive": "అక్షరాలు సరిగానే ఉన్నాయి కానీ చదివేటప్పుడు “{{person|తుమ్మల వెన్నెల}}” దగ్గర ఆగిపోతుంది. “{{person|రేగుల నవీన్}}” దగ్గర కూడా అలాగే ఉంది.",
+    "clean": "అక్షరాలు సరిగానే ఉన్నాయి కానీ చదివేటప్పుడు “{{tech|మునుపటి పేజీ}}” దగ్గర ఆగిపోతుంది. “{{tech|తదుపరి పేజీ}}” దగ్గర కూడా అలాగే ఉంది."
+  },
+  {
+    "id": "history",
+    "family": "other",
+    "positive": "Undo stack captured just before crash\n3 • Merge “{{org|Silk & Sparrow}}” into “{{org|Flint Bicycle Works}}”\n2 • Rename “{{org|Silk and Sparrow}}” to “{{org|Silk & Sparrow}}”\n1 • Split selection\nUndoing 3 works. Undoing 2 closes the editor.",
+    "clean": "Undo stack captured just before crash\n3 • Merge “{{tech|Ink & Wash}}” into “{{tech|Background Layer}}”\n2 • Rename “{{tech|Ink and Wash}}” to “{{tech|Ink & Wash}}”\n1 • Split selection\nUndoing 3 works. Undoing 2 closes the editor."
+  }
+]
