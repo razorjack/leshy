@@ -2,6 +2,13 @@
 
 ## Current recommendation
 
+The [independent follow-up](desktop-transfer.md) supports keeping
+GLiNER X-Small on desktop. It also brings the experimental worker
+up to date and tests the pipeline ranking on independently authored
+incidents. The original decision and its evidence follow.
+
+### Before the independent comparison
+
 Keep GLiNER X-Small as the desktop default for now and maintain Nym
 Small as an experimental candidate. Nym has a large preservation
 advantage and handled the colored incidents much better. GLiNER

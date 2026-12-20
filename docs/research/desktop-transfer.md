@@ -1,5 +1,136 @@
 # A blinded desktop comparison
 
+## Decision · Keep GLiNER X-Small on desktop
+
+The [independent Electron comparison](desktop-transfer.csv) favors
+GLiNER on complete values, the first criterion in the protocol.
+Nym preserves much more technical text and leaves fewer documents
+with identifying fragments or whole misses in this particular mix.
+It also leaves more people and organizations entirely exposed in all
+nine renderings. Keep Nym experimental. Neither worker can be trusted
+to catch every name in debugging text.
+
+### Independent results
+
+The panel contains 96 independently authored pairs. The 864 positive
+documents contain 2,061 marks. The 864 controls match their formats.
+An unsafe document has at least one identifying character left in a
+mark. A clean alarm is any replacement in a control. Mixed damage
+counts positives where a replacement touched visible text outside
+the marks. Lower counts are better in every column.
+
+| Worker                              | Whole misses | Partial misses | Unsafe positives | Clean alarms | Mixed damage |
+| ----------------------------------- | -----------: | -------------: | ---------------: | -----------: | -----------: |
+| Shipping GLiNER                     |          596 |            730 |              609 |          406 |          421 |
+| Nym trial 147                       |          670 |            242 |              538 |           86 |           79 |
+| Nym plus line                       |          651 |            224 |              526 |           86 |           79 |
+| GLiNER visible                      |          187 |             75 |              172 |          420 |          238 |
+| Nym visible                         |          434 |            192 |              414 |          131 |           94 |
+| GLiNER with ESC replaced by a space |          176 |            138 |              204 |          427 |          266 |
+
+Switching from GLiNER to Nym introduced 342 whole misses and
+recovered 268. It made 106 positives newly unsafe and resolved 177.
+Of the 96 original incidents, 37 improved on whole misses, 48
+worsened and 11 tied. Nym cleared 361 clean alarms but introduced 41.
+Removing any one scenario family left GLiNER ahead on whole misses
+by 39 to 98. These counts describe the synthetic panel. The nine
+renderings are repeated measurements.
+
+The [stability analysis](desktop-stability.csv) shows why the count
+of distinct exposed values alone can mislead. GLiNER wholly missed
+142 different strings at least once and Nym 136. GLiNER missed seven
+person names and two organizations in every rendering. Nym missed
+12 and nine respectively. Six of those persistent misses were shared.
+For repeated values we take the worst mention per rendering. The
+counts of persistently missed individual mentions were also nine and 21. Neither model converted a value covered every time by the other
+into a whole miss every time.
+
+GLiNER left 416 whole person marks and 180 whole organization marks.
+Nym left 435 and 235. Of 1,242 multiword person marks, the first word
+survived intact 342 times with GLiNER and 409 with Nym. The last word
+survived 777 and 450 times respectively. These are positions, not
+labels for given names and surnames. On the plain inputs alone, Nym
+left both first and last words intact more often.
+
+### How much did the extra line reading transfer?
+
+Only 33 of 1,728 Nym outputs changed. Adding the supplemental reading
+recovered 19 whole misses in six incidents, resolved 12 unsafe positives
+and gained 351 marked UTF-16 units. We measured no new whole miss,
+newly unsafe document, lost position, new clean alarm or additional
+visible damage. All 19 whole recoveries came from the target style.
+The number of person strings covered in every rendering rose from
+32 to 41. The same 21 strings remained wholly exposed in every
+rendering. None of the plain-text whole misses went away.
+
+On the development stress panel the line policy recovered half the
+whole misses. Here it recovered 19 of 670, or 2.8%. The stress panel
+uses only person names and oversamples two-word names, including
+styles that split a name into two marks. It also supplied the tuning
+examples. We cannot apportion the drop between differences in the
+documents and selection on the development data. The incremental
+benefit is real on this panel but falls short of a model switch.
+
+### Does the best model stay the best?
+
+The answer depends on both the input adapter and the metric. Each
+row below compares the same underlying incidents across the same three
+positions. Raw and visible columns give GLiNER / Nym. Each style has
+687 marks and 288 positive documents.
+
+| Style                  | Raw whole | Visible whole | Raw unsafe | Visible unsafe |
+| ---------------------- | --------: | ------------: | ---------: | -------------: |
+| Plain                  |  42 / 139 |      42 / 139 |   48 / 135 |       48 / 135 |
+| Styled block           | 161 / 156 |      42 / 139 |  276 / 148 |       48 / 135 |
+| Highlighted values     | 393 / 375 |     103 / 156 |  285 / 255 |       76 / 144 |
+| Both styled conditions | 554 / 531 |     145 / 295 |  561 / 403 |      124 / 279 |
+
+The [earlier reversal](desktop-choice.md#checking-the-model-input-intervention-in-electron)
+reappeared on the styled subset, on both whole misses and unsafe
+documents. The raw whole-miss lead was fragile. Nym improved 40
+incidents, worsened 43 and tied 13. Removing the ten database
+incidents put GLiNER five whole misses ahead. The visible-input
+GLiNER lead survived every single-family omission by 98 to 144
+whole misses. On clean alarms Nym retained its advantage with both
+input policies. Across all three styles, GLiNER led on whole misses
+under both policies.
+
+For raw whole misses, Nym's difference from GLiNER is +97 on plain
+inputs, −5 on blocks and −18 on highlighted values. Giving the two
+styled conditions equal weight puts the tie at 97 / (97 + 11.5),
+or 89.4% styled input. The tie moves to 95.1% for blocks only or
+84.3% for highlighted values only. For unsafe documents the equal
+mix crosses at 87 / (87 + 79), or 52.4%. A workload between those
+two crossovers favors different models on the two measures. These
+are consequences of the observed counts under a specified mixture,
+not estimates of user traffic.
+
+Placement also matters. Across styles, Nym had 176 whole misses
+against GLiNER's 196 for standalone incidents. With the incident
+early in the longer log, the counts were 263 against 205. Late in
+the same filler they were 231 against 195. Changing placement also
+changes token position and surrounding text.
+
+### Why none of the input changes can ship as tested
+
+Reading visible text recovered 438 whole misses for GLiNER but
+introduced 29, lost 431 marked units and added 76 alarms. For Nym
+it recovered 267 but introduced 31, lost 376 units and added 50
+alarms. Replacing just ESC with a space for GLiNER recovered 435
+and introduced 15. It lost 468 marked units and added 57 alarms.
+All 15 newly whole misses occurred in already unsafe documents.
+Six were previously covered and nine were partial misses. In all 15
+cases another mark in the document was already unsafe. Zero newly
+unsafe documents does not rule out either regression.
+
+The [paired style transitions](desktop-style.csv) compare the
+same visible source positions against plain text. With visible
+model input, styling the block changed no mention's state for
+either model. Highlighting values changed 63 covered marks to
+whole misses for GLiNER and 17 for Nym. Another one and three
+respectively went from partial to whole. This residual occurs
+even when the semantic input is identical.
+
 ## Protocol · December 20, before inspecting transfer data
 
 The decision is whether to switch the desktop default from GLiNER
@@ -344,172 +475,6 @@ directory and reference JSON file. The reference must have the same
 prediction digest. See [the earlier study](desktop-choice.md) for the
 source of the archived predictions.
 
-## Decision · Keep GLiNER X-Small on desktop
-
-The [independent Electron comparison](desktop-transfer.csv) favors
-GLiNER on complete values, the first criterion in the protocol.
-Nym preserves much more technical text and leaves fewer documents
-with identifying fragments or whole misses in this particular mix.
-It also leaves more people and organizations entirely exposed in all
-nine renderings. Keep Nym experimental. Neither worker can be trusted
-to catch every name in debugging text.
-
-### Independent results
-
-The panel contains 96 independently authored pairs. The 864 positive
-documents contain 2,061 marks. The 864 controls match their formats.
-An unsafe document has at least one identifying character left in a
-mark. A clean alarm is any replacement in a control. Mixed damage
-counts positives where a replacement touched visible text outside
-the marks. Lower counts are better in every column.
-
-| Worker                              | Whole misses | Partial misses | Unsafe positives | Clean alarms | Mixed damage |
-| ----------------------------------- | -----------: | -------------: | ---------------: | -----------: | -----------: |
-| Shipping GLiNER                     |          596 |            730 |              609 |          406 |          421 |
-| Nym trial 147                       |          670 |            242 |              538 |           86 |           79 |
-| Nym plus line                       |          651 |            224 |              526 |           86 |           79 |
-| GLiNER visible                      |          187 |             75 |              172 |          420 |          238 |
-| Nym visible                         |          434 |            192 |              414 |          131 |           94 |
-| GLiNER with ESC replaced by a space |          176 |            138 |              204 |          427 |          266 |
-
-Switching from GLiNER to Nym introduced 342 whole misses and
-recovered 268. It made 106 positives newly unsafe and resolved 177.
-Of the 96 original incidents, 37 improved on whole misses, 48
-worsened and 11 tied. Nym cleared 361 clean alarms but introduced 41.
-Removing any one scenario family left GLiNER ahead on whole misses
-by 39 to 98. These counts describe the synthetic panel. The nine
-renderings are repeated measurements.
-
-The [stability analysis](desktop-stability.csv) shows why the count
-of distinct exposed values alone can mislead. GLiNER wholly missed
-142 different strings at least once and Nym 136. GLiNER missed seven
-person names and two organizations in every rendering. Nym missed
-12 and nine respectively. Six of those persistent misses were shared.
-For repeated values we take the worst mention per rendering. The
-counts of persistently missed individual mentions were also nine and 21. Neither model converted a value covered every time by the other
-into a whole miss every time.
-
-GLiNER left 416 whole person marks and 180 whole organization marks.
-Nym left 435 and 235. Of 1,242 multiword person marks, the first word
-survived intact 342 times with GLiNER and 409 with Nym. The last word
-survived 777 and 450 times respectively. These are positions, not
-labels for given names and surnames. On the plain inputs alone, Nym
-left both first and last words intact more often.
-
-### How much did the extra line reading transfer?
-
-Only 33 of 1,728 Nym outputs changed. Adding the supplemental reading
-recovered 19 whole misses in six incidents, resolved 12 unsafe positives
-and gained 351 marked UTF-16 units. We measured no new whole miss,
-newly unsafe document, lost position, new clean alarm or additional
-visible damage. All 19 whole recoveries came from the target style.
-The number of person strings covered in every rendering rose from
-32 to 41. The same 21 strings remained wholly exposed in every
-rendering. None of the plain-text whole misses went away.
-
-On the development stress panel the line policy recovered half the
-whole misses. Here it recovered 19 of 670, or 2.8%. The stress panel
-uses only person names and oversamples two-word names, including
-styles that split a name into two marks. It also supplied the tuning
-examples. We cannot apportion the drop between differences in the
-documents and selection on the development data. The incremental
-benefit is real on this panel but falls short of a model switch.
-
-### Does the best model stay the best?
-
-The answer depends on both the input adapter and the metric. Each
-row below compares the same underlying incidents across the same three
-positions. Raw and visible columns give GLiNER / Nym. Each style has
-687 marks and 288 positive documents.
-
-| Style                  | Raw whole | Visible whole | Raw unsafe | Visible unsafe |
-| ---------------------- | --------: | ------------: | ---------: | -------------: |
-| Plain                  |  42 / 139 |      42 / 139 |   48 / 135 |       48 / 135 |
-| Styled block           | 161 / 156 |      42 / 139 |  276 / 148 |       48 / 135 |
-| Highlighted values     | 393 / 375 |     103 / 156 |  285 / 255 |       76 / 144 |
-| Both styled conditions | 554 / 531 |     145 / 295 |  561 / 403 |      124 / 279 |
-
-The [earlier reversal](desktop-choice.md#checking-the-model-input-intervention-in-electron)
-reappeared on the styled subset, on both whole misses and unsafe
-documents. The raw whole-miss lead was fragile. Nym improved 40
-incidents, worsened 43 and tied 13. Removing the ten database
-incidents put GLiNER five whole misses ahead. The visible-input
-GLiNER lead survived every single-family omission by 98 to 144
-whole misses. On clean alarms Nym retained its advantage with both
-input policies. Across all three styles, GLiNER led on whole misses
-under both policies.
-
-For raw whole misses, Nym's difference from GLiNER is +97 on plain
-inputs, −5 on blocks and −18 on highlighted values. Giving the two
-styled conditions equal weight puts the tie at 97 / (97 + 11.5),
-or 89.4% styled input. The tie moves to 95.1% for blocks only or
-84.3% for highlighted values only. For unsafe documents the equal
-mix crosses at 87 / (87 + 79), or 52.4%. A workload between those
-two crossovers favors different models on the two measures. These
-are consequences of the observed counts under a specified mixture,
-not estimates of user traffic.
-
-Placement also matters. Across styles, Nym had 176 whole misses
-against GLiNER's 196 for standalone incidents. With the incident
-early in the longer log, the counts were 263 against 205. Late in
-the same filler they were 231 against 195. Changing placement also
-changes token position and surrounding text.
-
-### Why none of the input changes can ship as tested
-
-Reading visible text recovered 438 whole misses for GLiNER but
-introduced 29, lost 431 marked units and added 76 alarms. For Nym
-it recovered 267 but introduced 31, lost 376 units and added 50
-alarms. Replacing just ESC with a space for GLiNER recovered 435
-and introduced 15. It lost 468 marked units and added 57 alarms.
-All 15 newly whole misses occurred in already unsafe documents.
-A partial miss can become whole, or another mark in the document
-can already be unsafe. Zero newly unsafe documents does not rule
-out either regression.
-
-The [paired style transitions](desktop-style.csv) compare the
-same visible source positions against plain text. With visible
-model input, styling the block changed no mention's state for
-either model. Highlighting values changed 63 covered marks to
-whole misses for GLiNER and 17 for Nym. Another one and three
-respectively went from partial to whole. This residual occurs
-even when the semantic input is identical.
-
-## Diagnostic follow-up · Where did evidence disappear?
-
-After inspecting the raw and visible results, we planned a descriptive
-replay. Keep the six settings unchanged. Capture only prediction
-coordinates, detector, type and score from the two raw adapters in a
-separate experimental build. Run the existing policies on these
-predictions, then reproduce both the raw results and the visible-input
-results. For the latter, use the predictions of the corresponding plain
-document and project them onto the original source. Require every
-final output digest and scored record to match the frozen Electron
-pass. Report any mismatch before interpreting the replay.
-
-At each stage count a source occurrence as wholly missed if none of
-its letters or digits is covered. A partial miss leaves at least one
-letter or digit untouched. Compare these counts against the main
-scorer, which also handles output collisions and organization
-connectors. Count clean alarms from any range. The union of proposed
-ranges measures available evidence before resolution. It does not
-simulate an export. Include all detector types because a mislabeled
-span can still cover a value.
-
-GLiNER's adapter already applies its detector thresholds. Nym's adapter
-includes word alignment, joining, surname completion and technical
-filters. Its separate trial 147 policy can then suppress or add spans.
-The adapters are application components, so their outputs cannot
-establish an intrinsic ranking of the model weights.
-
-For a new whole miss with visible model input, compare plain and
-styled coverage with the same predictions. Count how often a
-prediction over the value crosses a style command, then test the
-previous bracket observation with the same prediction in an isolated
-semantic filter. This is a mechanism check. It cannot establish that
-changing a filter in the full pipeline would be safe. We will not use
-these observations to tune another candidate on this panel.
-
 ## Supplemental screen · Technical controls
 
 After seeing the independent line results, we ran the same frozen
@@ -639,6 +604,41 @@ node scripts/studies/desktop-latency.ts "${edits[@]}"
 node scripts/studies/desktop-report.ts "$dir"/a-{nym-cache,nym-line}-edits.json
 unset LESHY_SAMPLE_BASELINE
 ```
+
+## Diagnostic follow-up · Where did evidence disappear?
+
+After inspecting the raw and visible results, we planned a descriptive
+replay. Keep the six settings unchanged. Capture only prediction
+coordinates, detector, type and score from the two raw adapters in a
+separate experimental build. Run the existing policies on these
+predictions, then reproduce both the raw results and the visible-input
+results. For the latter, use the predictions of the corresponding plain
+document and project them onto the original source. Require every
+final output digest and scored record to match the frozen Electron
+pass. Report any mismatch before interpreting the replay.
+
+At each stage count a source occurrence as wholly missed if none of
+its letters or digits is covered. A partial miss leaves at least one
+letter or digit untouched. Compare these counts against the main
+scorer, which also handles output collisions and organization
+connectors. Count clean alarms from any range. The union of proposed
+ranges measures available evidence before resolution. It does not
+simulate an export. Include all detector types because a mislabeled
+span can still cover a value.
+
+GLiNER's adapter already applies its detector thresholds. Nym's adapter
+includes word alignment, joining, surname completion and technical
+filters. Its separate trial 147 policy can then suppress or add spans.
+The adapters are application components, so their outputs cannot
+establish an intrinsic ranking of the model weights.
+
+For a new whole miss with visible model input, compare plain and
+styled coverage with the same predictions. Count how often a
+prediction over the value crosses a style command, then test the
+previous bracket observation with the same prediction in an isolated
+semantic filter. This is a mechanism check. It cannot establish that
+changing a filter in the full pipeline would be safe. We will not use
+these observations to tune another candidate on this panel.
 
 ## The engine reversed the order on the same proposed spans
 
@@ -800,3 +800,131 @@ incident, variable and printed Node panels to test flag volume. Use
 the same active model and preserve class balance within each panel.
 The synthetic cases were previously opened, and neither this score
 nor the chosen budget is calibrated for real documents.
+
+## Supplemental reading in the built desktop worker
+
+The [Electron regression runs](desktop-line-workers.csv) reproduced
+the native output digests on the 5,760 shift documents, the earlier
+2,304 historical documents, the 2,304 original incidents and the
+2,240 records printed by Node. This includes the 651 newly covered
+positive shift documents. On 384 variable logs the extra reading
+recovered 21 of 56 whole misses and resolved 36 of 78 unsafe
+documents. Both workers changed two controls. No extra alarm, lost
+marked position or new damage occurred in these paired line tests.
+
+The worker still misses too many whole names to replace GLiNER.
+The long edits illustrate the trade-off directly. The line candidate
+resolved 26 unsafe requests relative to GLiNER but introduced 36
+whole misses and lost 458 marked units.
+
+Use the same frozen build as the [primary comparison](#worker-controls-and-replication).
+The current runner supports the additional edit schedule. For a
+self-contained comparison, rerun both workers on each panel. Our
+references on the historical and printed panels came from the
+earlier, uncached worker and matched the archived baseline digests.
+The shift reference also used the earlier uncached worker.
+
+```sh
+for suite in history incidents printed variable shift; do
+  for model in nym-cache nym-line; do
+    file="$dir/extra-$model-$suite.json"
+    runDesktopStudy "extra-$model-$suite" e2e/desktop-choice.ts "$study" "$model" "$suite" "$file"
+  done
+  node scripts/studies/desktop-report.ts "$dir"/extra-{nym-cache,nym-line}-$suite.json
+done
+```
+
+## The best location can have a very low score
+
+At `e742e2b` we fixed the review cutoff above. The
+[follow-up](desktop-review-fixed.csv) uses the same cutoff on each
+older panel, including the long edits added after the variable results.
+We reproduced every Nym reference record. A flag suggests one token.
+"Located" means the token overlaps a letter of a whole miss. "Partial"
+counts overlaps with a partial miss only. The remaining flags did
+neither. The random column is the expected number of whole hits when
+choosing a random eligible token in each flagged document.
+
+| Panel                   | Documents | With whole miss | Flagged | Located | Partial | Random |
+| ----------------------- | --------: | --------------: | ------: | ------: | ------: | -----: |
+| Independent             |     1,728 |             422 |     172 |      44 |     103 |   8.17 |
+| Earlier incidents       |     2,304 |             132 |     121 |      10 |      53 |   7.77 |
+| Variable logs           |       384 |              56 |       7 |       1 |       6 |   0.02 |
+| Records printed by Node |     2,240 |               0 |     128 |       0 |       0 |      0 |
+| Long edit sequences     |       576 |              36 |      31 |       0 |      31 |      0 |
+
+All 128 flags on the printed panel occurred on records without
+identifying text left in the annotations, including 24 clean controls.
+The variable logs and edits show a different problem. Without a cutoff,
+the highest-ranked eligible token located a whole miss in all 56 and
+36 documents with one. Both panels repeat a small set of names.
+All 36 edit misses were `Tõnu Mägi`. The top score for those cases
+ranged from 0.00128 to 0.00548. Even the highest was far below the
+cutoff of about 0.363.
+
+A [retrospective calculation](desktop-review-cutoffs.csv) lowered the
+cutoff to the minimum needed to flag the first of those edit misses,
+then to the highest cutoff that included them all. The first step
+increased suggestions on the printed records from 128 to 776. The
+second increased them to 951. These are deliberately selected examples
+of the cost of retuning on one name. Neither value is a proposed
+threshold. Ranking locations within a document and ranking the
+documents themselves require separate evaluation.
+
+### Comparing the location with a nearby word
+
+After seeing the fixed-cutoff results we added an
+[untrained comparison](desktop-review-neighbors.csv). Keep the
+same flagged documents. Blank the replaced ranges and styling,
+preserving offsets, then find words made of letters and combining
+marks. Prefer words separated from a replacement by only spaces or
+tabs, including a remaining fragment with no gap. Within each group
+prefer an uppercase, titlecase or uncased initial and then source
+order. This method has access to the redaction ranges. It selects a
+word, while the score selects a token. Neither has access to the
+marked locations during selection.
+
+On the independent panel this rule located 97 partial misses against
+103 for the scores, including 87 documents where both located a
+partial miss. For whole misses the counts were three against 44.
+Both methods located all 31 flagged fragments on the long edits.
+On the earlier incidents the word method located one whole miss
+and 47 partials, compared with ten and 53. These comparisons concern
+the location given the model's choice of document. They do not test
+whether a word rule could rank the documents on its own.
+
+Do not turn this threshold into a product warning. Measure time
+spent reviewing suggestions, missed identities found and unnecessary
+flags on a fresh mix of already-safe and unsafe documents. A cheap
+comparison using existing replacement boundaries belongs in that test.
+
+### Reproducing the review study
+
+Use the paired Nym reference files from the same engine, without
+the additional line pass. The original printed reference was the
+uncached Nym worker. The variable and long edit references used the
+cache. Keep the revision order. The script runs Nym natively on one
+thread. `different` counts scored records differing from the Electron
+reference. Cluster keys for older incidents are layout and subject,
+for the variable and printed suites the subject index, and for edits
+the central name index. The observation files are for synthetic
+benchmark cases only.
+
+```sh
+observations=()
+references=()
+for suite in independent incidents variable printed edits; do
+  ref="$dir/nym-cache-$suite.json"
+  case "$suite" in
+    printed) ref="$dir/extra-nym-cache-printed.json" ;;
+    variable) ref="$dir/extra-nym-cache-variable.json" ;;
+    edits) ref="$dir/a-nym-cache-edits.json" ;;
+  esac
+  output="$dir/points-$suite.json"
+  runDesktopStudy "review-$suite" scripts/studies/nym-review.ts "$ref" "$output"
+  references+=("$ref" "$output")
+  observations+=("$output")
+done
+node scripts/studies/review-neighbors.ts "${references[@]}"
+node scripts/studies/review-cutoffs.ts "${observations[@]}"
+```

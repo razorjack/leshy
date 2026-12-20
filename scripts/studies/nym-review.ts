@@ -13,13 +13,13 @@ import { digest } from "../climb/score.ts";
 import { desktopCases, desktopOutcome } from "./desktop-choice.ts";
 import { desktopReport, readDesktopPass } from "./desktop-report.ts";
 import { desktopNym } from "./nym-config.ts";
-import { identityMass, review, suggestion } from "./soft-evidence.ts";
+import { identityMass, review, reviewCutoff, suggestion } from "./soft-evidence.ts";
 
 const [reference, destination] = process.argv.slice(2);
 if (!reference || !destination)
   throw Error("Supply the raw Nym Electron reference and a new output file");
 const pass = readDesktopPass(reference);
-if (!["independent", "incidents", "variable", "printed"].includes(pass.suite))
+if (!["independent", "incidents", "variable", "printed", "edits"].includes(pass.suite))
   throw Error("Unexpected review panel");
 const rows = desktopCases(pass.suite);
 if (
@@ -74,6 +74,7 @@ try {
     );
     const point = suggestion(row, result, units, scores);
     if (pass.suite === "incidents") point.incident = row.id.split("/").slice(0, 2).join("/");
+    if (pass.suite === "edits") point.incident = row.id.split("/")[0]!;
     observations.push(point);
     if ((i + 1) % 192 === 0)
       console.error(
@@ -92,7 +93,7 @@ let header = true;
 const original = pass.suite === "independent";
 for (const style of original ? ["all", "plain", "block", "target"] : [pass.suite]) {
   const subset = observations.filter((r) => !original || style === "all" || r.format === style);
-  for (const entry of review(subset, original ? undefined : 0.36288116449407076)) {
+  for (const entry of review(subset, original ? undefined : reviewCutoff)) {
     const summary = { style, different, ...entry };
     if (header) console.log(Object.keys(summary).join(","));
     header = false;

@@ -1,0 +1,6 @@
+suite,flags,modelWhole,wordWhole,bothWhole,modelPartial,wordPartial,bothPartial,modelOnly,wordOnly,both,neither
+independent,172,44,3,3,103,97,87,49,2,98,23
+incidents,121,10,1,1,53,47,44,15,0,48,58
+variable,7,1,1,1,6,5,5,1,0,6,0
+printed,128,0,0,0,0,0,0,0,0,0,128
+edits,31,0,0,0,31,31,31,0,0,31,0

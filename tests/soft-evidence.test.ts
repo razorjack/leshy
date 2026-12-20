@@ -43,3 +43,14 @@ it("ranks only visible tokens with letters, using labels after selection", () =>
     incidentsLocated: 1,
   });
 });
+
+it("ranks nearby visible words before other capitals and keeps UTF-16 offsets", async () => {
+  const { neighbor } = await import("../scripts/studies/review-neighbors.ts");
+  const input = "🌲 Config\nowner=\x1b[34mAna\x1b[0m Cruz";
+  const start = input.indexOf("Ana");
+  const end = input.indexOf("Cruz");
+  expect(neighbor(input, [[start, start + 3]])).toEqual({ start: end, end: end + 4 });
+  expect(neighbor("Café\nAnaCr", [[5, 8]])).toEqual({ start: 8, end: 10 });
+  expect(neighbor("foo Bar Baz", [])).toEqual({ start: 4, end: 7 });
+  expect(neighbor("Ana", [[0, 3]])).toBeUndefined();
+});

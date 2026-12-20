@@ -3475,3 +3475,95 @@ specific to this tokenizer and adapter. The [style regression screen](desktop-tr
 also found three new partial exposures from the offset repair, all
 on the same name. Neither ranking alone nor a count of whole misses
 would have revealed this cost.
+
+## Whole misses, unsafe documents and persistent misses favor different choices
+
+In the [independently authored comparison](desktop-transfer.md),
+the desktop GLiNER worker left 609 documents unsafe and wholly missed
+596 marks. The Nym worker left 538 unsafe but wholly missed 670.
+The same 96 incidents appeared in three positions and three styles.
+Nym wholly missed fewer distinct strings at least once (136 vs 142)
+but more strings in every rendering (21 vs nine). Switching introduced
+342 whole misses and recovered 268. The styles and repeated positions
+are deliberate stress conditions. We do not know their prevalence.
+
+Another treatment replaced only the escape character with a space in
+the GLiNER model input. The number of newly unsafe documents was zero.
+Fifteen marks nonetheless became whole misses. Nine had been partial
+and six fully covered. A separate mark in every one of those documents
+was already exposed. Compare occurrence identities within documents
+even when testing a rule against a zero-regression requirement.
+
+Reproduce with the [worker comparisons](desktop-workers.csv) and
+[stability counts](desktop-stability.csv). A new sample of independent
+incidents could change the ordering. Count the same entities under all
+renderings and report both directions of each change.
+
+## Resolution reversed a ranking on frozen evidence
+
+On 1,374 styled marks, GLiNER proposed no coverage on a letter or
+digit for 455 marks and Nym for 563. After resolution and replacement,
+the same source-only counts were 551 and 531. GLiNER lost its last
+covered letter or digit on 124 marks and gained its first on 28.
+Nym lost five and gained 37. The raw ranking held on plain inputs.
+The [adapter trace](desktop-transfer.md#the-engine-reversed-the-order-on-the-same-proposed-spans)
+reproduced every raw and visible Electron result. The application
+adapters already apply model-specific processing. The counts measure
+available evidence, not intrinsic model quality.
+
+On the same styled inputs, changing just the semantic input to visible
+text reversed the ranking again. Under the primary scorer, which
+ignores some organization connectors, GLiNER went from 554 whole
+misses to 145 and Nym from 531 to 295. The raw advantage for Nym
+vanished when the ten database incidents were removed. The visible
+advantage for GLiNER survived every single-family omission.
+Both interventions introduced new exposures and clean alarms.
+
+Given identical visible semantic input, highlighting individual
+values still caused 64 new whole misses in GLiNER and 20 in Nym
+compared with plain records. In 63 and 17 respectively, changing
+the bracket in the projected style command to a space let the
+isolated semantic filter retain evidence it previously rejected.
+The command is no longer valid in this artificial control. Test a
+repair separately with real commands, literal brackets and full
+conflict resolution on unopened layouts.
+
+## Edit cost depends on how many eligible lines change
+
+On [long prefix edits](desktop-transfer.md#repeated-edits-in-electron)
+a supplemental Nym reading added 576 window requests, 480 of which
+reused cached logits. Median edit latency moved by less than two
+milliseconds in either pass. On [shorter logs](desktop-transfer.md#editing-several-candidate-lines)
+with eight extra readings, changing the header left all eight
+cacheable. Median latency was about 68 ms with the additional readings
+and 50 ms without. Refreshing all eight increased the median to
+132 ms with the added readings. The ninth eligible line received no
+second reading. Five revisions of one name accounted for all five
+improvements in eighth position.
+
+These measurements come from one Apple M1 Pro. Idle baselines and
+thermal readings were recorded but competing work was unknown.
+Repeat on another machine and vary the edit location and number
+of invalidated windows before making a speed claim.
+
+## Ranking a location and deciding when to ask for review are separate tasks
+
+The [score probe](desktop-transfer.md#exploratory-review-without-another-inference-pass)
+summed Nym's token scores for personal and company names outside
+replaced text and styling. In 172 top-ranked independent documents it
+pointed to a wholly missed name or organization 44 times and a partial
+miss another 103 times. A nearby-word rule on the same documents
+located three whole and 97 partial misses. The score had most of its
+advantage on complete values.
+
+At the same cutoff, the [older panels](desktop-review-fixed.csv)
+gave much less favorable results. The score located one of 56 whole
+misses in variable logs and none of the 36 in long edits. With no
+cutoff, the top token located a whole miss on every one of those
+documents. All 36 edit misses involved the same name. Lowering the
+cutoff enough to include them all would have flagged 951 of 2,240
+Node-generated records with no remaining marked exposure. These
+rates describe the test panels and their repeated layouts. They are
+unsuitable for estimating real review burden. Check against a simple
+adjacency rule and measure actual reviews per identity found before
+adding a warning.

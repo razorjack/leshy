@@ -22,31 +22,37 @@ explain a difference between the two desktop candidates.
 
 ### Next desktop session
 
-Keep GLiNER in production while developing the experimental Nym worker.
-The [first paired session](desktop-choice.md) found a strong preservation
-benefit and recurring whole misses. Prioritize the following work.
+Keep GLiNER X-Small in production. Nym Small remains an experimental
+desktop candidate. The [independent comparison](desktop-transfer.md)
+found a substantial preservation benefit and a recurring coverage
+deficit. A lower threshold at the resolver cannot supply proposals
+that the adapter never emitted.
 
-1. Obtain independently authored incidents without exposing the fixtures
-   to the person changing the pipelines. Include multilingual chat,
-   technical labels and unstructured long logs. Cross terminal style
-   with log length and position. Report surviving name components as
-   well as whole values, grouped by distinct name and scenario.
-2. Test whether a model can read the visible text without introducing
-   new clean alarms or losing raw evidence. Keep the originals and both
-   failed interventions as controls. Trace [predictions that cross a
-   color reset](desktop-choice.md#when-a-prediction-crosses-the-color-reset)
-   through the resolver on fresh layouts. Separate boundary failures
-   from the effect of repeated logging prefixes. Do not tune on the
-   December 20 panels.
-3. Bring Nym to parity on cancellation, configuration overrides, clearing
-   worker state and degraded operation. Verify interactive edits and
-   memory on a second machine and repeat timings under quiet conditions.
-   Decide on the desktop default only after the independently authored
-   evaluation.
-
-For the article, replicate the ranking change on new layouts and show
-the effect of changing the mix of formats. Keep the negative examples
-where a change of policy left the ordering intact.
+1. Prioritize a new source of evidence for plain, unstructured text.
+   On development cases, trace the winning token label, competing
+   identity scores, adapter decisions, policy and resolver separately.
+   Include organizations and people. Test complete words, additional
+   context and controlled position changes. Compare against both
+   trial 147 and the frozen supplementary line reading. Keep the
+   96 incident pairs for regression only.
+2. Investigate GLiNER's tokenless words and the semantic filter's
+   treatment of style commands as separate problems. First verify
+   alignment from word mask to decoded source span. Then test a
+   projection that distinguishes a recognized SGR command from a
+   literal bracket in code. Keep label and syntax controls. Reject
+   lost marked positions, new clean alarms, extra mixed damage and
+   unexplained mapping changes even if the unsafe count falls.
+3. Before reconsidering the model, obtain fresh incidents with
+   independent authorship, new layouts, multilingual names and matched
+   technical values. Repeat the controlled edit comparison on a second
+   quiet machine. Vary how many lines change and where the eligible
+   lines occur. Include the startup and memory costs.
+4. For the article, show both the paired ranking reversal and the
+   failures to reverse. Report sensitivity to the scenario mix and
+   separate the effect of replacing a model from changing its inputs.
+   The [trace](desktop-transfer.md#the-engine-reversed-the-order-on-the-same-proposed-spans)
+   isolates stages on the same recorded predictions. Replicate on
+   another independent collection before claiming a general effect.
 
 ## Queued experiments
 
@@ -134,6 +140,12 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [Blinded desktop follow-up](desktop-transfer.md) compared 96 new
+  incident pairs under six frozen settings, checked worker lifecycle
+  and replay parity, and tested the time and coverage costs of a
+  second reading. The model decision remains unchanged. The review
+  score is exploratory and needs a fresh workload test.
 
 - [Desktop selection and pipeline ranking](desktop-choice.md#current-recommendation)
   compared frozen predictions and live workers, measured window reuse,

@@ -4,6 +4,8 @@ import type { Unit } from "../../src/core/detect/semantic/classifier.ts";
 import type { DesktopOutcome } from "./desktop-choice.ts";
 import { styleSequences } from "./terminal-score.ts";
 
+// Lowest score in the top tenth of the independent panel, fixed at e742e2b.
+export const reviewCutoff = 0.36288116449407076;
 const identity = /^[BI]-(GIVEN_NAME|SURNAME|COMPANY_NAME)$/;
 export const identityMass = (labels: string[], logits: Float32Array) => {
   if (labels.length !== logits.length || !logits.length) throw Error("Invalid label count");
@@ -47,8 +49,9 @@ export const suggestion = (row: Case, result: DesktopOutcome, units: Unit[], sco
     return /\p{L}/u.test(row.input.slice(Math.max(unit.start, g.start), Math.min(unit.end, g.end)));
   };
   const hit = (unit: Unit) => result.wholeIndexes.some((index) => overlaps(unit, index));
-  const located = selected && hit(selected);
-  const uncovered = selected && result.partialIndexes.some((index) => overlaps(selected!, index));
+  const top = selected;
+  const located = top && hit(top);
+  const uncovered = top && result.partialIndexes.some((index) => overlaps(top, index));
   return {
     id: digest(row.id),
     incident: row.id.split("/")[1]!,
@@ -68,16 +71,19 @@ export const review = (records: ReturnType<typeof suggestion>[], cutoff?: number
     .filter((r) => r.eligible)
     .sort((a, b) => b.highest - a.highest || a.id.localeCompare(b.id));
   const misses = records.filter((r) => r.missed);
-  const budgets = cutoff === undefined ? [0.1, 1] : [undefined];
-  return budgets.map((share) => {
-    const rows =
-      share === undefined
-        ? selected.filter((r) => r.highest >= cutoff!)
-        : selected.slice(0, Math.floor(records.length * share));
+  const atShare = (share: number) => ({
+    share,
+    rows: selected.slice(0, Math.floor(records.length * share)),
+  });
+  const budgets =
+    cutoff === undefined
+      ? [atShare(0.1), atShare(1)]
+      : [{ share: "fixed", rows: selected.filter((r) => r.highest >= cutoff) }];
+  return budgets.map(({ share, rows }) => {
     const hits = rows.filter((r) => r.located);
     const random = rows.reduce((sum, r) => sum + r.random, 0);
     return {
-      share: share ?? "fixed",
+      share,
       documents: records.length,
       eligible: selected.length,
       withMiss: misses.length,
