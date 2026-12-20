@@ -3455,3 +3455,23 @@ This isolates a downstream failure in one layout. It cannot attribute
 all 30 real differences to the same cause. Vary the location of the
 reset relative to the predicted boundary and test interior styles
 before adopting any rule that shortens predictions.
+
+## Identical GLiNER logits can expose different people after offset assignment
+
+Moving a single character that tokenizes to nothing from the end to
+the beginning kept all six GLiNER X-Small tensors identical. Across
+192 positive development examples, the count retaining identifiable
+text changed from 3 to 186. The [controlled replay](desktop-transfer.md#holding-every-model-input-fixed)
+used the same logits on both sides. The word mask omitted the empty
+word but the decoder's offsets still included it. Filtering the offset
+table recovered all 183 affected documents, at the cost of 24 new
+alarms on 192 controls.
+
+This changes the interpretation of the earlier terminal experiment.
+Stripping styles can change model context and repair an indexing
+mismatch at once. Check word-mask cardinality against source offsets
+before attributing a reversal to model quality. The experiment is
+specific to this tokenizer and adapter. The [style regression screen](desktop-transfer.md#real-style-commands-in-the-development-panel)
+also found three new partial exposures from the offset repair, all
+on the same name. Neither ranking alone nor a count of whole misses
+would have revealed this cost.

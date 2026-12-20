@@ -1,0 +1,5 @@
+codepoint,pairs,plainUnsafe,frontUnsafe,backUnsafe,alignedUnsafe,changedOffsets,trailingDifferences,newlyUnsafe,resolvedUnsafe,newAlarm,clearedAlarm,frontAlarm,backAlarm,alignedAlarm
+U+001b,384,3,186,3,3,365,99,0,183,24,1,96,119,119
+U+200b,384,3,186,3,3,365,99,0,183,24,1,96,119,119
+U+200d,384,3,186,3,3,365,99,0,183,24,1,96,119,119
+U+2581,384,3,186,3,3,365,99,0,183,24,1,96,119,119
