@@ -3385,3 +3385,73 @@ When it came last, four gained coverage and 76 lost it. Each order
 had 768 inputs. The direction held with matched token counts within
 pairs. These six layouts share one repeated diagnostic block. Test
 different wording and block lengths before generalizing the effect.
+
+## The model ranking reversed when only the semantic input changed
+
+The [December 20 desktop comparison](desktop-choice.md#isolating-terminal-color)
+kept 768 styled documents, their annotations, local weights and the
+resolver fixed. With raw input, Electron GLiNER left 780 whole occurrences
+exposed and Nym Small 135. Giving each model and its adapter the visible
+text, then projecting the predictions back to the same input, produced
+9 and 25. Native inference reproduced the reversal (781 vs 135 to 9 vs
+25). GLiNER introduced 108 new clean alarms in Electron and Nym newly
+exposed 16 whole occurrences. Neither proposal passed the preservation
+and recall criteria.
+
+In contrast, [replaying fixed predictions](desktop-choice.md#what-changed-when-the-pipeline-changed)
+through two revisions of the common engine and two policies per model
+kept the same whole-miss winner on the 2,304 historical documents.
+Whole misses and documents retaining any identifying text gave different
+answers. Check the same examples before attributing an apparent change
+of rank to engineering. The color comparison is post hoc. It reuses 12
+authored scenarios and 16 party groups. The sizes of the effects do not
+estimate how often this happens in use.
+
+## A syntactically valid replacement can change a control character
+
+In [an embedded JSON string](desktop-choice.md#why-the-nested-parse-check-mattered),
+a prediction consumed the last letter of a newline escape. In one native
+GLiNER output the fake began with a lower-case t. Both layers parsed,
+but the resulting text contained a tab and the fake lost its initial.
+In 38 other outputs the inner parse failed. At `fc51c0b` the resolver
+preserves a validated control when a semantic edge cuts it. This changes
+the replacement for affected spans because the seed now excludes syntax.
+A useful regression check serializes the expected text with the generated
+value and compares the _bytes_, including escaped separators. See
+[the tests](../../tests/json-payload.test.ts). Other encodings and
+truncated records need separate checks.
+
+## Additional model agreement did not remove the same false positives
+
+On a [paired JSON development probe](desktop-choice.md#adapter-and-policy-experiments),
+reading a title-cased value alone recovered 16 whole misses but added
+six clean alarms. Reading the same normalized value in context recovered
+ten and added three. Requiring both exact predictions reproduced the
+in-context outputs on all 572 probes and all 6,496 development examples.
+The errors can coincide even when the prompts to a classifier differ.
+Try independently generated ambiguous labels before expecting a second
+reading of the same model to improve precision. Neither protected campaign
+final was used.
+
+## A single space across a color reset can change the entire name decision
+
+On the [variable log pairs](desktop-choice.md#when-a-prediction-crosses-the-color-reset),
+the Nym adapter read identical visible text, yet 30 more names went
+entirely uncovered when projected back into colored logs. Every new
+whole miss was in one dialogue layout. Replaying a fixed 0.99 person
+prediction on 16 names at two positions covered all 32 names in both
+renderings. Including just the next space crossed the terminal color
+reset and left all 32 styled names visible. The same longer predictions
+still covered the names in plain text.
+
+The [semantic noise filter](../../src/core/detect/semanticNoise.ts)
+rejects square brackets before terminal processing removes the styles.
+A reset contains an opening bracket. In the isolated filter, replacing
+that bracket with a space restored all 32 predictions. This deliberately
+malformed reset is a control only.
+
+Run `node scripts/studies/desktop-boundaries.ts` without model files.
+This isolates a downstream failure in one layout. It cannot attribute
+all 30 real differences to the same cause. Vary the location of the
+reset relative to the predicted boundary and test interior styles
+before adopting any rule that shortens predictions.

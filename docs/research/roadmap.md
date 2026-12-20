@@ -20,6 +20,34 @@ Prefer new incident formats and structural repairs over expanding word
 lists. The other questions below support these priorities when they
 explain a difference between the two desktop candidates.
 
+### Next desktop session
+
+Keep GLiNER in production while developing the experimental Nym worker.
+The [first paired session](desktop-choice.md) found a strong preservation
+benefit and recurring whole misses. Prioritize the following work.
+
+1. Obtain independently authored incidents without exposing the fixtures
+   to the person changing the pipelines. Include multilingual chat,
+   technical labels and unstructured long logs. Cross terminal style
+   with log length and position. Report surviving name components as
+   well as whole values, grouped by distinct name and scenario.
+2. Test whether a model can read the visible text without introducing
+   new clean alarms or losing raw evidence. Keep the originals and both
+   failed interventions as controls. Trace [predictions that cross a
+   color reset](desktop-choice.md#when-a-prediction-crosses-the-color-reset)
+   through the resolver on fresh layouts. Separate boundary failures
+   from the effect of repeated logging prefixes. Do not tune on the
+   December 20 panels.
+3. Bring Nym to parity on cancellation, configuration overrides, clearing
+   worker state and degraded operation. Verify interactive edits and
+   memory on a second machine and repeat timings under quiet conditions.
+   Decide on the desktop default only after the independently authored
+   evaluation.
+
+For the article, replicate the ranking change on new layouts and show
+the effect of changing the mix of formats. Keep the negative examples
+where a change of policy left the ordering intact.
+
 ## Queued experiments
 
 Use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
@@ -106,6 +134,11 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [Desktop selection and pipeline ranking](desktop-choice.md#current-recommendation)
+  compared frozen predictions and live workers, measured window reuse,
+  rejected three variants for quoted values and repaired control escapes
+  in embedded JSON. The open questions are in the next desktop session.
 
 - [Repeated ticket blocks](ticket-scope.md#compression-changed-sensitivity-in-opposite-directions)
   increased the desktop model's sensitivity to distant declarations

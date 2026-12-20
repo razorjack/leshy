@@ -1,0 +1,7 @@
+pipeline,style,names,whole,partial,firstIntact,lastIntact,lastOnly,fullyCovered,clean,alarms,runnerChanged
+gliner,plain,96,1,0,1,1,0,95,96,96,96
+gliner,color,96,1,95,1,96,95,0,96,96,96
+nym,plain,96,4,2,4,6,2,90,96,2,0
+nym,color,96,52,20,59,61,2,24,96,0,0
+gliner-visible,color,96,1,0,1,1,0,95,96,96,96
+nym-visible,color,96,34,2,34,36,2,60,96,2,0

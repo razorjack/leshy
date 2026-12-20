@@ -1,0 +1,5 @@
+model,format,documents,coloredWhole,plainWhole,newWhole,recoveredWhole,coloredUnsafe,plainUnsafe,coloredAlarms,plainAlarms,newAlarm,clearedAlarm
+gliner,ansi,384,412,3,0,409,190,9,44,103,66,7
+gliner,inspect,384,368,6,0,362,189,6,79,113,46,12
+nym,ansi,384,119,11,5,113,137,22,0,10,10,0
+nym,inspect,384,16,4,1,13,31,17,5,9,4,0
