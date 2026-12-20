@@ -339,6 +339,90 @@ expansion of predictions onto repeated lines. It does not isolate a
 single cause within preprocessing or estimate the effect of deleting
 arbitrary log lines.
 
+### Compression changed sensitivity in opposite directions
+
+We completed all 2,304 pairs per model using WebAssembly in Node. For
+each version of the preprocessing step, count pairs where changing the
+remote declaration changed which characters of the target were covered.
+The [paired results](ticket-compression.csv) distinguish the raw model
+mask from the mask after resolution. A difference measures sensitivity
+to the declaration. Whether it helps depends on what the target means.
+
+| Pipeline and stage       | Uncompressed | Condensed | Changed in both |
+| ------------------------ | -----------: | --------: | --------------: |
+| Desktop model            |            0 |       164 |               0 |
+| Desktop after resolution |          265 |       229 |             143 |
+| Demo model               |           31 |       229 |               6 |
+| Demo after resolution    |          929 |       978 |             835 |
+
+On desktop, condensing the block brought the two excerpts into one
+window. Raw sensitivity increased, yet the final count fell by 36.
+That difference hides a larger change in membership. Of the original
+265 pairs, 122 stopped reacting to the remote declaration and 86 others
+started. Even when the model's target mask was stable, the resolver
+could use evidence elsewhere. Equal target masks do not imply identical
+scores, types or predictions elsewhere in a document.
+
+With the block intact, changing a later declaration never changed the
+earlier raw target mask in either pipeline. All 31 raw demo differences
+occurred when the declaration came first and the full token count
+changed. This is consistent with shifting windows. The comparison did
+not isolate token count from content. Desktop word counts were equal
+within every pair.
+
+### Which targets gained or lost coverage?
+
+Here we hold each input fixed and switch **from uncompressed to
+condensed**. Each row below has 1,536 inputs. Count inputs that lost
+or gained any covered target position after resolution. A row can
+contribute to both counts. No declaration mask changed in either app.
+
+| Intended role      | Desktop lost | Desktop gained | Demo lost | Demo gained |
+| ------------------ | -----------: | -------------: | --------: | ----------: |
+| Dialogue reference |            0 |             15 |        78 |         130 |
+| Technical label    |           19 |            156 |       104 |          51 |
+| Ambiguous          |           32 |             52 |        16 |           9 |
+
+The desktop gained dialogue coverage at the cost of masking more
+technical labels. The demo result depended strongly on order. Among
+768 dialogue inputs with the declaration first, 126 gained coverage
+and two lost it. With the declaration last, four gained and 76 lost.
+Even within the equal-token-count subgroup, the corresponding counts
+were 59 gains and no losses versus no gains and 27 losses. We noticed
+this contrast after scoring. Repeat it with independently written
+dialogue and different repeated blocks before changing preprocessing.
+Disabling condensation would also expose previously covered references
+on both pipelines. We kept production behavior unchanged.
+
+### Reproducing the compression comparison
+
+Use the [local assets](shipping.md#reproduction). Combine the study
+scripts at `c1e71c2` with the original engine. Use a fresh directory
+and a distinct [timing ID](timing.md) per run.
+
+```sh
+dir=.benchmark/compression-replay
+mkdir "$dir"
+git archive 17b1fe7 src/core leshy.config.ts | tar -xf - -C "$dir"
+git archive c1e71c2 scripts package.json | tar -xf - -C "$dir"
+for backend in wasm demo-wasm; do
+  LESHY_LOAD=unknown LESHY_RUN="compression-$backend" \
+    node --import ./scripts/record-timing.ts "$dir/scripts/studies/ticket-compression.ts" "$backend"
+done
+```
+
+The [runner](../../scripts/studies/ticket-compression.ts) computes
+both arms. We reused the original condensed predictions, checked
+batch input and prediction digests and joined the two arms by fixture
+ID and exact input. The [uncompressed runner](../../scripts/studies/ticket-windows.ts)
+checked token alignment and repeated 48 desktop predictions with an
+empty cache. The condensed raw and resolved pair counts matched the
+[original study](ticket-scope.csv) for every role on both models.
+Compare the three digests on each `all` row. Group totals overlap.
+`full` means uncompressed, `compact` means condensed and `both` is the
+intersection. The dotted columns compare preprocessing on individual
+inputs. The runs shared the machine with other work.
+
 ## Follow-up on conversational surnames
 
 After the ticket results, we tried treating declared surnames that are

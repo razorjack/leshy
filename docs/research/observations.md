@@ -3369,3 +3369,19 @@ also changed a wider replacement. Restricting the change to isolated
 separators next to rule-covered values retained 39 repairs and all
 other mappings on those rows. No unsafe count changed. Compare source
 offsets and pseudonyms in addition to coverage when repairing syntax.
+
+## Condensing a log can increase model sensitivity but reduce it after resolution
+
+In [2,304 long ticket pairs](ticket-scope.md#compression-changed-sensitivity-in-opposite-directions),
+changing a distant declaration changed the raw desktop target mask in
+zero pairs with the repeated block intact and 164 after condensation.
+After resolution, the corresponding counts went from 265 to 229.
+Only 143 pairs reacted in both conditions. A smaller total can hide
+newly sensitive cases.
+
+On the demo, switching to condensed input improved dialogue coverage
+in 126 cases and reduced it in two when the declaration came first.
+When it came last, four gained coverage and 76 lost it. Each order
+had 768 inputs. The direction held with matched token counts within
+pairs. These six layouts share one repeated diagnostic block. Test
+different wording and block lengths before generalizing the effect.

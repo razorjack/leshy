@@ -6,15 +6,9 @@ session, link the evidence here, leave a concrete follow-up for unfinished
 questions and move completed work to the history. Publishing an article
 requires a separate decision.
 
-## In progress · Long tickets
-
-Compare raw and resolved masks for the repeated diagnostic block using
-the [frozen protocol](ticket-scope.md#follow-up-on-the-repeated-diagnostic-block).
-Check the original condensed counts separately by role.
-
 ## Queued experiments
 
-After this closeout, use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
+Use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
 to guide the next longer session. Try spending 40% of the time finding
 failures in independently authored incidents and real program output
 with synthetic values, 35% fixing shared causes and 25% testing research
@@ -98,6 +92,12 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+- [Repeated ticket blocks](ticket-scope.md#compression-changed-sensitivity-in-opposite-directions)
+  increased the desktop model's sensitivity to distant declarations
+  when condensed, while fewer final masks reacted. Repeat the demo's
+  order comparison on new dialogue with matched token counts. Include
+  technical labels and measure both gains and losses.
 
 - [Worker edit histories](worker-edits.md#clearing-the-window-cache)
   reproduced every result with the window cache cleared. Vary window
