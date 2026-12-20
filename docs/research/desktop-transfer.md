@@ -343,3 +343,248 @@ destination directory followed by the five alternating pairs of cache
 directory and reference JSON file. The reference must have the same
 prediction digest. See [the earlier study](desktop-choice.md) for the
 source of the archived predictions.
+
+## Decision · Keep GLiNER X-Small on desktop
+
+The [independent Electron comparison](desktop-transfer.csv) favors
+GLiNER on complete values, the first criterion in the protocol.
+Nym preserves much more technical text and leaves fewer documents
+with identifying fragments or whole misses in this particular mix.
+It also leaves more people and organizations entirely exposed in all
+nine renderings. Keep Nym experimental. Neither worker can be trusted
+to catch every name in debugging text.
+
+### Independent results
+
+The panel contains 96 independently authored pairs. The 864 positive
+documents contain 2,061 marks. The 864 controls match their formats.
+An unsafe document has at least one identifying character left in a
+mark. A clean alarm is any replacement in a control. Mixed damage
+counts positives where a replacement touched visible text outside
+the marks. Lower counts are better in every column.
+
+| Worker                              | Whole misses | Partial misses | Unsafe positives | Clean alarms | Mixed damage |
+| ----------------------------------- | -----------: | -------------: | ---------------: | -----------: | -----------: |
+| Shipping GLiNER                     |          596 |            730 |              609 |          406 |          421 |
+| Nym trial 147                       |          670 |            242 |              538 |           86 |           79 |
+| Nym plus line                       |          651 |            224 |              526 |           86 |           79 |
+| GLiNER visible                      |          187 |             75 |              172 |          420 |          238 |
+| Nym visible                         |          434 |            192 |              414 |          131 |           94 |
+| GLiNER with ESC replaced by a space |          176 |            138 |              204 |          427 |          266 |
+
+Switching from GLiNER to Nym introduced 342 whole misses and
+recovered 268. It made 106 positives newly unsafe and resolved 177.
+Of the 96 original incidents, 37 improved on whole misses, 48
+worsened and 11 tied. Nym cleared 361 clean alarms but introduced 41.
+Removing any one scenario family left GLiNER ahead on whole misses
+by 39 to 98. These counts describe the synthetic panel. The nine
+renderings are repeated measurements.
+
+The [stability analysis](desktop-stability.csv) shows why the count
+of distinct exposed values alone can mislead. GLiNER wholly missed
+142 different strings at least once and Nym 136. GLiNER missed seven
+person names and two organizations in every rendering. Nym missed
+12 and nine respectively. Six of those persistent misses were shared.
+For repeated values we take the worst mention per rendering. The
+counts of persistently missed individual mentions were also nine and 21. Neither model converted a value covered every time by the other
+into a whole miss every time.
+
+GLiNER left 416 whole person marks and 180 whole organization marks.
+Nym left 435 and 235. Of 1,242 multiword person marks, the first word
+survived intact 342 times with GLiNER and 409 with Nym. The last word
+survived 777 and 450 times respectively. These are positions, not
+labels for given names and surnames. On the plain inputs alone, Nym
+left both first and last words intact more often.
+
+### How much did the extra line reading transfer?
+
+Only 33 of 1,728 Nym outputs changed. Adding the supplemental reading
+recovered 19 whole misses in six incidents, resolved 12 unsafe positives
+and gained 351 marked UTF-16 units. We measured no new whole miss,
+newly unsafe document, lost position, new clean alarm or additional
+visible damage. All 19 whole recoveries came from the target style.
+The number of person strings covered in every rendering rose from
+32 to 41. The same 21 strings remained wholly exposed in every
+rendering. None of the plain-text whole misses went away.
+
+On the development stress panel the line policy recovered half the
+whole misses. Here it recovered 19 of 670, or 2.8%. The stress panel
+uses only person names and oversamples two-word names, including
+styles that split a name into two marks. It also supplied the tuning
+examples. We cannot apportion the drop between differences in the
+documents and selection on the development data. The incremental
+benefit is real on this panel but falls short of a model switch.
+
+### Does the best model stay the best?
+
+The answer depends on both the input adapter and the metric. Each
+row below compares the same underlying incidents across the same three
+positions. Raw and visible columns give GLiNER / Nym. Each style has
+687 marks and 288 positive documents.
+
+| Style                  | Raw whole | Visible whole | Raw unsafe | Visible unsafe |
+| ---------------------- | --------: | ------------: | ---------: | -------------: |
+| Plain                  |  42 / 139 |      42 / 139 |   48 / 135 |       48 / 135 |
+| Styled block           | 161 / 156 |      42 / 139 |  276 / 148 |       48 / 135 |
+| Highlighted values     | 393 / 375 |     103 / 156 |  285 / 255 |       76 / 144 |
+| Both styled conditions | 554 / 531 |     145 / 295 |  561 / 403 |      124 / 279 |
+
+The [earlier reversal](desktop-choice.md#checking-the-model-input-intervention-in-electron)
+reappeared on the styled subset, on both whole misses and unsafe
+documents. The raw whole-miss lead was fragile. Nym improved 40
+incidents, worsened 43 and tied 13. Removing the ten database
+incidents put GLiNER five whole misses ahead. The visible-input
+GLiNER lead survived every single-family omission by 98 to 144
+whole misses. On clean alarms Nym retained its advantage with both
+input policies. Across all three styles, GLiNER led on whole misses
+under both policies.
+
+For raw whole misses, Nym's difference from GLiNER is +97 on plain
+inputs, −5 on blocks and −18 on highlighted values. Giving the two
+styled conditions equal weight puts the tie at 97 / (97 + 11.5),
+or 89.4% styled input. The tie moves to 95.1% for blocks only or
+84.3% for highlighted values only. For unsafe documents the equal
+mix crosses at 87 / (87 + 79), or 52.4%. A workload between those
+two crossovers favors different models on the two measures. These
+are consequences of the observed counts under a specified mixture,
+not estimates of user traffic.
+
+Placement also matters. Across styles, Nym had 176 whole misses
+against GLiNER's 196 for standalone incidents. With the incident
+early in the longer log, the counts were 263 against 205. Late in
+the same filler they were 231 against 195. Changing placement also
+changes token position and surrounding text.
+
+### Why none of the input changes can ship as tested
+
+Reading visible text recovered 438 whole misses for GLiNER but
+introduced 29, lost 431 marked units and added 76 alarms. For Nym
+it recovered 267 but introduced 31, lost 376 units and added 50
+alarms. Replacing just ESC with a space for GLiNER recovered 435
+and introduced 15. It lost 468 marked units and added 57 alarms.
+All 15 newly whole misses occurred in already unsafe documents.
+A partial miss can become whole, or another mark in the document
+can already be unsafe. Zero newly unsafe documents does not rule
+out either regression.
+
+The [paired style transitions](desktop-style.csv) compare the
+same visible source positions against plain text. With visible
+model input, styling the block changed no mention's state for
+either model. Highlighting values changed 63 covered marks to
+whole misses for GLiNER and 17 for Nym. Another one and three
+respectively went from partial to whole. This residual occurs
+even when the semantic input is identical.
+
+## Diagnostic follow-up · Where did evidence disappear?
+
+After inspecting the raw and visible results, we planned a descriptive
+replay. Keep the six settings unchanged. Capture only prediction
+coordinates, detector, type and score from the two raw adapters in a
+separate experimental build. Run the existing policies on these
+predictions, then reproduce both the raw results and the visible-input
+results. For the latter, use the predictions of the corresponding plain
+document and project them onto the original source. Require every
+final output digest and scored record to match the frozen Electron
+pass. Report any mismatch before interpreting the replay.
+
+At each stage count a source occurrence as wholly missed if none of
+its letters or digits is covered. A partial miss leaves at least one
+letter or digit untouched. Compare these counts against the main
+scorer, which also handles output collisions and organization
+connectors. Count clean alarms from any range. The union of proposed
+ranges measures available evidence before resolution. It does not
+simulate an export. Include all detector types because a mislabeled
+span can still cover a value.
+
+GLiNER's adapter already applies its detector thresholds. Nym's adapter
+includes word alignment, joining, surname completion and technical
+filters. Its separate trial 147 policy can then suppress or add spans.
+The adapters are application components, so their outputs cannot
+establish an intrinsic ranking of the model weights.
+
+For a new whole miss with visible model input, compare plain and
+styled coverage with the same predictions. Count how often a
+prediction over the value crosses a style command, then test the
+previous bracket observation with the same prediction in an isolated
+semantic filter. This is a mechanism check. It cannot establish that
+changing a filter in the full pipeline would be safe. We will not use
+these observations to tune another candidate on this panel.
+
+## Supplemental screen · Technical controls
+
+After seeing the independent line results, we ran the same frozen
+policy on six existing development suites using single-threaded native
+Nym. This is a [sparse regression screen](name-readings-controls.csv).
+It counts opportunities to change an output. It does not estimate
+either pipeline's overall accuracy on the suites.
+
+Of 82,942 documents, 33,472 contained an eligible line. In 3,800 a
+line supplied at least one well-formed person prediction at 0.8 or
+above, ignoring support and duplication. Full-document inference
+on those inputs left only 106 with an additional prediction after
+support and duplicate checks. Of these, three came from service pairs,
+78 from the repeated-word suite and 25 from the precision suite.
+All had marked values. Only four results changed, all in the last
+suite. One whole miss was fully covered. No marked position was
+lost and no additional unmarked text changed. Five previous ranges
+disappeared. No intact range changed its type or fake.
+
+The [screen](../../scripts/studies/line-controls.ts) skips full
+inference when a line cannot supply an additional prediction, even
+with every support check relaxed. It evaluates both full outputs
+only when extra predictions remain. This is valid for this additive
+policy. The lack of any changed clean result follows from zero clean
+inputs receiving an additional prediction. It gives little evidence
+about the outcome when a clean input does receive one.
+
+```sh
+LESHY_LOAD=unknown LESHY_RUN=line-controls node --import ./scripts/record-timing.ts scripts/studies/line-controls.ts .benchmark/line-controls
+```
+
+## Worker controls and replication
+
+Both updated workers reproduced the earlier post-repair results on
+all 2,304 incidents. On the independent panel, the GLiNER study
+worker in raw mode reproduced the shipping worker exactly. Cached
+Nym reused 680 of 4,344 windows and matched the uncached run. Each
+[control](desktop-workers.csv) matched on output digests and every
+scored record. No inference failure, unexpected fallback or integrity
+violation occurred. All plain records in the visible and blank runs
+matched their original baselines. Accuracy runs shared the machine
+with other work. Do not compare their timings.
+
+Use the [earlier build procedure](desktop-choice.md#reproducing-the-paired-runs)
+with a fresh study directory. The disposable shell and supplementary
+worker were built at `1acd460`. The independent data and analysis
+are in the subsequent commits on this branch. Use the runner with
+the committed panel, local model files and Node 24.18.0. The worker
+experiments used Electron 44.12.2 on macOS arm64 with six WASM threads.
+Use Bash for the following commands. Nothing is installed in the
+shipping application.
+
+```sh
+set -eu
+unset ELECTRON_RUN_AS_NODE
+export LESHY_LOAD=unknown
+for job in nym-cache:incidents gliner:incidents gliner:independent nym-cache:independent nym-line:independent gliner-visible:independent nym-visible:independent gliner-blank:independent gliner-control:independent nym:independent; do
+  model=${job%:*}
+  suite=${job#*:}
+  runDesktopStudy "$model-$suite" e2e/desktop-choice.ts "$study" "$model" "$suite" "$dir/$model-$suite.json"
+done
+files=()
+for model in gliner nym-cache nym-line gliner-visible nym-visible gliner-blank; do
+  files+=("$dir/$model-independent.json")
+done
+node scripts/studies/transfer-style.ts "${files[@]}"
+pairs=()
+for model in gliner nym-cache gliner nym-line nym-cache nym-line gliner-visible nym-visible gliner gliner-blank gliner gliner-visible nym-cache nym-visible; do
+  pairs+=("$dir/$model-independent.json")
+done
+node scripts/studies/transfer-report.ts "${pairs[@]}"
+node scripts/studies/transfer-stability.ts "${pairs[@]}"
+```
+
+For the worker table use [the paired table script](../../scripts/studies/desktop-table.ts)
+with label, before and after triples. Compare the earlier repaired
+incident runs to the first two runs above. For the independent controls
+compare `gliner` to `gliner-control` and `nym` to `nym-cache`.
