@@ -639,3 +639,127 @@ node scripts/studies/desktop-latency.ts "${edits[@]}"
 node scripts/studies/desktop-report.ts "$dir"/a-{nym-cache,nym-line}-edits.json
 unset LESHY_SAMPLE_BASELINE
 ```
+
+## The engine reversed the order on the same proposed spans
+
+The [adapter trace](desktop-trace.csv) reproduced every final output
+and scored record in all four Electron passes. The source-only
+measurement counts all letters and digits, including the connector
+`i` in the synthetic organization `Kropla i Głaz`. That value
+accounted for all differences from the main scorer, which ignores
+this connector. Six GLiNER raw marks and nine GLiNER visible marks
+differed in state. None differed for Nym.
+
+The following counts use the same source-only definition from start
+to finish. The adapter column counts marks that none of the proposed
+ranges touched on a letter or digit. The next two columns count marks
+that lost their last covered letter or digit, or gained their first,
+during subsequent processing. The last column counts whole misses
+after resolution and replacement. The separate trial 147 policy
+changed no whole-miss state on these passes.
+
+| Raw input     | Adapter misses | Lost last coverage | Gained first coverage | Final misses |
+| ------------- | -------------: | -----------------: | --------------------: | -----------: |
+| GLiNER plain  |             35 |                 11 |                     4 |           42 |
+| Nym plain     |            144 |                  6 |                    11 |          139 |
+| GLiNER styled |            455 |                124 |                    28 |          551 |
+| Nym styled    |            563 |                  5 |                    37 |          531 |
+
+On styled inputs GLiNER started with 108 fewer whole misses and
+finished with 20 more. The primary scorer puts that final difference
+at 23. The reversal occurred without changing the predictions. On
+plain inputs the ordering held. On all inputs together, GLiNER
+proposed at least one span on 778 clean documents and changed 406.
+Nym's corresponding counts were 86 and 86. A proposed range alone
+says nothing about whether a resulting pseudonym would preserve syntax.
+
+On the complete raw panel, 659 of Nym's 670 whole misses had no
+adapter evidence touching a marked letter or digit. Only 11 lost
+the last such coverage downstream. Nym would need another source
+of evidence for most of these misses. The adapter has already decoded
+the winning label and applied several filters, so these numbers say
+nothing about whether other labels had useful scores.
+
+### A control for the style bracket
+
+With visible model input, highlighting individual values introduced
+64 GLiNER and 20 Nym whole misses compared with the same plain
+records. In 63 and 17 cases respectively a projected prediction
+overlapped the mark and contained a style command. In every one
+of those cases, at least one such prediction failed to cover a letter
+or digit in the isolated semantic filter and did cover one after we
+substituted a space for the opening bracket in its escape sequence.
+The score and offsets stayed fixed. The control deliberately breaks
+the style command. It omits competing spans, key values and structural
+syntax. It therefore demonstrates a reproducible rejection mechanism,
+without estimating the impact of a production repair.
+
+For comparison, only 10 of the 480 new raw GLiNER whole misses
+relative to plain text showed this bracket effect. No raw Nym miss
+did. Which stage warrants attention depends on which text the
+adapter reads.
+
+### Repeating the trace
+
+Use a second disposable build with the study worker and runner at
+`8f6254f`. Only the fixed synthetic panel supports trace capture. The
+worker returns spans without text. In the Nym run it records them
+before applying trial 147. Keep the original result files in `$dir`
+and point `$probe` at the second study directory name.
+
+```sh
+for model in gliner nym; do
+  runDesktopStudy "$model-trace" e2e/desktop-choice.ts "$probe" "$model-trace" independent ".benchmark/$probe/$model-trace.json"
+done
+node scripts/studies/transfer-trace.ts \
+  ".benchmark/$probe/gliner-trace.json" "$dir"/{gliner,gliner-visible}-independent.json \
+  ".benchmark/$probe/nym-trace.json" "$dir"/{nym-cache,nym-visible}-independent.json
+```
+
+## Editing several candidate lines
+
+The [second timing test](desktop-batch-latency.csv) used shorter
+logs with nine lines after a header. The last line has a highlighted
+name or technical value. Changing the case of one earlier label makes
+the last line the eighth or ninth eligible line at the same offset.
+We used the 24 development names and 24 controls in both positions.
+Each of the 96 sequences has an original, a header change, a change to
+one eligible line, a batch change to all eligible lines and an undo.
+Only the first eight eligible lines get a supplemental reading.
+
+| Revision    | Cached Nym median ms | Plus line median ms | Extra cache hits per request |
+| ----------- | -------------------: | ------------------: | ---------------------------: |
+| Header only |              50 / 50 |             68 / 69 |                            8 |
+| One line    |              50 / 50 |             76 / 76 |                            7 |
+| Batch       |              50 / 50 |           132 / 132 |                            0 |
+
+All comparisons use 96 requests per revision per pass. The cost
+remained measurable even with eight cache hits. Window reuse still
+requires tokenizing and decoding each line and yielding between
+windows. We did not isolate those costs. All outputs repeated and
+all undos matched. CPU idle fractions before launch ranged from
+81.1% to 91.9%. AC power and nominal thermal readings held at both
+endpoints. As in the longer test, other host work remains unknown.
+The second line pass exited about 72 seconds after the last measured
+response. The recorder retained this interval. These figures measure
+worker requests only, excluding process teardown.
+
+The [coverage comparison](desktop-batch-edits.csv) changed exactly
+five of 480 outputs, the five revisions of one name in eighth
+position. All five went from partial to covered. No other document
+changed. The ninth line did not benefit. The full-document model
+also sees the capitalization change. Compare policies within each
+condition, not as though the prompts were identical across positions.
+
+```sh
+export LESHY_SAMPLE_BASELINE=1
+batch=()
+for step in a-nym-cache a-nym-line b-nym-line b-nym-cache; do
+  file="$dir/$step-line-edits.json"
+  runDesktopStudy "$step-line-edits" e2e/desktop-choice.ts "$study" "${step#*-}" line-edits "$file"
+  batch+=("$file")
+done
+node scripts/studies/line-latency.ts timing "${batch[@]}"
+node scripts/studies/line-latency.ts quality "${batch[0]}" "${batch[1]}"
+unset LESHY_SAMPLE_BASELINE
+```
