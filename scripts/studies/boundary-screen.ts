@@ -44,7 +44,7 @@ interface Entry {
 const config = resolveConfig();
 // Isolate the last step so alternate resolutions use the exact production
 // generator, collision handling, leftovers and source/output mapping.
-const renderer = async () => {
+export const boundaryRenderer = async () => {
   const root = mkdtempSync(".benchmark/boundary-render-");
   cpSync("src/core", root + "/core", { recursive: true });
   const file = root + "/core/engine.ts";
@@ -53,7 +53,8 @@ const renderer = async () => {
   assert.equal(source.split(needle).length, 2);
   writeFileSync(file, source.replace(needle, "const spans = await context.semantic!(input);"));
   const render: typeof scrub = (await import(pathToFileURL(file).href)).scrub;
-  return (input: string, spans: Span[]) => render(input, { config, semantic: async () => spans });
+  return (input: string, spans: Span[], settings = config) =>
+    render(input, { config: settings, semantic: async () => spans });
 };
 
 const analyze = (row: Case, result: ScrubResult) => {
@@ -149,7 +150,7 @@ const main = async () => {
     }
   }
   const results = new Map<string, Counts>();
-  const render = await renderer();
+  const render = await boundaryRenderer();
   for (const suite of suites) {
     const rows = boundaryCases(suite);
     const batch = entries.filter((e) => e.suite === suite || !e.suite);
