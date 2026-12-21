@@ -4167,3 +4167,33 @@ changes. It also left the same personal text exposed. The [study](crossing/READM
 discusses the cost of showing a shorter source range than the one
 used to generate the fake. These follow-ups were designed after
 observing the failures and need independent evaluation.
+
+## Restoring punctuation can break Keep without changing a single fake
+
+The [independent separator study](separator-validation/README.md)
+restored a separator and whitespace after generating each pseudonym.
+In a colored log, the detector matched `: Idra`. Restoring the colon
+and space caused the UI to send `Idra` to Keep. The replacement stayed
+visible after the scan, even with `Idra` in the Kept list. Both desktop
+views reproduced the error. The resolver can protect an exact candidate
+before merging spans. A shorter highlight need not be such a candidate.
+
+Across two synthetic panels, 876 of 883 previously effective Keep
+requests failed. Sending the original text to the candidate worked in
+all 883 cases. Retrospectively, the seven successes on the shorter
+text were exactly the seven cases with a raw prediction at those
+bounds. In a [controlled replay](../../tests/separator-validation.test.ts),
+adding an exact prediction for `Idra` alongside `: Idra` left both
+initial scrub results identical and changed Keep from failure to
+success. A constructed repeat also showed
+that identical displayed text can hide two different generation inputs
+in one document.
+
+The earlier development suites measured zero marked units released.
+Adding inverted names and private display aliases yielded losses in 89
+of 18,432 renderings, all punctuation and spaces. No new letter or digit
+was exposed. Treating every separator inside a display identity as
+private is a policy choice. Even on the 794 external restorations,
+all 794 shortened Keep requests failed. The [methods](separator-validation/methods.md)
+give the scope and reproduction commands. Repeated renderings of 48
+layouts do not estimate the error rate on user documents.

@@ -1,0 +1,84 @@
+{
+  "version": "44.12.2",
+  "requests": 4008,
+  "panels": [
+    {
+      "suite": "separator-infra",
+      "corpus": "c6b55800da07ceebeac4c25193e7a3d134c96356221f84693ec4ee5990df4a7b",
+      "pairedOutputs": "3899b8f9a7f5624178f8f32784918940549844f1c37002f6337897b0f19d762a",
+      "mappings": [
+        {
+          "highlights": 51,
+          "multiple": 16
+        },
+        {
+          "highlights": 51,
+          "multiple": 16
+        }
+      ]
+    },
+    {
+      "suite": "separator-product",
+      "corpus": "be6a43d83822c193d3deefd9f22b255eabc08b74991b8b006dc3827d86c84e6c",
+      "pairedOutputs": "a31a7d1477dd2c6beb51418d1c72eb7e50ff739e247be362a1a67caf71d10073",
+      "mappings": [
+        {
+          "highlights": 43,
+          "multiple": 9
+        },
+        {
+          "highlights": 43,
+          "multiple": 9
+        }
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "mode": "original",
+      "outputs": "cac42c46395e9f45047bf72ae158113677c683c5bd9d98dbb559c7fcd722b18e",
+      "reference": "cac42c46395e9f45047bf72ae158113677c683c5bd9d98dbb559c7fcd722b18e",
+      "summary": [
+        {
+          "suite": "separator-infra",
+          "unique": 546,
+          "changed": 518,
+          "undo": 271,
+          "mismatches": 0,
+          "corrections": 1623
+        },
+        {
+          "suite": "separator-product",
+          "unique": 362,
+          "changed": 342,
+          "undo": 180,
+          "mismatches": 0,
+          "corrections": 1026
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "outputs": "a284e31d6604c88fbb7a96c2615fa3ebf1d9d8b8cd2277871f95d0f43db79e73",
+      "reference": "a284e31d6604c88fbb7a96c2615fa3ebf1d9d8b8cd2277871f95d0f43db79e73",
+      "summary": [
+        {
+          "suite": "separator-infra",
+          "unique": 546,
+          "changed": 518,
+          "undo": 271,
+          "mismatches": 0,
+          "corrections": 1623
+        },
+        {
+          "suite": "separator-product",
+          "unique": 362,
+          "changed": 342,
+          "undo": 180,
+          "mismatches": 0,
+          "corrections": 1026
+        }
+      ]
+    }
+  ]
+}

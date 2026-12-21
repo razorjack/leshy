@@ -138,5 +138,9 @@ export const effects = (row: Case, original: ScrubResult, candidate: ScrubResult
     ownerKeepFailed: 0,
     newOwnerFailures: 0,
     redactFailed: 0,
+    exactPrediction: 0,
+    exactKeepFailed: 0,
+    externalKeepFailed: 0,
+    conflictingDocuments: 0,
   };
 };

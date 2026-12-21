@@ -85,6 +85,17 @@ it("exports the projected text and reproduces the ineffective Keep action on its
   expect(session.input).toBe("");
 });
 
+it("can reverse Keep with a second prediction while both initial results stay identical", async () => {
+  const { input } = separatorCases("infra").find((r) => r.id === "rollout-shell/0/person/block")!;
+  const one = [prediction(input, ": Idra")];
+  const two = [...one, prediction(input, "Idra")];
+  const initial = await correct(input, one, {});
+  expect(await correct(input, two, {})).toEqual(initial);
+  const keep = { keep: ["Idra"] };
+  expect((await correct(input, one, keep)).candidate).toEqual(initial.candidate);
+  expect((await correct(input, two, keep)).candidate.output).toBe(input);
+});
+
 it("counts lost punctuation inside one identity even if no letter is exposed", async () => {
   const input = "\x1b[36mreview | Rivera, Nadia | idle\x1b[0m";
   const mark = prediction(input, "Rivera, Nadia");

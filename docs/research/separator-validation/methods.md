@@ -135,3 +135,14 @@ sent a termination signal. Both candidate checks then completed and
 the runner exited successfully. The [session test](../../../tests/separator-validation.test.ts)
 exercises Copy and Copy and Clear with a stub worker using a constructed
 prediction and a mock clipboard. No test writes to the system clipboard.
+
+## Retrospective checks
+
+After seeing seven successful Keep requests, we counted raw semantic
+predictions whose start and end equal the shorter highlight
+(`exactPrediction`), failed actions among those (`exactKeepFailed`),
+and failures on external prefixes (`externalKeepFailed`).
+`conflictingDocuments` counts changed documents where a moved range
+shares its displayed string with a differently replaced span in the same
+document. We reran replay from the same captures. Both request files
+matched byte for byte and all original columns were equal.

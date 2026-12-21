@@ -139,6 +139,14 @@ for (const [i, row] of rows.entries()) {
       values.shownKeepFailed += +shownFailed;
       values.newKeepFailed += +(!oldFailed && shownFailed);
       values.redactFailed += +!manual(redact.candidate, s);
+      // Retrospective checks on the exceptions to the Keep regression.
+      const exact = predictions.some((p) => p.start === s.start && p.end === s.end);
+      const outside = !row.gold.some((g) => g.start < s.start && g.end > hit.start);
+      values.exactPrediction += +exact;
+      values.exactKeepFailed += +(exact && shownFailed);
+      values.externalKeepFailed += +(outside && shownFailed);
+      if (next.some((n, k) => n.text === s.text && candidate.replacements[k]!.fake !== fake))
+        values.conflictingDocuments = 1;
       if (!salt)
         for (const issue of [
           "lost",

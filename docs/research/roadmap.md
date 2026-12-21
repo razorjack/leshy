@@ -27,14 +27,14 @@ Keep GLiNER X-Small as the desktop default. The [boundary study](boundaries/READ
 recovered all 14 known coordinate regressions in replay, but added
 collateral replacements. Neither panel is blind.
 
-1. **Validate separator restoration after generation.** The
-   [crossing study](crossing/README.md) isolated a formatting repair
-   that preserves existing fakes. Before adopting it, decide how to
-   represent the original generation range alongside a shorter
-   highlight. Test independent examples, escaped values, manual keep
-   and redact, copy behavior and separators inside real identities.
-   Keep automatic name completion experimental. Test independent
-   role evidence before proposing tails for human review.
+1. **Separate what users see from what Keep matches.** The
+   [independent validation](separator-validation/README.md) rejected
+   separator restoration. Preserve the original match for generation
+   and corrections. Test a separate highlight range with repeated
+   names under different punctuation. Require independent evidence
+   of a field boundary before releasing punctuation. Verify edits,
+   both Keep controls and private labels on fresh layouts. Keep
+   automatic name completion experimental.
 2. **Reduce false positives without silent releases.** Treat disagreements
    about captions and terminal locations as possible review cues.
    Compare review load and silent exposures at a fixed budget against
@@ -190,6 +190,15 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+### December 21 · Independent validation of separator restoration
+
+The [frozen study](separator-protocol.md) changed 860 of 18,432
+synthetic inputs. It released punctuation inside 89 private labels
+and broke 876 of 883 Keep actions. Both [Electron workers](separator-validation/worker.json)
+matched replay. The [notebook](observations.md#restoring-punctuation-can-break-keep-without-changing-a-single-fake)
+records why the original range matters. Treat both panels as open
+development data from now on.
+
 ### December 21 · Crossing replacements and separator recovery
 
 The [seven policies](crossing/README.md) separated name coverage
@@ -199,7 +208,7 @@ The [notebook](observations.md#fewer-crossing-predictions-can-mean-worse-displac
 records the displacement experiment and how repeat propagation can
 reconstruct a removed error. The output-only repair preserved the
 measured mappings and matched [Electron](crossing/worker.json).
-It remains a research candidate.
+The [subsequent validation](separator-validation/README.md) rejected it.
 
 ### December 21 · Independent validation of single-name expansion
 
