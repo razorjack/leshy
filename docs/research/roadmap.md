@@ -22,10 +22,11 @@ explain a difference between the two desktop candidates.
 
 ### Next desktop session
 
-Read the [article review and replication plan](article-review.md) before
-requesting the next panel. Its author has supplied the [manifest](blind-manifest.txt)
-only. Test the scoring and replay on old data, then commit the protocol
-before opening the new cases. Keep this comparison separate from tuning.
+The [paired protocol](sealed-protocol.md) is frozen in `6c56351`.
+The historical rehearsal reproduced all 48 desktop comparison rows.
+The author still holds the fresh panel. Verify the [manifest](blind-manifest.txt)
+before parsing, run the four Electron passes and report every result
+under the frozen protocol. Keep this comparison separate from tuning.
 
 Keep GLiNER X-Small in production. Nym Small remains an experimental
 desktop candidate. The [independent comparison](desktop-transfer.md)
@@ -165,6 +166,22 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+### December 21 · Repeat evidence and measurement
+
+- [Historical stage replay](replication-history.csv) shows that the
+  direction of a change can be more stable than the final winner.
+  Check both incident and mention weighting on the sealed panel.
+- [Disjoint additions](repeat-interventions.md) reproduced remote losses
+  on three adapters. Test preserving distinct pre-merge evidence while
+  retaining joined names. Check mixed content and mappings before any
+  production change.
+- [Template observer](observer-study.md) improved over the fixed guess
+  on two of four variable diagnostics. Test several independent words
+  per program, collisions inside variable arguments and wider candidate
+  sets before making a broader disclosure claim.
+
+### Earlier studies
 
 - [Blinded desktop follow-up](desktop-transfer.md) compared 96 new
   incident pairs under six frozen settings, checked worker lifecycle

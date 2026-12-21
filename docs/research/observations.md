@@ -3604,3 +3604,47 @@ includes the reproduction and explains a separate 21-unit discrepancy
 between raw and visible excess. These are exploratory source-range
 counts across nine renderings of 96 incidents. Verify the copied text
 in fresh exports and count incidents separately before generalizing.
+
+## Weighting incidents equally can change the winner on styled logs
+
+Two replays of the December 20 traces reproduced all 48 original
+GLiNER versus cached Nym desktop rows. With one source score, whole-block
+styling gave GLiNER 96 whole misses against 165 for Nym at the adapter,
+then 158 against 156 after replacement. Weight each incident equally
+instead of each mention and the final Nym minus GLiNER gap changes
+from −0.29 to +0.58 percentage points. Equal family weights give +0.30.
+The gap still moved toward Nym under every single-family omission.
+Of 96 incidents, 22 moved toward Nym, two toward GLiNER and 72 tied
+on the change in gap.
+
+See the [stage counts](replication-history.csv) and [protocol](sealed-protocol.md).
+For this historical replay use suite `independent` with the December 20
+raw workers and their traces. It describes a synthetic panel already
+used for development. The planned fresh comparison uses all 12 new
+families and reports both weighting choices, whatever the result.
+
+## Disjoint predictions can still compete for repeat coverage
+
+A correct addition can join a nearby name and remove its value as
+a source of repeat evidence. The [controlled study](repeat-interventions.md)
+found 23 remote losses in 220 disjoint additions across slash and
+comma layouts on the demo follow-up. Every loss was full to whole.
+With pipe and newline layouts none of 235 disjoint additions lost
+coverage. Disabling only gap merging restored the lost positions on
+the same predictions but introduced new unsafe documents on historical
+desktop inputs. These are deliberately constructed collisions.
+
+A technical line with no final replacements can still supply repeat
+evidence. In 44 GLiNER joined-reference cases removing such evidence
+uncovered the entire reference while the technical line stayed intact.
+Auditing final replacements alone misses this dependency.
+
+## A diagnostic template can help distinguish two possible surnames
+
+An [observer](observer-study.md) given the template and only the
+exported program line chose correctly between two surnames in 48 of
+64 assignments. A fixed guess scored 32. Only two of four variable
+templates supplied the advantage. Excluding the name line from repeat
+evidence reduced desktop accuracy to 33 but also broke all 11 observed
+surname matches on genuine references at the default salt. The names
+were deliberately chosen for collisions. No real-world rate follows.

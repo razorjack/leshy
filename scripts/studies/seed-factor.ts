@@ -19,14 +19,19 @@ type Lab = {
   omit: (region: Region | undefined) => void;
 };
 
-// Instrument only a disposable copy. The input, model evidence, settled
-// spans and precedence decisions are identical before findRepeats.
-export const seedLab = async (): Promise<Lab> => {
+// Instrument only a disposable copy. By default omit seeds at findRepeats.
+// The separate adjacency check disables gap merges before settlement.
+export const seedLab = async (disableGlue = false): Promise<Lab> => {
   mkdirSync(".benchmark", { recursive: true });
   const dir = mkdtempSync(".benchmark/seed-lab-");
   cpSync("src/core", dir + "/core", { recursive: true });
   const file = dir + "/core/detect/resolve.ts";
-  const code = readFileSync(file, "utf8");
+  let code = readFileSync(file, "utf8");
+  if (disableGlue) {
+    const test = "GLUE.test(input.slice(previous.end, span.start))";
+    if (code.split(test).length !== 2) throw Error("Unexpected merge test");
+    code = code.replace(test, "false");
+  }
   const call = "findRepeats(settledSpans, input, {";
   if (code.split(call).length !== 2) throw Error("Resolver changed");
   const hook = `
@@ -87,6 +92,8 @@ const totals = () => ({
   eligible: 0,
   crossing: 0,
   localMasked: 0,
+  lostWithoutLocalMask: 0,
+  lostWithSameLocalMask: 0,
   localChanged: 0,
   onFull: 0,
   offFull: 0,
@@ -158,6 +165,10 @@ const study = async (backend: string, dir?: string) => {
     group.fullToWhole += Number(onMask.every(Boolean) && !offMask.some(Boolean));
     if (delta.lost) {
       group.lost++;
+      group.lostWithoutLocalMask += Number(local(on).length === 0);
+      group.lostWithSameLocalMask += Number(
+        digest(mask(on, control)) === digest(mask(off, control)),
+      );
       const set = labels.get(relation!) ?? new Set<string>();
       labels.set(relation!, set.add(label!));
       group.labels = set.size;
