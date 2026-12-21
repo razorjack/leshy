@@ -1,0 +1,26 @@
+{
+  "alignedOutputs": "cafdbd057b5201fc68ac14b9afb2807edf8a3ad8cd2bb4db9e213c0f564e5ebd",
+  "blockIncidents": {
+    "clearedIncomplete": 89,
+    "originalLoss": 12,
+    "clearedWhole": 15,
+    "nymGain": 6,
+    "originalGain": 2,
+    "alignedGain": 2,
+    "alignedLoss": 2,
+    "newWhole": 1
+  },
+  "leading": {
+    "\"": 32,
+    "[": 9,
+    "other": 1,
+    ">": 1
+  },
+  "outcomes": {
+    "originalLossTo-covered": 41,
+    "desktopOnlyWithLiteral": 1,
+    "originalLossTo-word": 1,
+    "newWhole-word-org-colon-plain-whole": 3,
+    "originalLossTo-whole": 1
+  }
+}

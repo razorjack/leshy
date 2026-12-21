@@ -86,6 +86,10 @@ const main = async () => {
   const outputs: string[] = [];
   const lost = new Map<string, Set<string>>();
   const leading = new Map<string, number>();
+  const outcomes: Record<string, number> = {};
+  const tally = (key: string) => {
+    outcomes[key] = (outcomes[key] ?? 0) + 1;
+  };
   for (const [i, row] of rows.entries()) {
     const entry = entries[i]!;
     assert.equal(entry.input, digest(row.input));
@@ -142,7 +146,23 @@ const main = async () => {
             original.ranges.map(([start, end]) => ({ start, end })),
           ),
         );
-        if (old !== "whole" && b === "whole") remember("newWhole");
+        if (old === "whole" && state(row.input, m, mask(row.input, g.trace[i]!)) !== "whole")
+          tally("originalLossTo-" + b);
+        if (
+          b !== "whole" &&
+          record.wholeIndexes.includes(j) &&
+          result.output.includes(row.input.slice(m.start, m.end))
+        )
+          tally("desktopOnlyWithLiteral");
+        if (old !== "whole" && b === "whole") {
+          remember("newWhole");
+          const plain = rows[i - 1]!;
+          assert.equal(plain.id, row.id.replace(/block$/, "plain"));
+          const ranges = g.records[i - 1]!.ranges.map(([start, end]) => ({ start, end }));
+          const counterpart = state(plain.input, plain.gold[j]!, mask(plain.input, ranges));
+          const colon = row.input[m.end] === ":" ? "colon" : "other";
+          tally(["newWhole", old, m.type, colon, "plain", counterpart].join("-"));
+        }
         if (old === "whole" && b !== "whole") remember("clearedWhole");
         if (old === "covered" && b !== "covered") remember("newIncomplete");
         if (old !== "covered" && b === "covered") remember("clearedIncomplete");
@@ -170,10 +190,13 @@ const main = async () => {
     prefix + "-roles.csv",
     ["format,arm,role," + Object.keys(blank()).join(","), ...lines, ""].join("\n"),
   );
-  console.log({
+  const audit = {
     alignedOutputs: digest(outputs),
     blockIncidents: Object.fromEntries(Array.from(lost, ([k, v]) => [k, v.size])),
     leading: Object.fromEntries(leading),
-  });
+    outcomes,
+  };
+  writeFileSync(prefix + "-audit.json", JSON.stringify(audit, null, 2) + "\n");
+  console.log(audit);
 };
 if (import.meta.main) await main();

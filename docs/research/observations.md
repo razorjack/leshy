@@ -4001,3 +4001,38 @@ for (const [i, row] of rows.entries()) {
 console.log(counts);
 JS
 ```
+
+## Correct coordinates can expose a field that a wrong boundary partially hid
+
+The [fixed-score replay](coordinates/README.md) traced every original
+December 21 block loss on the frozen desktop engine. Forty-one of 43
+lost their last coverage in the noise filter. Ignoring only the bracket
+in ANSI commands changed zero block outputs. Ignoring all punctuation
+checked by that predicate restored some coverage on all 41 but left
+full coverage at 30 of 447. A remapped word lookup with the original
+filter brought it to 435. The [upstream probe](coordinate-upstream.md)
+also reproduces the shift on a two-word name with identical tensors.
+
+The same lookup introduced three whole misses. The original prediction
+stopped inside an organization name. The corrected span ended just
+before a colon, so the engine classified it as a field name. All three
+placements of one incident reproduced the failure. It also occurred
+in plain text. Bypassing the field-name check restored all three, cost
+four additional control alarms and damaged unmarked text in four
+more positives. In a separate failure, one fully covered person still
+appeared literally in the output. Score exported text alongside offsets.
+
+The [stage paths](coordinates/sealed-paths.csv) also separate recovery
+by repeated mentions from the extra Nym detectors. Ten of 19 Nym
+recoveries first appeared during repeat filling. Nine appeared at
+detector combination. Six of those nine disappeared when the two
+contextual detectors were removed. All 19 were people. Interpreting
+these as a benefit of the model alone would count configuration effects
+and ignore the number of initial misses available for recovery.
+
+Use the [reproduction commands](coordinates/README.md#verification-and-reproduction)
+to compare both decodes, the matched bypasses and the independent source
+mask recount. The panels were open when we designed the intervention.
+The bypasses diagnose these inputs. Before adopting a repair, test new
+labels and organization names on both sides of delimiters and match
+the control alarm budget on development data.

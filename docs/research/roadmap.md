@@ -13,8 +13,8 @@ requires a separate decision.
    current pipelines under the [decision protocol](desktop-choice.md).
 2. The [unpublished draft of Does the Best Model Stay the Best After
    Engineering the Pipeline?](drafts/model-ranking.md) covers the paired
-   traces and replication. First measure how much the coordinate defect
-   explains. Compare false-alarm budgets on development data before
+   traces and replication. Include the [fixed-score comparison](coordinates/README.md)
+   alongside the original results. Compare false-alarm budgets on development data before
    using fresh incidents for model selection.
 
 Prefer new incident formats and structural repairs over expanding word
@@ -23,31 +23,22 @@ explain a difference between the two desktop candidates.
 
 ### Next desktop session
 
-Keep GLiNER X-Small in production. In the [December 21 replication](sealed-results.md)
-the gap moved toward Nym Small, but GLiNER still missed fewer whole
-mentions on the primary comparison. Nym reduced false alarms and
-partial misses. On plain inputs it introduced 63 whole misses and
-recovered seven. This reinforces the [earlier comparison](desktop-transfer.md).
-Treat both opened panels as regression material from now on.
+Keep GLiNER X-Small as the desktop default. The [coordinate
+replay](coordinates/README.md) found a large avoidable coverage loss.
+The isolated correction still introduces exposures, so keep it
+experimental. Both panels are now regression material.
 
-### Priorities after manuscript review
-
-1. **Test the boundary explanation.** The [one-word comparison](observations.md#gliner-proposals-often-start-and-end-one-word-early-on-styled-blocks)
-   matched most styled proposals at annotated mentions. Freeze the
-   diagnostic and predictions before a new replay. Capture GLiNER scores
-   per window on both panels, including plain counterparts and controls.
-   Verify that the original decoder reproduces the saved worker records.
-   Change only the mapping from encoded words to source offsets, keeping
-   the grid, scores, window ownership, thresholds and engine fixed.
-   Keep the [visible-input experiment](desktop-transfer.md#does-the-best-model-stay-the-best)
-   separate because it changes what the model reads.
-2. **Locate the losses and gains.** Follow the original 43 GLiNER losses
-   and 19 Nym recoveries on the second panel. Count which persist and
-   which new ones appear. Compare empty proposals under both configurations
-   and test Nym's selector and extra contextual detectors separately.
-   Report recoveries per initial whole miss and losses per initially
-   touched mention. Check technical controls, damaged text, mappings and
-   output integrity before considering a production change.
+1. **Make the corrected boundaries safe.** Compare an aligned lookup,
+   a compacted grid and visible-text inference as separate interventions.
+   Preserve exact source ownership across windows and style commands.
+   Include organization labels followed by colons, internal style changes,
+   competing technical keys, linked replacements and output collisions.
+   Track new exposures even when a whole document already fails.
+2. **Control the false-alarm budget.** Tune on development material.
+   Compare shared settings and per-model policies with similar rates of
+   control damage. Include a plain-text control and report organization
+   and person results separately. Removing all lone-span cutoffs cost
+   117 additional control alarms on the December 21 aligned blocks.
 3. **Revise the article around the measured mechanism.** Show plain and
    styled results together, including full, partial and whole misses,
    surviving words and [role mix](observations.md#the-mix-of-people-and-organizations-can-change-the-winner-on-styled-blocks).
@@ -197,6 +188,15 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+### December 21 · GLiNER source coordinates
+
+The [frozen diagnostic](coordinate-protocol.md) and [results](coordinates/README.md)
+trace individual gains and losses, check the original Electron records
+and separate Nym selection from resolver settings. The [upstream
+reproduction](coordinate-upstream.md) exercises the two related
+JavaScript decoders with the same tensors. The next comparison needs
+a repair that also addresses the newly exposed source offsets.
 
 ### December 21 · Repeat evidence and measurement
 

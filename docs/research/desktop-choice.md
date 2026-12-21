@@ -9,6 +9,15 @@ mentions against GLiNER's ten. The [December 20 follow-up](desktop-transfer.md)
 also found recurring whole misses. Maintain Nym as an experimental
 candidate while investigating the plain-text coverage gap.
 
+The [fixed-score replay](coordinates/README.md) strengthens that
+recommendation. After correcting the word lookup, GLiNER had fewer
+whole misses on both styled-block panels, including the one where
+Nym had narrowly led. Nym still preserved more technical text. Hold
+the correction for further testing. It introduced three new block
+whole misses per panel and eight more on individually highlighted
+values on December 20. The next comparison needs both a regression
+check for those exposures and comparable control alarm budgets.
+
 ### Before the independent comparison
 
 Keep GLiNER X-Small as the desktop default for now and maintain Nym
