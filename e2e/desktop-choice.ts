@@ -27,7 +27,8 @@ const variants = new Map([
 ]);
 if (!model || !variants.has(model)) throw Error("Unknown study model");
 const capture = model.endsWith("-trace");
-if (capture && suite !== "independent") throw Error("Trace only the fixed synthetic panel");
+if (capture && suite !== "independent" && suite !== "sealed")
+  throw Error("Trace only the fixed synthetic panel");
 const root = resolve(".benchmark", study, "desktop");
 const files = readdirSync(join(root, "dist/assets")).filter((file) =>
   model === "gliner" ? /^detect\.worker-.*\.js$/.test(file) : file === "nym.worker.js",

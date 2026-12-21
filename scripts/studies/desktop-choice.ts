@@ -15,6 +15,7 @@ import { scriptReferences } from "./script-references.ts";
 import { lineEdits } from "./line-edits.ts";
 import { shiftCases } from "./shift.ts";
 import { terminalCases } from "./terminal.ts";
+import { sealedPanel } from "./sealed-panel.ts";
 import { transferPanel } from "./transfer-panel.ts";
 import { variableLogs } from "./variable-logs.ts";
 import { editCases } from "./worker-edits.ts";
@@ -36,6 +37,7 @@ const alignmentCases = (): Case[] => {
 
 const suites = new Map<string, () => Case[]>([
   ["independent", transferPanel],
+  ["sealed", sealedPanel],
   ["shift", shiftCases],
   ["line-edits", lineEdits],
   ["shift-short", () => shiftCases().filter((row) => row.id.startsWith("short/"))],
