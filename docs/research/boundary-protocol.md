@@ -1,0 +1,63 @@
+# Which GLiNER corrections can we keep?
+
+Development is complete for the first screen. Freeze these choices before
+examining the new challenge, transfer, painted or broad regression results.
+Some predictions are already cached. Both December panels are open,
+including their original error analyses. This is a regression test.
+No new blind sample or speed claim is involved.
+
+## Decision
+
+Compare each result to the original GLiNER X-Small pipeline, not just
+the failed coordinate patch. Require no lost marked UTF-16 positions,
+no new whole misses, unsafe documents, clean alarms, broken integrity
+checks or style changes. Check visible damage on positives, changes to
+existing mappings and literal collisions separately. Count reductions
+against the original and the aligned alternative. Report incident and
+role ambiguity, including cases where the same literal is sensitive in
+one context and technical in another. A failed arm stays experimental.
+
+## Frozen alternatives
+
+The [capture](../../scripts/studies/boundary-capture.ts) compares the
+original and aligned lookups on one score grid. A second inference
+shortens the grid to the number of token-emitting words and rebuilds
+span indices. The visible alternative runs detection and resolution
+on text without SGR commands, then projects accepted spans to source
+coordinates. Use the archived WebAssembly captures for both December
+panels, which have no compact-grid pass. All other suites use native
+ONNX. Keep model assets, thresholds and generator settings fixed.
+
+A [second prompt](../../scripts/studies/boundary-contrast.ts) on the
+visible input appends four labels to the standard list. Treat a technical
+classification as competing evidence. Scores across prompts are heuristic.
+The [policies](../../scripts/studies/boundary-policy.ts) operate after
+resolution to isolate a lost match from changes in repeat detection.
+
+- **Precision** drops a weak unlinked semantic span below 0.8 if a
+  technical vote encloses it at 0.5 or above with margin at least 0.05
+  and no overlapping identity vote. This was the lowest setting with
+  zero lost positions on all four development suites.
+- **Joint** adds visible semantic spans scoring at least 0.9 and supported
+  by a nontechnical vote at identical endpoints before applying precision.
+  The original spans keep coverage through containment or gap filling.
+  This setting cleared many misses on short shifts but still introduced
+  a control alarm on development incidents.
+- **Add** restricts additions to multiword person predictions on styled
+  inputs with a second score of at least 0.8. An addition must be disjoint
+  or extend one unlinked semantic person range. Never cut a name around
+  another replacement.
+- **Strict** tests the competing label only at identical endpoints on
+  two- to four-word names with original score below 0.7, technical score
+  at least 0.6 and margin 0.1. Exempt known people, legal forms, linked
+  mentions and exact repeats in the accepted spans.
+- **Paired** applies strict after add. This is the conservative candidate.
+  Also report each component separately.
+
+The development suites were short shifts, standalone pilot prose,
+desktop incidents and the race development set. The [challenge](../../scripts/studies/boundary-challenge.ts)
+crosses 24 spellings with eight pairs of roles and four renderings.
+It was written during the session after the development pilot. Treat it
+as a deliberate stress test. Avoid tuning on its outcomes. The broader
+screen includes standalone transfer prose, short painted values, history,
+terminal, variable logs and the two prior incident panels.
