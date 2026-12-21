@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CoverageExplorer from "../components/CoverageExplorer.astro";
+import ModelMap from "../components/ModelMap.astro";
 import ModelComparison from "../components/ModelComparison.astro";
 import WorkerTiming from "../components/WorkerTiming.astro";
 import { desktop, score, workers } from "../data/evaluation.ts";
@@ -37,111 +38,98 @@ const downloads = [
 ---
 
 <Base
-  title="11 local PII models and the effect of terminal color – Leshy benchmarks, Edition 2"
-  description="Follow 139 sensitive values through five versions of the same logs. Compare 11 models, see what Leshy changes and explore Ryzen 9 5950X timings in Electron and Chromium."
+  title="11 local PII detection models compared – Leshy model benchmarks"
+  description="Compare coverage, false alarms, model size, speed and memory for 11 Hugging Face models on synthetic debugging data, before and after Leshy applies its rules."
 >
   <Header />
   <main class="page">
     <article>
       <div class="intro">
         <div class="eyebrow">
-          <span>Leshy benchmarks &nbsp; / &nbsp; Edition 02</span>
+          <span>Model benchmarks &nbsp; / &nbsp; Edition 02</span>
           <time datetime="2026-12-21">21 Dec 2026</time>
         </div>
-        <h1>How terminal color changes what Leshy catches</h1>
+        <h1>11 local PII models compared</h1>
         <p class="lead">
-          Leshy Desktop fully covered{" "}
-          <strong>
-            {desktop.full} of {desktop.total}
-          </strong>{" "}
-          sensitive values in plain text. When we added terminal color codes around individual
-          values, it fully covered <strong>just {highlighted.full}</strong>. The words stayed the
-          same.
+          Leshy replaces personally identifiable information (PII) before you share debugging data.
+          We tested how well 11 models from Hugging Face find names, organizations and addresses
+          while leaving technical details intact.
         </p>
         <nav aria-label="Article">
-          <a href="#results">Compare 11 models</a>
-          <a href="#desktop">The desktop decision</a>
+          <a href="#size">Size vs. coverage</a>
+          <a href="#findings">Model guide</a>
+          <a href="#desktop">Leshy Desktop</a>
+          <a href="#examples">Inspect examples</a>
           <a href="#performance">Speed</a>
           <a href="#method">Method and data</a>
           <a href={archive}>Edition 1</a>
         </nav>
       </div>
-      <CoverageExplorer />
-      <section class="reading">
-        <h2>One company, three outcomes</h2>
+      <section id="results" aria-label="Model comparison">
         <p>
-          Take{" "}
-          <a href="#examples" id="example-link">
-            Duskfell Optics LLC
-          </a>{" "}
-          in the billing example. In plain text, the desktop worker covered the entire company name.
-          With one pair of color codes around the whole message, it left <code>LLC</code> visible.
-          When we highlighted the individual values, the full name survived.
-        </p>
-        <p>
-          We scored each unambiguous occurrence of a person’s name, organization or address by
-          checking its letters and digits. <strong>Full</strong> means Leshy covered all of them,{" "}
-          <strong>partial</strong> means it covered some, and <strong>missed</strong> means it
-          covered none. The distinction matters. A visible company suffix gives away less than a
-          whole name, even though neither counts as full coverage.
-        </p>
-        <p>
-          Across the 96 synthetic incidents, the two color treatments produced similar full counts
-          for Desktop, 42 and 40. They left very different numbers of values <em>entirely</em>{" "}
-          visible, five and 85. Both desktop workers preserved the color commands themselves.
-        </p>
-        <p>
-          Whole-block color wraps the message once. Individual highlighting deliberately wraps each
-          marked value, including technical strings. That gives the detector clues about where
-          values start and end. It’s a stress test. We don’t know how often users paste logs like
-          these.
-        </p>
-      </section>
-      <section id="results" class="wide">
-        <h2>What happens after the model runs?</h2>
-        <p>
-          We ran 11 models through the same Leshy engine on plain text. The model proposes ranges.
-          Leshy combines them with rules and resolves conflicts before replacing text. Switch
-          between the two stages or select a column to sort.
-        </p>
-        <p>
-          Each incident has a related clean example with no marked sensitive values. OpenAI Privacy
-          Filter couldn’t process two pairs, so this table uses the same <strong>94 pairs</strong>{" "}
-          for everyone. These runs used native Node adapters, separate from the app workers above.
+          Each model ran on an <strong>AMD Ryzen 9 5950X</strong> using synthetic logs, bug reports
+          and support messages in English, German and Polish. We tested{" "}
+          <strong>136 sensitive values</strong>
+          across 94 plain-text examples and checked for false alarms on 94 similar examples without
+          sensitive data. Full coverage means the detector caught every letter and digit of a value.
         </p>
         <ModelComparison />
         <p class="muted note">
-          BalticML, Multilang and Privacy Filter lack an organization label. Multilang and GLiNER
-          Multi PII don’t list Polish. We included these inputs because people can still paste them
-          into Leshy.
+          Switch to <strong>Model alone</strong> to see predictions before Leshy combines them with
+          rules and resolves conflicts. Select a heading to sort, or a model name to open its exact
+          revision on Hugging Face.
         </p>
       </section>
-      <section class="reading">
-        <h2>The order reversed</h2>
+      <section id="size">
+        <h2>Does a larger model catch more?</h2>
         <p>
-          On these 136 values, Nym Small missed none entirely before Leshy applied its rules. GLiNER
-          X-Small missed two addresses. Leshy recovered both addresses but lost one organization
-          with GLiNER. With Nym it lost two organizations. That put GLiNER ahead on whole misses by
-          one. The margin is too small to treat as a reliable ranking. Even on the larger set of 96
-          pairs both completed, leaving out one author’s cases could erase the difference.
+          Newmean Small covered 118 values with Leshy using less than 10 MB of model files. OpenAI
+          Privacy Filter used 945 MB and covered 95. Explore the trade-off with size, false alarms,
+          latency or memory.
         </p>
+        <ModelMap />
+      </section>
+      <section id="findings" class="reading">
+        <h2>Which model would we choose?</h2>
         <p>
-          Nym Small’s full count stayed at 131. Two partial matches became full while two full
-          matches became complete misses. Those gains and losses cancel in the total, but each
-          complete miss leaves an organization’s name visible.
+          It depends on the cost of a miss and what you can afford to lose from the surrounding
+          text. These results describe our model files, score thresholds and integrations.
         </p>
+        <h3>For the most complete replacements</h3>
         <p>
-          The difference on clean inputs was larger. Nym Small with Leshy changed three of the 94
-          controls. GLiNER changed 67. A system that removes a service name or command can make a
-          bug report harder to use.
+          <strong>GLiNER X-Small</strong> with Leshy fully covered 134 of 136 values. It missed one
+          organization entirely and left another partly visible. The cost was high on clean
+          examples. It changed 67 of 94, potentially removing useful technical details.
+        </p>
+        <h3>For preserving technical detail</h3>
+        <p>
+          <strong>Nym Small</strong> with Leshy changed only three clean examples and touched two of
+          148 marked technical strings in the sensitive examples. GLiNER touched 37. Nym Small fully
+          covered 131 values with 151 MB of files. <strong>Nym Base</strong> covered one more at 388
+          MB. Before Leshy applied its rules, Base led all 11 models with 133 full matches.
+        </p>
+        <h3>For a small download</h3>
+        <p>
+          We use <strong>Newmean Small</strong> in the browser demo. It covered one fewer value than
+          Newmean Nano but changed 12 fewer clean examples. At 18 MB, Newmean Large covered six more
+          values than Small and changed three fewer clean examples.
+        </p>
+        <h3>Check which labels the model supports</h3>
+        <p>
+          <strong>OpenAI Privacy Filter</strong> has no organization label. Even with Leshy’s rules,
+          it missed 29 of 43 organizations entirely. BalticML and Multilang also lack an
+          organization label. Multilang and GLiNER Multi PII don’t list Polish. We included these
+          cases because people can still paste them into Leshy.
         </p>
       </section>
       <section id="desktop" class="reading">
         <h2>Why Desktop still uses GLiNER</h2>
         <p>
-          We tested the actual Electron worker, an experimental Nym Small worker in the same shell
-          and the browser demo. All three processed the full set of <strong>96 pairs</strong>. The
-          worker results below use plain text and the app configurations.
+          The table above compares models through a common test harness. To see what users would
+          get, we also ran the desktop app’s GLiNER X-Small worker, an experimental Nym Small worker
+          in the same Electron shell and the browser demo. All three processed the full set of{" "}
+          <strong>96 pairs</strong>. The worker results below use plain text and the app
+          configurations.
         </p>
         <div class="scroll" tabindex="0" role="region" aria-label="Plain-text worker results">
           <table>
@@ -182,12 +170,6 @@ const downloads = [
           39. But Nym left parts of an additional company name and address visible.
         </p>
         <p>
-          With individual highlighting, switching to Nym recovered 69 of GLiNER’s complete misses
-          and introduced five new ones. Three were people’s names. Without color, moving an incident
-          from early to late in a log left Nym with fewer whole misses than GLiNER, yet twice as
-          many logs with some exposure.
-        </p>
-        <p>
           We also tried 96 six-step editing sequences using 16 names in long, uncolored logs. GLiNER
           fully covered the central name on all 576 requests. Nym missed the name on all six steps
           of six sequences and partially covered it on 123 requests. Clearing the cache left the
@@ -195,9 +177,70 @@ const downloads = [
         </p>
         <p>
           <strong>We’re keeping GLiNER as the default.</strong> The losses on uncolored logs make a
-          switch hard to justify. Nym’s advantage on colored text and clean controls makes it worth
-          pursuing. With either model, review the result before sharing it.
+          switch hard to justify. Nym’s advantage on clean controls makes it worth pursuing. With
+          either model, review the result before sharing it.
         </p>
+      </section>
+      <section class="reading">
+        <h2>When the rules reverse a ranking</h2>
+        <p>
+          In the 11-model comparison, Nym Small missed no values entirely on its own. GLiNER X-Small
+          missed two addresses. Leshy’s rules recovered both addresses but lost one organization
+          with GLiNER and two with Nym. That put GLiNER ahead on complete misses by one.
+        </p>
+        <p>
+          That margin is fragile. Even on the larger set of 96 pairs both models completed, leaving
+          out one author’s cases could erase the difference.
+        </p>
+        <p>
+          Nym Small’s full count stayed at 131 of 136 before and after the rules ran. Two partial
+          matches became full while two full matches became complete misses. Looking only at the
+          total would hide both newly exposed organizations.
+        </p>
+      </section>
+      <section id="formats">
+        <div class="reading">
+          <h2>Can formatting change a redaction?</h2>
+          <p>
+            Terminal programs often add invisible instructions called ANSI escape codes to color
+            parts of a log. The codes can travel with the text when you copy it. We kept the words
+            fixed and changed where we put the codes.
+          </p>
+          <p>
+            On plain text, the desktop worker fully covered {desktop.full} of {desktop.total}{" "}
+            values. Coloring the entire message reduced that to 42. Highlighting each marked value
+            separately reduced it to {highlighted.full}. The two colored versions look similar by
+            that measure, but they left five and 85 values completely exposed, respectively.
+          </p>
+          <p>
+            Follow a value across all three versions and two longer logs. The last two rows place
+            the same incident near the beginning or end of an uncolored trace.
+          </p>
+        </div>
+        <CoverageExplorer />
+        <div class="reading">
+          <h3>One company, three outcomes</h3>
+          <p>
+            Take{" "}
+            <a href="#examples" id="example-link">
+              Duskfell Optics LLC
+            </a>{" "}
+            in the billing example. In plain text, the desktop worker covered the entire company
+            name. With color around the whole message, it left <code>LLC</code> visible. When we
+            highlighted individual values, the full name survived.
+          </p>
+          <p>
+            With individual highlighting, switching to Nym recovered 69 of GLiNER’s complete misses
+            and introduced five new ones. Three were people’s names. Without color, moving an
+            incident from early to late in a log left Nym with fewer whole misses than GLiNER, yet
+            twice as many logs with some exposure.
+          </p>
+          <p>
+            Individual highlighting deliberately marks the boundaries of sensitive and technical
+            values. This stress test shows what can happen, but we don’t know how often people paste
+            logs like these.
+          </p>
+        </div>
       </section>
       <section id="performance" class="reading">
         <h2>How long does a scan take?</h2>
@@ -210,25 +253,32 @@ const downloads = [
         <WorkerTiming />
       </section>
       <section id="original" class="reading">
-        <h2>What changed since December 17?</h2>
+        <h2>Can the same model give different results on two machines?</h2>
         <p>
-          We reran both versions of Leshy on the same Ryzen using the{" "}
-          <a href={archive}>first edition’s 600 documents</a>. With GLiNER X-Small, full coverage
-          rose from 739 to 775 of 810 occurrences. Changed controls fell from 96 to 67 of 180. We
-          had already used these documents during development, so we kept them separate from the new
-          comparison.
+          Yes. We ran the same version of Leshy with the same GLiNER Multi PII weights on the{" "}
+          <a href={archive}>first edition’s 600 documents</a>. It fully covered 598 of 810 values on
+          an Apple M1 Pro and 440 on the Ryzen 9 5950X.
         </p>
         <p>
-          The machine mattered. GLiNER Multi PII fully covered 598 values in the original Apple M1
-          Pro run. The new Ryzen result was 486. That looks like a loss of 112. But the old engine
-          on Ryzen covered only 440. Holding the machine fixed showed a <strong>gain of 46</strong>.
-        </p>
-        <p>
-          In a <a href={docs + "research/edition2/README.md"}>60-document diagnostic</a>, the first
-          difference appeared inside native ONNX inference with identical model inputs.
+          In a <a href={docs + "research/edition2/README.md"}>60-document diagnostic</a>, we traced
+          the first difference to native ONNX inference. The inputs to the models were identical.
           Single-threaded WebAssembly produced matching tensors on both machines for all four models
           we checked.
         </p>
+        <p>
+          This changes how we evaluate a software update. The newer engine covered 486 values on
+          Ryzen. Comparing that result with the original Mac run suggests a loss of 112. Comparing
+          both versions on Ryzen shows a gain of 46.
+        </p>
+        <details>
+          <summary>Changes since Edition 1</summary>
+          <p>
+            On those same 600 documents, GLiNER X-Small with Leshy went from 739 to 775 fully
+            covered values on Ryzen. Changed controls fell from 96 to 67 of 180. We used those
+            examples during development, so we kept them separate from the new comparison. See the{" "}
+            <a href={docs + "research/edition2/bridge.md"}>historical results for every model</a>.
+          </p>
+        </details>
       </section>
       <section id="method" class="reading">
         <h2>Method and data</h2>
@@ -238,6 +288,11 @@ const downloads = [
           before reading the cases and the cases before scoring. The five formats reuse the same 96
           incidents. We count each incident once when estimating uncertainty. Each language has
           different incidents, so a language comparison also changes the subject matter.
+        </p>
+        <p>
+          OpenAI Privacy Filter could not align two incident pairs with its tokenizer. We excluded
+          both pairs for all models in the main comparison and the chart. The language and entity
+          breakdowns include all 96 incidents for the ten models that processed every pair.
         </p>
         <p>
           The worker comparison covers 65 personal names, 44 organizations and 30 addresses. We
@@ -287,9 +342,6 @@ const downloads = [
   <Footer />
 </Base>
 <style>
-  .intro {
-    padding: clamp(38px, 5vw, 70px) 0 36px;
-  }
   .eyebrow {
     display: flex;
     gap: 6px 22px;
@@ -303,17 +355,27 @@ const downloads = [
     color: var(--muted-foreground);
   }
   h1 {
-    font-size: clamp(41px, 5.9vw, 80px);
-    max-width: 23ch;
+    font-size: clamp(40px, 5.4vw, 76px);
+    max-width: none;
     margin: 20px 0;
   }
   .lead {
-    max-width: 65ch;
-    font-size: clamp(19px, 1.8vw, 25px);
+    max-width: 78ch;
+    font-size: clamp(18px, 1.55vw, 22px);
     line-height: 1.42;
   }
-  .lead strong {
-    color: var(--primary);
+  #results {
+    margin-top: 0;
+  }
+  #results > p:first-child {
+    margin: 0 0 22px;
+    max-width: 100ch;
+  }
+  #formats :global(figure) {
+    margin-top: 28px;
+  }
+  .intro {
+    padding: clamp(32px, 4vw, 56px) 0 26px;
   }
   nav {
     display: flex;

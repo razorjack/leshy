@@ -57,8 +57,13 @@ model download. Review the size shown in the hero when changing the bundle.
 - The [homepage and demo figures](../website/src/data/evaluation.ts) use the
   plain-text GLiNER and Newmean rows in the [worker results](evaluation/v2/application.csv).
   The [Edition 2 article](../website/src/pages/benchmarks.astro) compares 139
-  unambiguous mentions across 96 pairs in the app. Its native model table
-  restricts all adapters to the same 94 pairs. The [example explorer](../website/src/data/benchmark-examples.ts)
+  unambiguous mentions across 96 pairs in the app. The default table and
+  [model chart](../website/src/components/ModelMap.astro) compare 136 mentions
+  across the 94 pairs every adapter completed. Both switch between raw and
+  final predictions. Only the table offers entity and language breakdowns.
+  These use all 96 pairs and exclude Privacy Filter, which failed on two.
+  Latency and memory always use the full pipeline on the 188 common inputs.
+  The [example explorer](../website/src/data/benchmark-examples.ts)
   checks the fixture order against the panel manifest and the archived
   coverage masks against the worker totals. Use the original model sizes
   from Edition 1 and the [Ryzen timings](evaluation/v2/timing.md) from Edition 2.

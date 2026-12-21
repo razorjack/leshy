@@ -1,6 +1,17 @@
 ---
-import { models } from "../data/edition2.ts";
-const labels = ["Full", "Partial", "Missed", "Alarms", "Exposed", "Damage", "MB"];
+import { models, samples } from "../data/edition2.ts";
+const labels = [
+  "Coverage",
+  "Full",
+  "Partial",
+  "Missed",
+  "Alarms",
+  "Size MB",
+  "Median ms",
+  "Peak MiB",
+  "Exposed",
+  "Damage",
+];
 ---
 
 <div class="filters">
@@ -9,6 +20,21 @@ const labels = ["Full", "Partial", "Missed", "Alarms", "Exposed", "Damage", "MB"
     <select id="stage">
       <option value="final">Model + Leshy</option>
       <option value="raw">Model alone</option>
+    </select>
+  </label>
+  <label>
+    Sample
+    <select id="subset">
+      <option value="all">All values</option>
+      {["Entity", "Language"].map((group, i) => (
+        <optgroup label={group}>
+          {Object.entries(samples)
+            .slice(i * 3, i * 3 + 3)
+            .map(([key, [label]]) => (
+              <option value={key}>{label}</option>
+            ))}
+        </optgroup>
+      ))}
     </select>
   </label>
   <span class="muted" role="status" id="sample-count">
@@ -30,52 +56,89 @@ const labels = ["Full", "Partial", "Missed", "Alarms", "Exposed", "Damage", "MB"
       </tr>
     </thead>
     <tbody>
-      {models.map(({ id, name, url, raw, final, damaged, mb }) => (
-        <tr data-id={id}>
+      {models.map(({ id, name, url, all, slices, alarms, damaged, mb, median, peak }) => (
+        <tr data-id={id} data-scores={JSON.stringify({ all, slices, alarms })}>
           <th scope="row">{url ? <a href={url}>{name}</a> : name}</th>
-          {final.map((value, i) => (
-            <td data-final={value} data-raw={raw[i]}>
-              {value}
-            </td>
-          ))}
-          <td>{damaged}</td>
+          <td>
+            <span class="bar" style={{ "--rate": all.final.coverage + "%" }}></span>
+            <span>{all.final.coverage.toFixed(1)}%</span>
+          </td>
+          <td>{all.final.full}</td>
+          <td>{all.final.partial}</td>
+          <td>{all.final.missed}</td>
+          <td>{alarms.final}</td>
           <td>{mb.toFixed(1)}</td>
+          <td>{median.toFixed(2)}</td>
+          <td>{Math.round(peak)}</td>
+          <td>{all.final.exposed}</td>
+          <td>{damaged}</td>
         </tr>
       ))}
     </tbody>
   </table>
 </div>
+<p class="muted note" id="slice-note" hidden>
+  Breakdowns use all 96 incidents from the ten models that processed every pair. Privacy Filter
+  couldn’t process two pairs. Control alarms and technical damage are available for the all-values
+  comparison.
+</p>
 <p class="muted note">
-  Full, partial and missed count sensitive values. Alarms count clean controls with a proposed or
-  actual change. Exposed counts uncovered letters and digits. Damage counts technical strings Leshy
-  touched out of 148 marked in the sensitive inputs. Size includes the tokenizer.
+  Coverage is the share of values fully covered. Partial means some letters or digits escaped
+  detection. Missed means all of them did. Alarms count clean examples flagged or changed. Exposed
+  counts uncovered letters and digits. Damage counts technical strings Leshy touched out of 148
+  marked in the sensitive inputs.
+</p>
+<p class="muted note">
+  Size includes the tokenizer. Speed and memory always describe the complete Leshy pipeline on 188
+  plain texts. We show the mean of two run medians and the higher peak process memory.{" "}
+  <a href="#performance">See both runs</a>.
 </p>
 <script>
+  import type { Comparison } from "../data/edition2.ts";
   const stage = document.querySelector<HTMLSelectElement>("#stage")!;
+  const subset = document.querySelector<HTMLSelectElement>("#subset")!;
   const table = document.querySelector<HTMLTableElement>("#models")!;
   const body = table.tBodies[0]!;
   const buttons = table.querySelectorAll("button");
+  const rows = Array.from(body.rows, (row) => ({
+    row,
+    scores: JSON.parse(row.dataset.scores!) as Pick<Comparison, "all" | "slices" | "alarms">,
+  }));
   let column = 1;
   let direction = -1;
   const update = () => {
-    const raw = stage.value === "raw";
+    const key = stage.value === "raw" ? "raw" : "final";
+    const sliced = subset.value !== "all";
+    const sample = (scores: (typeof rows)[number]["scores"]) =>
+      sliced ? scores.slices[subset.value] : scores.all;
+    const total = sample(rows[0]!.scores)![key].total;
     const count = document.querySelector("#sample-count")!;
-    count.textContent =
-      (raw ? "11 models" : "11 models + rules") + " · 136 values · 94 clean controls";
-    for (const row of table.rows) row.cells[6]!.hidden = raw;
-    if (raw && column === 6) {
+    count.textContent = total + " values · " + (sliced ? "96 incidents" : "94 clean controls");
+    document.querySelector<HTMLElement>("#slice-note")!.hidden = !sliced;
+    for (const row of table.rows) {
+      row.cells[5]!.hidden = sliced;
+      row.cells[10]!.hidden = sliced || key === "raw";
+    }
+    if (table.rows[0]!.cells[column]!.hidden) {
       column = 1;
       direction = -1;
     }
-    const rows = Array.from(body.rows);
-    for (const row of rows) {
-      row.hidden = raw && row.dataset.id === "rules";
-      for (const cell of row.querySelectorAll<HTMLElement>("[data-raw]"))
-        cell.textContent = cell.dataset[stage.value]!;
+    for (const { row, scores } of rows) {
+      const metric = sample(scores)?.[key];
+      row.hidden = !metric || (key === "raw" && row.dataset.id === "rules");
+      if (!metric) continue;
+      const rate = metric.coverage.toFixed(1) + "%";
+      row.querySelector<HTMLElement>(".bar")!.style.setProperty("--rate", rate);
+      row.cells[1]!.lastElementChild!.textContent = rate;
+      row.cells[2]!.textContent = String(metric.full);
+      row.cells[3]!.textContent = String(metric.partial);
+      row.cells[4]!.textContent = String(metric.missed);
+      row.cells[5]!.textContent = String(scores.alarms[key]);
+      row.cells[9]!.textContent = String(metric.exposed);
     }
-    const value = (row: HTMLTableRowElement) => Number(row.cells[column]!.textContent);
-    rows.sort((a, b) => direction * (value(a) - value(b)));
-    body.append(...rows);
+    const value = (row: HTMLTableRowElement) => parseFloat(row.cells[column]!.textContent!);
+    const ordered = rows.map(({ row }) => row).sort((a, b) => direction * (value(a) - value(b)));
+    body.append(...ordered);
     buttons.forEach((button, i) => {
       const order = direction === 1 ? "ascending" : "descending";
       button.parentElement!.ariaSort = i + 1 === column ? order : "none";
@@ -84,13 +147,13 @@ const labels = ["Full", "Partial", "Missed", "Alarms", "Exposed", "Damage", "MB"
   buttons.forEach((button, i) => {
     button.onclick = () => {
       const next = i + 1;
-      const initialDirection = next === 1 ? -1 : 1;
+      const initialDirection = next <= 2 ? -1 : 1;
       direction = next === column ? -direction : initialDirection;
       column = next;
       update();
     };
   });
-  stage.onchange = update;
+  subset.onchange = stage.onchange = update;
   update();
 </script>
 <style>
@@ -98,16 +161,19 @@ const labels = ["Full", "Partial", "Missed", "Alarms", "Exposed", "Damage", "MB"
   label {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
     font-size: 16px;
   }
   .filters {
-    justify-content: space-between;
-    margin: 26px 0 16px;
+    gap: 14px 28px;
   }
   label {
     font-weight: 550;
+  }
+  #sample-count {
+    margin-left: auto;
+    font-size: 15px;
   }
   button {
     background: none;
@@ -136,6 +202,65 @@ const labels = ["Full", "Partial", "Missed", "Alarms", "Exposed", "Damage", "MB"
   td:nth-child(2) {
     font-weight: 650;
     color: var(--primary);
+  }
+  .bar {
+    display: inline-block;
+    width: clamp(48px, 5vw, 76px);
+    height: 7px;
+    vertical-align: middle;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--primary) var(--rate), var(--border) var(--rate));
+    margin-right: 10px;
+  }
+  #models :is(th, td) {
+    padding-inline: 7px;
+    padding-block: 10px;
+  }
+  #models th:first-child {
+    min-width: 174px;
+  }
+  @media (max-width: 820px) {
+    #sample-count {
+      margin-left: 0;
+    }
+    .filters {
+      gap: 10px;
+    }
+    .bar {
+      display: none;
+    }
+    #models th:first-child {
+      min-width: 115px;
+    }
+  }
+  @media (max-width: 540px) {
+    .filters {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+    .filters label {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      min-width: 0;
+      font-size: 14px;
+    }
+    .filters select {
+      width: 100%;
+      min-width: 0;
+      padding-inline: 8px;
+    }
+    #sample-count {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 370px) {
+    .filters {
+      grid-template-columns: 1fr;
+    }
+    .filters label {
+      grid-template-columns: 32% minmax(0, 1fr);
+    }
   }
   @media (scripting: none) {
     .filters {

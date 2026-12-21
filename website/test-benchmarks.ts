@@ -40,6 +40,16 @@ try {
   };
   await page.goto(origin + "/benchmarks/");
   await checkDownloads("v2", 10);
+  assert.match(await page.locator("h1").innerText(), /11 local PII models compared/);
+  assert.ok(
+    await page.locator("header").getByRole("link", { name: "Model benchmarks" }).isVisible(),
+  );
+  assert.deepEqual(
+    await page
+      .locator("#models, #model-map, #examples")
+      .evaluateAll((elements) => elements.map((el) => el.id)),
+    ["models", "model-map", "examples"],
+  );
   const counts = async (i: number) =>
     page.locator("#examples .result").nth(i).locator('[role="cell"]').allTextContents();
   assert.deepEqual(await counts(0), ["137", "1", "1"]);
@@ -74,10 +84,74 @@ try {
   const models = page.locator("#models tbody tr:visible");
   assert.equal(await models.count(), 12);
   const nym = page.locator('#models tr[data-id="nym-small"] td:visible');
-  assert.deepEqual(await nym.allTextContents(), ["131", "3", "2", "3", "43", "2", "151.1"]);
+  const nymValues = async () => (await nym.allInnerTexts()).map((value) => value.trim());
+  assert.deepEqual(await nymValues(), [
+    "96.3%",
+    "131",
+    "3",
+    "2",
+    "3",
+    "151.1",
+    "13.14",
+    "750",
+    "43",
+    "2",
+  ]);
+  const plot = page.locator("#model-map");
+  const result = plot.locator("output");
+  assert.equal(await plot.locator(".dot").count(), 11);
+  assert.match(await result.innerText(), /98\.5%/);
   await page.selectOption("#stage", "raw");
   assert.equal(await models.count(), 11);
-  assert.deepEqual(await nym.allTextContents(), ["131", "5", "0", "3", "14", "151.1"]);
+  assert.deepEqual(await nymValues(), [
+    "96.3%",
+    "131",
+    "5",
+    "0",
+    "3",
+    "151.1",
+    "13.14",
+    "750",
+    "14",
+  ]);
+  assert.equal(await page.locator("#plot-stage").inputValue(), "raw");
+  await page.selectOption("#point", "nym");
+  assert.match(await result.innerText(), /97\.8%/);
+  for (const stage of ["raw", "final"]) {
+    await page.selectOption("#plot-stage", stage);
+    for (const axis of ["alarms", "median", "peak", "mb"]) {
+      await page.selectOption("#axis", axis);
+      assert.ok(
+        await plot.locator(".dot").evaluateAll((dots) =>
+          dots.every((dot) => {
+            const { left, top } = (dot as HTMLElement).style;
+            return [left, top].every((coord) => parseFloat(coord) >= 0 && parseFloat(coord) <= 100);
+          }),
+        ),
+        stage + "/" + axis,
+      );
+    }
+  }
+  await plot.locator('.dot[value="privacy"]').click();
+  assert.equal(await page.locator("#point").inputValue(), "privacy");
+  assert.match(await result.innerText(), /95 of 136/);
+  await page.selectOption("#subset", "person");
+  assert.equal(await models.count(), 11);
+  assert.match(await page.locator("#sample-count").innerText(), /65 values/);
+  assert.ok(await page.locator("#slice-note").isVisible());
+  assert.equal(
+    (await page.locator('#models tr[data-id="gliner-x-small"] td').first().innerText()).trim(),
+    "100.0%",
+  );
+  assert.ok(await page.locator('#models tr[data-id="privacy"]').isHidden());
+  assert.match(await result.innerText(), /95 of 136/);
+  await page.selectOption("#plot-stage", "raw");
+  assert.equal(await page.locator("#stage").inputValue(), "raw");
+  assert.equal(await models.count(), 10);
+  await page.selectOption("#subset", "de");
+  assert.match(await page.locator("#sample-count").innerText(), /41 values/);
+  await page.selectOption("#subset", "all");
+  assert.ok(await page.locator("#slice-note").isHidden());
   await page.getByRole("button", { name: "Missed", exact: true }).click();
   assert.equal(await models.first().getAttribute("data-id"), "nym-small");
   await page.selectOption("#stage", "final");

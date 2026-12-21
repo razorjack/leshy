@@ -1,0 +1,407 @@
+---
+import { models } from "../data/edition2.ts";
+import { axes, position, height } from "../data/model-map.ts";
+const points = models
+  .filter((m) => m.id !== "rules")
+  .map(({ id, name, mb, peak, median, all, alarms }) => ({
+    id,
+    name,
+    mb,
+    peak,
+    median,
+    all,
+    alarms,
+  }));
+const first = points[0]!;
+---
+
+<figure
+  id="model-map"
+  data-points={JSON.stringify(points)}
+  aria-label="Full coverage against model size, false alarms, latency or memory"
+>
+  <div class="field">
+    <div class="plot">
+      <span class="ylabel">Full coverage</span>
+      {[100, 90, 80, 70, 60, 50].map((tick) => (
+        <span class="horizontal" style={{ top: height("final", tick) + "%" }}>
+          <span>{tick}%</span>
+        </span>
+      ))}
+      {axes.mb.ticks.map((tick) => (
+        <span class="vertical" style={{ left: position("mb", tick) + "%" }}>
+          <span>{tick}</span>
+        </span>
+      ))}
+      <span class="xlabel">{axes.mb.label}</span>
+      {points.map((point, index) => (
+        <button
+          type="button"
+          class="dot"
+          style={{
+            left: position("mb", point.mb) + "%",
+            top: height("final", point.all.final.coverage) + "%",
+          }}
+          aria-pressed={index === 0 ? "true" : "false"}
+          value={point.id}
+        >
+          <span>{point.name}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    <label>
+      Horizontal axis
+      <select id="axis">
+        {Object.entries(axes).map(([key, { label }]) => (
+          <option value={key}>{label}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      Detection
+      <select id="plot-stage">
+        <option value="final">Model + Leshy</option>
+        <option value="raw">Model alone</option>
+      </select>
+    </label>
+    <label>
+      Inspect a model
+      <select id="point">
+        {points.map((point) => (
+          <option value={point.id}>{point.name}</option>
+        ))}
+      </select>
+    </label>
+    <output for="point plot-stage axis">
+      <strong>{first.all.final.coverage.toFixed(1)}%</strong>
+      <span>{first.all.final.full} of 136 fully covered</span>
+      <span>
+        {first.mb.toFixed(1)} MB · {first.alarms.final} alarms
+      </span>
+    </output>
+  </figcaption>
+</figure>
+<p class="muted note" id="map-note">
+  Each dot represents one model on the same 136 values. Higher means more complete coverage. Size
+  increases on a logarithmic scale.
+</p>
+<script>
+  import { axes, position, height, type Axis, type Stage } from "../data/model-map.ts";
+  import type { Comparison } from "../data/edition2.ts";
+  const figure = document.querySelector<HTMLElement>("#model-map")!;
+  const points: Pick<Comparison, "id" | "name" | "mb" | "peak" | "median" | "alarms" | "all">[] =
+    JSON.parse(figure.dataset.points!);
+  const plot = figure.querySelector<HTMLElement>(".plot")!;
+  const dots = plot.querySelectorAll<HTMLButtonElement>(".dot");
+  const point = figure.querySelector<HTMLSelectElement>("#point")!;
+  const axis = figure.querySelector<HTMLSelectElement>("#axis")!;
+  const stage = figure.querySelector<HTMLSelectElement>("#plot-stage")!;
+  const tableStage = document.querySelector<HTMLSelectElement>("#stage")!;
+  const output = figure.querySelector("output")!;
+  const stageKey = (): Stage => (stage.value === "raw" ? "raw" : "final");
+  const show = (index: number) => {
+    const model = points[index]!;
+    const key = stageKey();
+    point.selectedIndex = index;
+    dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(index === i)));
+    output.querySelector("strong")!.textContent = model.all[key].coverage.toFixed(1) + "%";
+    const lines = output.querySelectorAll("span");
+    lines[0]!.textContent = model.all[key].full + " of 136 fully covered";
+    const metric = {
+      mb: model.mb.toFixed(1) + " MB",
+      peak: Math.round(model.peak) + " MiB peak",
+      median: model.median.toFixed(2) + " ms",
+      alarms: model.mb.toFixed(1) + " MB",
+    };
+    lines[1]!.textContent = metric[axis.value as Axis] + " · " + model.alarms[key] + " alarms";
+  };
+
+  // Keep points at their exact coordinates and omit labels that would overlap.
+  const labelPoints = () => {
+    const bounds = plot.getBoundingClientRect();
+    const markers = Array.from(dots, (dot) => dot.getBoundingClientRect());
+    const occupied = [...markers];
+    for (const [i, dot] of dots.entries()) {
+      const label = dot.querySelector("span")!;
+      label.hidden = false;
+      for (const side of ["right", "left", "above", "below"]) {
+        label.dataset.side = side;
+        const box = label.getBoundingClientRect();
+        const fits =
+          box.left >= bounds.left - 14 &&
+          box.right <= bounds.right + 14 &&
+          box.top >= bounds.top - 28 &&
+          box.bottom <= bounds.bottom + 5;
+        const overlaps = occupied.some(
+          (r) =>
+            r !== markers[i] &&
+            r.left < box.right + 4 &&
+            r.right > box.left - 4 &&
+            r.top < box.bottom + 2 &&
+            r.bottom > box.top - 2,
+        );
+        if (fits && !overlaps) {
+          occupied.push(box);
+          break;
+        }
+        if (side === "below") label.hidden = true;
+      }
+    }
+  };
+  const update = () => {
+    const key = axis.value as Axis;
+    const def = axes[key];
+    const mode = stageKey();
+    plot.querySelector<HTMLElement>(".xlabel")!.textContent = def.label;
+    plot.querySelectorAll<HTMLElement>(".vertical").forEach((line, i) => {
+      const tick = def.ticks[i]!;
+      line.style.left = position(key, tick) + "%";
+      line.firstElementChild!.textContent = String(tick);
+    });
+    plot.querySelectorAll<HTMLElement>(".horizontal").forEach((line, i) => {
+      line.hidden = mode === "raw" && i === 5;
+      const tick = 100 - i * (mode === "final" ? 10 : 20);
+      line.style.top = height(mode, tick) + "%";
+      line.firstElementChild!.textContent = tick + "%";
+    });
+    dots.forEach((dot, i) => {
+      const model = points[i]!;
+      const value = key === "alarms" ? model.alarms[mode] : model[key];
+      const coverage = model.all[mode].coverage;
+      dot.style.left = position(key, value) + "%";
+      dot.style.top = height(mode, coverage) + "%";
+      dot.setAttribute(
+        "aria-label",
+        model.name +
+          ", " +
+          coverage.toFixed(1) +
+          "% coverage, " +
+          def.label +
+          " " +
+          Number(value.toFixed(2)),
+      );
+    });
+    const scale =
+      key === "alarms"
+        ? "Fewer alarms are better. The horizontal scale is linear."
+        : "The horizontal scale is logarithmic.";
+    document.querySelector("#map-note")!.textContent =
+      "Each dot represents one model on the same 136 values. Higher means more complete coverage. " +
+      scale;
+    show(point.selectedIndex);
+    labelPoints();
+  };
+  dots.forEach((dot, i) => {
+    dot.onfocus = dot.onpointerenter = dot.onclick = () => show(i);
+  });
+  point.onchange = () => show(point.selectedIndex);
+  axis.onchange = update;
+  tableStage.addEventListener("change", () => {
+    stage.value = tableStage.value;
+    update();
+  });
+  stage.onchange = () => {
+    tableStage.value = stage.value;
+    tableStage.dispatchEvent(new Event("change"));
+  };
+  stage.value = tableStage.value;
+  update();
+  new ResizeObserver(labelPoints).observe(plot);
+  document.fonts.ready.then(labelPoints);
+</script>
+<style>
+  figure {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    background: var(--deep);
+    color: var(--on-deep);
+    border-radius: 16px;
+    margin-top: 26px;
+    --line: #ffffff26;
+  }
+  .field {
+    padding: 64px 44px 85px 76px;
+  }
+  .plot {
+    position: relative;
+    height: 100%;
+    min-height: 290px;
+    font: 13px var(--mono);
+    color: var(--on-deep-muted);
+  }
+  .ylabel,
+  .xlabel,
+  .dot,
+  .horizontal,
+  .vertical,
+  .plot span span {
+    position: absolute;
+  }
+  .ylabel {
+    top: -42px;
+  }
+  .xlabel {
+    bottom: -63px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .horizontal {
+    width: 100%;
+    border-top: 1px solid var(--line);
+  }
+  .horizontal span {
+    right: calc(100% + 13px);
+    transform: translateY(-50%);
+  }
+  .vertical {
+    height: 100%;
+    border-left: 1px dashed var(--line);
+  }
+  .vertical span {
+    top: calc(100% + 13px);
+    transform: translateX(-50%);
+  }
+  .dot {
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    color: var(--on-deep);
+  }
+  .dot:before {
+    content: "";
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: auto;
+    background: currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--deep);
+    transition: transform 0.15s;
+  }
+  .dot[aria-pressed="true"] {
+    color: var(--on-deep-accent);
+    z-index: 1;
+  }
+  .dot[aria-pressed="true"]:before {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 5px #63e6b431;
+  }
+  .dot span {
+    position: absolute;
+    white-space: nowrap;
+    top: 3px;
+    left: 25px;
+    pointer-events: none;
+    font: 550 14px var(--sans);
+    text-shadow: 0 0 4px var(--deep);
+  }
+  .dot span[data-side="left"] {
+    left: auto;
+    right: 25px;
+  }
+  .dot span[data-side="above"],
+  .dot span[data-side="below"] {
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .dot span[data-side="below"] {
+    top: 26px;
+  }
+  figcaption {
+    padding: 25px;
+    background: #ffffff09;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  label {
+    display: grid;
+    gap: 5px;
+    color: var(--on-deep-muted);
+    font-size: 14px;
+  }
+  figure figcaption select {
+    width: 100%;
+    background: var(--deep);
+    border-color: #ffffff50;
+    color: var(--on-deep);
+    color-scheme: dark;
+  }
+  output {
+    display: grid;
+    gap: 3px;
+    font-size: 15px;
+  }
+  output strong {
+    color: var(--on-deep-accent);
+    font: 600 52px var(--sans);
+    letter-spacing: -0.05em;
+  }
+  @media (max-width: 900px) {
+    figure {
+      display: flex;
+      flex-direction: column;
+    }
+    .field {
+      padding-inline: 56px 32px;
+    }
+    figcaption {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 18px;
+    }
+    label,
+    select {
+      min-width: 0;
+    }
+    output strong {
+      font-size: 32px;
+    }
+  }
+  @media (max-width: 600px) {
+    .dot span,
+    .vertical:nth-of-type(even) span {
+      display: none;
+    }
+    .plot {
+      font-size: 12px;
+      min-height: 235px;
+    }
+    figcaption {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    label {
+      grid-template-columns: 35% minmax(0, 1fr);
+      align-items: center;
+    }
+    output {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 12px;
+      font-size: 13px;
+    }
+    output strong {
+      grid-row: span 2;
+      font-size: 28px;
+    }
+  }
+  @media (scripting: none) {
+    .dot span,
+    figcaption {
+      display: none;
+    }
+    figure {
+      display: block;
+    }
+  }
+</style>
