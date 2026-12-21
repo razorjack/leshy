@@ -3588,3 +3588,19 @@ because their sub-seeds depend on the whole span or the component.
 All 64 plain pairs agreed. The study deliberately repeats identities
 and uses a single generator locale. Measure linkage independently of
 span coverage, including cases with clean offsets and a retry.
+
+## The worker with fewer whole misses can lose more fully covered mentions
+
+On the December 20 synthetic desktop panel GLiNER missed 596 mentions
+entirely and Nym missed 670. Among the disagreements, GLiNER wholly
+missed 217 mentions that Nym covered fully. Nym wholly missed 124 that
+GLiNER covered fully. The ordering changes because Nym lost the remaining
+coverage of 218 partially covered mentions, against 51 in reverse.
+
+A newly unsafe document count misses 25 of those 124 regressions and
+85 of the reverse 217. Another mention already left the document unsafe.
+The [paired audit](article-review.md#where-a-document-flag-misses-a-regression)
+includes the reproduction and explains a separate 21-unit discrepancy
+between raw and visible excess. These are exploratory source-range
+counts across nine renderings of 96 incidents. Verify the copied text
+in fresh exports and count incidents separately before generalizing.

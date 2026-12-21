@@ -1,0 +1,32 @@
+Pairs  96
+
+Family counts
+axd  8
+dsz  8
+gvp  8
+kxv  8
+lhb  8
+nrc  8
+qbl  8
+rqe  8
+ufn  8
+vtw  8
+yjk  8
+ztm  8
+
+Role counts
+person  80
+org  69
+tech  149
+
+Validation
+PASS  UTF-8, JSON parsing and four-string schema
+PASS  ID and family syntax, 96 unique IDs
+PASS  Mark syntax, roles and matched counts in every pair
+PASS  Control characters, terminal escapes and styling checks
+PASS  192 distinct documents with and without annotations
+PASS  Pair, family and role totals
+PASS  Manual review of roles and plausibility in both versions
+
+JSON size  46427 bytes
+SHA-256  3f0ed544ae7fdf96c66036192605038c5b897ca6361d658086cda1c422985e2d

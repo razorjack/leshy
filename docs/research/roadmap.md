@@ -22,6 +22,11 @@ explain a difference between the two desktop candidates.
 
 ### Next desktop session
 
+Read the [article review and replication plan](article-review.md) before
+requesting the next panel. Its author has supplied the [manifest](blind-manifest.txt)
+only. Test the scoring and replay on old data, then commit the protocol
+before opening the new cases. Keep this comparison separate from tuning.
+
 Keep GLiNER X-Small in production. Nym Small remains an experimental
 desktop candidate. The [independent comparison](desktop-transfer.md)
 found a substantial preservation benefit and a recurring coverage

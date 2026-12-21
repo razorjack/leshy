@@ -13,6 +13,14 @@ remain leads from the review. Before submission, read the cited passage,
 check the version and replace preprints with published versions where
 available. The search cannot establish priority.
 
+The [December 21 review register](sources.csv) contains 41 references.
+Its letter-prefixed IDs are local to that review. The `prior_register_id`
+column links 29 entries to the original register and marks 12 additions
+as `NEW`. These are supplied research leads. Check the original passages,
+versions and proposed corrections before citing them. The
+[article review](../article-review.md) records which experiments could
+strengthen each claim.
+
 ## Can removing one harmless prediction expose a different identity?
 
 This is the most useful question to test first. Three mechanisms could
