@@ -3759,3 +3759,12 @@ flags. None of the controls were flagged. On fresh cue pairs, 93 of
 whole misses in 56 documents, close to the random expectation of 8.22.
 These are simulated review locations. We have no measurements of human
 review or actual export behavior under such a policy.
+
+On the [follow-up role pairs](context-nearby.md#exploratory-check-with-the-clean-desktop-build),
+the shipping desktop worker left zero plain-text names wholly exposed
+yet changed the same value in every technical control. With terminal
+color, no positive received complete coverage. Across 1,152 pairs,
+GLiNER never both covered the identity and left the control alone.
+Nym trial 147 did so 21 times. This is a deliberately difficult
+role-switching test with 24 base values. Report both outcomes and
+the input rendering alongside the joint count.

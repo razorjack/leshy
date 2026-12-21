@@ -154,3 +154,25 @@ Use the first command only for the two cue panels. The original cue
 file omits the redundant trial 147 comparison already available in
 the [earlier results](context-cues.csv). The audit and review scripts
 also accept multiple groups of files in the same order.
+
+## Exploratory check with the clean desktop build
+
+After the Nym comparisons, we ran the [shipping GLiNER worker](context-cues-release.csv)
+on the follow-up cue panel. All 1,152 pairs were valid. GLiNER
+never both covered the identity and left the control untouched. On plain text it had
+zero whole misses and four partial misses in 576 positives, but
+changed the technical value in every paired control. With color it
+missed 568 of 576 positives completely and eight partially. It changed
+121 controls, including 14 changes to the technical value itself.
+The same joint measure gave Nym trial 147 only 21 successes overall.
+This counterexample shows why high recall on one rendering can coexist
+with a failure to distinguish the two declared meanings. The panel
+deliberately uses identical words in both roles.
+
+Use the clean desktop build at `e4bfd5d` with `gliner` and `cues-next`.
+Run `context-cue-report.ts` with the earlier `nym-cache` pass followed
+by this GLiNER pass. The two builds differ in handling complete styled
+name repeats. Each input has only one instance of its target. The
+clean build contained only GLiNER weights, passed the Electron smoke
+test and used the same detection worker bytes as the revised ownership
+study. This check was added after the primary comparison.
