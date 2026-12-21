@@ -3878,3 +3878,31 @@ documents with a whole miss (198 versus 325 of 864). Nym had fewer
 with any miss (410 versus 551). Each ranking agrees with counting
 mentions at the same severity threshold. Changing the threshold alone
 is enough to reverse the ranking here.
+
+## Terminal styling turned most fully covered GLiNER mentions into partial misses
+
+After review, we paired plain and whole-block versions of the same
+December 21 incidents at each placement. Of the 436 mentions fully
+covered by GLiNER X-Small in plain text, 30 stayed covered, 349 became
+partial misses and 57 became whole misses. No other mention gained
+full coverage. Counting only new whole misses would overlook most
+of these regressions.
+
+| Full source coverage out of 447 | Plain adapter | Block adapter | Plain final | Block final |
+| ------------------------------- | ------------: | ------------: | ----------: | ----------: |
+| GLiNER X-Small                  |           441 |            16 |         436 |          30 |
+| Nym Small trial 147             |           337 |           321 |         356 |         339 |
+
+Most of the GLiNER difference already existed at the adapter.
+The [coordinate probe](desktop-transfer.md#holding-every-model-input-fixed)
+suggests an explanation. To test it on these inputs, decode identical
+scores with both source mappings and count which losses persist.
+Removing styling before inference can change the scores too.
+
+For a recount, use the [retained replay](sealed-protocol.md#reproduction)
+and the `rows` loaded above from `report-states.json`. Pair
+`rows[0::6]` with `rows[1::6]` in renderer order. Within each pair
+match annotations by index for each worker. Cross-tabulate the two
+`final` states and count `covered` separately at each stage. The
+447 rendered mentions reuse 149 authored occurrences. This comparison
+measures one terminal style and does not establish a deployment rate.
