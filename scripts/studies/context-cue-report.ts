@@ -107,8 +107,8 @@ if (import.meta.main) {
   const [reference, ...files] = process.argv.slice(2);
   if (!reference || !files.length) throw Error("Supply baseline and comparison workers");
   const baseline = readDesktopPass(reference);
-  const rows = desktopCases("cues");
-  if (baseline.suite !== "cues") throw Error("Expected cue pairs");
+  if (!["cues", "cues-next"].includes(baseline.suite)) throw Error("Expected cue pairs");
+  const rows = desktopCases(baseline.suite);
   const groups = new Set(["all"]);
   for (const row of rows) {
     const [role, , , position, format] = row.id.split("/");

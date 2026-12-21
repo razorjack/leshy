@@ -42,6 +42,7 @@ const alignmentCases = (): Case[] => {
 const suites = new Map<string, () => Case[]>([
   ["painted", paintedCases],
   ["cues", cueCases],
+  ["cues-next", () => cueCases(true)],
   ["owner", ownerCases],
   ["context-pilot", () => contextCases("pilot")],
   ["context-transfer", () => contextCases("transfer")],

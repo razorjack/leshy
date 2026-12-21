@@ -22,6 +22,7 @@ const variants = new Map([
   ["nym-visible", "?visible"],
   ["nym-line", "?cache&line"],
   ["nym-context", "?cache&context"],
+  ["nym-nearby", "?cache&context&nearby"],
   ["gliner-blank", "?gliner&blank"],
   ["gliner-control", "?gliner"],
   ["gliner-visible", "?gliner&visible"],

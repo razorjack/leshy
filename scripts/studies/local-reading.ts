@@ -33,12 +33,13 @@ export const localReading =
     infer: Inference,
     policy: Reading,
     extra?: (input: string, primary: Span[], local: Span[]) => Span[],
+    collect = localSpans,
   ): Inference =>
   async (input) => {
     const raw = await infer(input);
     const view = modelView(input);
     if (view.text === input && !/[\r\n]/.test(input)) return raw;
-    const local = await localSpans(view.text, infer);
+    const local = await collect(view.text, infer);
     const primary = supplement(input, raw, local, policy);
     return extra ? extra(input, primary, local) : primary;
   };

@@ -7,6 +7,7 @@ import { nymInference } from "../scripts/climb/nym.ts";
 import { desktopNym } from "../scripts/studies/nym-config.ts";
 import { windowCache } from "../scripts/studies/nym-cache.ts";
 import { organizationReading } from "../scripts/studies/context-reading.ts";
+import { nearbySpans } from "../scripts/studies/context-nearby.ts";
 import { localReading } from "../scripts/studies/local-reading.ts";
 import { modelView } from "../scripts/studies/style-projection.ts";
 import { resolveConfig } from "../src/core/config.ts";
@@ -43,6 +44,7 @@ const withView =
         infer,
         { support: "either", minimum: 0.8, unconditional: 0.98 },
         extra,
+        options.has("nearby") ? nearbySpans : undefined,
       )(input);
     }
     if (!options.has("visible")) return infer(input);
