@@ -3824,3 +3824,57 @@ more whole ones. These are thresholds for the stated mix of rendered
 mentions. They ignore damage to technical text and do not estimate the
 cost of exposure. Repeat on new incident families and report the input
 mix before using a weighted score to select a default.
+
+## The mix of people and organizations can change the winner on styled blocks
+
+A review of the December 21 draft identified a difference by role in
+the final desktop counts. We checked the original traces and extended
+the comparison to the [source score](../../scripts/studies/transfer-trace.ts)
+at both stages. This is a post hoc analysis of the same two panels.
+Each cell below counts whole misses for GLiNER X-Small / Nym Small
+trial 147. The shift is the final Nym minus GLiNER gap less the
+adapter gap, in mentions.
+
+| Whole block | Role         | Mentions |  Adapter |    Final | Shift |
+| ----------- | ------------ | -------: | -------: | -------: | ----: |
+| December 20 | Person       |      471 | 66 / 106 | 122 / 95 |   −67 |
+| December 20 | Organization |      216 |  30 / 59 |  36 / 61 |    −4 |
+| December 21 | Person       |      240 |  19 / 39 |  45 / 20 |   −45 |
+| December 21 | Organization |      207 |   8 / 54 |  19 / 54 |   −11 |
+
+People accounted for 67 of the 71 mentions by which the first gap
+moved toward Nym and 45 of 56 on the second panel. For people alone
+GLiNER started ahead and Nym finished ahead on both panels. For
+organizations GLiNER led throughout the two pooled comparisons.
+The final ordering within each role also held at each of the three
+placements on each panel. Repeated placements share the same names.
+
+Keep the final miss rates within roles fixed. At the first panel's
+person share (471/687), Nym leads by 0.29 and 1.83 percentage points
+on the first and second panels respectively. At the second panel's
+share (240/447), GLiNER leads by 2.28 and 2.24 points. To reproduce,
+weight the difference in person miss rates by the chosen share and
+the organization difference by its complement. The desktop scorer
+counts three more GLiNER organization misses on December 20, so it
+gives a different magnitude. This arithmetic cannot separate role
+from layout, language or the known offset problem. Repeat with
+corrected coordinates and matched layouts before attributing a cause.
+
+For the [first](desktop-transfer.md#repeating-the-trace) and
+[second](sealed-protocol.md#reproduction) trace runs, match each
+worker's corpus, trace and output digests before counting. For each
+positive `block` row at index `i`, group annotations by `gold.type`
+and placement. Count `evidence` returning `whole` separately on
+`trace[i]` and on `records[i].ranges` converted to start/end objects.
+The sums match the `block` rows in [exploration](replication-history.csv)
+and [replication](sealed-stages.csv). Recounting the second panel
+requires the retained synthetic inputs.
+
+Across all nine renderings the December 21 desktop records also let
+us hold severity fixed when changing the unit of analysis. Count
+positive records with a nonempty `wholeIndexes` list, then those with
+either that list or `partialIndexes` nonempty. GLiNER had fewer
+documents with a whole miss (198 versus 325 of 864). Nym had fewer
+with any miss (410 versus 551). Each ranking agrees with counting
+mentions at the same severity threshold. Changing the threshold alone
+is enough to reverse the ranking here.
