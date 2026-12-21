@@ -3768,3 +3768,59 @@ GLiNER never both covered the identity and left the control alone.
 Nym trial 147 did so 21 times. This is a deliberately difficult
 role-switching test with 24 base values. Report both outcomes and
 the input rendering alongside the joint count.
+
+## Whole misses and full coverage can increase together
+
+We revisited the saved states from the [December 21 replication](sealed-results.md)
+after the study. For each of the 447 whole-block mentions, compare the
+adapter state to the final state using the same source score. The columns
+give the final counts. No mention changed state at the policy boundary.
+
+| Worker              | Adapter state | Covered | Partial miss | Whole miss |
+| ------------------- | ------------- | ------: | -----------: | ---------: |
+| GLiNER X-Small      | Covered       |      15 |            0 |          1 |
+| GLiNER X-Small      | Partial miss  |       9 |          353 |         42 |
+| GLiNER X-Small      | Whole miss    |       6 |            0 |         21 |
+| Nym Small trial 147 | Covered       |     321 |            0 |          0 |
+| Nym Small trial 147 | Partial miss  |       0 |           33 |          0 |
+| Nym Small trial 147 | Whole miss    |      18 |            1 |         74 |
+
+GLiNER went from 16 fully covered mentions to 30 while whole misses
+rose from 27 to 64. Of the 43 new whole misses, 42 lost partial coverage.
+We cannot infer how useful the lost fragments were to an observer.
+Count all three states before attributing a narrower gap to better
+protection by the second worker.
+
+To reproduce with the retained panel, follow the [replay instructions](sealed-protocol.md#reproduction).
+Run this in the output directory. In [renderer order](../../scripts/studies/transfer-panel.ts)
+each placement contains three positives then three controls. Index 1
+in each group of six is the whole-block positive.
+
+```python
+import json
+from collections import Counter
+from pathlib import Path
+
+rows = json.loads(Path("report-states.json").read_text())
+assert len(rows) == 1728
+for model in ("g", "n"):
+    states = [s for row in rows[1::6] for s in row[model]]
+    assert len(states) == 447 and all(s["policy"] == s["adapter"] for s in states)
+    print(model, Counter((s["adapter"], s["final"]) for s in states))
+```
+
+## Styling changes the trade-off between whole and partial misses
+
+In a post hoc sensitivity check on the [December 21 desktop results](sealed-desktop.csv),
+we gave each partial miss unit cost and each whole miss cost `w`.
+Switching from GLiNER X-Small to Nym Small trial 147 changed the total
+by `174 × w − 451` across all nine renderings and by `10 × w − 319`
+on whole blocks alone. The break-even ratios are 2.59 and 31.9. On
+plain text GLiNER had fewer of both kinds of miss.
+
+For each row, divide `beforePartial − afterPartial` by
+`afterWhole − beforeWhole` when Nym trades fewer partial misses for
+more whole ones. These are thresholds for the stated mix of rendered
+mentions. They ignore damage to technical text and do not estimate the
+cost of exposure. Repeat on new incident families and report the input
+mix before using a weighted score to select a default.

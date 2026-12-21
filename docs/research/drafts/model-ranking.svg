@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 876 420" width="876" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Difference in whole-miss rates for terminal-styled blocks</title>
+  <desc id="desc">Nym minus GLiNER, in percentage points. All gaps shifted toward Nym. Only the exploratory panel and the standalone subset of the replication crossed zero.</desc>
+  <rect width="876" height="420" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#16293a">
+    <text x="22" y="34" font-size="18" font-weight="bold">Whole-miss gap in percentage points</text>
+    <circle cx="549" cy="28" r="6" fill="white" stroke="#374d66" stroke-width="2.5"/>
+    <text x="565" y="34">Adapter</text>
+    <circle cx="671" cy="28" r="7" fill="#006b60"/>
+    <text x="687" y="34">Final replacements</text>
+    <path d="M22 52H854 M22 184H854" stroke="#cdd7dc"/>
+    <rect x="14" y="118" width="848" height="60" rx="4" fill="#eef7f5"/>
+    <g text-anchor="middle" fill="#455a69">
+      <path d="M215.5 60V354" stroke="#dce4e7"/>
+      <text x="215.5" y="378">−5</text>
+      <path d="M328 60V354" stroke="#687c86" stroke-dasharray="4 3"/>
+      <text x="328" y="378">0</text>
+      <path d="M440.5 60V354" stroke="#dce4e7"/>
+      <text x="440.5" y="378">+5</text>
+      <path d="M553 60V354" stroke="#dce4e7"/>
+      <text x="553" y="378">+10</text>
+      <path d="M665.5 60V354" stroke="#dce4e7"/>
+      <text x="665.5" y="378">+15</text>
+      <path d="M778 60V354" stroke="#dce4e7"/>
+      <text x="778" y="378">+20</text>
+      <text x="265" y="405">Favors Nym</text>
+      <text x="585" y="405">Favors GLiNER</text>
+    </g>
+    <g transform="translate(0 99)">
+      <text x="22" y="0" font-weight="bold">Exploration</text>
+      <path d="M321.45 0H553.98" fill="none" stroke="#718a96" stroke-width="3"/>
+      <circle cx="553.98" r="6" fill="white" stroke="#374d66" stroke-width="2.5"/>
+      <circle cx="321.45" r="7" fill="#006b60"/>
+      <text x="553.98" y="-14" text-anchor="middle" fill="#374d66">+10.04</text>
+      <text x="321.45" y="-14" text-anchor="middle" fill="#006b60" font-weight="bold">−0.29</text>
+    </g>
+    <g transform="translate(0 160)">
+      <text x="22" y="0" font-weight="bold">Replication</text>
+      <path d="M378.34 0H660.21" fill="none" stroke="#718a96" stroke-width="3"/>
+      <circle cx="660.21" r="6" fill="white" stroke="#374d66" stroke-width="2.5"/>
+      <circle cx="378.34" r="7" fill="#006b60"/>
+      <text x="660.21" y="-14" text-anchor="middle" fill="#374d66">+14.77</text>
+      <text x="378.34" y="-14" text-anchor="middle" fill="#006b60" font-weight="bold">+2.24</text>
+    </g>
+    <g transform="translate(0 229)">
+      <text x="44" y="0">Standalone</text>
+      <path d="M237.4 0H509.21" fill="none" stroke="#718a96" stroke-width="3"/>
+      <circle cx="509.21" r="6" fill="white" stroke="#374d66" stroke-width="2.5"/>
+      <circle cx="237.4" r="7" fill="#006b60"/>
+      <text x="509.21" y="-14" text-anchor="middle" fill="#374d66">+8.05</text>
+      <text x="237.4" y="-14" text-anchor="middle" fill="#006b60" font-weight="bold">−4.03</text>
+    </g>
+    <g transform="translate(0 286)">
+      <text x="44" y="0">Early in log</text>
+      <path d="M524.31 0H796.12" fill="none" stroke="#718a96" stroke-width="3"/>
+      <circle cx="796.12" r="6" fill="white" stroke="#374d66" stroke-width="2.5"/>
+      <circle cx="524.31" r="7" fill="#006b60"/>
+      <text x="796.12" y="-14" text-anchor="middle" fill="#374d66">+20.81</text>
+      <text x="524.31" y="-14" text-anchor="middle" fill="#006b60" font-weight="bold">+8.72</text>
+    </g>
+    <g transform="translate(0 343)">
+      <text x="44" y="0">Late in log</text>
+      <path d="M373.3 0H675.32" fill="none" stroke="#718a96" stroke-width="3"/>
+      <circle cx="675.32" r="6" fill="white" stroke="#374d66" stroke-width="2.5"/>
+      <circle cx="373.3" r="7" fill="#006b60"/>
+      <text x="675.32" y="-14" text-anchor="middle" fill="#374d66">+15.44</text>
+      <text x="373.3" y="-14" text-anchor="middle" fill="#006b60" font-weight="bold">+2.01</text>
+    </g>
+  </g>
+</svg>

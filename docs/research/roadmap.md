@@ -11,10 +11,10 @@ requires a separate decision.
 1. Decide whether Nym Small should replace GLiNER X-Small in Leshy
    Desktop. Keep GLiNER in production during evaluation. Compare the
    current pipelines under the [decision protocol](desktop-choice.md).
-2. Collect reproducible evidence for **Does the Best Model Stay the Best
-   After Engineering the Pipeline?** Track changes in both directions
-   on identical inputs across engine versions. Keep selection evidence
-   separate from development and historical replays.
+2. The [unpublished draft of Does the Best Model Stay the Best After
+   Engineering the Pipeline?](drafts/model-ranking.md) covers the paired
+   traces and replication. For the next comparison, match the workers'
+   false-alarm budgets on development data before testing fresh incidents.
 
 Prefer new incident formats and structural repairs over expanding word
 lists. The other questions below support these priorities when they
