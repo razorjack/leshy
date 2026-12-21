@@ -1,0 +1,142 @@
+{
+  "names": [
+    "Idra Mornell",
+    "Tavin Quenby",
+    "Fenja Haldvik",
+    "Alizée Brévot",
+    "Gael Torvés",
+    "Łucja Korysz",
+    "Maëlle Rivain",
+    "Ozan Işıldar",
+    "Livia Fontelli",
+    "Emil Vršan",
+    "Nara Veylan",
+    "Davi Serranoz",
+    "Нелия Ветрова",
+    "मिहिर नवरेकर",
+    "سيرين مرهاني",
+    "佳帆 星乃瀬"
+  ],
+  "frames": [
+    {
+      "id": "cluster-handoff",
+      "person": "04:38:09  leader changed  on-call engineer  ~  shift 2",
+      "control": "04:38:09  leader changed  election protocol  ~  round 2"
+    },
+    {
+      "id": "rollout-shell",
+      "person": "$ rollout inspect --last\nApproved by: ~\nReplicas: 3/5",
+      "control": "$ rollout inspect --last\nRelease codename: ~\nReplicas: 3/5"
+    },
+    {
+      "id": "queue-top",
+      "person": "JOB | SUBMITTED BY | WAIT | STATE\n 73 | ~ | 2m4s | queued",
+      "control": "JOB | SCHEDULER PLUGIN | WAIT | STATE\n 73 | ~ | 2m4s | queued"
+    },
+    {
+      "id": "trace-tree",
+      "person": "restore [451 ms]\n├─ requested by ~\n└─ verify blocks [400 ms]",
+      "control": "restore [451 ms]\n├─ decompression library ~\n└─ verify blocks [400 ms]"
+    },
+    {
+      "id": "pager-routing",
+      "person": "pager: escalation: recipient: ~: delivery deferred",
+      "control": "pager: escalation: routing module: ~: delivery deferred"
+    },
+    {
+      "id": "vpn-event",
+      "person": "action=connect;user_display_name=~;tunnel=4;mtu=1350",
+      "control": "action=connect;client_edition=~;tunnel=4;mtu=1350"
+    },
+    {
+      "id": "snapshot-index",
+      "person": "snapshot,operator_full_name,size_bytes\nvol-2.8,\"~\",98304",
+      "control": "snapshot,storage_driver_name,size_bytes\nvol-2.8,\"~\",98304"
+    },
+    {
+      "id": "quota-export",
+      "person": "POOL\tTENANT CONTACT\tUSED\tLIMIT\nbatch\t~\t9\t10",
+      "control": "POOL\tQUOTA POLICY\tUSED\tLIMIT\nbatch\t~\t9\t10"
+    },
+    {
+      "id": "drain-notice",
+      "person": "The node is still draining. Ask ~, the incident commander, before forcing eviction.",
+      "control": "The node is still draining. Disable ~, the admission plugin, before forcing eviction."
+    },
+    {
+      "id": "access-audit",
+      "person": "{\"event\":\"grant\",\"grantee\":{\"kind\":\"person\",\"displayName\":\"~\"},\"ttl\":900}",
+      "control": "{\"event\":\"grant\",\"grantee\":{\"kind\":\"application\",\"productName\":\"~\"},\"ttl\":900}"
+    },
+    {
+      "id": "build-metadata",
+      "person": "{ \"phase\": \"link\", \"commit_author\": \"~\", \"warnings\": 4 }",
+      "control": "{ \"phase\": \"link\", \"compiler_codename\": \"~\", \"warnings\": 4 }"
+    },
+    {
+      "id": "alert-annotations",
+      "person": "{\"labels\":[[\"region\",\"west-3\"],[\"responder_full_name\",\"~\"]],\"ack\":true}",
+      "control": "{\"labels\":[[\"region\",\"west-3\"],[\"monitoring_suite\",\"~\"]],\"ack\":true}"
+    },
+    {
+      "id": "forwarded-repair",
+      "person": "{\"stream\":\"maintenance\",\"payload\":\"{\\\"technician\\\":\\\"~\\\",\\\"task\\\":\\\"reindex\\\"}\"}",
+      "control": "{\"stream\":\"maintenance\",\"payload\":\"{\\\"repair_tool\\\":\\\"~\\\",\\\"task\\\":\\\"reindex\\\"}\"}"
+    },
+    {
+      "id": "console-lock",
+      "person": "tty2> lock status\n[HELD] console user <~> (idle 41s)",
+      "control": "tty2> lock status\n[HELD] console emulator <~> (idle 41s)"
+    },
+    {
+      "id": "backfill-manifest",
+      "person": "backfill:\n  requestedBy: '~'\n  partitions: [7, 8]\n  dryRun: true",
+      "control": "backfill:\n  executionEngine: '~'\n  partitions: [7, 8]\n  dryRun: true"
+    },
+    {
+      "id": "proxy-replay",
+      "person": "HTTP/2 409\r\nX-Change-Reviewer: ~\r\nRetry-After: 30\r\n",
+      "control": "HTTP/2 409\r\nX-Proxy-Distribution: ~\r\nRetry-After: 30\r\n"
+    },
+    {
+      "id": "mount-failure",
+      "person": "mountd[248]: denied attach (volume owner: ~, mode: exclusive)",
+      "control": "mountd[248]: denied attach (filesystem implementation: ~, mode: exclusive)"
+    },
+    {
+      "id": "sync-envelope",
+      "person": "<sync seq=\"17\"><accountHolder>~</accountHolder><lag>8</lag></sync>",
+      "control": "<sync seq=\"17\"><replicationAgent>~</replicationAgent><lag>8</lag></sync>"
+    },
+    {
+      "id": "migration-stack",
+      "person": "MigrationPaused: waiting for DBA '~' to confirm\n    at checkpoint (migrate.ts:31:7)",
+      "control": "MigrationPaused: waiting for extension '~' to load\n    at checkpoint (migrate.ts:31:7)"
+    },
+    {
+      "id": "router-dashboard",
+      "person": "┌─ failover ───────────────────┐\n│ field engineer │ ~ │\n│ peer state     │ up │",
+      "control": "┌─ failover ───────────────────┐\n│ firmware build │ ~ │\n│ peer state     │ up │"
+    },
+    {
+      "id": "recovery-transcript",
+      "person": "recovery# show override\nOverride signed by ~ at 06:43 UTC. Expiry unknown.",
+      "control": "recovery# show override\nOverride parsed by library ~ at 06:43 UTC. Expiry unknown."
+    },
+    {
+      "id": "broker-debug",
+      "person": "DEBUG broker.recv | subscriber=\"~\" | kind=human | pending=18",
+      "control": "DEBUG broker.recv | subscriber=\"~\" | kind=software | pending=18"
+    },
+    {
+      "id": "cache-config-diff",
+      "person": "@@ -8 +8 @@ [cache]\n-maintainer_full_name = null\n+maintainer_full_name = \"~\"",
+      "control": "@@ -8 +8 @@ [cache]\n-eviction_algorithm = null\n+eviction_algorithm = \"~\""
+    },
+    {
+      "id": "tape-rotation",
+      "person": "Tape 12 was checked out by ~; the next backup will use tape 13.",
+      "control": "Tape 12 was indexed by backup utility ~; the next backup will use tape 13."
+    }
+  ]
+}

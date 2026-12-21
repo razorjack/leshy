@@ -1,0 +1,142 @@
+{
+  "names": [
+    "Ivara Bellune",
+    "Tavin Quenlow",
+    "Maëlys Corvelin",
+    "Radomir Łękowski",
+    "Elif Çayveren",
+    "Yadira Breñales",
+    "Oskari Kuusaho",
+    "Léonie Flussner",
+    "Carys Penrill",
+    "Dimitra Kalleni",
+    "Nessa Fjellvik",
+    "Radu Mureșel",
+    "Ярина Лісавська",
+    "Χλόη Δρυμώνα",
+    "سلمى نهران",
+    "紬乃 月森"
+  ],
+  "frames": [
+    {
+      "id": "stalled-playback",
+      "person": "Playback paused   listening as ~   buffer empty",
+      "control": "Playback paused   using equalizer preset ~   buffer empty"
+    },
+    {
+      "id": "tablet-recovery",
+      "person": "$ slate doctor --recovery\n> tablet owner: ~\n> no snapshots found",
+      "control": "$ slate doctor --recovery\n> firmware codename: ~\n> no snapshots found"
+    },
+    {
+      "id": "sync-table",
+      "person": "| Espace | Propriétaire du compte | État |\n| Photos | ~ | Hors ligne |",
+      "control": "| Espace | Nom du module de synchro | État |\n| Photos | ~ | Hors ligne |"
+    },
+    {
+      "id": "crash-panel",
+      "person": "┌─ Raport awarii\n├─ Zalogowany użytkownik │ ~\n└─ Widok mapy zamknął się niespodziewanie",
+      "control": "┌─ Raport awarii\n├─ Motyw mapy │ ~\n└─ Widok mapy zamknął się niespodziewanie"
+    },
+    {
+      "id": "invoice-preview",
+      "person": "Vista previa: faltan glifos\nNombre del cliente: ~\nPágina: 2",
+      "control": "Vista previa: faltan glifos\nFamilia tipográfica: ~\nPágina: 2"
+    },
+    {
+      "id": "calendar-export",
+      "person": "Datum;Organisator;Erinnerung\n2026-03-19;~;fehlgeschlagen",
+      "control": "Datum;Kalendervorlage;Erinnerung\n2026-03-19;~;fehlgeschlagen"
+    },
+    {
+      "id": "queue-csv",
+      "person": "job,submitted_by,printer_state\n701,\"~\",paper_out",
+      "control": "job,print_driver_name,printer_state\n701,\"~\",paper_out"
+    },
+    {
+      "id": "audio-routing",
+      "person": "Canale\tNome del partecipante\tMicrofono\n03\t~\tNon disponibile",
+      "control": "Canale\tNome del filtro audio\tMicrofono\n03\t~\tNon disponibile"
+    },
+    {
+      "id": "duplicated-badge",
+      "person": "Customer: My full name is ~ and it shows up twice on the badge.\nSupport: Does that happen after a restart?",
+      "control": "Customer: My badge template is called ~ and it shows up twice in the list.\nSupport: Does that happen after a restart?"
+    },
+    {
+      "id": "family-sharing",
+      "person": "У спільному альбомі замість фото бачу лише ім’я автора «~». Як повернути мініатюри?",
+      "control": "У спільному альбомі замість фото бачу лише назву фільтра «~». Як повернути мініатюри?"
+    },
+    {
+      "id": "offline-dictionary",
+      "person": "辞書のダウンロードに失敗しました。\nアカウントの氏名：~\n空き容量：512 MB",
+      "control": "辞書のダウンロードに失敗しました。\n辞書エンジンのコード名：~\n空き容量：512 MB"
+    },
+    {
+      "id": "board-rejoin",
+      "person": "{\"event\":\"board.rejoin\",\"member\":{\"displayName\":\"~\"},\"error\":\"stale_cursor\"}",
+      "control": "{\"event\":\"board.rejoin\",\"plugin\":{\"displayName\":\"~\"},\"error\":\"stale_cursor\"}"
+    },
+    {
+      "id": "kiosk-wakeup",
+      "person": "{\"screen\":\"welcome\",\"signed_in_customer\":\"~\",\"touch_ready\":false}",
+      "control": "{\"screen\":\"welcome\",\"animation_pack\":\"~\",\"touch_ready\":false}"
+    },
+    {
+      "id": "document-restore",
+      "person": "{\"restore\":[{\"file\":\"draft.note\",\"lastEditorFullName\":\"~\",\"conflicts\":2}]}",
+      "control": "{\"restore\":[{\"file\":\"draft.note\",\"syntaxThemeName\":\"~\",\"conflicts\":2}]}"
+    },
+    {
+      "id": "bridge-envelope",
+      "person": "{\"channel\":\"cast\",\"payload\":\"{\\\"presenter_name\\\":\\\"~\\\",\\\"status\\\":\\\"no_screen\\\"}\"}",
+      "control": "{\"channel\":\"cast\",\"payload\":\"{\\\"codec_codename\\\":\\\"~\\\",\\\"status\\\":\\\"no_screen\\\"}\"}"
+    },
+    {
+      "id": "backup-configuration",
+      "person": "[yedek]\nhesap_sahibi = \"~\"\nson_hata = \"alan yetersiz\"",
+      "control": "[yedek]\neklenti_adı = \"~\"\nson_hata = \"alan yetersiz\""
+    },
+    {
+      "id": "assistant-readback",
+      "person": "عند تشغيل التطبيق يقرأ قارئ الشاشة اسم المستخدم «~» ثم يتوقف.",
+      "control": "عند تشغيل التطبيق يقرأ قارئ الشاشة اسم حزمة الأصوات «~» ثم يتوقف."
+    },
+    {
+      "id": "photo-cli",
+      "person": "PS> Test-Gallery -Verbose\nWARNING: Cannot index RAW files\nAccount holder ........ ~\nFiles skipped ......... 6",
+      "control": "PS> Test-Gallery -Verbose\nWARNING: Cannot index RAW files\nRAW decoder ........... ~\nFiles skipped ......... 6"
+    },
+    {
+      "id": "citation-preview",
+      "person": "<preview lang=\"pt\"><autorDoTexto>~</autorDoTexto><erro>margem inválida</erro></preview>",
+      "control": "<preview lang=\"pt\"><estiloDeCitacao>~</estiloDeCitacao><erro>margem inválida</erro></preview>"
+    },
+    {
+      "id": "language-course",
+      "person": "Βοήθεια > Πρόοδος > Όνομα μαθητή > ~\nΔεν αποθηκεύτηκε το μάθημα.",
+      "control": "Βοήθεια > Πρόοδος > Όνομα πακέτου ασκήσεων > ~\nΔεν αποθηκεύτηκε το μάθημα."
+    },
+    {
+      "id": "reader-migration",
+      "person": "Kirjaston siirto keskeytyi (4/9)\nLukijan nimi = ~\nYritä uudelleen",
+      "control": "Kirjaston siirto keskeytyi (4/9)\nLukuteeman nimi = ~\nYritä uudelleen"
+    },
+    {
+      "id": "guest-checkout",
+      "person": "Tester [09:14] Na het afrekenen blijft de naam van de koper (~) in beeld.\nSupport [09:16] Ook in de gastmodus?",
+      "control": "Tester [09:14] Na het afrekenen blijft de naam van de betaalmodule (~) in beeld.\nSupport [09:16] Ook in de gastmodus?"
+    },
+    {
+      "id": "speaker-notes",
+      "person": "---\nslides:\n  speaker_full_name: '~'\n  notes_visible: false\n---\nThe notes pane is still open.",
+      "control": "---\nslides:\n  layout_preset: '~'\n  notes_visible: false\n---\nThe notes pane is still open."
+    },
+    {
+      "id": "mobile-log",
+      "person": "W/Sketch(312): brush cache unavailable | artist display name=[~] | fallback=round",
+      "control": "W/Sketch(312): brush cache unavailable | brush pack name=[~] | fallback=round"
+    }
+  ]
+}
