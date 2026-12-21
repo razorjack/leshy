@@ -47,3 +47,25 @@ would help review. Charge a suggestion for every proposed tail, including
 controls. Credit only newly covered marked text and report complete
 repairs separately. Treat role ambiguity as unresolved in the absence
 of independent evidence. Do not change the app on these results alone.
+
+## Exploratory follow-up
+
+Trimming separators changed six fixed mappings in the December 20
+panel. Test the same mechanism on a deliberately constructed
+[repeat suite](../../scripts/studies/crossing-repeat.ts) of 512
+colored two-line logs. It showed that even pipe-only trimming can
+change another replacement. Compare a sixth policy after seeing this
+failure. Limit trimming to one word after a separator and horizontal
+space. Decline if another spelling competes for the same person token.
+Repeat all screens and compare the five original policies to their
+saved results. This policy has seen the failure mechanism and needs
+fresh validation before adoption.
+
+The sixth policy changed the unaffected first line in 61 previously
+stable pairs after the second line gained a differently punctuated
+repeat. Test a seventh policy that restores punctuation at output
+assembly while retaining the original fake, seed input and collision
+order. Recalculate both sets of offsets and check leftovers, fake
+collisions and edits. The existing corrected mapping no longer follows
+from the shortened range alone. Treat that discrepancy as a design
+question before any production change.

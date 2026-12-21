@@ -7,7 +7,10 @@ import type { Span } from "../../src/core/types.ts";
 // Preload only in a dedicated replay process. Read the frozen engine directly
 // from Git, leaving the working tree and the installed desktop worker untouched.
 const root = new URL("../../src/core/", import.meta.url).href;
-const revision = "8f6254f6f7e74d39d13dfbd187c39f93acf7eaee";
+const revision =
+  process.env.LESHY_CROSSING_TRACE === "1"
+    ? "0740c6ee0e4bc167fed8695b79e2e0ed26f7ac93"
+    : "8f6254f6f7e74d39d13dfbd187c39f93acf7eaee";
 type Observe = (stage: string, spans: Span[]) => void;
 let observe: Observe | undefined;
 export const watching = (fn?: Observe) => {
