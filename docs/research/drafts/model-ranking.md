@@ -500,6 +500,16 @@ Nym would recover at least part of 49 and introduce 52. Of the latter,
 51 had been fully covered. A difference of three in totals concealed
 101 changes across the whole-miss boundary.
 
+We then applied the same frozen choices to the [public benchmark
+incidents](../budgets/README.md#transfer-to-the-public-benchmark).
+Here even individual highlighting favored Nym on whole misses. The
+per-label GLiNER pipeline fully covered 93 of 139 mentions and Nym
+covered 95, but only 68 were fully covered by both. GLiNER left 44
+entirely exposed, including 34 organizations. Nym left 21 entirely
+exposed, including seven organizations. The public benchmark used
+different incidents and styling. We cannot attribute the reversal
+to either change alone.
+
 ## What else could we fix?
 
 ### Changing only what the models read reversed the ranking

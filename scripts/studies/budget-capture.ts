@@ -70,8 +70,7 @@ export interface BudgetPredictions {
   windows: string;
 }
 
-const capture = async () => {
-  const rows = budgetCases();
+export const capture = async (rows: { input: string; id: string }[]) => {
   const gliner = await loadPaired();
   const nym = await loadNym();
   const data: BudgetPredictions[] = [];
@@ -108,7 +107,7 @@ const collisions = async () => {
 if (import.meta.main) {
   const [suite, file] = process.argv.slice(2);
   assert(file && (suite === "budget" || suite === "collisions"));
-  const batch = suite === "budget" ? await capture() : await collisions();
+  const batch = suite === "budget" ? await capture(budgetCases()) : await collisions();
   const hash = digest(batch.data);
   writeFileSync(file, JSON.stringify({ ...batch, hash }), { flag: "wx" });
   console.log(suite, batch.data.length, batch.corpus, hash);

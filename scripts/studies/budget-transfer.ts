@@ -5,6 +5,7 @@ import type { Prediction } from "../climb/evaluate.ts";
 import { digest } from "../climb/score.ts";
 import { predictions } from "./coordinate-capture.ts";
 import { desktopCases } from "./desktop-choice.ts";
+import { fittedPolicy } from "./budget-replay.ts";
 import { compare, run, save, type Track } from "./budget-replay.ts";
 import { transitions } from "./paired-stages.ts";
 
@@ -32,17 +33,7 @@ assert.equal(
     ? "b71183986c32d6d791c0562a1cd89dfd95f33f7bc02e29d801bd667bb0c67249"
     : "0f893dfacf0c174ec090ad15b48d325b9dbf45ee73c5a8f54a1435b5b0fe6a8e",
 );
-const fitted = readFileSync(dir + "/sensitivity.csv", "utf8")
-  .trim()
-  .split("\n")
-  .map((line) => line.split(","));
-const settings = (track: Track, policy: string) => {
-  if (policy === "default") return { person: 0, org: 0, address: 0 };
-  const match = fitted.filter((r) => r[0] === track && r[1] === policy && r[2] === "full");
-  assert.equal(match.length, 1);
-  const [, , , person, org, address] = match[0]!;
-  return { person: Number(person), org: Number(org), address: Number(address) };
-};
+const filter = fittedPolicy(dir);
 type Trial = Awaited<ReturnType<typeof run>>;
 const apply = async (i: number, track: Track) => {
   const row = rows[i]!;
@@ -51,11 +42,7 @@ const apply = async (i: number, track: Track) => {
   const entries = track === "nym" ? n.trace[i]! : capture[track];
   const result: Trial[] = [];
   for (const policy of ["default", "shared", "labels"]) {
-    const floor = settings(track, policy);
-    const select = entries.filter((s) => {
-      assert(s.detector === "person" || s.detector === "org" || s.detector === "address");
-      return s.score >= floor[s.detector];
-    });
+    const select = filter(entries, track, policy);
     const first = result[0];
     result.push(first && select.length === entries.length ? first : await run(row, track, select));
   }

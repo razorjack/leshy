@@ -94,3 +94,27 @@ for (const panel of ["independent", "sealed"]) {
     }
   });
 }
+
+it("reconciles all public benchmark policies with the correct reference and Nym", () => {
+  const rows = csv("budgets/application");
+  expect(rows).toHaveLength(35);
+  for (const r of rows) {
+    const model = r.track === "nym" ? "nym" : "original";
+    const baseline = rows.find(
+      (b) => b.track === model && b.policy === "default" && b.view === r.view,
+    )!;
+    const nym = rows.find((n) => n.track === "nym" && n.view === r.view)!;
+    const sum = (...keys: string[]) => keys.reduce((n, k) => n + Number(r[k]), 0);
+    expect(sum("full", "partial", "whole")).toBe(139);
+    expect(sum("personWhole", "orgWhole", "addressWhole")).toBe(+r.whole!);
+    expect(sum("whole", "recovered")).toBe(+baseline.whole! + +r.newWhole!);
+    for (const [code, field] of [
+      ["C", "full"],
+      ["P", "partial"],
+      ["W", "whole"],
+    ] as const) {
+      expect(sum(code + "C", code + "P", code + "W")).toBe(+r[field]!);
+      expect(sum("C" + code, "P" + code, "W" + code)).toBe(+nym[field]!);
+    }
+  }
+});

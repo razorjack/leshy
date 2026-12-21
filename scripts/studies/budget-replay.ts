@@ -17,13 +17,21 @@ export type Track = "original" | "aligned" | "nym";
 const formats = ["all", "plain", "block", "target"];
 const gliner = resolveConfig(userConfig);
 const nym = desktopNym(userConfig);
-export const run = async (row: Case, track: Track, entries: Prediction[]) => {
+export const resolveBudget = async (
+  row: { input: string },
+  track: Track,
+  entries: Prediction[],
+) => {
   const proposals = restore(row.input, entries);
   const selected = track === "nym" ? nym.select(row.input, proposals) : proposals;
   const result = await scrub(row.input, {
     config: track === "nym" ? nym.config : gliner,
     semantic: async () => selected,
   });
+  return { proposals, selected, result };
+};
+export const run = async (row: Case, track: Track, entries: Prediction[]) => {
+  const { proposals, selected, result } = await resolveBudget(row, track, entries);
   const marks = stages(row, proposals, selected, result).map((s) => s.final);
   const alarm = !marks.length && row.input !== result.output;
   return { marks, alarm, hash: digest(result) };
@@ -155,3 +163,24 @@ if (import.meta.main) {
       reports.flatMap<object>((report) => report[key]),
     );
 }
+
+export const fittedPolicy = (dir: string) => {
+  const fitted = readFileSync(dir + "/sensitivity.csv", "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => line.split(","));
+  const settings = (track: Track, policy: string) => {
+    if (policy === "default") return { person: 0, org: 0, address: 0 };
+    const match = fitted.filter((r) => r[0] === track && r[1] === policy && r[2] === "full");
+    assert.equal(match.length, 1);
+    const [, , , person, org, address] = match[0]!;
+    return { person: Number(person), org: Number(org), address: Number(address) };
+  };
+  return (entries: Prediction[], track: Track, policy: string) => {
+    const floor = settings(track, policy);
+    return entries.filter((s) => {
+      assert(s.detector === "person" || s.detector === "org" || s.detector === "address");
+      return s.score >= floor[s.detector];
+    });
+  };
+};

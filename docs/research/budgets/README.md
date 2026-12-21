@@ -139,6 +139,55 @@ partial and whole. The other change counts compare the policy with
 its own default. The results are deterministic replays, with no new
 independent incidents.
 
+## Transfer to the public benchmark
+
+The [Edition 2 replay](application.csv) changes the conclusion a second
+time. On the first two panels the per-label rule missed fewer mentions
+than Nym across three formats. Here it missed **54 versus 23** in the
+corresponding three views. It also changed 76 versus nine of 288 clean
+controls. Even the individually colored view favored Nym on whole misses.
+The earlier lead on that format did not transfer.
+
+We reused the frozen choices without fitting on the published results.
+Each row covers the same 96 synthetic incidents, 96 paired controls and
+139 unambiguous mentions (65 people, 44 organizations and 30 addresses).
+The entries are whole misses and changed controls. Early and late place
+the incident in a longer log. They are separate diagnostics.
+
+| System                        |  Plain | Whole block | Each value |   Early |    Late |
+| ----------------------------- | -----: | ----------: | ---------: | ------: | ------: |
+| Shipping GLiNER               | 1 / 62 |      5 / 62 |    85 / 50 |  4 / 61 |  4 / 70 |
+| Aligned GLiNER                | 1 / 62 |      1 / 63 |     3 / 51 |  4 / 61 |  4 / 70 |
+| Aligned with shared floor     | 1 / 21 |      1 / 19 |     73 / 6 | 15 / 15 | 11 / 23 |
+| Aligned with per-label floors | 5 / 29 |      5 / 33 |    44 / 14 | 15 / 18 | 12 / 26 |
+| Nym Small                     |  1 / 4 |       1 / 4 |     21 / 1 |   4 / 2 |   3 / 2 |
+
+On individually colored text the per-label pipeline and Nym fully
+covered almost the same number of mentions (93 and 95). Only 68 were
+fully covered by both. Switching to Nym would recover some coverage
+on 35 whole misses, introduce 12 and leave nine unchanged as whole
+misses. Organizations explain most of the difference in totals.
+Aligned GLiNER with per-label floors missed 34 organizations and ten
+people. Nym missed seven organizations and 14 people. Neither missed
+an address entirely in this view. The sample contains too few distinct
+addresses to establish that the address cutoff transfers safely.
+
+The [CSV](application.csv) compares positions and new or recovered
+whole misses with each model's archived default, including **original**
+GLiNER as the reference for aligned lookup. The state matrix compares
+each row with Nym. Damage counts touched technical annotations on the
+positive side, separate from clean controls. All five views reuse the
+same underlying incidents. We knew the default results before this
+analysis. Authors, templates, highlighting conventions and the mix of
+types vary across panels, so the data cannot isolate a single reason
+for the reversal.
+
+For both default tracks the complete result hashes for all five views
+matched the [Ryzen Electron archive](../../evaluation/v2/application.json.gz).
+This checks 960 outputs per track on the Mac through Node WebAssembly.
+It says nothing about native CPU inference or speed. The aligned and
+filtered runs are local counterfactuals.
+
 ## Reproduction
 
 Run at this study's revision using Node 24.18.0 on macOS arm64 with
@@ -172,3 +221,14 @@ GLiNER matched all result hashes and Nym matched 766. The two
 exceptions were individually styled repeats. Replaying those Nym
 predictions with the historical engine restored both hashes. See
 the [later change to repeat ownership](../context-owner.md).
+
+For the public panel use the same directory containing `sensitivity.csv`.
+The ordered corpus and capture digests are
+`bde3491e7553dee50f30f0ea104fbc3c5d7f463c627e7f79f3623c0dba35c1e8`
+and `c26f748cf9ff1193ce706d04328f3922bd5356cc3fa783e8b02fdc6e6ca9811c`.
+
+```sh
+node scripts/studies/budget-application.ts "$dir/application.json" capture
+node scripts/studies/budget-application.ts "$dir/application.json" "$dir"
+cmp "$dir/application.csv" docs/research/budgets/application.csv
+```
