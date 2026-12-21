@@ -111,3 +111,15 @@ Adjacent model windows can supply overlapping candidates before resolution.
 Discard both proposed additions wherever they intersect, retain the original
 span, and repeat the second follow-up for every suite. The first follow-up
 used already resolved spans.
+
+## Third follow-up
+
+After the raw replay, require strict containment by an aligned person
+proposal with a known given name, the same score and no competing
+overlap. Expand a single unlinked semantic span to keep one replacement.
+For precision require that the existing interface-label grammar recognizes
+the entire original match at the exact technical endpoints, in addition
+to the contextual checks. Test each policy and both together. Add a
+palette stress test before running them. It includes technical-looking
+trading names and built-in commands named after people. These are
+deliberate counterexamples to the proposed assumptions.

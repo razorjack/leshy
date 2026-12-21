@@ -136,11 +136,20 @@ export const pairedCaptions = (): Case[] => {
     ["panel ~ contains button View Order", "Panels show the vendor's legal name."],
     ["dialog ~, toggle Read Only", "The title is taken from the payee field."],
   ] as const;
+  return displayCases(captionValues, 6, frames);
+};
+
+const displayCases = (
+  values: string[],
+  typeBoundary: number,
+  frames: readonly (readonly [string, string])[],
+  control = "All labels are static translation strings.",
+): Case[] => {
   const rows: Case[] = [];
-  for (const [i, name] of captionValues.entries())
+  for (const [i, name] of values.entries())
     for (const [j, [line, note]] of frames.entries()) {
       for (const sensitive of [false, true]) {
-        const prefix = (sensitive ? note : "All labels are static translation strings.") + "\n";
+        const prefix = (sensitive ? note : control) + "\n";
         const text = prefix + line.replace("~", name);
         for (const [format, input] of Object.entries({
           plain: text,
@@ -153,11 +162,45 @@ export const pairedCaptions = (): Case[] => {
             format,
             id: [i, j, sensitive, format].join("/"),
             gold: sensitive
-              ? [{ start, end: start + name.length, type: i < 6 ? "person" : "org" }]
+              ? [{ start, end: start + name.length, type: i < typeBoundary ? "person" : "org" }]
               : [],
           });
         }
       }
     }
   return rows;
+};
+
+// Reuse the same display names in the user list and in the built-in
+// command palette. Include controls named after people.
+export const palette = (): Case[] => {
+  const names = [
+    "Alan Kay",
+    "Maria Nielsen",
+    "Nora Vogel",
+    "James Cole",
+    "Jane Smith",
+    "Lee Harper",
+    "Save Changes",
+    "Remove User",
+    "Show Details",
+    "Edit Profile",
+    "Open File",
+    "Export Data",
+    "Reset Password",
+    "Copy Link",
+    "Select Folder",
+    "View Logs",
+    "Create Project",
+    "Delete Account",
+  ];
+  const frames = [
+    ["button ~ disabled", "This button is named after its owner."],
+    ['caption="~"', "Display the registered business name."],
+    ["Command: ~", "User-created commands include the operator's name."],
+    ['menu item "~" could not be found', "The menu displays the sender."],
+    ["panel ~ at index 3", "Each panel identifies a claimant."],
+    ["tooltip: ~", "The tooltip shows the name on the invoice."],
+  ] as const;
+  return displayCases(names, 6, frames, "Built-in command palette.");
 };

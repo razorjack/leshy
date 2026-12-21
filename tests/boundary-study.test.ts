@@ -10,9 +10,16 @@ import {
   complete,
   contextualPrune,
   interfacePair,
+  extendKnown,
+  commandPrune,
   prune,
 } from "../scripts/studies/boundary-policy.ts";
-import { captions, challenge, pairedCaptions } from "../scripts/studies/boundary-challenge.ts";
+import {
+  captions,
+  challenge,
+  pairedCaptions,
+  palette,
+} from "../scripts/studies/boundary-challenge.ts";
 
 const person = (text: string, start = 0): Span => ({
   start,
@@ -195,4 +202,23 @@ it("leaves disputed completions from overlapping model windows untouched", () =>
     b = person("Anne Marie Green", 5);
   expect(complete(input, [old], [a, b])).toEqual([old]);
   expect(complete(input, [old], [b, a])).toEqual([old]);
+});
+
+it("expands an unambiguous recognized name as one replacement", () => {
+  const text = "\x1b[34mMaria Smith";
+  const first = person("Maria", 5),
+    full = person("Maria Smith", 5);
+  expect(extendKnown(text, [first], [full])).toEqual([full]);
+  expect(extendKnown(text, [first], [{ ...full, score: 0.6 }])).toEqual([first]);
+  expect(extendKnown(text, [first], [full, person("Smith", 11)])).toEqual([first]);
+});
+
+it("checks the existing interface grammar in addition to the competing prompt", () => {
+  expect(palette()).toHaveLength(648);
+  for (const label of ["Open File", "Rendering Options"]) {
+    const s = { ...person(label, 7), score: 0.5 };
+    expect(commandPrune("button " + label, [s], [vote(s, true)])).toEqual(
+      label === "Open File" ? [] : [s],
+    );
+  }
 });

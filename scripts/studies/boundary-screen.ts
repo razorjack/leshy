@@ -17,6 +17,8 @@ import {
   complete,
   contextualPrune,
   interfacePair,
+  extendKnown,
+  commandPrune,
   prune,
   reinforce,
   type Vote,
@@ -202,7 +204,14 @@ const main = async () => {
             source: "semantic",
           }),
         }));
-        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "2") {
+        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "3") {
+          arms.delete("visible");
+          const raw = restore(input, e.aligned);
+          const known = extendKnown(input, old, raw);
+          arms.set("known", known);
+          arms.set("command", commandPrune(input, old, votes));
+          arms.set("narrow", commandPrune(input, known, votes));
+        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "2") {
           arms.delete("visible");
           const raw = restore(input, e.aligned);
           const paired = interfacePair(input, old, votes);

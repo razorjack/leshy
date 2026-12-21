@@ -1,3 +1,4 @@
+import { isInterfaceLabel } from "../../src/core/detect/operational.ts";
 import { isKnownPerson } from "../../src/core/detect/names.ts";
 import { hasLegalForm } from "../../src/core/detect/companies.ts";
 import type { Span } from "../../src/core/types.ts";
@@ -191,4 +192,37 @@ export const interfacePair = (input: string, old: Span[], votes: Vote[]) => {
         unstyled(input.slice(v.start, v.end)).toLowerCase() !== text,
     );
   });
+};
+
+// A single, continuous replacement avoids assigning unrelated fakes
+// to the two parts of one name. Keep crossing matches unchanged.
+export const extendKnown = (input: string, old: Span[], corrected: Span[]) => {
+  if (unstyled(input) === input) return old;
+  return old.map((hit) => {
+    if (hit.source !== "semantic" || hit.type !== "person" || hit.name || hit.validated) return hit;
+    const matches = corrected.filter(
+      (s) =>
+        s.type === hit.type &&
+        s.score === hit.score &&
+        s.start <= hit.start &&
+        s.end >= hit.end &&
+        (s.start !== hit.start || s.end !== hit.end),
+    );
+    if (matches.length !== 1) return hit;
+    const next = matches[0]!;
+    if (!isKnownPerson(unstyled(next.text))) return hit;
+    if (old.some((h) => h !== hit && h.start < next.end && h.end > next.start)) return hit;
+    if (corrected.some((h) => h !== next && h.start < next.end && h.end > next.start)) return hit;
+    return next;
+  });
+};
+
+export const commandPrune = (input: string, old: Span[], votes: Vote[]) => {
+  const kept = new Set(contextualPrune(input, old, votes));
+  return old.filter(
+    (s) =>
+      kept.has(s) ||
+      !isInterfaceLabel(unstyled(s.text), true) ||
+      !votes.some((v) => v.technical && v.start === s.start && v.end === s.end),
+  );
 };
