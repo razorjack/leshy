@@ -1,0 +1,125 @@
+# How much does an alarm cap cost?
+
+On our synthetic [development incidents](../../../scripts/studies/desktop-incidents.ts),
+GLiNER X-Small with aligned word coordinates had the fewest whole
+misses at the default settings. With a 10% cap on changed controls
+during training, Nym Small had fewer whole misses on the omitted
+examples. **The cap changed which system we would choose here.** It
+also changed how the systems failed. This study does not estimate
+which operating point users would prefer.
+
+## Development experiment
+
+The [plan](../budget-protocol.md) at `a86a114` fixes the grid, objective
+and split. We use 192 incident and control pairs in three formats. The
+same 464 names and organizations occur in each format. The 1,392
+rendered mentions include repeated values. Full, partial and whole
+refer to coverage of all, some or none of the annotated letters and
+numbers. An alarm means any edit in a clean control. We count one
+alarm even if the worker edited several labels.
+
+We applied an additional minimum score to each adapter's decoded spans,
+before Nym's desktop policy and before the shared engine. This cannot
+bring back a discarded candidate. It leaves structural rules and
+propagation active. A cutoff of zero leaves defaults intact. Infinity
+removes all proposals. Lookups for original and aligned GLiNER use
+the same model scores. Nym uses the experimental worker's adapter and
+policy. See the [full curves](curve.csv), [fold choices](choices.csv)
+and [omitted-cell totals by format](held.csv).
+
+Each fold trains on 324 pairs and scores 36 pairs with disjoint layouts
+and identity groups. Other combinations are omitted in that fold.
+All three representations travel together. Every example is tested
+once. The 16 training sets overlap. No fold is a new independent panel.
+
+| Pipeline        |   Training cap | Alarms / 576 |  Full | Partial | Whole | New whole vs own default |
+| --------------- | -------------: | -----------: | ----: | ------: | ----: | -----------------------: |
+| Original GLiNER |        Default |          254 |   551 |     398 |   443 |                        0 |
+| Original GLiNER |            10% |           53 |   523 |     364 |   505 |                       62 |
+| Aligned GLiNER  |        Default |          281 | 1,336 |      13 |    43 |                        0 |
+| Aligned GLiNER  |            10% |           53 | 1,001 |      12 |   379 |                      336 |
+| Nym Small       | Default or 10% |           16 | 1,123 |     124 |   145 |                        0 |
+
+GLiNER exceeded 10% on seven of 16 test cells in each version. Nym
+exceeded it on one. No model recovered a whole miss at the primary cap.
+Of the 336 new whole misses for aligned GLiNER, 279 occurred under
+individual highlighting, 27 under whole-block color and 30 on plain
+text. Even on plain text alone, the whole-miss ordering changed from
+3 versus 11 at defaults to 33 versus 11. The cutoff was selected on
+the three-format mixture. That does not tell us what a cutoff fitted
+on plain text alone would do.
+
+### What changes with the budget?
+
+| Training cap | Original GLiNER alarms / whole | Aligned GLiNER alarms / whole | Nym alarms / whole |
+| ------------ | -----------------------------: | ----------------------------: | -----------------: |
+| 5%           |                       30 / 585 |                      29 / 508 |           16 / 145 |
+| 10%          |                       53 / 505 |                      53 / 379 |           16 / 145 |
+| 20%          |                       96 / 469 |                      96 / 236 |           16 / 145 |
+| 35%          |                      183 / 454 |                     179 / 141 |           16 / 145 |
+| 50%          |                      254 / 444 |                      271 / 55 |           16 / 145 |
+
+The two best systems change places between the tested 20% and 35%
+caps on whole misses. The 35% margin is four mentions. There is no
+reason to expect the same boundary on another corpus. The Nym floor
+stayed at zero for the primary cap. Even the 5% cap left its outputs
+unchanged. The grid only tightens each system's existing policy.
+
+## Retrospective sensitivity checks
+
+At a fixed additional floor of 0.85, aligned GLiNER changed exactly
+16 controls, matching Nym's count. It missed 591 mentions entirely
+against Nym's 145. We identified this match **after** reading the
+full curve. We did not match which controls changed or how much
+damage each edit did.
+
+Allowing a separate floor for each of person, organization and address
+increased the search from 25 to 15,625 combinations per pipeline.
+The same objective breaks ties lexicographically in that order. The
+examples contain no marked addresses. This experiment cannot assess
+address protection. See the [sensitivity results](sensitivity.csv).
+The shared-floor subset independently reproduces all 16 original
+choices at 10% for each pipeline.
+
+| Per-label floors | Alarms / 576 | Whole | Partial | Test cells over 10% |
+| ---------------- | -----------: | ----: | ------: | ------------------: |
+| Original GLiNER  |           69 |   479 |     381 |                   9 |
+| Aligned GLiNER   |           76 |   220 |      14 |                   9 |
+| Nym Small        |           16 |   145 |     124 |                   1 |
+
+More flexible thresholds reduced whole misses for aligned GLiNER
+but exceeded the cap in aggregate. It now had **fewer incomplete
+mentions** than Nym (234 versus 269) despite 75 more whole misses.
+
+### Frozen settings for retrospective transfer
+
+Use only the six `full` rows of the sensitivity table. Fit on all
+development examples with a 10% cap, then carry each choice unchanged
+to both previously opened panels. Compare against defaults. Report
+all formats and the paired transitions to Nym. Count each historical
+placement and keep the two panels separate. No threshold selection
+on either panel. These are familiar incidents, not blind evidence.
+
+## Reproduction
+
+Run at this study's revision using Node 24.18.0 on macOS arm64 with
+verified local model files. Node WebAssembly used ONNX Runtime 1.27.0
+and six threads. These are shared-load accuracy runs. No latency
+measurement applies. Both adapters completed 1,152 inputs. The ordered
+corpus digest is `1657f1236c83314982c2350eba5c9f748970bc2cca05e0985ae0037a8709b61d`.
+The capture digest including window hashes is
+`a73cc3cc99af61ec7f46a12d73ea8e88115aeaf863838e79b0d5bfa600107cbf`.
+
+```sh
+dir=$(mktemp -d .benchmark/budgets.XXXXXX)
+node scripts/studies/budget-capture.ts budget "$dir/budget.json"
+node scripts/studies/budget-replay.ts "$dir/budget.json" "$dir"
+node scripts/studies/budget-fit.ts "$dir/budget.json" "$dir"
+```
+
+The two formats overlapping the older Electron incident runs gave
+identical replacement ranges on all 768 inputs per default pipeline.
+GLiNER matched all result hashes and Nym matched 766. The two
+exceptions were individually styled repeats. Replaying those Nym
+predictions with the historical engine restored both hashes. See
+the [later change to repeat ownership](../context-owner.md).
