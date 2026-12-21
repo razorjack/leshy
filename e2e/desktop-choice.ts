@@ -27,7 +27,7 @@ const variants = new Map([
 ]);
 if (!model || !variants.has(model)) throw Error("Unknown study model");
 const capture = model.endsWith("-trace");
-if (capture && suite !== "independent" && suite !== "sealed")
+if (capture && !["independent", "sealed", "context-pilot", "context-transfer"].includes(suite))
   throw Error("Trace only the fixed synthetic panel");
 const root = resolve(".benchmark", study, "desktop");
 const files = readdirSync(join(root, "dist/assets")).filter((file) =>
