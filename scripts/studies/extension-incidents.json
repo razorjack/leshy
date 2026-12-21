@@ -1,0 +1,146 @@
+{
+  "names": [
+    "Maya Henslow",
+    "Thomas Bellford",
+    "Inez Calderón",
+    "Mateusz Lipiński",
+    "Fatima Nasser",
+    "Rohan Mehra",
+    "Thảo Trần",
+    "Nadia El Idrissi",
+    "João Monteiro",
+    "Freja Lindholm",
+    "Amara Okafor",
+    "Cem Yıldırım",
+    "Zoë Vandenberg",
+    "Eli Rosenfeld",
+    "Олена Вересюк",
+    "ليلى الجابري",
+    "石川 美咲",
+    "김서윤",
+    "林思涵",
+    "अदिति कुलकर्णी"
+  ],
+  "frames": [
+    {
+      "id": "payout-hold",
+      "positive": "Payout stuck in VERIFYING. The bank confirmed that ~ owns the receiving account. Why did the second check run?",
+      "control": "Payout stuck in VERIFYING. The harness confirmed that ~ is the name of the bank simulator. Why did the second check run?"
+    },
+    {
+      "id": "invoice-encoding",
+      "positive": "WARN invoice.render | value=\"~\" | field=billing_contact.full_name | glyph fallback used",
+      "control": "WARN invoice.render | value=\"~\" | field=font_test.fixture_name | glyph fallback used"
+    },
+    {
+      "id": "queue-resume",
+      "positive": "After the queue drained, ~ from the night shift resumed the paused workers by hand.",
+      "control": "After the queue drained, ~ (our worker recovery daemon) resumed the paused workers automatically."
+    },
+    {
+      "id": "rollout-event",
+      "positive": "{\"event\":\"canary.stop\",\"initiator\":{\"kind\":\"employee\",\"display\":\"~\"},\"reason\":\"p99\"}",
+      "control": "{\"event\":\"canary.stop\",\"initiator\":{\"kind\":\"monitoring_plugin\",\"display\":\"~\"},\"reason\":\"p99\"}"
+    },
+    {
+      "id": "refund-call",
+      "positive": "El reembolso sigue pendiente. Hablé con ~, titular de la tarjeta, antes de reintentar la operación.",
+      "control": "El reembolso sigue pendiente. Ejecuté «~», el simulador de tarjetas, antes de reintentar la operación."
+    },
+    {
+      "id": "dispatch-diff",
+      "positive": "dispatch snapshot diff\n  shipment: returned\n- collected_by: null\n+ collected_by: '~'  # courier's signature",
+      "control": "dispatch snapshot diff\n  shipment: returned\n- test_fixture: null\n+ test_fixture: '~'  # synthetic return scenario"
+    },
+    {
+      "id": "failover-chat",
+      "positive": "Anyone know why the standby went read-only again? ~ was on call for the first failover and might remember.",
+      "control": "Anyone know why the standby went read-only again? The failover recorder called ~ should have a trace."
+    },
+    {
+      "id": "payroll-export",
+      "positive": "CSV rejected at row 6\nworker_name,hours,status\n\"~\",0,RETRY\nExpected positive hours.",
+      "control": "CSV rejected at row 6\nfixture_name,hours,status\n\"~\",0,RETRY\nExpected positive hours."
+    },
+    {
+      "id": "lock-replay",
+      "positive": "Deadlock reproduced by ~ (database engineer) with two transactions at REPEATABLE READ.",
+      "control": "Deadlock reproduced by ~ (transaction replay utility) with two transactions at REPEATABLE READ."
+    },
+    {
+      "id": "transfer-review",
+      "positive": "Przelew odrzucony. W polu „Odbiorca” widzę ~, ale w dzienniku pole jest puste.",
+      "control": "Przelew odrzucony. W polu „Nazwa wtyczki” widzę ~, ale w dzienniku pole jest puste."
+    },
+    {
+      "id": "cache-alert",
+      "positive": "ALERT CacheMissStorm\nAcknowledged by: ~\nRole: primary responder (staff)\nSilence expires in 15m",
+      "control": "ALERT CacheMissStorm\nAcknowledged by: ~\nRole: automatic suppression bot\nSilence expires in 15m"
+    },
+    {
+      "id": "credit-memo",
+      "positive": "soap fault: unexpected element after <Buyer><LegalName>~</LegalName></Buyer> in credit memo",
+      "control": "soap fault: unexpected element after <TestSuite><FixtureName>~</FixtureName></TestSuite> in credit memo"
+    },
+    {
+      "id": "batch-cutoff",
+      "positive": "La cliente ~ a validé le lot avant la clôture. Le traitement a pourtant démarré le lendemain.",
+      "control": "Le module de test « ~ » a validé le lot avant la clôture. Le traitement a pourtant démarré le lendemain."
+    },
+    {
+      "id": "journal-watch",
+      "positive": "journal tail > settlement delayed > escalation sent to ~ in accounting > no reply after 10m",
+      "control": "journal tail > settlement delayed > escalation sent to the alerting bot ~ > no reply after 10m"
+    },
+    {
+      "id": "restore-approval",
+      "positive": "restore --dry-run\nWARNING: missing approval from incident commander '~'\nWould restore 3 partitions.",
+      "control": "restore --dry-run\nWARNING: missing approval from policy engine '~'\nWould restore 3 partitions."
+    },
+    {
+      "id": "receipt-spaces",
+      "positive": "領収書の宛名は「~」です。再発行すると空白が消えます。",
+      "control": "領収書のテスト用テンプレート名は「~」です。再発行すると空白が消えます。"
+    },
+    {
+      "id": "dedupe-key",
+      "positive": "Why did we pay twice? First attempt lists ~ as the beneficiary. Retry lists the same person as \"~\" with quotes included.",
+      "control": "Why did the test run twice? First attempt lists ~ as the fixture name. Retry lists the same fixture as \"~\" with quotes included."
+    },
+    {
+      "id": "operator-handoff",
+      "positive": "shift log | ~ took the pager during maintenance\nincident notes | ~ also handled the rollback in person",
+      "control": "shift log | the paging bot ~ took over during maintenance\nincident notes | ~ also handled the automated rollback"
+    },
+    {
+      "id": "worker-audit",
+      "positive": "job.audit: enqueue actor=employee(\"~\")\njob.audit: cancel actor=employee(\"~\")\nSame actor, but cancel returned 403.",
+      "control": "job.audit: enqueue actor=test_driver(\"~\")\njob.audit: cancel actor=test_driver(\"~\")\nSame actor, but cancel returned 403."
+    },
+    {
+      "id": "chargeback-proof",
+      "positive": "No comprovante consta o nome do comprador, ~. Na contestação, ~ afirma que a cobrança apareceu duas vezes.",
+      "control": "No relatório consta o nome do simulador, ~. No teste de contestação, ~ gera duas cobranças."
+    },
+    {
+      "id": "archive-check",
+      "positive": "archive.verify failed\nexpected: { signedBy: '~', type: 'human' }\nreceived: { signedBy: '~', type: null }",
+      "control": "archive.verify failed\nexpected: { signedBy: '~', type: 'test_plugin' }\nreceived: { signedBy: '~', type: null }"
+    },
+    {
+      "id": "retry-notification",
+      "positive": "Support says ~ got two emails for a single failed import. I asked ~ to forward both messages so we can compare headers.",
+      "control": "The mail capture tool ~ got two emails for a single failed import. I configured ~ to forward both messages so we can compare headers."
+    },
+    {
+      "id": "migration-retry",
+      "positive": "Beim ersten Versuch hat ~ aus dem Betriebsteam die Migration abgebrochen. Beim zweiten Versuch war ~ schon im Feierabend.",
+      "control": "Beim ersten Versuch hat das Prüfmodul „~“ die Migration abgebrochen. Beim zweiten Versuch war „~“ schon deaktiviert."
+    },
+    {
+      "id": "trace-annotation",
+      "positive": "span=drain_node\n  note[0] = \"~ (site engineer) unplugged the host\"\n  note[1] = \"~ confirmed the link was down\"\nWhy was it still schedulable?",
+      "control": "span=drain_node\n  note[0] = \"~ (fault injection tool) disconnected the host\"\n  note[1] = \"~ confirmed the link was down\"\nWhy was it still schedulable?"
+    }
+  ]
+}

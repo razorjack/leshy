@@ -85,7 +85,7 @@ const remap = (
 };
 
 const tensor: MakeTensor = (kind, data, dims) => new ort.Tensor(kind, data as bigint[], dims);
-const load = async () => {
+export const loadPaired = async () => {
   await verifyWeights(id);
   ort.env.wasm.numThreads = 6;
   const session = await ort.InferenceSession.create(read(spec.files.weights), {
@@ -169,7 +169,7 @@ if (import.meta.main) {
     throw Error("Expected suite, GLiNER trace and new JSONL file");
   const { trace } = predictions(file, suite, "gliner");
   const rows = desktopCases(suite);
-  const model = await load();
+  const model = await loadPaired();
   const bounds = (spans: Prediction[]) => spans.map((s) => [s.start, s.end, s.detector, s.type]);
   let different = 0;
   try {

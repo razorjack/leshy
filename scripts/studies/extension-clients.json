@@ -1,0 +1,146 @@
+{
+  "names": [
+    "Clara Bennett",
+    "Mateo Figueroa",
+    "Janina Górska",
+    "Omar Halabi",
+    "Siobhán Doyle",
+    "Étienne Roussel",
+    "Thảo Nguyễn",
+    "Maya Kapoor",
+    "Noah Hirsch",
+    "Derya Şahin",
+    "Amara Okafor",
+    "João Tavares",
+    "Hana Kovač",
+    "Ella Park",
+    "Марина Коваль",
+    "خالد منصور",
+    "林晓彤",
+    "佐伯 美咲",
+    "서지훈",
+    "अनया देशमुख"
+  ],
+  "frames": [
+    {
+      "id": "missing-reply",
+      "positive": "Support: Which customer got the blank reply?\nAgent: ~. The preview looked fine on my end.",
+      "control": "Support: Which canned reply came up blank?\nAgent: ~. The template preview looked fine on my end."
+    },
+    {
+      "id": "select-option",
+      "positive": "Repro: Open Assign to, pick ~ from the team, then press Escape. The old assignee flashes for a second.",
+      "control": "Repro: Open Color scheme, pick ~ from the presets, then press Escape. The old scheme flashes for a second."
+    },
+    {
+      "id": "drag-payload",
+      "positive": "DataTransfer.getData('application/json') => {\"kind\":\"contact\",\"displayName\":\"~\",\"pinned\":true}\nDrop target stays gray.",
+      "control": "DataTransfer.getData('application/json') => {\"kind\":\"brushPreset\",\"displayName\":\"~\",\"pinned\":true}\nDrop target stays gray."
+    },
+    {
+      "id": "editor-inlay",
+      "positive": "At 125% zoom the editor draws a reviewer's name (~) over the first line of the diff.",
+      "control": "At 125% zoom the editor draws the active linter's name (~) over the first line of the diff."
+    },
+    {
+      "id": "android-callback",
+      "positive": "D/ShareSheet: onTargetChosen(type=PERSON, label=«~»)\nW/ShareSheet: callback after activity destroyed",
+      "control": "D/ShareSheet: onTargetChosen(type=APP_EXTENSION, label=«~»)\nW/ShareSheet: callback after activity destroyed"
+    },
+    {
+      "id": "polish-case",
+      "positive": "Zgłoszenie z czatu.\nKto zgłosił błąd? ~\nObjaw: po zmianie języka znika pasek narzędzi.",
+      "control": "Zgłoszenie z czatu.\nNazwa wtyczki: ~\nObjaw: po zmianie języka znika pasek narzędzi."
+    },
+    {
+      "id": "voiceover-chip",
+      "positive": "VoiceOver reads “Remove ~, button” when I focus the chip for the first guest on the invite.",
+      "control": "VoiceOver reads “Remove ~, button” when I focus the chip for the first image filter in the stack."
+    },
+    {
+      "id": "sidebar-snapshot",
+      "positive": "Sidebar snapshot mismatch\n- <span class=\"signed-in-user\">~</span>\n+ <span class=\"signed-in-user\"></span>",
+      "control": "Sidebar snapshot mismatch\n- <span class=\"active-font-family\">~</span>\n+ <span class=\"active-font-family\"></span>"
+    },
+    {
+      "id": "offline-notes",
+      "positive": "I'm ~ and I use the tablet app for field notes. Is there a way to get my drafts back after an offline restart?",
+      "control": "I'm using the ~ add-on for field notes in the tablet app. Is there a way to get my drafts back after an offline restart?"
+    },
+    {
+      "id": "spanish-import",
+      "positive": "Al importar el archivo, la vista previa muestra «~» en el campo del autor aunque elegí ocultar los nombres.",
+      "control": "Al importar el archivo, la vista previa muestra «~» en el selector de estilos aunque elegí ocultar los estilos de fábrica."
+    },
+    {
+      "id": "hydration-text",
+      "positive": "Warning: Text content did not match. Server: \"Welcome back, ~!\" Client: \"Welcome back!\"\n    at AccountHeader",
+      "control": "Warning: Text content did not match. Server: \"Theme: ~\" Client: \"Theme: Default\"\n    at ThemePicker"
+    },
+    {
+      "id": "qa-table",
+      "positive": "| Device | Tested by | Result |\n| --- | --- | --- |\n| Tablet | ~ | Keyboard hides Save |",
+      "control": "| Device | UI test fixture | Result |\n| --- | --- | --- |\n| Tablet | ~ | Keyboard hides Save |"
+    },
+    {
+      "id": "french-print",
+      "positive": "Sur le bon à imprimer, le nom de la cliente (~) est coupé après le premier espace.",
+      "control": "Sur le bon à imprimer, le nom de la police (~) est coupé après le premier espace."
+    },
+    {
+      "id": "devtools-watch",
+      "positive": "Paused in renderBadge()\nWatch: selectedMember.fullName → '~'\nThe tooltip still shows the previous value.",
+      "control": "Paused in renderBadge()\nWatch: selectedIconPack.title → '~'\nThe tooltip still shows the previous value."
+    },
+    {
+      "id": "japanese-search",
+      "positive": "ユーザー検索で同僚の「~」を選ぶと、検索欄にフォーカスが戻らない。",
+      "control": "拡張機能の検索でプラグイン「~」を選ぶと、検索欄にフォーカスが戻らない。"
+    },
+    {
+      "id": "replay-capture",
+      "positive": "QA attached a screen recording. You can see ~ join the call just before the video freezes.",
+      "control": "QA attached a screen recording. You can see the ~ video effect kick in just before the video freezes."
+    },
+    {
+      "id": "returning-caller",
+      "positive": "Triage: Did ~ call us back about the crash?\nSupport: Yes, I walked ~ through clearing the cache. Still crashes.",
+      "control": "Triage: Did you try the ~ diagnostic utility after the crash?\nSupport: Yes, I ran ~ again after clearing the cache. Still crashes."
+    },
+    {
+      "id": "duplicate-entry",
+      "positive": "The attendee list has two rows for one person after reconnecting:\n[x] ~ (host)\n[ ] ~ (offline)",
+      "control": "The plugin manager has two rows for one extension after reconnecting:\n[x] ~ (enabled)\n[ ] ~ (disabled)"
+    },
+    {
+      "id": "inline-edit",
+      "positive": "expect(getByRole('textbox', { name: 'Recipient' })).toHaveValue('~')\nReceived: \"~ \"\nExtra space after accepting the contact suggestion.",
+      "control": "expect(getByRole('textbox', { name: 'Snippet title' })).toHaveValue('~')\nReceived: \"~ \"\nExtra space after accepting the snippet suggestion."
+    },
+    {
+      "id": "german-resize",
+      "positive": "Im Chat steht „~ schreibt…“. Wenn ich das Fenster verkleinere, bleibt „~ schreibt…“ auch nach dem Senden stehen.",
+      "control": "Im Editor steht „Design ~ wird geladen…“. Wenn ich das Fenster verkleinere, bleibt „Design ~ wird geladen…“ auch nach dem Laden stehen."
+    },
+    {
+      "id": "desktop-lifecycle",
+      "positive": "[presence] colleague connected: ~\n[window] resumed\n[presence] colleague disconnected: ~\nThe green dot never clears.",
+      "control": "[extensions] debugger attached: ~\n[window] resumed\n[extensions] debugger detached: ~\nThe green dot never clears."
+    },
+    {
+      "id": "autosave-history",
+      "positive": "I made one edit. History shows “Edited by ~” followed by “Restored by ~”. That's me in both entries, and I never clicked Restore.",
+      "control": "I applied one macro. History shows “Run macro ~” followed by “Undo macro ~”. That's the same macro in both entries, and I never clicked Undo."
+    },
+    {
+      "id": "portuguese-sync",
+      "positive": "No celular, o contato aparece como ~. No computador, procuro por ~ e não encontro a mesma pessoa.",
+      "control": "No celular, o filtro de foto aparece como ~. No computador, procuro por ~ e não encontro o mesmo filtro."
+    },
+    {
+      "id": "focus-restoration",
+      "positive": "Steps from the customer:\n1. Open the conversation with ~.\n2. Go back.\n3. Tap the unread badge next to ~.\nExpected the same thread, got an empty composer.",
+      "control": "Steps from the customer:\n1. Open the sample project called ~.\n2. Go back.\n3. Tap the folder icon next to ~.\nExpected the same project, got an empty editor."
+    }
+  ]
+}
