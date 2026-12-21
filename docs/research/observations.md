@@ -4125,3 +4125,45 @@ roles to synthetic strings. The matched pair demonstrates a failure
 of this policy, without establishing how often it occurs. The
 [reproduction steps](extension/methods.md) cover both panels and
 the worker check.
+
+## Fewer crossing predictions can mean worse displacement
+
+With identical visible records and four terminal resets, moving one
+reset ahead of each record produced 124 crossings among 124 exact
+aligned person predictions. Moving all four ahead produced zero
+crossings among 125. All 125 shipping predictions missed the name
+entirely at those same score positions. The [word-index trace](crossing/trace.csv)
+reconstructs both placements. The number of skipped words before the
+name determines when the displacement exceeds its width. The model
+inputs can change between placements. Within each placement, the
+two decodes use the same scores.
+
+On the [previously opened name panels](extension/README.md), 1,756
+of 1,768 final crossings of partially covered names with an exact aligned
+prediction already had the same bounds, detector, type and score before
+resolution. The other 12 grew at grapheme completion. With only the
+overlapping predictions, all 1,768 ranges returned. With those predictions
+removed, 160 still returned at repeat propagation. Rules alone reproduced
+none. A local prediction can therefore be sufficient without being
+necessary for the final error. See the [ablations](crossing/stages.csv)
+and [commands](crossing/methods.md). These are related synthetic
+renderings, not independent incidents.
+
+## A separator can affect the pseudonym on another line
+
+A model match beginning with a pipe and a space can consume table
+syntax. Trimming it before pseudonym generation changed 143 fakes at
+unchanged ranges on a [targeted repeat suite](crossing/score.csv).
+The same person tokens can generate the same initial fake for different
+punctuated strings. Removing punctuation changes which generated names
+are available to later spans under the collision retry rule.
+
+A document-wide check for competing spellings eliminated the observed
+fixed-range changes. In [61 of 64 paired edits](crossing/edits.csv),
+adding a repeated name after a colon on line two then changed the
+previously stable output on line one. Restoring punctuation during
+output assembly preserved the original fakes and added no first-line
+changes. It also left the same personal text exposed. The [study](crossing/README.md)
+discusses the cost of showing a shorter source range than the one
+used to generate the fake. These follow-ups were designed after
+observing the failures and need independent evaluation.

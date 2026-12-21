@@ -1,0 +1,47 @@
+{
+  "version": "44.12.2",
+  "passes": [
+    {
+      "mode": "original",
+      "outputs": "956e5ffdc3bd8ca206ca3f622dc1219c6ae8351a6d7cd7e99353a2cca0129f85",
+      "reference": "956e5ffdc3bd8ca206ca3f622dc1219c6ae8351a6d7cd7e99353a2cca0129f85",
+      "summary": [
+        {
+          "suite": "incidents",
+          "unique": 331,
+          "changed": 327,
+          "undo": 150,
+          "mismatches": 0
+        },
+        {
+          "suite": "clients",
+          "unique": 399,
+          "changed": 398,
+          "undo": 155,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "mode": "candidate",
+      "outputs": "46ebec6c83833f8e3253773cf9b1b5adb98579fc58b55c7217c644700124e808",
+      "reference": "46ebec6c83833f8e3253773cf9b1b5adb98579fc58b55c7217c644700124e808",
+      "summary": [
+        {
+          "suite": "incidents",
+          "unique": 331,
+          "changed": 327,
+          "undo": 150,
+          "mismatches": 0
+        },
+        {
+          "suite": "clients",
+          "unique": 399,
+          "changed": 398,
+          "undo": 155,
+          "mismatches": 0
+        }
+      ]
+    }
+  ]
+}

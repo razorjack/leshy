@@ -27,13 +27,14 @@ Keep GLiNER X-Small as the desktop default. The [boundary study](boundaries/READ
 recovered all 14 known coordinate regressions in replay, but added
 collateral replacements. Neither panel is blind.
 
-1. **Separate crossing spans from contained spans.** The
-   [independent validation](extension/README.md) rejected single-name
-   expansion. Keep those cases for regression tests. On development
-   data, trace where crossing matches acquired the extra text and
-   whether independent role evidence distinguishes people from named
-   tools. Require no lost offsets when moving a boundary. Use new
-   authors and cases for any subsequent validation.
+1. **Validate separator restoration after generation.** The
+   [crossing study](crossing/README.md) isolated a formatting repair
+   that preserves existing fakes. Before adopting it, decide how to
+   represent the original generation range alongside a shorter
+   highlight. Test independent examples, escaped values, manual keep
+   and redact, copy behavior and separators inside real identities.
+   Keep automatic name completion experimental. Test independent
+   role evidence before proposing tails for human review.
 2. **Reduce false positives without silent releases.** Treat disagreements
    about captions and terminal locations as possible review cues.
    Compare review load and silent exposures at a fixed budget against
@@ -188,6 +189,17 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+### December 21 · Crossing replacements and separator recovery
+
+The [seven policies](crossing/README.md) separated name coverage
+from syntax restoration. Moving a match released 56 marked units.
+Taking the union kept them covered but still damaged 1,569 controls.
+The [notebook](observations.md#fewer-crossing-predictions-can-mean-worse-displacement)
+records the displacement experiment and how repeat propagation can
+reconstruct a removed error. The output-only repair preserved the
+measured mappings and matched [Electron](crossing/worker.json).
+It remains a research candidate.
 
 ### December 21 · Independent validation of single-name expansion
 
