@@ -142,9 +142,12 @@ campaign's independent final holdout out of the optimization loop.
 Use the [worker protocol](worker.md) only on explicit request. The
 [worker pilot](worker-pilot/README.md) found different model ranges and
 outputs on the two machines. Keep caches local. The next publication
-target is the Ryzen 9 5950X. The [edition 2 plan](benchmark-refresh.md)
-starts with the GLiNER Multi PII discrepancy and a same-host rerun of
-edition 1. Freeze a new evaluation before any more detector tuning.
+target is the Ryzen 9 5950X. The [runtime study](edition2/README.md)
+localized the difference to native inference. Equivalent unsigned
+weights closed most of the GLiNER Multi PII gap. Keep this experiment
+separate from the [historical rerun](edition2/bridge.md). Follow the
+[edition 2 plan](benchmark-refresh.md) before tuning. Compare actual
+intermediate integer products if investigating the remaining gap.
 
 For future throughput work, compare a long batch on each host with a
 split batch, including setup and transfer time. Keep both hosts' scores

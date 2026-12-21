@@ -4223,3 +4223,27 @@ corpus digests match. The [reproduction steps](worker.md) and
 [proposed comparison](benchmark-refresh.md) separate this check
 from testing an updated engine. Comparing input tensors and a second
 backend could narrow the source of the disagreement.
+
+## The representation of an integer weight can change redaction
+
+In the [edition 2 runtime study](edition2/README.md), identical inputs
+to native ONNX produced different logits on Linux x64 and macOS arm64
+for all four models selected from the worker pilot. Changing native
+thread counts did nothing. Single-threaded WebAssembly in Node gave
+identical logits across the two machines on those 60 cases.
+
+For GLiNER Multi PII on the Ryzen 9 5950X, adding 128 to signed matrix
+weights and their zero points preserves the centered integers but raised
+full coverage from 47 to 66 of 81 mentions. A separate integer graph
+gave exactly the result predicted by pairwise saturation on the same
+host. The M1 Pro kept 68 fully covered in both encodings. Multilang
+kept the same accepted scores and outputs within each machine under
+the same intervention. Graph optimizations can change with encoding.
+The arithmetic control demonstrates a failure mode without identifying
+the instruction used in a real model. Check actual intermediate values
+before attributing the residual differences to a particular kernel.
+
+For a reproducible benchmark, include a backend-dependent arithmetic
+control, preserve the original files for historical comparisons and
+check literal output even if coverage totals agree. These probes are
+on previously seen examples and cannot rank the shipping apps.

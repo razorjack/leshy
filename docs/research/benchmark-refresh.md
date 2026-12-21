@@ -1,6 +1,11 @@
 # Proposed second benchmark edition
 
-**Ready for an evaluation session.** Freeze the next comparison before
+**Evaluation in progress.** The [runtime study](edition2/README.md)
+found backend-dependent output and a model-specific integer effect.
+The [historical protocol](edition2/bridge.md) preserves the original
+files and the distinct cutoff policies on the two regression sets.
+
+Freeze the next comparison before
 any more detector tuning. Keep the [December 17 results](../evaluation/v1/README.md)
 and their downloads reproducible under their original revision. The
 website can lead with edition 2 once the new results are reviewed.
