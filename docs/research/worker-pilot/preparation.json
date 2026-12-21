@@ -1,0 +1,332 @@
+{
+  "local": {
+    "meta": {
+      "name": "voidray-batch-test",
+      "workers": 3,
+      "threads": 2,
+      "suite": "race",
+      "host": {
+        "cpu": "Apple M1 Pro",
+        "logical": 10,
+        "available": 10,
+        "ram": 34359738368,
+        "node": "v24.18.0",
+        "os": "darwin",
+        "arch": "arm64",
+        "ort": "1.27.0"
+      },
+      "kernel": "27.0.0",
+      "revision": "17411328abdd2a7e76f7148a0f59325d43ff16a5",
+      "source": "265dafecb16fd82dacd075773fc442d2d88dedeb067d351361b1ea87982b78ad",
+      "corpus": "6ece5d7637c030d774f8a5061dcc16c50a53c78c615ad06a5f8459c5d7788a18",
+      "size": 9001,
+      "weights": "4b6524764f56be9207f0a9dbea7d4eb46b84fd9dc7c2fe903a35bd220f3a23ef",
+      "load": "shared"
+    },
+    "progress": {
+      "elapsedMs": 128858,
+      "reused": 0,
+      "jobs": 94
+    },
+    "predictions": "48673b892a5032ff7aa75066365cc7007f7d20ee6e40a6a22522b90917d750e7",
+    "tracks": [
+      [
+        "gliner",
+        "740db37f55d99d04df679b503ec6a79b7653208a6c9c0ca894c9fb3a77e23078",
+        "2eb7d75bf86766bee4ccc0d3aed99d0c83f97a663ff53fab822e345e9008f177",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 4,
+          "identifying": 57,
+          "unsafeDocuments": 9,
+          "cleanDocuments": 1432,
+          "falseAlarms": 2,
+          "excess": 763,
+          "inexact": 225,
+          "uncovered": 82
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 84,
+          "identifying": 1217,
+          "unsafeDocuments": 125,
+          "cleanDocuments": 612,
+          "falseAlarms": 86,
+          "excess": 2720,
+          "inexact": 680,
+          "uncovered": 2617
+        }
+      ],
+      [
+        "nym",
+        "683c7a3e69cc7dc673add4bb98a9fac3dffa3409ac447d8655acb05879437d0d",
+        "8641af809d0f6adb225fa5aae68812074d193cbbd662908cc774a17290526232",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 5,
+          "identifying": 55,
+          "unsafeDocuments": 6,
+          "cleanDocuments": 1432,
+          "falseAlarms": 1,
+          "excess": 690,
+          "inexact": 81,
+          "uncovered": 88
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 55,
+          "identifying": 964,
+          "unsafeDocuments": 102,
+          "cleanDocuments": 612,
+          "falseAlarms": 24,
+          "excess": 1587,
+          "inexact": 322,
+          "uncovered": 1205
+        }
+      ],
+      [
+        "union",
+        "d7338b84676f48f41416cf6c1c2a1515ff52ecb1623f39cb0ba6a1d1d20400a6",
+        "42f6b9d833e7bd6dcd1ba6efe95213f9cc544ceef16a3c595ebb339f5ccb439f",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 1,
+          "identifying": 11,
+          "unsafeDocuments": 2,
+          "cleanDocuments": 1432,
+          "falseAlarms": 14,
+          "excess": 1948,
+          "inexact": 190,
+          "uncovered": 18
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 19,
+          "identifying": 321,
+          "unsafeDocuments": 36,
+          "cleanDocuments": 612,
+          "falseAlarms": 156,
+          "excess": 5203,
+          "inexact": 428,
+          "uncovered": 445
+        }
+      ],
+      [
+        "cascade",
+        "81ab7a5bd06c7f9381696bf6e29ec12c7dce59d6125db40075233d748bfb1c55",
+        "025c460cf75c8022fa4877ecca3350d59f797149a3c2529a6240a98c39a44f00",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 3,
+          "identifying": 25,
+          "unsafeDocuments": 3,
+          "cleanDocuments": 1432,
+          "falseAlarms": 2,
+          "excess": 1104,
+          "inexact": 186,
+          "uncovered": 41
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 54,
+          "identifying": 759,
+          "unsafeDocuments": 76,
+          "cleanDocuments": 612,
+          "falseAlarms": 86,
+          "excess": 3032,
+          "inexact": 505,
+          "uncovered": 1419
+        }
+      ]
+    ]
+  },
+  "remote": {
+    "meta": {
+      "name": "ry-race",
+      "workers": 8,
+      "threads": 2,
+      "suite": "race",
+      "host": {
+        "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+        "logical": 32,
+        "available": 32,
+        "ram": 67286507520,
+        "node": "v24.18.0",
+        "os": "linux",
+        "arch": "x64",
+        "ort": "1.27.0"
+      },
+      "kernel": "7.3.9-300.fc45.x86_64",
+      "revision": "0740c6ee0e4bc167fed8695b79e2e0ed26f7ac93",
+      "source": "265dafecb16fd82dacd075773fc442d2d88dedeb067d351361b1ea87982b78ad",
+      "corpus": "6ece5d7637c030d774f8a5061dcc16c50a53c78c615ad06a5f8459c5d7788a18",
+      "size": 9001,
+      "weights": "4b6524764f56be9207f0a9dbea7d4eb46b84fd9dc7c2fe903a35bd220f3a23ef",
+      "load": "shared"
+    },
+    "progress": {
+      "elapsedMs": 89711,
+      "reused": 0,
+      "jobs": 94
+    },
+    "predictions": "5f882b46f677b494b42f6dfaab9132a023944bb885f0b4f36d84ff3034f8ecd9",
+    "tracks": [
+      [
+        "gliner",
+        "3879317e7308f482b8c772b5d5ce777c20a6871e70836f34f2635073f811e43b",
+        "7de7d3bd76e11fe817c82c543ee4557a70887f5bb0fa76cfaef30e37c8fb7c0f",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 4,
+          "identifying": 57,
+          "unsafeDocuments": 9,
+          "cleanDocuments": 1432,
+          "falseAlarms": 3,
+          "excess": 778,
+          "inexact": 223,
+          "uncovered": 82
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 85,
+          "identifying": 1231,
+          "unsafeDocuments": 126,
+          "cleanDocuments": 612,
+          "falseAlarms": 84,
+          "excess": 2715,
+          "inexact": 683,
+          "uncovered": 2635
+        }
+      ],
+      [
+        "nym",
+        "683c7a3e69cc7dc673add4bb98a9fac3dffa3409ac447d8655acb05879437d0d",
+        "8641af809d0f6adb225fa5aae68812074d193cbbd662908cc774a17290526232",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 5,
+          "identifying": 55,
+          "unsafeDocuments": 6,
+          "cleanDocuments": 1432,
+          "falseAlarms": 1,
+          "excess": 690,
+          "inexact": 81,
+          "uncovered": 88
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 55,
+          "identifying": 964,
+          "unsafeDocuments": 102,
+          "cleanDocuments": 612,
+          "falseAlarms": 24,
+          "excess": 1587,
+          "inexact": 322,
+          "uncovered": 1205
+        }
+      ],
+      [
+        "union",
+        "b0f01dd5dd76e0cfa79b4b3784fe8152cb1294e3fba82cb00c9e4fb2dfda2708",
+        "08ae3a15c4da7fe4be39c9b7c47e19ade209ef73ba2426d45d2f7e0a106e0ab6",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 1,
+          "identifying": 11,
+          "unsafeDocuments": 2,
+          "cleanDocuments": 1432,
+          "falseAlarms": 14,
+          "excess": 1965,
+          "inexact": 188,
+          "uncovered": 18
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 19,
+          "identifying": 321,
+          "unsafeDocuments": 36,
+          "cleanDocuments": 612,
+          "falseAlarms": 156,
+          "excess": 5212,
+          "inexact": 429,
+          "uncovered": 445
+        }
+      ],
+      [
+        "cascade",
+        "227d3cb1cbafc6812b9e3d88024fe3760efceedcc535184b33f21d168297f266",
+        "802989ce158a5abfc4c503afb68ebaaa614e2f5bf119081d57c5aff6d0fb22a2",
+        {
+          "documents": 6496,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 10953,
+          "whole": 3,
+          "identifying": 25,
+          "unsafeDocuments": 3,
+          "cleanDocuments": 1432,
+          "falseAlarms": 3,
+          "excess": 1098,
+          "inexact": 184,
+          "uncovered": 41
+        },
+        {
+          "documents": 2505,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 4077,
+          "whole": 54,
+          "identifying": 759,
+          "unsafeDocuments": 76,
+          "cleanDocuments": 612,
+          "falseAlarms": 84,
+          "excess": 2994,
+          "inexact": 504,
+          "uncovered": 1409
+        }
+      ]
+    ]
+  }
+}

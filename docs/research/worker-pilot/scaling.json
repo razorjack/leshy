@@ -1,0 +1,34 @@
+[
+  {
+    "elapsedMs": 21646,
+    "reused": 0,
+    "jobs": 30,
+    "workers": 1,
+    "threads": 1,
+    "qualityHash": "28b5a93b32ebb89ae469b52da11d4c3b67a9ef5eb0a2168f85d2f0a62d59e81a"
+  },
+  {
+    "elapsedMs": 6208,
+    "reused": 0,
+    "jobs": 30,
+    "workers": 4,
+    "threads": 4,
+    "qualityHash": "28b5a93b32ebb89ae469b52da11d4c3b67a9ef5eb0a2168f85d2f0a62d59e81a"
+  },
+  {
+    "elapsedMs": 6164,
+    "reused": 0,
+    "jobs": 30,
+    "workers": 8,
+    "threads": 2,
+    "qualityHash": "28b5a93b32ebb89ae469b52da11d4c3b67a9ef5eb0a2168f85d2f0a62d59e81a"
+  },
+  {
+    "elapsedMs": 8018,
+    "reused": 0,
+    "jobs": 30,
+    "workers": 16,
+    "threads": 2,
+    "qualityHash": "28b5a93b32ebb89ae469b52da11d4c3b67a9ef5eb0a2168f85d2f0a62d59e81a"
+  }
+]

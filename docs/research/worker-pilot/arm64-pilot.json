@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "suite": "pilot",
+    "name": "voidray-p2",
+    "workers": 2,
+    "threads": 2,
+    "host": {
+      "cpu": "Apple M1 Pro",
+      "logical": 10,
+      "available": 10,
+      "ram": 34359738368,
+      "node": "v24.18.0",
+      "os": "darwin",
+      "arch": "arm64",
+      "ort": "1.27.0"
+    },
+    "kernel": "27.0.0",
+    "revision": "17411328abdd2a7e76f7148a0f59325d43ff16a5",
+    "source": "265dafecb16fd82dacd075773fc442d2d88dedeb067d351361b1ea87982b78ad",
+    "corpus": "28b9e3d1c9fd2cef5bea1d21ca11b0f29e057eb7abfae7749410f379ca0532d1",
+    "size": 240,
+    "weights": "4b6524764f56be9207f0a9dbea7d4eb46b84fd9dc7c2fe903a35bd220f3a23ef",
+    "load": "shared"
+  },
+  "progress": {
+    "elapsedMs": 6991,
+    "reused": 0,
+    "jobs": 30
+  },
+  "quality": {
+    "predictions": "7a2e97ccb31baecb638880790ada63a966e7abcb51287cae47b2f1e41fdded16",
+    "models": [
+      {
+        "track": "gliner",
+        "ranges": "f6395c81f0210b4c061e5b56d2a34444603b2c0a896e229cdf78bfbbd3f0e18d",
+        "output": "514ae47d16babc3b44f0d4bfd0a75860b8cc860e8b2cb8476509ad13ecdaa819",
+        "counts": {
+          "documents": 240,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 324,
+          "whole": 0,
+          "identifying": 6,
+          "unsafeDocuments": 1,
+          "cleanDocuments": 72,
+          "falseAlarms": 26,
+          "excess": 885,
+          "inexact": 56,
+          "uncovered": 62
+        }
+      },
+      {
+        "track": "nym",
+        "ranges": "ca0d1f7b3bdade30b6b82f9397af5aedcffb9acc397da2faec80c304bd2362bf",
+        "output": "4ce5970414cb3d11ef8b1c3afc920dd5a98fb4aef9137d2f3bcf48e56e419889",
+        "counts": {
+          "documents": 240,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 324,
+          "whole": 4,
+          "identifying": 63,
+          "unsafeDocuments": 5,
+          "cleanDocuments": 72,
+          "falseAlarms": 12,
+          "excess": 203,
+          "inexact": 25,
+          "uncovered": 70
+        }
+      }
+    ]
+  },
+  "qualityHash": "ec6dec12ebee695871defa7a5c66672e1ab2c70e70b6e2ca3a221a4fac91a920"
+}

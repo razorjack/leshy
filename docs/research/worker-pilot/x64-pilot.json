@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "suite": "pilot",
+    "name": "ry-matched",
+    "workers": 2,
+    "threads": 2,
+    "host": {
+      "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+      "logical": 32,
+      "available": 32,
+      "ram": 67286507520,
+      "node": "v24.18.0",
+      "os": "linux",
+      "arch": "x64",
+      "ort": "1.27.0"
+    },
+    "kernel": "7.3.9-300.fc45.x86_64",
+    "revision": "0740c6ee0e4bc167fed8695b79e2e0ed26f7ac93",
+    "source": "265dafecb16fd82dacd075773fc442d2d88dedeb067d351361b1ea87982b78ad",
+    "corpus": "28b9e3d1c9fd2cef5bea1d21ca11b0f29e057eb7abfae7749410f379ca0532d1",
+    "size": 240,
+    "weights": "4b6524764f56be9207f0a9dbea7d4eb46b84fd9dc7c2fe903a35bd220f3a23ef",
+    "load": "shared"
+  },
+  "progress": {
+    "elapsedMs": 9013,
+    "reused": 0,
+    "jobs": 30
+  },
+  "quality": {
+    "predictions": "ec4bb5ac6383f87844e654b0e287bb57de78d5736c0b83393f45fad3758a3ee2",
+    "models": [
+      {
+        "track": "gliner",
+        "ranges": "6c4e967f83992266116439d98701d47d577ff1a7b6d94039c6d4ac4ea39a8570",
+        "output": "12a526a9086dcebf71fbd85de91da0686dd1ef034c0102b3ba85e754c0e14d92",
+        "counts": {
+          "documents": 240,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 324,
+          "whole": 0,
+          "identifying": 6,
+          "unsafeDocuments": 1,
+          "cleanDocuments": 72,
+          "falseAlarms": 26,
+          "excess": 893,
+          "inexact": 56,
+          "uncovered": 62
+        }
+      },
+      {
+        "track": "nym",
+        "ranges": "ca0d1f7b3bdade30b6b82f9397af5aedcffb9acc397da2faec80c304bd2362bf",
+        "output": "4ce5970414cb3d11ef8b1c3afc920dd5a98fb4aef9137d2f3bcf48e56e419889",
+        "counts": {
+          "documents": 240,
+          "errors": 0,
+          "violations": 0,
+          "occurrences": 324,
+          "whole": 4,
+          "identifying": 63,
+          "unsafeDocuments": 5,
+          "cleanDocuments": 72,
+          "falseAlarms": 12,
+          "excess": 203,
+          "inexact": 25,
+          "uncovered": 70
+        }
+      }
+    ]
+  },
+  "qualityHash": "28b5a93b32ebb89ae469b52da11d4c3b67a9ef5eb0a2168f85d2f0a62d59e81a"
+}

@@ -137,21 +137,19 @@ false alarms and damage to useful text in mixed documents. Record any
 follow-up tuning separately and retire this set to regression use. Keep the
 campaign's independent final holdout out of the optimization loop.
 
-## Potential experiment · Ryzen as a second research worker
+## Optional research worker and benchmark refresh
 
-The Mac could coordinate a hill-climbing session through T3 Code while
-a thread on the Ryzen 9 5950X (64 GB) runs independent synthetic
-inference batches, parameter searches or regression checks. Start with
-one batch. Send the Git revision, model and fixture hashes, settings and
-thread budget. Have the Ryzen thread return aggregate results, output
-digests and timing conditions. Keep the sealed panel out of the pilot.
+Use the [worker protocol](worker.md) only on explicit request. The
+[worker pilot](worker-pilot/README.md) found different model ranges and
+outputs on the two machines. Keep caches local. The next publication
+target is the Ryzen 9 5950X. The [edition 2 plan](benchmark-refresh.md)
+starts with the GLiNER Multi PII discrepancy and a same-host rerun of
+edition 1. Freeze a new evaluation before any more detector tuning.
 
-Compare the same workload on the Mac alone and split across both
-machines. Include setup and coordination time. Consider automating the
-queue only if parallel work consistently saves time. Separately, repeat
-the [desktop edit study](desktop-transfer.md#repeated-edits-in-electron)
-on each idle machine under the [timing protocol](timing.md). Check for
-ARM64 and x86-64 prediction and output differences before sharing caches.
+For future throughput work, compare a long batch on each host with a
+split batch, including setup and transfer time. Keep both hosts' scores
+separate. Recheck [interactive edits](desktop-transfer.md#repeated-edits-in-electron)
+under quiet conditions before any product latency claim.
 
 ## Questions for a possible paper
 

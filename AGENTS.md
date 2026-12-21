@@ -59,6 +59,11 @@ input to export. Follow the [accepted decisions](docs/adr/) when making changes.
 
 ## Research notes
 
+Run research on the current machine by default. Use another machine such as
+shakuras only when the user explicitly requests it for that session. Follow
+the [optional worker protocol](docs/research/worker.md). Never substitute
+another host silently for a requested benchmark machine.
+
 Before a hill-climbing session, consult the [research roadmap](docs/research/roadmap.md).
 Afterward, link the results there and record any open questions or follow-up
 experiments.

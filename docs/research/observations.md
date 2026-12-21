@@ -4197,3 +4197,29 @@ private is a policy choice. Even on the 794 external restorations,
 all 794 shortened Keep requests failed. The [methods](separator-validation/methods.md)
 give the scope and reproduction commands. Repeated renderings of 48
 layouts do not estimate the error rate on user documents.
+
+## Changing the benchmark machine can change detection quality
+
+The [worker pilot](worker-pilot/README.md) held code, verified model
+artifacts, native ONNX Runtime and Node versions, thresholds, thread
+budget and inputs fixed across macOS arm64 and Linux x64. On 60 public
+examples, all eleven learned models differed in their score sequence
+hashes. Four also differed in raw ranges and final results. The M1 Pro
+reproduced the archived model-only ranges for every adapter. GLiNER
+Multi PII had the largest observed change, with 68 of 81 mentions
+fully covered on the Mac and 47 on the Ryzen. The rules baseline agreed.
+
+A different worker budget on the Ryzen reproduced all twelve sets of
+ranges and outputs. The Privacy Filter score sequence changed. On the
+separate 9,001-document preparation, Nym Small yielded identical final
+output hashes on each split, while the GLiNER, union and cascade tracks
+differed. No aggregate comparison establishes which machine was more
+accurate beyond these fixtures or isolates the cause. The sample is
+small and previously seen.
+
+When changing hardware between editions, rerun the previous engine
+on the new machine. Keep caches machine-local even when model and
+corpus digests match. The [reproduction steps](worker.md) and
+[proposed comparison](benchmark-refresh.md) separate this check
+from testing an updated engine. Comparing input tensors and a second
+backend could narrow the source of the disagreement.
