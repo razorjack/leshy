@@ -3906,3 +3906,98 @@ match annotations by index for each worker. Cross-tabulate the two
 `final` states and count `covered` separately at each stage. The
 447 rendered mentions reuse 149 authored occurrences. This comparison
 measures one terminal style and does not establish a deployment rate.
+
+## GLiNER proposals often start and end one word early on styled blocks
+
+A reviewer simulated a one-word displacement of the first panel's
+annotations. We checked the predicted boundaries against the recorded
+GLiNER X-Small proposals on both panels. This was a post hoc comparison
+of existing traces. No new model scores were computed.
+
+For each annotation, take the first and last intersecting units from
+Leshy's [word splitter](../../src/core/detect/semantic/gliner/processor.ts).
+Punctuation can be a unit and a unit may extend beyond the annotation.
+Count a match if any proposal has exactly those outer boundaries,
+ignoring type. For the displaced comparison move **both** indices one
+unit earlier. The tests can match different proposals in the same row.
+
+| Match criterion                                                 | December 20 | December 21 |
+| --------------------------------------------------------------- | ----------: | ----------: |
+| Rendered mentions per condition                                 |         687 |         447 |
+| Plain, original indices                                         |         568 |         436 |
+| Plain, one earlier                                              |           5 |           0 |
+| Block, original indices                                         |           3 |           3 |
+| Block, one earlier                                              |         569 |         433 |
+| Same mention matches original in plain and one earlier in block |         552 |         432 |
+| Block, one earlier among adapter partials                       |   485 / 538 |   397 / 404 |
+| Block, one earlier among partials that became whole misses      |     49 / 54 |     42 / 42 |
+
+On December 21, 41 of the 42 partial-to-whole losses also had an
+original-index match in plain text. The pattern is consistent with the
+[tokenless escape character](desktop-transfer.md#holding-every-model-input-fixed).
+The ranges cannot tell us whether the model scores were identical,
+which competing span survived, or how many losses a repair would avoid.
+The three placements repeat the same authored mentions. Do not treat
+these counts as independent trials or generalize to other renderers.
+
+To reproduce, use the [first](desktop-transfer.md#repeating-the-trace)
+or [second](sealed-protocol.md#reproduction) GLiNER trace. At the repository
+root set `suite` to `independent` or `sealed` and `file` to the corresponding
+trace JSON path. The second requires the retained panel in `LESHY_SEALED_PANEL`.
+
+```sh
+node --input-type=module - "$suite" "$file" <<'JS'
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { WordSplitter } from "./src/core/detect/semantic/gliner/processor.ts";
+import { digest } from "./scripts/climb/score.ts";
+import { desktopCases } from "./scripts/studies/desktop-choice.ts";
+import { evidence } from "./scripts/studies/transfer-trace.ts";
+
+const [suite, file] = process.argv.slice(2);
+const rows = desktopCases(suite);
+const pass = JSON.parse(readFileSync(file, "utf8"));
+assert.equal(pass.model, "gliner-trace");
+assert.equal(pass.corpus, digest(rows));
+assert.equal(pass.traceDigest, digest(pass.trace));
+assert.equal(pass.outputs, digest(pass.records.map((r) => r.output)));
+
+const splitter = new WordSplitter();
+const hits = (i) => {
+  const { input, gold } = rows[i];
+  const words = [...splitter.split(input)];
+  return gold.map(({ start, end }) => {
+    const a = words.findIndex((w) => w[2] > start);
+    const b = words.findLastIndex((w) => w[1] < end);
+    assert(a >= 0 && b >= a);
+    return (d) => pass.trace[i].some((s) =>
+      s.start === words[a + d]?.[1] && s.end === words[b + d]?.[2]);
+  });
+};
+
+const counts = { plain: 0, plainLeft: 0, block: 0, blockLeft: 0, paired: 0,
+  partial: 0, partialLeft: 0, lost: 0, lostLeft: 0, lostPaired: 0 };
+for (const [i, row] of rows.entries()) {
+  if (row.format !== "block" || !row.gold.length) continue;
+  assert.equal(rows[i - 1].id, row.id.replace(/block$/, "plain"));
+  const plain = hits(i - 1), block = hits(i);
+  const ranges = pass.records[i].ranges.map(([start, end]) => ({ start, end }));
+  for (const [j, mark] of row.gold.entries()) {
+    const left = block[j](-1), paired = plain[j](0) && left;
+    counts.plain += Number(plain[j](0));
+    counts.plainLeft += Number(plain[j](-1));
+    counts.block += Number(block[j](0));
+    counts.blockLeft += Number(left);
+    counts.paired += Number(paired);
+    if (evidence(row.input, mark, pass.trace[i]) !== "partial") continue;
+    counts.partial++;
+    counts.partialLeft += Number(left);
+    if (evidence(row.input, mark, ranges) !== "whole") continue;
+    counts.lost++;
+    counts.lostLeft += Number(left);
+    counts.lostPaired += Number(paired);
+  }
+}
+console.log(counts);
+JS
+```

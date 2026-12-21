@@ -13,8 +13,9 @@ requires a separate decision.
    current pipelines under the [decision protocol](desktop-choice.md).
 2. The [unpublished draft of Does the Best Model Stay the Best After
    Engineering the Pipeline?](drafts/model-ranking.md) covers the paired
-   traces and replication. For the next comparison, match the workers'
-   false-alarm budgets on development data before testing fresh incidents.
+   traces and replication. First measure how much the coordinate defect
+   explains. Compare false-alarm budgets on development data before
+   using fresh incidents for model selection.
 
 Prefer new incident formats and structural repairs over expanding word
 lists. The other questions below support these priorities when they
@@ -28,6 +29,38 @@ mentions on the primary comparison. Nym reduced false alarms and
 partial misses. On plain inputs it introduced 63 whole misses and
 recovered seven. This reinforces the [earlier comparison](desktop-transfer.md).
 Treat both opened panels as regression material from now on.
+
+### Priorities after manuscript review
+
+1. **Test the boundary explanation.** The [one-word comparison](observations.md#gliner-proposals-often-start-and-end-one-word-early-on-styled-blocks)
+   matched most styled proposals at annotated mentions. Freeze the
+   diagnostic and predictions before a new replay. Capture GLiNER scores
+   per window on both panels, including plain counterparts and controls.
+   Verify that the original decoder reproduces the saved worker records.
+   Change only the mapping from encoded words to source offsets, keeping
+   the grid, scores, window ownership, thresholds and engine fixed.
+   Keep the [visible-input experiment](desktop-transfer.md#does-the-best-model-stay-the-best)
+   separate because it changes what the model reads.
+2. **Locate the losses and gains.** Follow the original 43 GLiNER losses
+   and 19 Nym recoveries on the second panel. Count which persist and
+   which new ones appear. Compare empty proposals under both configurations
+   and test Nym's selector and extra contextual detectors separately.
+   Report recoveries per initial whole miss and losses per initially
+   touched mention. Check technical controls, damaged text, mappings and
+   output integrity before considering a production change.
+3. **Revise the article around the measured mechanism.** Show plain and
+   styled results together, including full, partial and whole misses,
+   surviving words and [role mix](observations.md#the-mix-of-people-and-organizations-can-change-the-winner-on-styled-blocks).
+   Preserve the original directional prediction and label new analyses
+   retrospective. Link all planned outcomes, disclose authorship and
+   configuration differences, and make the aggregate checks reproducible.
+   Keep the draft unpublished until a separate decision.
+4. **Before a switch**, calibrate the two candidates to comparable
+   clean-control alarm rates on development data. Test new authors,
+   layouts and terminal formats with both roles represented. Keep the
+   evaluation independent of tuning.
+
+### Further desktop work
 
 1. The [matched context study](context-results.md) located the Nym
    misses in the token predictions. The [cue pairs](context-cues.md)
