@@ -3,8 +3,11 @@
 **Evaluation in progress.** The [runtime study](edition2/README.md)
 found backend-dependent output and a model-specific integer effect.
 The [Ryzen rerun](edition2/bridge.md) completed both historical
-sets with the original files and distinct cutoff policies. Next,
-use the [independent panel brief](edition2/panel.md).
+sets with the original files and distinct cutoff policies. The
+[independent accuracy run](../evaluation/v2/README.md) is complete.
+Next, replay these cases on the actual desktop and demo workers
+on shakuras. Measure latency and memory under quiet conditions
+separately. Keep speed out of the accuracy tables until then.
 
 Freeze the next comparison before
 any more detector tuning. Keep the [December 17 results](../evaluation/v1/README.md)

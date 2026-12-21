@@ -146,8 +146,14 @@ target is the Ryzen 9 5950X. The [runtime study](edition2/README.md)
 localized the difference to native inference. Equivalent unsigned
 weights closed most of the GLiNER Multi PII gap. Keep this experiment
 separate from the [completed Ryzen rerun](edition2/bridge.md).
-The next step in the [edition 2 plan](benchmark-refresh.md) is a
-[new independent panel](edition2/panel.md) before tuning. Compare actual
+The [independent panel](../evaluation/v2/README.md) found that
+the resolver reversed GLiNER X-Small and Nym Small on whole misses.
+Both original Nym adapters failed ANSI alignment. The next step in
+the [edition 2 plan](benchmark-refresh.md) is a separate Ryzen session
+for the actual desktop and browser workers, including colored logs,
+edits and Keep, then quiet speed and memory measurements. Keep the
+original independent results frozen. If tuning on these cases,
+collect a new panel before making further independent claims. Compare actual
 intermediate integer products if investigating the remaining gap.
 
 For future throughput work, compare a long batch on each host with a

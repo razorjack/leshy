@@ -1,5 +1,9 @@
 # Proposed independent panel for edition 2
 
+This proposal led to the [frozen protocol](independent/protocol.md)
+and [session 1 results](../../evaluation/v2/README.md). These cases
+have now been scored. Use a new panel for future independent claims.
+
 The [historical rerun](bridge.md) can distinguish two changes on the
 same documents. It cannot tell us whether the current pipelines work
 on new incidents. Use this design for the next evaluation. Freeze

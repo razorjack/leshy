@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vite-plus/test";
-import { render, strip, views, type Incident } from "../scripts/edition2/panel/input.ts";
+import { readPanel, render, strip, views, type Incident } from "../scripts/edition2/panel/input.ts";
 import { score, delta, state, type Pair } from "../scripts/edition2/panel/score.ts";
 import { aggregate } from "../scripts/edition2/panel/aggregate.ts";
 
@@ -90,4 +91,44 @@ it("separates mixed flips and missing requests from successes", () => {
     positiveFailures: { alignment: 1 },
     cleanFailures: { length: 1 },
   });
+});
+
+it("reconstructs the sealed incident design and every rendered annotation digest", () => {
+  const { incidents, manifest } = readPanel();
+  expect(manifest).toEqual(
+    JSON.parse(readFileSync("scripts/edition2/panel/manifest.json", "utf8")),
+  );
+  const positives = incidents.map((i) => render(i, "positive", "plain"));
+  const marks = positives.flatMap((r) => r.marks);
+  for (const [role, count] of [
+    ["person", 65],
+    ["org", 44],
+    ["address", 30],
+    ["tech", 152],
+  ] as const)
+    expect(marks.filter((m) => m.role === role && !m.ambiguous)).toHaveLength(count);
+  expect(marks.filter((m) => m.ambiguous)).toHaveLength(10);
+  expect(incidents.flatMap((i) => render(i, "clean", "plain").marks)).toHaveLength(202);
+  for (const [index, incident] of incidents.entries()) {
+    if (incident.family !== 6) continue;
+    const r = positives[index]!;
+    const seen = r.marks
+      .filter((m) => m.role !== "tech" && !m.ambiguous)
+      .map((m) => m.group + "/" + r.input.slice(m.start, m.end));
+    expect(new Set(seen).size).toBeLessThan(seen.length);
+  }
+  for (const author of ["a", "b", "c"]) {
+    for (let family = 1; family <= 8; family++) {
+      const group = incidents.filter((i) => i.family === family && i.id.startsWith(author));
+      const mixed = group.some(
+        (item) =>
+          new Set(
+            render(item, "positive", "plain")
+              .marks.filter((m) => m.role !== "tech")
+              .map((m) => m.role),
+          ).size > 1,
+      );
+      expect(mixed).toBe(true);
+    }
+  }
 });

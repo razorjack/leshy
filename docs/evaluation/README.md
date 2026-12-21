@@ -1,5 +1,10 @@
 # Local model comparison
 
+See [edition 2 session 1](v2/README.md) for the independent incident
+results on Ryzen and the [historical rerun](../research/edition2/bridge.md)
+for changes on the same machine. The comparison below is the original
+four-model study.
+
 See [edition 1](v1/README.md) for the later eleven-model study, new debugging
 examples and a rerun of this corpus on the updated engine. For new detection
 experiments, use the separate [hill-climbing harness](climbing.md).

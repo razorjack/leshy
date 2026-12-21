@@ -4278,3 +4278,41 @@ coverage, while 51 other mentions became wholly exposed. The Mac
 showed no output change. Compare both directions at matched source
 positions even when an arithmetic control has a known correct answer.
 Never infer model replacement safety from the arithmetic test alone.
+
+## A stable full count concealed a reversal on whole misses
+
+On the [independent plain panel](../evaluation/v2/README.md) the
+original Nym Small adapter fully covered 134 of 139 unambiguous marks
+before and after Leshy's resolver. Two partials became full. Two
+previously full organizations became wholly exposed. GLiNER X-Small
+recovered its two whole address misses but lost a previously covered
+organization. The initial whole-miss comparison favored Nym zero to
+two. After resolution it favored GLiNER one to two. Both pipelines
+fully covered every clear personal name. The paired interval includes
+a tie and omitting one family could erase the difference.
+
+On the same 96 controls, 65 changed only under GLiNER, three under both
+and none only under Nym. Count both directions of each transition and
+preserve the entity mix. The control difference persisted in every
+family and author omission. These native Ryzen integrations use frozen
+historical cutoffs. The result cannot choose a shipping model.
+
+## Similar full coverage hid radically different residual exposure under color
+
+On the [same independent incidents](../evaluation/v2/README.md#when-the-presentation-changes),
+native GLiNER X-Small fully covered 42 of 139 marks with whole-block
+color and 41 with individually highlighted marks. Positive documents
+with exposure numbered 71 and 72. Yet the whole-miss count changed
+from five to 83. WebAssembly showed the same direction. Highlighting
+individual targets and technical marks supplies annotation boundaries.
+Treat it as a different diagnostic from coloring the whole message.
+Record the distribution of exposed fragments even when the number
+of affected documents hardly moves.
+
+The historical Nym adapters could not align any colored input. A
+[separate cursor check](edition2/independent/methods.md#supplemental-verification-on-the-worker)
+located every first mismatch at an escape character. An all-adapter
+intersection would have discarded both styled views entirely.
+Report structural exclusions and failures before constructing a
+shared subset, retain successful track-specific evidence and verify
+the actual worker paths separately.
