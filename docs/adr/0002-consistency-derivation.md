@@ -167,3 +167,20 @@ names found elsewhere.
 A second pass can change names, addresses, companies and other values without
 a recognizable fake format. Exempting every name that Faker can produce would
 also exempt real people. Adding invisible markers would change the copied text.
+
+### Repeated names after a terminal color command
+
+If a semantic person prediction starts on the final `m` of an SGR
+command, terminal projection removes that letter from the displayed
+name. Use the same visible name as the owner of linked parts when
+the complete name repeats in the same order and spelling immediately
+after another SGR command. Check [both source positions](../../src/core/detect/variants.ts).
+A literal prefixed `m` belongs to the name.
+
+This changes existing pseudonyms for affected linked components, even
+with the same salt. The change leaves source ranges and the generator
+intact. It does not extend to an isolated surname, a login, a reversed
+name or an unstyled copy. Linking predictable technical words to a
+surname can disclose that surname. The [mapping study](../research/context-owner.md)
+also records remaining differences from middle-name generation and
+retries. Full and component generation can still disagree.

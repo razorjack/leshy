@@ -3722,3 +3722,20 @@ GLiNER X-Small succeeded on six. All workers struggled with these
 deliberate homonyms. A useful follow-up would vary the size of the
 local input, retaining adjacent type information without changing
 the target sentence or acceptance criteria.
+
+## December 21 · Correcting a linked name without changing coverage
+
+A terminal command can end inside the prediction that supplies the
+identity for another occurrence. Projecting the replacement offsets
+onto visible text did not correct that identity. The [owner repair](context-owner.md)
+keeps the previous ranges and changes the owner only on a complete,
+equally spelled styled repeat. It restored agreement in 62 of 64
+controlled two-word examples. All 64 three-word examples still differed,
+63 in the middle word alone. The real Nym worker changed 30 of 2,304
+new documents and gained only two additional full matches among
+1,549 covered pairs. The GLiNER worker did not trigger the change.
+Both salts agreed on those totals. Do not extrapolate a large effect
+from an injected prediction to a pipeline that rarely produces it.
+The next mapping experiment should isolate middle-word generation
+and retry behavior, preserving existing agreements and checking
+predictable unmarked words for newly shared pseudonyms.

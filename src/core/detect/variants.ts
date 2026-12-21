@@ -5,6 +5,7 @@ import { tradingName } from "./companies.ts";
 import { captionRanges, isProcessActor, isServiceLabel } from "./operational.ts";
 import { intersects, sortMerged } from "./ranges.ts";
 import type { NamePart, Span } from "../types.ts";
+import { followsStyle } from "./terminalStyle.ts";
 import { isEverydayWord } from "./everydayWords.ts";
 
 /**
@@ -283,6 +284,23 @@ const candidateForms = (index: Index, part: Part, next: Part | undefined): Form[
     );
 };
 
+// A model span can start on the final m of an SGR command. Terminal
+// projection drops it from the whole name. Only give the same owner to
+// a complete styled repeat, never to a surname or login in isolation.
+const projectedOwner = (input: string, seed: Span, first: Part, last: Part) => {
+  if (
+    seed.type !== "person" ||
+    seed.source !== "semantic" ||
+    !seed.text.startsWith("m") ||
+    last.end - first.start !== seed.text.length - 1 ||
+    !followsStyle(input, seed.start + 1) ||
+    !followsStyle(input, first.start) ||
+    input.slice(first.start, last.end) !== seed.text.slice(1)
+  )
+    return seed;
+  return { ...seed, start: seed.start + 1, text: seed.text.slice(1) };
+};
+
 const compoundsAt = (input: string, parts: Part[], position: number, index: Index): Span[] => {
   const candidates = candidateForms(index, parts[position]!, parts[position + 1]);
   const form = candidates.find((candidate) => spelledAt(input, parts, position, candidate));
@@ -290,7 +308,10 @@ const compoundsAt = (input: string, parts: Part[], position: number, index: Inde
   const { seed, kind } = form.identity;
   const matched = parts.slice(position, position + form.words.length);
   if (kind === "compound") return [spanAt(input, seed, matched[0]!.start, matched.at(-1)!.end)];
-  return matched.map((range, offset) => namePartSpan(input, seed, range, namePartAt(offset, form)));
+  const owner = form.reversed ? seed : projectedOwner(input, seed, matched[0]!, matched.at(-1)!);
+  return matched.map((range, offset) =>
+    namePartSpan(input, owner, range, namePartAt(offset, form)),
+  );
 };
 
 /** `annanowak`: one lowercase run that holds the whole name. */

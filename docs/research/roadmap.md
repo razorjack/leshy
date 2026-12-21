@@ -39,10 +39,11 @@ Treat both opened panels as regression material from now on.
    punctuation change and a narrower known-name repair. Keep technical
    labels beginning with given names in future evaluations. Check how
    often each rule actually fires before relying on a regression suite.
-3. Audit [linked name ownership](desktop-transfer.md#unchanged-boundaries-can-still-produce-different-pseudonyms)
-   through terminal projection. Compare visible owners, component
-   generation and retry behavior under at least two salts. Establish
-   which mappings a repair would change before touching derivation.
+3. The [complete styled repeat correction](context-owner.md) fixed
+   ownership in the controlled examples. Whole names and separately
+   generated parts can still disagree because of retries and
+   middle-name generation. Test those mechanisms separately, including
+   the cost of changed mappings and newly linked technical words.
 4. Before reconsidering the model, obtain fresh incidents with
    independent authorship, new layouts, multilingual names and matched
    technical values. Repeat the controlled edit comparison on a second

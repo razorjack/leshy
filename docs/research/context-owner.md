@@ -58,3 +58,90 @@ in agreement on the first and last whitespace-delimited output
 words in fully covered pairs. This exploratory measure credits a
 partial improvement in agreement even if a middle name differs.
 Keep complete-pair agreement as the primary result.
+
+## Results and decision
+
+Apply the narrow ownership correction and document its mapping change
+in [ADR-0002](../adr/0002-consistency-derivation.md). In the
+[controlled replay](context-owner-control.csv), all 384 inputs retained
+coverage and styling. In 128 cases the semantic prediction included
+the command terminator. All 128 previously used the wrong owner and
+all 128 now use the visible name. Of the 64 two-word cases, 62 now
+produce identical repeated names. Both remaining disagreements involved
+a retry after an apostrophe in the full name. All 64 three-word cases
+still differ, 63 only in the middle word. Exact and plain controls
+kept their previous counts.
+
+Changing the prediction to start exactly on `Nina` in the standalone
+`Branch` control made the fakes share a surname at the first salt,
+but not at the second. This illustrates the risk of a broad link.
+The narrow change kept the original output at both salts with either
+prediction. We did not change generation or retry behavior.
+
+The [worker replay](context-owner-audit.csv) compares the original
+source at `a097cba` with that source plus the change to
+`terminalStyle.ts` and `variants.ts`. On the 2,304 new repeat documents,
+both synthetic salts gave the following counts. Count a covered pair
+only when the whole document has no uncovered mark and neither output
+crosses an annotation boundary.
+
+| Worker              | Covered pairs | Matching before | Matching after | Changed documents | Changed replacement ranges |
+| ------------------- | ------------: | --------------: | -------------: | ----------------: | -------------------------: |
+| GLiNER X-Small      |           601 |             530 |            530 |                 0 |                          0 |
+| Nym Small trial 147 |         1,549 |           1,151 |          1,153 |                30 |                         34 |
+
+Four of 24 base names accounted for the 30 affected documents. Two
+whole pairs improved. Among covered pairs, first or last words agreed
+in 23 additional comparisons. We checked the word measure after seeing
+the small full-pair change. A repeated name can have some components
+predicted independently, so changing the owner of a linked component
+need not restore the whole name. Neither the covered count nor the
+number of technical alarms improved. This is a mapping repair with a
+small measured benefit on the experimental worker.
+
+On the December 20 panel, only one document changed under each Nym
+policy. The earlier raw worker's two copies now agree, but some text
+remains exposed. Both supplementary workers still produce distinct
+renderings. On December 21 the raw worker and the changed outputs of
+both supplementary readings were unaffected. GLiNER did not change a
+record on either panel or on the painted inputs. No checked mapping
+changed outside an annotated person. No checked pair that previously
+agreed started to disagree. These panels cannot exclude unrelated
+changes on other inputs.
+
+## Reproduction
+
+Use a fresh ignored directory under `.benchmark` for `old` and extract
+`git archive a097cba src/core | tar -xf - -C "$old"`. Run
+`node scripts/studies/context-owner-control.ts "$old"`. To reproduce
+the original standalone study, use the code before this mapping
+change. The [control script](../../scripts/studies/context-owner-control.ts)
+can compare the two implementations without switching the working tree.
+
+Use the [desktop recipe](context-results.md#reproduction) with suite
+`owner`. Collect `gliner-trace` and `nym-trace` with the original trace
+build and run `gliner` and `nym-cache` with the revised desktop build.
+Save revised passes as `$prefix-$model.json`. For each original trace
+run the following, using the corresponding local paths.
+
+```sh
+LESHY_REVISED_PREFIX="$prefix" node scripts/studies/context-owner-audit.ts "$old" "$trace"
+```
+
+Repeat for `independent` and `sealed`. For December 20 Nym, append the
+old line and context worker passes and provide corresponding revised
+passes as well. The audit checks the original trace against the old
+engine and every revised result against the new engine at the default
+salt. It also compares both engines at a second salt, holding predictions
+fixed. The additional `painted` GLiNER and December 21 supplementary
+Nym checks omit the prefix. They use local replay only, limiting the
+supplementary checks to records where the original supplementary and
+original raw worker differed. Their denominators are 44 and 79.
+The earlier sealed material remains local. The corpus author knew the
+issue when constructing the new cases. All timings were under shared
+load.
+
+The Node spike passed. The release probes produced byte-identical
+reports before and after the change. All 61 release and 212 coverage
+cases retained no marked fragment. On 100 clean documents, one changed
+with rules only and two with GLiNER.
