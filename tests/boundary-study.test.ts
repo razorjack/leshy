@@ -187,3 +187,12 @@ it("changes provenance without changing the displayed line in paired captions", 
       expect(control.gold).toHaveLength(0);
     }
 });
+
+it("leaves disputed completions from overlapping model windows untouched", () => {
+  const input = "\x1b[34mAnne Marie Green";
+  const old = person("Anne", 5);
+  const a = person("Anne Marie", 5),
+    b = person("Anne Marie Green", 5);
+  expect(complete(input, [old], [a, b])).toEqual([old]);
+  expect(complete(input, [old], [b, a])).toEqual([old]);
+});

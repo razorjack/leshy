@@ -136,7 +136,12 @@ export const complete = (input: string, old: Span[], corrected: Span[]) => {
       added.push({ ...s, text, start, end });
     }
   }
-  return [...old, ...added].sort((a, b) => a.start - b.start);
+  // Adjacent inference windows can claim overlapping slices. Keep
+  // neither proposal when their new words disagree about ownership.
+  const unique = added.filter(
+    (a) => !added.some((b) => a !== b && a.start < b.end && b.start < a.end),
+  );
+  return [...old, ...unique].sort((a, b) => a.start - b.start);
 };
 
 const cue =

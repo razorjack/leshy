@@ -105,3 +105,9 @@ of the same type and exact score in the accepted original spans. Equal
 scores alone cannot establish common origin. Count newly covered unmarked
 text on positives and controls separately. Report unchanged control alarm
 counts alongside damage within already affected controls.
+
+The first raw replay stopped at the non-overlap assertion on December 21.
+Adjacent model windows can supply overlapping candidates before resolution.
+Discard both proposed additions wherever they intersect, retain the original
+span, and repeat the second follow-up for every suite. The first follow-up
+used already resolved spans.
