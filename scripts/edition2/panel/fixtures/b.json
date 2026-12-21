@@ -1,0 +1,265 @@
+[
+  {
+    "id": "b01",
+    "family": 1,
+    "locale": "en",
+    "positive": "{{tech:t1|git am -3}} stopped on patch {{tech:t2|0007}} from {{person:p1|Rhea Bellgrove}} ({{org:o1|Chalkfin Works}}). Conflict in {{tech:t3|src/queue.rs}}.",
+    "clean": "{{tech:t1|git am -3}} stopped on patch {{tech:t2|0007}} from the nightly export. Conflict in {{tech:t3|src/queue.rs}}.",
+    "note": ""
+  },
+  {
+    "id": "b02",
+    "family": 1,
+    "locale": "de",
+    "positive": "Seit dem Rebase zeigt {{tech:t1|git shortlog -sn}} die Autorin {{person:p1|Maren Quellberg}} doppelt an. Ist {{tech:t2|.mailmap}} noch aktuell?",
+    "clean": "Seit dem Rebase zählt {{tech:t1|git shortlog -sn}} zwölf Commits zu viel. Fehlt beim Vergleich {{tech:t2|--no-merges}}?",
+    "note": ""
+  },
+  {
+    "id": "b03",
+    "family": 1,
+    "locale": "pl",
+    "positive": "$ {{tech:t1|drukctl test --duplex}}\nKolejka dla firmy „{{org:o1|Szpulnik Druk}}” wstrzymana po błędzie {{tech:t2|PAPER_OUT}}.",
+    "clean": "$ {{tech:t1|drukctl test --duplex}}\nKolejka wydruków próbnych wstrzymana po błędzie {{tech:t2|PAPER_OUT}}.",
+    "note": ""
+  },
+  {
+    "id": "b04",
+    "family": 1,
+    "locale": "de",
+    "positive": "{{tech:t1|./etikett --probe}} bricht ab. Zu lange Zielzeile: {{address:a1|Tintenfalterstieg 137b, 01239 Dresden}}. Limit: {{tech:t2|32 Zeichen}}.",
+    "clean": "{{tech:t1|./etikett --probe}} bricht ab. Die Zielzeile enthält zwei Tabulatoren. Limit: {{tech:t2|32 Zeichen}}.",
+    "note": ""
+  },
+
+  {
+    "id": "b05",
+    "family": 2,
+    "locale": "en",
+    "positive": "Clicking \"{{tech:t1|Undo Invite}}\" fires {{tech:t2|member_removed}} instead. Actor: {{person:p1|Tobin Ashcombe}}, workspace owner: {{org:o1|Plover Kiln Ltd}}.",
+    "clean": "Clicking \"{{tech:t1|Undo Invite}}\" fires {{tech:t2|member_removed}} instead. Reproducible in the {{tech:t3|Pending Members}} tab only.",
+    "note": ""
+  },
+  {
+    "id": "b06",
+    "family": 2,
+    "locale": "de",
+    "positive": "Im Dialog „{{tech:t1|Beleg teilen}}“ fehlt bei der Empfängerin {{person:p1|Nele Kerndorf}} die Vorschau. {{tech:t2|Preview Broker}} liefert {{tech:t3|204}}.",
+    "clean": "Im Dialog „{{tech:t1|Beleg teilen}}“ fehlt die Vorschau für PDFs im Querformat. {{tech:t2|Preview Broker}} liefert {{tech:t3|204}}.",
+    "note": ""
+  },
+  {
+    "id": "b07",
+    "family": 2,
+    "locale": "pl",
+    "positive": "Po kliknięciu „{{tech:t1|Zmień oddział}}” na mapie nadal widać stary adres: {{address:a1|ul. Szklanych Sań 9, 20-400 Lublin}}. Brak {{tech:t2|pin_moved}}.",
+    "clean": "Po kliknięciu „{{tech:t1|Zmień oddział}}” na mapie nadal widać starą pinezkę. W konsoli brak zdarzenia {{tech:t2|pin_moved}}.",
+    "note": ""
+  },
+  {
+    "id": "b08",
+    "family": 2,
+    "locale": "pl",
+    "positive": "{{tech:t1|Funnel Trace}}: dwa razy {{tech:t2|plan_upgraded}} dla firmy {{org:o1|Kręta Szpulka}}. W obu wpisach źródło to {{org:o2?|Koral}}.",
+    "clean": "{{tech:t1|Funnel Trace}}: po powrocie z koszyka dwa razy {{tech:t2|plan_upgraded}}. W obu wpisach źródło to {{tech:t3|checkout_v2}}.",
+    "note": "Koral może być nazwą partnera lub kodem kampanii."
+  },
+
+  {
+    "id": "b09",
+    "family": 3,
+    "locale": "en",
+    "positive": "{{tech:t1|COPY vendors}}, line 83: rejected \"{{org:o1|Moonwake Bindery}}\",\"{{address:a1|47 Bracken Spool Lane, Elmbay, OR 97012}}\" ({{tech:t2|SQLSTATE 22001}})",
+    "clean": "{{tech:t1|COPY vendors}}, line 83: rejected the header as a data row ({{tech:t2|SQLSTATE 22001}}). Did the export add a BOM?",
+    "note": ""
+  },
+  {
+    "id": "b10",
+    "family": 3,
+    "locale": "de",
+    "positive": "Beim Speichern der Kundin {{person:p1|Alva Dornklee}} wirft {{tech:t1|EntityManager.flush()}} eine {{tech:t2|OptimisticLockException}}. Version ist noch 0.",
+    "clean": "Beim Speichern eines neuen Entwurfs wirft {{tech:t1|EntityManager.flush()}} eine {{tech:t2|OptimisticLockException}}. Version ist noch 0.",
+    "note": ""
+  },
+  {
+    "id": "b11",
+    "family": 3,
+    "locale": "pl",
+    "positive": "Import arkusza przerwany na {{tech:t1|D41}}. Nazwisko i imię „{{person:p1|Wrzosiecki Tymon}}” trafiły do kolumny {{tech:t2|hire_date}}.",
+    "clean": "Import arkusza przerwany na {{tech:t1|D41}}. Po ukryciu pustej kolumny do pola {{tech:t2|hire_date}} trafia kwota netto.",
+    "note": ""
+  },
+  {
+    "id": "b12",
+    "family": 3,
+    "locale": "en",
+    "positive": "{{tech:t1|INSERT INTO tutors (display_name)}} VALUES ('{{person:p1|Ida O'Rellin}}');\n{{tech:t2|SQLITE_ERROR}} near the second apostrophe.",
+    "clean": "{{tech:t1|INSERT INTO tutors (display_name)}} VALUES ('Editor's pick');\n{{tech:t2|SQLITE_ERROR}} near the second apostrophe.",
+    "note": ""
+  },
+
+  {
+    "id": "b13",
+    "family": 4,
+    "locale": "en",
+    "positive": "{\"fault\":\"{{tech:t1|BAD_OWNER}}\",\"detail\":\"Cannot match signer \\\"{{person:p1|Faye Goldmere}}\\\" to company \\\"{{org:o1|Thorncup Press}}\\\"\"}",
+    "clean": "{\"fault\":\"{{tech:t1|BAD_OWNER}}\",\"detail\":\"Cannot match signer type \\\"{{tech:t2|delegate}}\\\" to policy \\\"{{tech:t3|direct_only}}\\\"\"}",
+    "note": ""
+  },
+  {
+    "id": "b14",
+    "family": 4,
+    "locale": "de",
+    "positive": "{{tech:t1|mailer.warn}} body=\"Adresszeile &lt;{{address:a1|Kieselmondufer 6, 24103 Kiel}}&gt; passt nicht in das Sichtfenster.\"",
+    "clean": "{{tech:t1|mailer.warn}} body=\"Adresszeile &lt;{{tech:t2|billing_street}}&gt; passt nach der Skalierung nicht in das Sichtfenster.\"",
+    "note": ""
+  },
+  {
+    "id": "b15",
+    "family": 4,
+    "locale": "pl",
+    "positive": "{{tech:t1|retry.err}}='Odpowiedź bramki: „Nie ma uprawnień do faktur spółki {{org:o1|Miodowy Kompas sp. z o.o.}}”'",
+    "clean": "{{tech:t1|retry.err}}='Odpowiedź bramki: „Nie ma uprawnień do faktur z zamkniętego okresu”'",
+    "note": ""
+  },
+  {
+    "id": "b16",
+    "family": 4,
+    "locale": "de",
+    "positive": "<error code=\"{{tech:t1|R17}}\"><![CDATA[„{{person:p1|Hauke Lindfink}}“ ist als Fahrer für die Tour {{tech:t2|NW-41}} gesperrt.]]></error>",
+    "clean": "<error code=\"{{tech:t1|R17}}\"><![CDATA[Die Fahrerwahl ist für die Tour {{tech:t2|NW-41}} bis zum Abgleich gesperrt.]]></error>",
+    "note": ""
+  },
+
+  {
+    "id": "b17",
+    "family": 5,
+    "locale": "en",
+    "positive": "{{person:p1|Milo Westlock}}: Can you take {{tech:t1|BUG-615}}?\n{{person:p2?|Sky}}: Yep, still seeing {{tech:t2|CursorExpired}} on page three.",
+    "clean": "On call: Can you take {{tech:t1|BUG-615}}?\nSupport: Yep, still seeing {{tech:t2|CursorExpired}} on page three.",
+    "note": "Sky could be a given name or a shared support handle."
+  },
+  {
+    "id": "b18",
+    "family": 5,
+    "locale": "de",
+    "positive": "Für die Frühschicht: Bitte {{person:p1|Leonie Eibenroth}} von {{org:o1|Wolkenjoch GmbH}} zurückrufen, sobald {{tech:t1|Export Runner}} wieder läuft.",
+    "clean": "Für die Frühschicht: Bitte die offenen Aufträge neu einreihen, sobald {{tech:t1|Export Runner}} wieder läuft.",
+    "note": ""
+  },
+  {
+    "id": "b19",
+    "family": 5,
+    "locale": "pl",
+    "positive": "– Dokąd poszła paczka z testu {{tech:t1|BOX-72}}?\n– Na adres {{address:a1|ul. Modrych Piór 2/8, 41-200 Sosnowiec}}. Sprawdź historię zmian.",
+    "clean": "– Dokąd poszła paczka z testu {{tech:t1|BOX-72}}?\n– Do sortowni testowej. Sprawdź historię zmian w {{tech:t2|Parcel Desk}}.",
+    "note": ""
+  },
+  {
+    "id": "b20",
+    "family": 5,
+    "locale": "pl",
+    "positive": "Przejmiesz dyżur? {{person:p1|Róża Płomnicka}} zgłasza, że po {{tech:t1|Ctrl+Enter}} znika szkic. U mnie działa.",
+    "clean": "Przejmiesz dyżur? Na kanale wsparcia piszą, że po {{tech:t1|Ctrl+Enter}} znika szkic. U mnie działa.",
+    "note": ""
+  },
+
+  {
+    "id": "b21",
+    "family": 6,
+    "locale": "en",
+    "positive": "{{tech:t1|invoice.created}} payer={{org:o1|Ridgepetal Labs}}\n{{tech:t2|invoice.voided}} payer={{org:o1|Ridgepetal Labs}} by={{person:p1|Una Lakewell}}",
+    "clean": "{{tech:t1|invoice.created}} mode={{tech:t3|sandbox}}\n{{tech:t2|invoice.voided}} mode={{tech:t3|sandbox}} by={{tech:t4|ttl_worker}}",
+    "note": ""
+  },
+  {
+    "id": "b22",
+    "family": 6,
+    "locale": "de",
+    "positive": "{{tech:t1|diff -u}}: Adressabgleich\n- {{address:a1|Federnussring 4, 93047 Regensburg}} (alt)\n+ {{address:a1|Federnussring 4, 93047 Regensburg}} (neu)",
+    "clean": "{{tech:t1|diff -u}}: Adressabgleich\n- {{tech:t2|postal_code}} (optional)\n+ {{tech:t2|postal_code}} (Pflichtfeld)",
+    "note": ""
+  },
+  {
+    "id": "b23",
+    "family": 6,
+    "locale": "pl",
+    "positive": "Duplikat po {{tech:t1|LEFT JOIN}}:\n17;{{person:p1|Mira Łękowska}};aktywny\n17;{{person:p1|Mira Łękowska}};usunięty",
+    "clean": "Duplikat po {{tech:t1|LEFT JOIN}}:\n17;{{tech:t2|plan_basic}};aktywny\n17;{{tech:t2|plan_basic}};usunięty",
+    "note": ""
+  },
+  {
+    "id": "b24",
+    "family": 6,
+    "locale": "en",
+    "positive": "{{tech:t1|Audit Feed}} out of order?\n09:12 assignee set to {{person:p1|Dara Wrenford}}\n09:11 assignee cleared (was {{person:p1|Dara Wrenford}})",
+    "clean": "{{tech:t1|Audit Feed}} out of order?\n09:12 priority set to {{tech:t2|P2}}\n09:11 priority cleared (was {{tech:t2|P2}})",
+    "note": ""
+  },
+
+  {
+    "id": "b25",
+    "family": 7,
+    "locale": "en",
+    "positive": "{{tech:t1|deploy:canary}} paused after approval by {{person:p1|Kit Reedwater}}. Tenant {{org:o1|Driftbud Ceramics}} still pinned to {{tech:t2|v4.6.1}}.",
+    "clean": "{{tech:t1|deploy:canary}} paused after manual approval. The staging namespace is still pinned to {{tech:t2|v4.6.1}}.",
+    "note": ""
+  },
+  {
+    "id": "b26",
+    "family": 7,
+    "locale": "de",
+    "positive": "{{tech:t1|SAML}}-Anmeldung fehlgeschlagen: Für Benutzer {{person:p1|Keno Birkental}} fehlt das Attribut {{tech:t2|departmentNumber}}.",
+    "clean": "{{tech:t1|SAML}}-Anmeldung fehlgeschlagen: Nach der Umstellung fehlt im Testprofil das Attribut {{tech:t2|departmentNumber}}.",
+    "note": ""
+  },
+  {
+    "id": "b27",
+    "family": 7,
+    "locale": "pl",
+    "positive": "[{{tech:t1|ci/sign}}] Odrzucono certyfikat wydany dla firmy {{org:o1|Wydmowe Szkło SA}}. Niezgodny {{tech:t2|Team ID}} po odnowieniu.",
+    "clean": "[{{tech:t1|ci/sign}}] Odrzucono certyfikat do podpisywania wersji próbnych. Niezgodny {{tech:t2|Team ID}} po odnowieniu.",
+    "note": ""
+  },
+  {
+    "id": "b28",
+    "family": 7,
+    "locale": "de",
+    "positive": "Build {{tech:t1|#562}} von {{person:p1|Tina Messingau}} gestartet. Freigabe durch {{person:p2?|Wolf}} fehlt, {{tech:t2|publish_docs}} wartet seit 8 min.",
+    "clean": "Build {{tech:t1|#562}} per Zeitplan gestartet. Freigabe durch den Bereitschaftsdienst fehlt, {{tech:t2|publish_docs}} wartet seit 8 min.",
+    "note": "Wolf kann ein Nachname oder ein Teamkürzel sein."
+  },
+
+  {
+    "id": "b29",
+    "family": 8,
+    "locale": "en",
+    "positive": "{{tech:t1|validateStop()}} strips the unit from {{address:a1|18 Ripplefern Court, Apt 7, Greymill, OH 43016}}. Recipient: {{person:p1|Bess Aldenby}}.",
+    "clean": "{{tech:t1|validateStop()}} strips the unit when {{tech:t2|line2}} starts with an abbreviation. The preview keeps both lines.",
+    "note": ""
+  },
+  {
+    "id": "b30",
+    "family": 8,
+    "locale": "de",
+    "positive": "Lieferadresse der {{org:o1|Dünenfarn KG}}: {{address:a1|Am Bernsteinhorn 8a, 18055 Rostock}}. Beim Speichern meldet das Formular {{tech:t1|HOUSE_NO_MISSING}}.",
+    "clean": "Lieferadresse aus dem Profil übernommen. Beim Speichern meldet das Formular trotz Hausnummer {{tech:t1|HOUSE_NO_MISSING}}.",
+    "note": ""
+  },
+  {
+    "id": "b31",
+    "family": 8,
+    "locale": "pl",
+    "positive": "{{tech:t1|422}} przy zapisie kontaktu „{{person:p1|Iwo Złotnicki}}”. Pole {{tech:t2|givenName}} wymaga co najmniej czterech liter.",
+    "clean": "{{tech:t1|422}} przy zapisie kontaktu z krótkim imieniem. Pole {{tech:t2|givenName}} wymaga co najmniej czterech liter.",
+    "note": ""
+  },
+  {
+    "id": "b32",
+    "family": 8,
+    "locale": "pl",
+    "positive": "Kurier nie widzi lokalu w zleceniu dla {{org:o1|Luneta i Kłos}}. W {{tech:t1|ship_to}} jest {{address:a1|ul. Cichych Dzwonków 5 m. 11, 45-001 Opole}}.",
+    "clean": "Kurier nie widzi lokalu w zleceniu po zmianie punktu odbioru. W {{tech:t1|ship_to}} jest pełny adres.",
+    "note": ""
+  }
+]

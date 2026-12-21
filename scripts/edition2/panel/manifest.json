@@ -1,0 +1,1509 @@
+{
+  "files": [
+    {
+      "author": "a",
+      "bytes": 12602,
+      "sha256": "8f2f06d207c438134b661c212478b464b86f56e98cced89ccb99a772d3d59fb9"
+    },
+    {
+      "author": "b",
+      "bytes": 12400,
+      "sha256": "44c11a2bd8ba7c1b7db2a7e15a236b46ed4ae8b05180ce65bf9d915c883ac633"
+    },
+    {
+      "author": "c",
+      "bytes": 12380,
+      "sha256": "06001843912d2f2e50decc5ba49d44a2be1fd38092111c83110e5578e54e5182"
+    }
+  ],
+  "counts": [
+    {
+      "id": "a01",
+      "author": "a",
+      "family": 1,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a02",
+      "author": "a",
+      "family": 1,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a03",
+      "author": "a",
+      "family": 1,
+      "locale": "pl",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a04",
+      "author": "a",
+      "family": 1,
+      "locale": "en",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 3,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "a05",
+      "author": "a",
+      "family": 2,
+      "locale": "en",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a06",
+      "author": "a",
+      "family": 2,
+      "locale": "de",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a07",
+      "author": "a",
+      "family": 2,
+      "locale": "pl",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a08",
+      "author": "a",
+      "family": 2,
+      "locale": "de",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 1,
+      "controlTech": 2
+    },
+    {
+      "id": "a09",
+      "author": "a",
+      "family": 3,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a10",
+      "author": "a",
+      "family": 3,
+      "locale": "de",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a11",
+      "author": "a",
+      "family": 3,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a12",
+      "author": "a",
+      "family": 3,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a13",
+      "author": "a",
+      "family": 4,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "a14",
+      "author": "a",
+      "family": 4,
+      "locale": "de",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 3,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "a15",
+      "author": "a",
+      "family": 4,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a16",
+      "author": "a",
+      "family": 4,
+      "locale": "en",
+      "groups": {
+        "o1": 1,
+        "o2": 1
+      },
+      "person": 0,
+      "org": 2,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 1,
+      "controlTech": 1
+    },
+    {
+      "id": "a17",
+      "author": "a",
+      "family": 5,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "a1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "a18",
+      "author": "a",
+      "family": 5,
+      "locale": "de",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "a19",
+      "author": "a",
+      "family": 5,
+      "locale": "pl",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a20",
+      "author": "a",
+      "family": 5,
+      "locale": "de",
+      "groups": {
+        "p1": 1,
+        "p2": 1
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 1,
+      "controlTech": 1
+    },
+    {
+      "id": "a21",
+      "author": "a",
+      "family": 6,
+      "locale": "en",
+      "groups": {
+        "p1": 2,
+        "o1": 1
+      },
+      "person": 2,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "a22",
+      "author": "a",
+      "family": 6,
+      "locale": "de",
+      "groups": {
+        "a1": 2
+      },
+      "person": 0,
+      "org": 0,
+      "address": 2,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "a23",
+      "author": "a",
+      "family": 6,
+      "locale": "pl",
+      "groups": {
+        "o1": 2
+      },
+      "person": 0,
+      "org": 2,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "a24",
+      "author": "a",
+      "family": 6,
+      "locale": "pl",
+      "groups": {
+        "p1": 2
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "a25",
+      "author": "a",
+      "family": 7,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a26",
+      "author": "a",
+      "family": 7,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a27",
+      "author": "a",
+      "family": 7,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a28",
+      "author": "a",
+      "family": 7,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 1,
+      "controlTech": 2
+    },
+    {
+      "id": "a29",
+      "author": "a",
+      "family": 8,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "a1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "a30",
+      "author": "a",
+      "family": 8,
+      "locale": "de",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "a31",
+      "author": "a",
+      "family": 8,
+      "locale": "pl",
+      "groups": {
+        "o1": 1,
+        "a1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "a32",
+      "author": "a",
+      "family": 8,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b01",
+      "author": "b",
+      "family": 1,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 3,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "b02",
+      "author": "b",
+      "family": 1,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b03",
+      "author": "b",
+      "family": 1,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b04",
+      "author": "b",
+      "family": 1,
+      "locale": "de",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b05",
+      "author": "b",
+      "family": 2,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "b06",
+      "author": "b",
+      "family": 2,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 3,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "b07",
+      "author": "b",
+      "family": 2,
+      "locale": "pl",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b08",
+      "author": "b",
+      "family": 2,
+      "locale": "pl",
+      "groups": {
+        "o1": 1,
+        "o2": 1
+      },
+      "person": 0,
+      "org": 2,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 1,
+      "controlTech": 3
+    },
+    {
+      "id": "b09",
+      "author": "b",
+      "family": 3,
+      "locale": "en",
+      "groups": {
+        "o1": 1,
+        "a1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b10",
+      "author": "b",
+      "family": 3,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b11",
+      "author": "b",
+      "family": 3,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b12",
+      "author": "b",
+      "family": 3,
+      "locale": "en",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b13",
+      "author": "b",
+      "family": 4,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "b14",
+      "author": "b",
+      "family": 4,
+      "locale": "de",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b15",
+      "author": "b",
+      "family": 4,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "b16",
+      "author": "b",
+      "family": 4,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b17",
+      "author": "b",
+      "family": 5,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "p2": 1
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 1,
+      "controlTech": 2
+    },
+    {
+      "id": "b18",
+      "author": "b",
+      "family": 5,
+      "locale": "de",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "b19",
+      "author": "b",
+      "family": 5,
+      "locale": "pl",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b20",
+      "author": "b",
+      "family": 5,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "b21",
+      "author": "b",
+      "family": 6,
+      "locale": "en",
+      "groups": {
+        "o1": 2,
+        "p1": 1
+      },
+      "person": 1,
+      "org": 2,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 5
+    },
+    {
+      "id": "b22",
+      "author": "b",
+      "family": 6,
+      "locale": "de",
+      "groups": {
+        "a1": 2
+      },
+      "person": 0,
+      "org": 0,
+      "address": 2,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "b23",
+      "author": "b",
+      "family": 6,
+      "locale": "pl",
+      "groups": {
+        "p1": 2
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "b24",
+      "author": "b",
+      "family": 6,
+      "locale": "en",
+      "groups": {
+        "p1": 2
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "b25",
+      "author": "b",
+      "family": 7,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b26",
+      "author": "b",
+      "family": 7,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b27",
+      "author": "b",
+      "family": 7,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b28",
+      "author": "b",
+      "family": 7,
+      "locale": "de",
+      "groups": {
+        "p1": 1,
+        "p2": 1
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 1,
+      "controlTech": 2
+    },
+    {
+      "id": "b29",
+      "author": "b",
+      "family": 8,
+      "locale": "en",
+      "groups": {
+        "a1": 1,
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b30",
+      "author": "b",
+      "family": 8,
+      "locale": "de",
+      "groups": {
+        "o1": 1,
+        "a1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "b31",
+      "author": "b",
+      "family": 8,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "b32",
+      "author": "b",
+      "family": 8,
+      "locale": "pl",
+      "groups": {
+        "o1": 1,
+        "a1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "c01",
+      "author": "c",
+      "family": 1,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c02",
+      "author": "c",
+      "family": 1,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c03",
+      "author": "c",
+      "family": 1,
+      "locale": "pl",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c04",
+      "author": "c",
+      "family": 1,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c05",
+      "author": "c",
+      "family": 2,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 3,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "c06",
+      "author": "c",
+      "family": 2,
+      "locale": "de",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c07",
+      "author": "c",
+      "family": 2,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "c08",
+      "author": "c",
+      "family": 2,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 1,
+      "controlTech": 3
+    },
+    {
+      "id": "c09",
+      "author": "c",
+      "family": 3,
+      "locale": "en",
+      "groups": {
+        "o1": 1,
+        "a1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c10",
+      "author": "c",
+      "family": 3,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c11",
+      "author": "c",
+      "family": 3,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c12",
+      "author": "c",
+      "family": 3,
+      "locale": "de",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c13",
+      "author": "c",
+      "family": 4,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "p2": 1
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "c14",
+      "author": "c",
+      "family": 4,
+      "locale": "de",
+      "groups": {
+        "o1": 1,
+        "p1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "c15",
+      "author": "c",
+      "family": 4,
+      "locale": "pl",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c16",
+      "author": "c",
+      "family": 4,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c17",
+      "author": "c",
+      "family": 5,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1,
+        "p2": 1
+      },
+      "person": 2,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 1,
+      "controlTech": 2
+    },
+    {
+      "id": "c18",
+      "author": "c",
+      "family": 5,
+      "locale": "de",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "c19",
+      "author": "c",
+      "family": 5,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "c20",
+      "author": "c",
+      "family": 5,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "a1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "c21",
+      "author": "c",
+      "family": 6,
+      "locale": "en",
+      "groups": {
+        "p1": 2
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "c22",
+      "author": "c",
+      "family": 6,
+      "locale": "de",
+      "groups": {
+        "o1": 2,
+        "p1": 1
+      },
+      "person": 1,
+      "org": 2,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 4
+    },
+    {
+      "id": "c23",
+      "author": "c",
+      "family": 6,
+      "locale": "pl",
+      "groups": {
+        "a1": 2
+      },
+      "person": 0,
+      "org": 0,
+      "address": 2,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "c24",
+      "author": "c",
+      "family": 6,
+      "locale": "de",
+      "groups": {
+        "p1": 2
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 3
+    },
+    {
+      "id": "c25",
+      "author": "c",
+      "family": 7,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "o1": 1
+      },
+      "person": 1,
+      "org": 1,
+      "address": 0,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "c26",
+      "author": "c",
+      "family": 7,
+      "locale": "de",
+      "groups": {
+        "p1": 1,
+        "p2": 1
+      },
+      "person": 2,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 1,
+      "controlTech": 2
+    },
+    {
+      "id": "c27",
+      "author": "c",
+      "family": 7,
+      "locale": "pl",
+      "groups": {
+        "o1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c28",
+      "author": "c",
+      "family": 7,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c29",
+      "author": "c",
+      "family": 8,
+      "locale": "en",
+      "groups": {
+        "p1": 1,
+        "a1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c30",
+      "author": "c",
+      "family": 8,
+      "locale": "de",
+      "groups": {
+        "a1": 1
+      },
+      "person": 0,
+      "org": 0,
+      "address": 1,
+      "tech": 1,
+      "ambiguous": 0,
+      "controlTech": 1
+    },
+    {
+      "id": "c31",
+      "author": "c",
+      "family": 8,
+      "locale": "pl",
+      "groups": {
+        "p1": 1
+      },
+      "person": 1,
+      "org": 0,
+      "address": 0,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    },
+    {
+      "id": "c32",
+      "author": "c",
+      "family": 8,
+      "locale": "en",
+      "groups": {
+        "o1": 1,
+        "a1": 1
+      },
+      "person": 0,
+      "org": 1,
+      "address": 1,
+      "tech": 2,
+      "ambiguous": 0,
+      "controlTech": 2
+    }
+  ],
+  "rendered": [
+    "0dd17fd9331310339c5ef604abb13c185c8578de8ef2ccb9c6a6230b604cfc33",
+    "69d9747c580f8fa5ada30914e1ed7adb540d19d396be9e692bd6222a60f77ccd",
+    "96d9a3fc10a41c0d866276772e70e9648c7b772b62fa5a1d49d343a9968f64d5",
+    "8e0324eef05f3cdbcac5a14b8073d637f2d4fe4a2d7a5da7be4dae3a96b1effa",
+    "aa91211a56b793bf63968a079c0838664c05b8a2ff639a500c21baa11a73c9bf"
+  ]
+}

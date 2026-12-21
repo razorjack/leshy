@@ -1,0 +1,258 @@
+[
+  {
+    "id": "a01",
+    "family": 1,
+    "locale": "en",
+    "positive": "$ {{tech:t1|git shortlog -sn}} HEAD\n   11  {{person:p1|Nola Wexgrove}}\nWhy does the export for {{org:o1|Briarforge Maps Ltd}} show 12 commits?",
+    "clean": "$ {{tech:t1|git shortlog -sn}} HEAD\n   11  {{tech:t2|release-bot}}\nWhy does the nightly export show 12 commits?",
+    "note": ""
+  },
+  {
+    "id": "a02",
+    "family": 1,
+    "locale": "de",
+    "positive": "Nach dem Umbenennen meldet {{tech:t1|tar -tf archiv.tar}} noch den alten Pfad: kunden/{{person:p1|Rike Mohnwinkel}}/entwurf.svg",
+    "clean": "Nach dem Umbenennen meldet {{tech:t1|tar -tf archiv.tar}} noch den alten Pfad: {{tech:t2|vorlagen/hell/entwurf.svg}}",
+    "note": ""
+  },
+  {
+    "id": "a03",
+    "family": 1,
+    "locale": "pl",
+    "positive": "$ {{tech:t1|drukuj --podglad}} etykieta.xml\nBłąd składu: adres „{{address:a1|ul. Szafirowej Mgły 27, 38-027 Jasnobór}}” nie mieści się w wierszu.",
+    "clean": "$ {{tech:t1|drukuj --podglad}} etykieta.xml\nBłąd składu: nagłówek „{{tech:t2|POTWIERDZENIE NADANIA}}” nie mieści się w wierszu.",
+    "note": ""
+  },
+  {
+    "id": "a04",
+    "family": 1,
+    "locale": "en",
+    "positive": "With {{tech:t1|--ignore-case}}, the customer lookup still fails:\n$ {{tech:t2|acct find}} {{tech:t1|--ignore-case}} '{{org:o1|Quillspoke Ceramics Inc}}'\n0 matches",
+    "clean": "With {{tech:t1|--ignore-case}}, the tag lookup still fails:\n$ {{tech:t2|acct tags}} {{tech:t1|--ignore-case}} 'TRIAL'\n0 matches",
+    "note": ""
+  },
+  {
+    "id": "a05",
+    "family": 2,
+    "locale": "en",
+    "positive": "Clicking {{tech:t1|Resume Billing}} twice for {{org:o1|Duskfell Optics LLC}} sends just one {{tech:t2|invoice_resumed}} event but opens two tabs.",
+    "clean": "Clicking {{tech:t1|Resume Billing}} twice in preview sends just one {{tech:t2|invoice_resumed}} event but opens two tabs.",
+    "note": ""
+  },
+  {
+    "id": "a06",
+    "family": 2,
+    "locale": "de",
+    "positive": "Im Dialog „{{tech:t1|Zugriff entziehen}}“ steht {{person:p1|Silas Grünkamm}} zur Auswahl, obwohl er bei {{org:o1|Schilfwerk Sensorik GmbH}} schon gelöscht wurde.",
+    "clean": "Im Dialog „{{tech:t1|Zugriff entziehen}}“ steht die Rolle {{tech:t2|Gast}} zur Auswahl, obwohl sie im Mandanten schon gelöscht wurde.",
+    "note": ""
+  },
+  {
+    "id": "a07",
+    "family": 2,
+    "locale": "pl",
+    "positive": "{{tech:t1|route-picker}}: po kliknięciu „{{tech:t2|Zamień punkty}}” cel znika, a w polu startu zostaje {{address:a1|ul. Srebrnego Sadu 8, 24-082 Różany Las}}.",
+    "clean": "{{tech:t1|route-picker}}: po kliknięciu „{{tech:t2|Zamień punkty}}” cel znika, a w polu startu zostaje tekst „Wybierz z mapy”.",
+    "note": ""
+  },
+  {
+    "id": "a08",
+    "family": 2,
+    "locale": "de",
+    "positive": "Warum fehlt {{tech:t1|Team Joined}} in der Übersicht? Im Stream sehe ich Mitglied={{person:p1|Lene Dorfquell}}, Quelle={{org:o1?|Kieselpfad}}.",
+    "clean": "Warum fehlt {{tech:t1|Team Joined}} in der Übersicht? Im Stream sehe ich Rolle=Editor, Quelle={{tech:t2|mobile_web}}.",
+    "note": "The source could name a referring company or an internal channel."
+  },
+  {
+    "id": "a09",
+    "family": 3,
+    "locale": "en",
+    "positive": "{{tech:t1|COPY orders FROM STDIN}} failed on row 19. Buyer {{person:p1|Dorian Thistlewick}} has '{{org:o1|Rillhaven Tools Ltd}}' in the quantity column.",
+    "clean": "{{tech:t1|COPY orders FROM STDIN}} failed on row 19. The header has '{{tech:t2|unit_price}}' in the quantity column.",
+    "note": ""
+  },
+  {
+    "id": "a10",
+    "family": 3,
+    "locale": "de",
+    "positive": "Beim Speichern der Lieferanschrift „{{address:a1|Lerchenbogen 41a, 38562 Fennbrück}}“ wirft {{tech:t1|saveAndFlush()}} eine {{tech:t2|DataIntegrityViolationException}}.",
+    "clean": "Beim Speichern einer leeren Lieferanschrift wirft {{tech:t1|saveAndFlush()}} eine {{tech:t2|DataIntegrityViolationException}}.",
+    "note": ""
+  },
+  {
+    "id": "a11",
+    "family": 3,
+    "locale": "pl",
+    "positive": "Import z arkusza: komórka {{tech:t1|C17}} zawiera „{{person:p1|Łucja Wrzosiecka}}”. Po {{tech:t2|bulk_create}} w kolumnie nazwiska jest NULL.",
+    "clean": "Import z arkusza: komórka {{tech:t1|C17}} zawiera formułę. Po {{tech:t2|bulk_create}} w kolumnie wyniku jest NULL.",
+    "note": ""
+  },
+  {
+    "id": "a12",
+    "family": 3,
+    "locale": "pl",
+    "positive": "{{tech:t1|SQLSTATE 23505}} przy wznowieniu importu kontrahentów\nKey ({{tech:t2|nazwa}})=({{org:o1|Nurtobieg Projekt sp. z o.o.}}) already exists.",
+    "clean": "{{tech:t1|SQLSTATE 23505}} przy wznowieniu importu słowników\nKey ({{tech:t2|kod}})=(PENDING_REVIEW) already exists.",
+    "note": ""
+  },
+  {
+    "id": "a13",
+    "family": 4,
+    "locale": "en",
+    "positive": "{\"{{tech:t1|detail}}\":\"Rejected by {{tech:t2|claim-router}}: agent \\\"{{person:p1|Elva Reedvale}}\\\" does not belong to {{org:o1|Orchardcoil Transit Corp}}\"}",
+    "clean": "{\"{{tech:t1|detail}}\":\"Rejected by {{tech:t2|claim-router}}: scope \\\"{{tech:t3|claims.read}}\\\" does not allow updates\"}",
+    "note": ""
+  },
+  {
+    "id": "a14",
+    "family": 4,
+    "locale": "de",
+    "positive": "<{{tech:t1|fehler}} code=\"{{tech:t2|LINE_WRAP}}\">Zeilenumbruch in &quot;{{address:a1|Faltersteg 6, 64712 Waldkiesel}}&quot; fehlt</{{tech:t1|fehler}}>",
+    "clean": "<{{tech:t1|fehler}} code=\"{{tech:t2|LINE_WRAP}}\">Zeilenumbruch in &quot;Hinweise zum Rückversand&quot; fehlt</{{tech:t1|fehler}}>",
+    "note": ""
+  },
+  {
+    "id": "a15",
+    "family": 4,
+    "locale": "pl",
+    "positive": "Ponowiona wiadomość z kolejki {{tech:t1|pdf.retry}}: {\"msg\":\"Brak podpisu pod wnioskiem.\\nWnioskodawca: {{person:p1|Miłosz Jarzębicki}}\"}",
+    "clean": "Ponowiona wiadomość z kolejki {{tech:t1|pdf.retry}}: {\"msg\":\"Brak podpisu pod wnioskiem.\\nSzablon: {{tech:t2|druk_v3}}\"}",
+    "note": ""
+  },
+  {
+    "id": "a16",
+    "family": 4,
+    "locale": "en",
+    "positive": "{{tech:t1|MailPreviewError}} caused by \"Subject: Re: {{org:o1?|Harbor Loom}} / quote for {{org:o2|Tintwharf Plastics Ltd}}\" (thread mismatch)",
+    "clean": "{{tech:t1|MailPreviewError}} caused by \"Subject: Re: RFQ / quote for test order\" (thread mismatch)",
+    "note": "The subject prefix might identify a company or a project."
+  },
+  {
+    "id": "a17",
+    "family": 5,
+    "locale": "en",
+    "positive": "Can you check {{tech:t1|dispatch-v2}} before handoff? {{person:p1|Ina Corvelin}} says her parcel keeps going to {{address:a1|35 Slatefern Way, Norvale, OR 97083}}.",
+    "clean": "Can you check {{tech:t1|dispatch-v2}} before handoff? The sample parcel keeps going to the default depot.",
+    "note": ""
+  },
+  {
+    "id": "a18",
+    "family": 5,
+    "locale": "de",
+    "positive": "Für den Spätdienst: {{org:o1|Wolkenzinn Verlag KG}} wartet noch auf den Export.\nHast du {{tech:t1|export-worker}} schon neu gestartet?",
+    "clean": "Für den Spätdienst: Die Vorschau wartet noch auf den Export.\nHast du {{tech:t1|export-worker}} schon neu gestartet?",
+    "note": ""
+  },
+  {
+    "id": "a19",
+    "family": 5,
+    "locale": "pl",
+    "positive": "Kto zgłosił, że {{tech:t1|Ctrl+Enter}} wysyła pusty formularz?\n{{person:p1|Mira Bursztyńska}} z firmy {{org:o1|Kresolot Media}}. Oddzwonię po wdrożeniu.",
+    "clean": "Co potwierdza, że {{tech:t1|Ctrl+Enter}} wysyła pusty formularz?\nTest {{tech:t2|submit_empty}}. Powtórzę go po wdrożeniu.",
+    "note": ""
+  },
+  {
+    "id": "a20",
+    "family": 5,
+    "locale": "de",
+    "positive": "Bitte den Fall von {{person:p1|Ove Sandquell}} übernehmen. {{person:p2?|Falk}} hat gestern {{tech:t1|Cache leeren}} empfohlen, leider ohne Erfolg.",
+    "clean": "Bitte den offenen Fall übernehmen. Der Assistent hat gestern {{tech:t1|Cache leeren}} empfohlen, leider ohne Erfolg.",
+    "note": "Falk could be a colleague's name or a support bot."
+  },
+  {
+    "id": "a21",
+    "family": 6,
+    "locale": "en",
+    "positive": "{{tech:t1|roster.diff}}: unexpected duplicate\nold: {{person:p1|Cora Vennlake}} ({{org:o1|Giltspur Foods LLC}})\nnew: {{person:p1|Cora Vennlake}} (unassigned)",
+    "clean": "{{tech:t1|roster.diff}}: unexpected duplicate\nold: {{tech:t2|night_shift}} (active)\nnew: {{tech:t2|night_shift}} (unassigned)",
+    "note": ""
+  },
+  {
+    "id": "a22",
+    "family": 6,
+    "locale": "de",
+    "positive": "{{tech:t1|Abgleich}} meldet zwei verschiedene Ziele:\nA;{{address:a1|Schneckenstieg 17, 29521 Birkenklamm}}\nB;{{address:a1|Schneckenstieg 17, 29521 Birkenklamm}}",
+    "clean": "{{tech:t1|Abgleich}} meldet zwei verschiedene Ziele:\nA;{{tech:t2|lager_nord}}\nB;{{tech:t2|lager_nord}}",
+    "note": ""
+  },
+  {
+    "id": "a23",
+    "family": 6,
+    "locale": "pl",
+    "positive": "Po scaleniu nadal są dwa wpisy w {{tech:t1|vendors}}:\n14 | {{org:o1|Wiatrowit Druk S.A.}} | aktywny\n29 | {{org:o1|Wiatrowit Druk S.A.}} | archiwalny",
+    "clean": "Po scaleniu nadal są dwa wpisy w {{tech:t1|vendors}}:\n14 | {{tech:t2|seed_demo}} | aktywny\n29 | {{tech:t2|seed_demo}} | archiwalny",
+    "note": ""
+  },
+  {
+    "id": "a24",
+    "family": 6,
+    "locale": "pl",
+    "positive": "Podwójne powiadomienie z {{tech:t1|notify.push}}\n[1] Do: {{person:p1|Wit Złotnicki}}, język pl\n[2] Do: {{person:p1|Wit Złotnicki}}, język en",
+    "clean": "Podwójne powiadomienie z {{tech:t1|notify.push}}\n[1] Kanał: {{tech:t2|dev_null}}, język pl\n[2] Kanał: {{tech:t2|dev_null}}, język en",
+    "note": ""
+  },
+  {
+    "id": "a25",
+    "family": 7,
+    "locale": "en",
+    "positive": "[{{tech:t1|deploy:canary}}] Approval by {{person:p1|Gideon Fernholt}} expired while waiting for the {{org:o1|Spindlemoor Audio Ltd}} tenant to drain.",
+    "clean": "[{{tech:t1|deploy:canary}}] Automatic approval expired while waiting for the {{tech:t2|sandbox_eu}} tenant to drain.",
+    "note": ""
+  },
+  {
+    "id": "a26",
+    "family": 7,
+    "locale": "de",
+    "positive": "{{tech:t1|OIDC}}: Anmeldung abgelehnt ({{tech:t2|invalid_claim}})\nIm Feld sub steht der Anzeigename „{{person:p1|Jutta Kornbach}}“.",
+    "clean": "{{tech:t1|OIDC}}: Anmeldung abgelehnt ({{tech:t2|invalid_claim}})\nIm Feld sub steht ein leeres Array.",
+    "note": ""
+  },
+  {
+    "id": "a27",
+    "family": 7,
+    "locale": "pl",
+    "positive": "Etap {{tech:t1|publish_docs}} przerwany: brak uprawnienia {{tech:t2|pages:write}} w organizacji „{{org:o1|Dębolot Systemy sp. z o.o.}}”.",
+    "clean": "Etap {{tech:t1|publish_docs}} przerwany: brak uprawnienia {{tech:t2|pages:write}} w profilu domyślnym.",
+    "note": ""
+  },
+  {
+    "id": "a28",
+    "family": 7,
+    "locale": "en",
+    "positive": "WARN {{tech:t1|saml-bridge}} returned {{tech:t2|403}} on callback. Last successful sign-in was by {{person:p1|Sybil Torrenwood}} via {{org:o1?|Mint Beacon}}.",
+    "clean": "WARN {{tech:t1|saml-bridge}} returned {{tech:t2|403}} on callback. Last successful sign-in used the fallback provider.",
+    "note": "The provider label could refer to an organization or a product."
+  },
+  {
+    "id": "a29",
+    "family": 8,
+    "locale": "en",
+    "positive": "Shipping to {{person:p1|Verna Quillford}}, {{address:a1|708 Mistbarrow Lane, Elmglass, WA 98186}} fails validation with {{tech:t1|ZIP_CITY_MISMATCH}}.",
+    "clean": "Shipping to a locker with a blank city fails validation with {{tech:t1|ZIP_CITY_MISMATCH}}.",
+    "note": ""
+  },
+  {
+    "id": "a30",
+    "family": 8,
+    "locale": "de",
+    "positive": "Bei „{{tech:t1|Adresse prüfen}}“ wird die Hausnummer aus {{address:a1|Eichensiel 13b, 24108 Kieselhafen}} ins Feld {{tech:t2|addressLine2}} verschoben.",
+    "clean": "Bei „{{tech:t1|Adresse prüfen}}“ wird die Hausnummer aus dem Pflichtfeld ins Feld {{tech:t2|addressLine2}} verschoben.",
+    "note": ""
+  },
+  {
+    "id": "a31",
+    "family": 8,
+    "locale": "pl",
+    "positive": "Kurier odrzuca zlecenie do {{org:o1|Rdestal Serwis}}, {{address:a1|ul. Szumiących Łąk 42, 87-162 Lnianogród}}. API zwraca {{tech:t1|INVALID_DISTRICT}}.",
+    "clean": "Kurier odrzuca zlecenie do punktu odbioru bez wybranej dzielnicy. API zwraca {{tech:t1|INVALID_DISTRICT}}.",
+    "note": ""
+  },
+  {
+    "id": "a32",
+    "family": 8,
+    "locale": "de",
+    "positive": "{{tech:t1|Kontakt speichern}} bleibt grau, sobald ich „{{person:p1|Vera-Luise Teichhorst}}“ als Empfängerin eintrage. Ist der Bindestrich erlaubt?",
+    "clean": "{{tech:t1|Kontakt speichern}} bleibt grau, sobald ich „{{tech:t2|E-Mail}}“ als Kontaktweg auswähle. Fehlt ein Pflichtfeld?",
+    "note": ""
+  }
+]

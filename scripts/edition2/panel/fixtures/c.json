@@ -1,0 +1,265 @@
+[
+  {
+    "id": "c01",
+    "family": 1,
+    "locale": "en",
+    "positive": "{{tech:t1|git shortlog -sn}} lists {{person:p1|Keira Vellwick}} twice after the {{org:o1|Cinderlark Tools Ltd}} repo migration. Is {{tech:t2|.mailmap}} ignored?",
+    "clean": "{{tech:t1|git shortlog -sn}} lists the release bot twice after the shallow clone. Is {{tech:t2|.mailmap}} ignored?",
+    "note": ""
+  },
+  {
+    "id": "c02",
+    "family": 1,
+    "locale": "de",
+    "positive": "Beim Aufruf von {{tech:t1|svn blame}} fehlt der Name von {{person:p1|Nils Bergfarn}}. Ab Revision {{tech:t2|r482}} steht da nur noch ein Strich.",
+    "clean": "Beim Aufruf von {{tech:t1|svn blame}} fehlt die Zeilennummer. Ab Revision {{tech:t2|r482}} steht da nur noch ein Strich.",
+    "note": ""
+  },
+  {
+    "id": "c03",
+    "family": 1,
+    "locale": "pl",
+    "positive": "$ {{tech:t1|drukuj --podglad}}\nBłąd {{tech:t2|E_ADRES}}: nie można podzielić wiersza „{{address:a1|ul. Mchowych Zegarów 18, 04-732 Warszawa}}”.",
+    "clean": "$ {{tech:t1|drukuj --podglad}}\nBłąd {{tech:t2|E_ADRES}}: nie można podzielić wiersza nagłówka przy szerokości 32 znaków.",
+    "note": ""
+  },
+  {
+    "id": "c04",
+    "family": 1,
+    "locale": "pl",
+    "positive": "{{tech:t1|git log --format=%B}} ucina podpis recenzenta {{person:p1|Eryk Szumilewski}} tuż po prefiksie {{tech:t2|Reviewed-by:}}.",
+    "clean": "{{tech:t1|git log --format=%B}} ucina opis poprawki tuż po prefiksie {{tech:t2|Reviewed-by:}}.",
+    "note": ""
+  },
+
+  {
+    "id": "c05",
+    "family": 2,
+    "locale": "en",
+    "positive": "Clicked {{tech:t1|Restore Access}} for {{person:p1|Merel Dunlow}} in {{org:o1|Twillgrove Studios}}. {{tech:t2|Identity Relay}} still shows {{tech:t3|Suspended}}.",
+    "clean": "Clicked {{tech:t1|Restore Access}} for the test account in the admin panel. {{tech:t2|Identity Relay}} still shows {{tech:t3|Suspended}}.",
+    "note": ""
+  },
+  {
+    "id": "c06",
+    "family": 2,
+    "locale": "de",
+    "positive": "Seit dem Update zählt {{tech:t1|Funnel Watch}} beim Kunden {{org:o1|Goldkiesel Versand KG}} jedes Ereignis {{tech:t2|Checkout Started}} doppelt.",
+    "clean": "Seit dem Update zählt {{tech:t1|Funnel Watch}} im privaten Browserfenster jedes Ereignis {{tech:t2|Checkout Started}} doppelt.",
+    "note": ""
+  },
+  {
+    "id": "c07",
+    "family": 2,
+    "locale": "pl",
+    "positive": "Po kliknięciu „{{tech:t1|Zmień właściciela}}” na liście nadal widać nazwisko poprzedniej właścicielki ({{person:p1|Celina Boromirska}}).",
+    "clean": "Po kliknięciu „{{tech:t1|Zmień właściciela}}” na liście nadal widać ikonę poprzedniej roli.",
+    "note": ""
+  },
+  {
+    "id": "c08",
+    "family": 2,
+    "locale": "en",
+    "positive": "{{tech:t1|Open Workspace}} freezes for user {{person:p1|Devon Thistrow}}. Last breadcrumb before {{tech:t2|ui.hang}} was {{org:o1?|Honey Finch}}.",
+    "clean": "{{tech:t1|Open Workspace}} freezes for guest users. Last breadcrumb before {{tech:t2|ui.hang}} was {{tech:t3|Workspace Settings}}.",
+    "note": "The breadcrumb could be a customer organization or the name of a built-in workspace."
+  },
+
+  {
+    "id": "c09",
+    "family": 3,
+    "locale": "en",
+    "positive": "{{tech:t1|COPY vendors}} failed on line 73: vendor \"{{org:o1|Birchquill Freight LLC}}\", billing street \"{{address:a1|42 Marigold Switch, Bellhaven, OR 97009}}\" exceeds {{tech:t2|varchar(24)}}.",
+    "clean": "{{tech:t1|COPY vendors}} failed on line 73: the default billing street placeholder exceeds {{tech:t2|varchar(24)}}.",
+    "note": ""
+  },
+  {
+    "id": "c10",
+    "family": 3,
+    "locale": "de",
+    "positive": "{{tech:t1|SQLSTATE 23505}} beim CSV-Import. Der Kunde {{person:p1|Gregor Taunebel}} ist laut {{tech:t2|idx_kunden_name}} schon vorhanden.",
+    "clean": "{{tech:t1|SQLSTATE 23505}} beim CSV-Import. Der leere Schlüssel ist laut {{tech:t2|idx_kunden_name}} schon vorhanden.",
+    "note": ""
+  },
+  {
+    "id": "c11",
+    "family": 3,
+    "locale": "pl",
+    "positive": "{{tech:t1|ActiveRecord::RecordInvalid}} przy zapisie faktury. Nabywca: {{org:o1|Cedrowy Pion sp. z o.o.}}. Brakuje pola {{tech:t2|tax_region}}.",
+    "clean": "{{tech:t1|ActiveRecord::RecordInvalid}} przy zapisie faktury. W szablonie nabywcy brakuje pola {{tech:t2|tax_region}}.",
+    "note": ""
+  },
+  {
+    "id": "c12",
+    "family": 3,
+    "locale": "de",
+    "positive": "Nach {{tech:t1|merge()}} ist der Lieferort leer, obwohl in Spalte {{tech:t2|anschrift}} noch „{{address:a1|Kranzmoosweg 9, 28195 Bremen}}“ steht.",
+    "clean": "Nach {{tech:t1|merge()}} ist der Lieferort leer, obwohl in Spalte {{tech:t2|anschrift}} noch der Standardwert steht.",
+    "note": ""
+  },
+
+  {
+    "id": "c13",
+    "family": 4,
+    "locale": "en",
+    "positive": "{{tech:t1|queue.decode}} rejected payload: {\"detail\":\"Cannot reassign case from \\\"{{person:p1|Fran Mellbrook}}\\\" to \\\"{{person:p2|Ivo Wrennell}}\\\"\"}",
+    "clean": "{{tech:t1|queue.decode}} rejected payload: {\"detail\":\"Cannot reassign case from \\\"{{tech:t2|Auto Triage}}\\\" to \\\"{{tech:t3|Cold Storage}}\\\"\"}",
+    "note": ""
+  },
+  {
+    "id": "c14",
+    "family": 4,
+    "locale": "de",
+    "positive": "{{tech:t1|<error>}}Auftrag für &quot;{{org:o1|Zinnwalze GmbH}}&quot; gesperrt. Bearbeiter: {{person:p1|Torben Finkrode}}.{{tech:t2|</error>}}",
+    "clean": "{{tech:t1|<error>}}Auftrag für &quot;{{tech:t3|Batch Export}}&quot; gesperrt. Bearbeitung läuft.{{tech:t2|</error>}}",
+    "note": ""
+  },
+  {
+    "id": "c15",
+    "family": 4,
+    "locale": "pl",
+    "positive": "{{tech:t1|WebhookParser}}: błąd w treści powiadomienia 'Nie znaleziono adresu: {{address:a1|ul. Barwnych Latarni 7, 31-021 Kraków}}'",
+    "clean": "{{tech:t1|WebhookParser}}: błąd w treści powiadomienia 'Nie znaleziono adresu: brak pola {{tech:t2|shipping_line}}'",
+    "note": ""
+  },
+  {
+    "id": "c16",
+    "family": 4,
+    "locale": "pl",
+    "positive": "{{tech:t1|csv.reader}} zwraca jedną kolumnę: 22;\"Nie można wystawić korekty dla spółki \"\"{{org:o1|Rumiankowe Żagle SA}}\"\"\"",
+    "clean": "{{tech:t1|csv.reader}} zwraca jedną kolumnę: 22;\"Nie można wystawić korekty w trybie \"\"{{tech:t2|tylko odczyt}}\"\"\"",
+    "note": ""
+  },
+
+  {
+    "id": "c17",
+    "family": 5,
+    "locale": "en",
+    "positive": "{{person:p1|Alma Ridgeby}}: Can you replay the {{tech:t1|invoice.created}} event for {{org:o1|Plumbarge Media}}?\n{{person:p2?|Kit}}: On it, checking {{tech:t2|Retry Queue}}.",
+    "clean": "Support: Can you replay the {{tech:t1|invoice.created}} event for the demo tenant?\nOn call: On it, checking {{tech:t2|Retry Queue}}.",
+    "note": "Kit could be a colleague's first name or an automated responder."
+  },
+  {
+    "id": "c18",
+    "family": 5,
+    "locale": "de",
+    "positive": "Für die Spätschicht: Bitte bei {{person:p1|Bente Moorhagen}} nachfragen, ob {{tech:t1|Sync Agent}} nach dem Neustart wieder läuft.",
+    "clean": "Für die Spätschicht: Bitte im Dashboard prüfen, ob {{tech:t1|Sync Agent}} nach dem Neustart wieder läuft.",
+    "note": ""
+  },
+  {
+    "id": "c19",
+    "family": 5,
+    "locale": "pl",
+    "positive": "Kto przejmie zgłoszenie od firmy {{org:o1|Trawers Lipowy}}? U nich po nocnym imporcie {{tech:t1|Cache Worker}} zajmuje całe CPU.",
+    "clean": "Kto przejmie zgłoszenie z dyżuru? Na testach po nocnym imporcie {{tech:t1|Cache Worker}} zajmuje całe CPU.",
+    "note": ""
+  },
+  {
+    "id": "c20",
+    "family": 5,
+    "locale": "en",
+    "positive": "Can someone tell {{person:p1|Rory Lintvale}} why the preview pins {{address:a1|19 Bramblehook Mews, Leeds LS1 4BZ}} twice? I get one hit in {{tech:t1|Geo Lookup}}.",
+    "clean": "Can someone tell support why the preview pins the sample location twice? I get one hit in {{tech:t1|Geo Lookup}}.",
+    "note": ""
+  },
+
+  {
+    "id": "c21",
+    "family": 6,
+    "locale": "en",
+    "positive": "{{tech:t1|audit.diff}}: unexpected duplicate\nold.owner={{person:p1|Ruth Larkven}}\nnew.owner={{person:p1|Ruth Larkven}}",
+    "clean": "{{tech:t1|audit.diff}}: unexpected duplicate\nold.state={{tech:t2|Pending Review}}\nnew.state={{tech:t2|Pending Review}}",
+    "note": ""
+  },
+  {
+    "id": "c22",
+    "family": 6,
+    "locale": "de",
+    "positive": "{{tech:t1|Export A}}: Firma {{org:o1|Haferton AG}}, Kontakt {{person:p1|Oda Kleeforst}}\n{{tech:t2|Export B}}: Firma {{org:o1|Haferton AG}}, Kontakt fehlt",
+    "clean": "{{tech:t1|Export A}}: Profil {{tech:t3|Standard Plus}}, Kontakt aktiv\n{{tech:t2|Export B}}: Profil {{tech:t3|Standard Plus}}, Kontakt fehlt",
+    "note": ""
+  },
+  {
+    "id": "c23",
+    "family": 6,
+    "locale": "pl",
+    "positive": "{{tech:t1|Porównanie dostaw}}: różne strefy\n#8 {{address:a1|ul. Srebrnych Nut 5, 80-831 Gdańsk}}\n#9 {{address:a1|ul. Srebrnych Nut 5, 80-831 Gdańsk}}",
+    "clean": "{{tech:t1|Porównanie dostaw}}: różne strefy\n#8 {{tech:t2|Odbiór własny}}\n#9 {{tech:t2|Odbiór własny}}",
+    "note": ""
+  },
+  {
+    "id": "c24",
+    "family": 6,
+    "locale": "de",
+    "positive": "{{tech:t1|JOIN}} liefert zwei Treffer für dieselbe Person:\n17;{{person:p1|Ingo Lichtquell}};aktiv\n29;{{person:p1|Ingo Lichtquell}};gesperrt",
+    "clean": "{{tech:t1|JOIN}} liefert zwei Treffer für dieselbe Rolle:\n17;{{tech:t2|System Operator}};aktiv\n29;{{tech:t2|System Operator}};gesperrt",
+    "note": ""
+  },
+
+  {
+    "id": "c25",
+    "family": 7,
+    "locale": "en",
+    "positive": "{{tech:t1|OIDC callback}} denied: employee {{person:p1|Ida Fallowbrink}} belongs to {{org:o1|Copperreed Logistics}}, expected the parent tenant.",
+    "clean": "{{tech:t1|OIDC callback}} denied: service account belongs to a child tenant, expected the parent tenant.",
+    "note": ""
+  },
+  {
+    "id": "c26",
+    "family": 7,
+    "locale": "de",
+    "positive": "{{tech:t1|deploy-prod}} abgebrochen. Freigabe von {{person:p1|Rika Drosselbach}} liegt vor, {{person:p2?|Falk}} meldet {{tech:t2|Timeout}}.",
+    "clean": "{{tech:t1|deploy-prod}} abgebrochen. Freigabe liegt vor, der zweite Runner meldet {{tech:t2|Timeout}}.",
+    "note": "Falk could be a person's name or a runner label."
+  },
+  {
+    "id": "c27",
+    "family": 7,
+    "locale": "pl",
+    "positive": "[{{tech:t1|CI}}] Etap {{tech:t2|Publish Artifacts}} nie powiódł się. Konto firmy {{org:o1|Miedziany Szlak SA}} przekroczyło limit miejsca.",
+    "clean": "[{{tech:t1|CI}}] Etap {{tech:t2|Publish Artifacts}} nie powiódł się. Konto techniczne przekroczyło limit miejsca.",
+    "note": ""
+  },
+  {
+    "id": "c28",
+    "family": 7,
+    "locale": "pl",
+    "positive": "{{tech:t1|SAML}}: odmowa logowania. Użytkowniczka {{person:p1|Klara Złotowiecka}} nie ma przypisanej roli {{tech:t2|Release Manager}}.",
+    "clean": "{{tech:t1|SAML}}: odmowa logowania. Grupa testowa nie ma przypisanej roli {{tech:t2|Release Manager}}.",
+    "note": ""
+  },
+
+  {
+    "id": "c29",
+    "family": 8,
+    "locale": "en",
+    "positive": "{{tech:t1|Validate Contact}} strips the apartment number from {{person:p1|Toby Fernick}}'s address: {{address:a1|86 Cressbell Way Apt 3, Dover, DE 19901}}.",
+    "clean": "{{tech:t1|Validate Contact}} strips the apartment number from the preview when {{tech:t2|Address Line 2}} loses focus.",
+    "note": ""
+  },
+  {
+    "id": "c30",
+    "family": 8,
+    "locale": "de",
+    "positive": "Lieferanschrift „{{address:a1|Birkenflötenstieg 12a, 22765 Hamburg}}“ wird abgelehnt. {{tech:t1|PLZ prüfen}} bleibt grau.",
+    "clean": "Lieferanschrift mit Hausnummernzusatz wird abgelehnt. {{tech:t1|PLZ prüfen}} bleibt grau.",
+    "note": ""
+  },
+  {
+    "id": "c31",
+    "family": 8,
+    "locale": "pl",
+    "positive": "Walidator {{tech:t1|recipient_name}} odrzuca odbiorcę „{{person:p1|Łucja Żarnowiejska}}” dopiero po wybraniu opcji {{tech:t2|Przesyłka krajowa}}.",
+    "clean": "Walidator {{tech:t1|recipient_name}} odrzuca polskie znaki dopiero po wybraniu opcji {{tech:t2|Przesyłka krajowa}}.",
+    "note": ""
+  },
+  {
+    "id": "c32",
+    "family": 8,
+    "locale": "en",
+    "positive": "Carrier returns {{tech:t1|DEST_UNSUPPORTED}} for {{org:o1|Saffron Kettle Co}} at {{address:a1|7 Turnglass Row, York YO1 8QG}} even with {{tech:t2|Standard Delivery}}.",
+    "clean": "Carrier returns {{tech:t1|DEST_UNSUPPORTED}} for the built-in UK test destination even with {{tech:t2|Standard Delivery}}.",
+    "note": ""
+  }
+]
