@@ -29,12 +29,14 @@ partial misses. On plain inputs it introduced 63 whole misses and
 recovered seven. This reinforces the [earlier comparison](desktop-transfer.md).
 Treat both opened panels as regression material from now on.
 
-1. The [matched context study](context-results.md) traced both models
-   through the resolver. The Nym organization reading failed on a
-   technical control. Test whether a [paired record type](context-cues.md)
-   can expose a cost of removing surrounding evidence. For future
-   candidates, count silent misses and the extra work of review as
-   separate outcomes.
+1. The [matched context study](context-results.md) located the Nym
+   misses in the token predictions. The [cue pairs](context-cues.md)
+   and [adjacent lines](context-nearby.md) showed why neither automatic
+   supplement is ready. Test the value of context before expanding a
+   local reading. Separate preceding and following cues from filler
+   using a fixed central target and equal token lengths. Test new
+   authors and applications. Measure how often review flags point to
+   the actual missed words, especially on technical homonyms.
 2. The [terminal experiments](context-style.md) rejected both the
    punctuation change and a narrower known-name repair. Keep technical
    labels beginning with given names in future evaluations. Check how

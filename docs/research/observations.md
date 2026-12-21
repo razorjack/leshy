@@ -3739,3 +3739,23 @@ from an injected prediction to a pipeline that rarely produces it.
 The next mapping experiment should isolate middle-word generation
 and retry behavior, preserving existing agreements and checking
 predictable unmarked words for newly shared pseudonyms.
+
+## December 21 · Local context helps when the adjacent line carries the type
+
+On the [follow-up cue panel](context-nearby.md), replacing an isolated
+line reading with a three-line reading gained ten successful pairs and
+lost one when the type was adjacent. Across all four positions it gained
+12 and lost 11. More context helped with a nearby declaration but
+reintroduced errors on previously useful isolated sentences. On the
+original pilot it introduced 49 whole misses and recovered two. Both
+readings remain experimental.
+
+Treating additional coverage as a possible review signal also gave
+different results by panel. On December 21's opened incidents, flags
+from either reading overlapped 134 of 442 wholly exposed annotations.
+The flagged documents contained another 37 whole misses outside the
+flags. None of the controls were flagged. On fresh cue pairs, 93 of
+171 flagged documents were controls. Requiring agreement selected nine
+whole misses in 56 documents, close to the random expectation of 8.22.
+These are simulated review locations. We have no measurements of human
+review or actual export behavior under such a policy.

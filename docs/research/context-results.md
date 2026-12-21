@@ -141,6 +141,8 @@ information lives on a different line. See the [cue protocol](context-cues.md).
 
 ## Reproduction
 
+Use the source at `a097cba` for the original engine and study scripts.
+The later change to linked name ownership affects the mapping audit.
 Use Node 24.18.0, the [verified trace build](sealed-protocol.md#reproduction)
 in `.benchmark/transfer-trace`, and the [timing protocol](timing.md).
 Copy that desktop directory into a fresh `.benchmark/context-worker`

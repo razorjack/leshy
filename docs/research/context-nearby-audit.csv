@@ -1,0 +1,7 @@
+suite,from,to,documents,invalidBefore,invalidAfter,newInvalid,changes,validPairs,newWhole,recoveredWhole,newUnsafe,resolvedUnsafe,newAlarm,clearedAlarm,lost,gained,damaged,restored,changedResults,oldRanges,sameRange,sameRangeChanged,expanded,resegmented,lostCoverage,newRanges,alternateChanges
+cues-next,nym-context,nym-nearby,2304,0,0,0,115,2304,5,26,5,46,32,0,59,343,475,4,115,61,36,0,19,0,6,93,0
+cues,nym-context,nym-nearby,2304,0,0,0,168,2304,10,70,17,86,31,10,137,812,384,130,168,77,30,0,13,0,34,121,0
+independent,nym-context,nym-nearby,1728,0,0,0,62,1728,2,28,2,21,0,0,45,619,0,0,62,139,86,0,42,0,11,34,0
+sealed,nym-context,nym-nearby,1728,0,0,0,62,1728,32,43,15,22,0,0,512,567,0,0,62,69,21,0,15,0,33,46,0
+context-pilot,nym-context,nym-nearby,9728,3,3,0,97,9725,49,2,57,11,0,0,773,70,48,0,97,117,7,0,42,7,61,2,0
+context-transfer,nym-context,nym-nearby,9728,3,3,0,155,9725,31,48,41,96,4,0,539,697,52,1,155,143,22,0,73,6,42,52,0
