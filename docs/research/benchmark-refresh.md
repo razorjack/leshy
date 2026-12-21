@@ -2,8 +2,9 @@
 
 **Evaluation in progress.** The [runtime study](edition2/README.md)
 found backend-dependent output and a model-specific integer effect.
-The [historical protocol](edition2/bridge.md) preserves the original
-files and the distinct cutoff policies on the two regression sets.
+The [Ryzen rerun](edition2/bridge.md) completed both historical
+sets with the original files and distinct cutoff policies. Next,
+use the [independent panel brief](edition2/panel.md).
 
 Freeze the next comparison before
 any more detector tuning. Keep the [December 17 results](../evaluation/v1/README.md)

@@ -145,8 +145,9 @@ outputs on the two machines. Keep caches local. The next publication
 target is the Ryzen 9 5950X. The [runtime study](edition2/README.md)
 localized the difference to native inference. Equivalent unsigned
 weights closed most of the GLiNER Multi PII gap. Keep this experiment
-separate from the [historical rerun](edition2/bridge.md). Follow the
-[edition 2 plan](benchmark-refresh.md) before tuning. Compare actual
+separate from the [completed Ryzen rerun](edition2/bridge.md).
+The next step in the [edition 2 plan](benchmark-refresh.md) is a
+[new independent panel](edition2/panel.md) before tuning. Compare actual
 intermediate integer products if investigating the remaining gap.
 
 For future throughput work, compare a long batch on each host with a

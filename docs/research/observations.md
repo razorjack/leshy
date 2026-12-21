@@ -4247,3 +4247,34 @@ For a reproducible benchmark, include a backend-dependent arithmetic
 control, preserve the original files for historical comparisons and
 check literal output even if coverage totals agree. These probes are
 on previously seen examples and cannot rank the shipping apps.
+
+## A machine change reversed the apparent direction of an engine change
+
+On the December 17 set, GLiNER Multi PII went from 598 of 810 marked
+mentions fully covered in the M1 Pro archive to 486 with the current
+engine on an AMD Ryzen 9 5950X. The [paired rerun](edition2/bridge.md)
+gave the opposite direction within each machine. Ryzen went from
+440 to 486 and the Mac went from 598 to 646. The old Mac engine
+reproduced every archived Multi PII proposal list and final range.
+The two Ryzen engines had identical accepted model ranges and scores
+for every adapter on both sets. Preserve a same-host baseline even
+when model files and runtime versions match.
+
+On the 1,920 older cases, Multi PII on Ryzen proposed nothing above
+the historical cutoffs. Its final coverage matched rules alone. A
+pipeline score can obscure a failed semantic contribution. Compare
+proposal counts as well as output and report both cutoff policies.
+These results come from public regression data, with no evidence of
+transfer to new layouts or to shipping WebAssembly workers.
+
+## Correcting arithmetic can still introduce whole misses
+
+The [540-case follow-up](edition2/README.md#replication-on-the-remaining-540-documents)
+excluded the diagnostic subset but shared its templates. On Ryzen,
+unsigned Multi PII reduced whole misses from 264 to 128 and changed
+16 of 162 controls instead of 71. A net reduction of 136 hides two
+opposite transitions. Of the original whole misses, 187 gained some
+coverage, while 51 other mentions became wholly exposed. The Mac
+showed no output change. Compare both directions at matched source
+positions even when an arithmetic control has a known correct answer.
+Never infer model replacement safety from the arithmetic test alone.

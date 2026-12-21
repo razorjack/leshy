@@ -1,0 +1,208 @@
+{
+  "arm64": {
+    "id": "gliner-multi-pii",
+    "host": {
+      "cpu": "Apple M1 Pro",
+      "logical": 10,
+      "available": 10,
+      "ram": 34359738368,
+      "node": "v24.18.0",
+      "os": "darwin",
+      "arch": "arm64",
+      "ort": "1.27.0"
+    },
+    "source": "265dafecb16fd82dacd075773fc442d2d88dedeb067d351361b1ea87982b78ad",
+    "probe": "4cdd6706c5198dec88bfddb02d9c82e5c067394edadeba9eb1a68340a582769d",
+    "corpus": "c8a7859d80b205d27e89aad83b793b88903a8928c00111f3b4870b7880a1a78c",
+    "graphs": [
+      {
+        "mode": "roundtrip",
+        "nodes": 0,
+        "sha256": "36fea8e273fdc7da0e81ce3a0a2b33a7dcb88a6ddf61baa6009af6ec36603920"
+      },
+      {
+        "mode": "unsigned",
+        "nodes": 81,
+        "sha256": "af6b11b36ae91dd71ab43f30ea86014aa7c402dd2f910a43890a88ae7e35e74f"
+      }
+    ],
+    "signed": {
+      "alone": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 63,
+        "leaking": 203,
+        "full": 480,
+        "partial": 96,
+        "missed": 153,
+        "exact": 418,
+        "sensitive": 14750,
+        "exposed": 4097,
+        "clean": 45369,
+        "excess": 1970
+      },
+      "pipeline": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 17,
+        "leaking": 118,
+        "full": 578,
+        "partial": 10,
+        "missed": 141,
+        "exact": 530,
+        "sensitive": 14750,
+        "exposed": 2467,
+        "clean": 45369,
+        "excess": 422
+      },
+      "scores": "59cf864bc16bd49191ad77826d5859ab1b82f55502a619cee997f1b9d9490622",
+      "ranges": "9fe36d092d7a8e26d0974d05b7199fa258b2414ef79104649ebadae7c7aa38b8",
+      "text": "3be6adf3e0e27cdd8f9bdce22c6c511934f07d5c5d35ce343251c2054f811dbd"
+    },
+    "unsigned": {
+      "alone": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 63,
+        "leaking": 203,
+        "full": 480,
+        "partial": 96,
+        "missed": 153,
+        "exact": 418,
+        "sensitive": 14750,
+        "exposed": 4097,
+        "clean": 45369,
+        "excess": 1970
+      },
+      "pipeline": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 17,
+        "leaking": 118,
+        "full": 578,
+        "partial": 10,
+        "missed": 141,
+        "exact": 530,
+        "sensitive": 14750,
+        "exposed": 2467,
+        "clean": 45369,
+        "excess": 422
+      },
+      "scores": "59cf864bc16bd49191ad77826d5859ab1b82f55502a619cee997f1b9d9490622",
+      "ranges": "9fe36d092d7a8e26d0974d05b7199fa258b2414ef79104649ebadae7c7aa38b8",
+      "text": "3be6adf3e0e27cdd8f9bdce22c6c511934f07d5c5d35ce343251c2054f811dbd"
+    },
+    "changes": {
+      "text": 0,
+      "newFull": 0,
+      "lostFull": 0,
+      "newMiss": 0,
+      "recovered": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "x64": {
+    "id": "gliner-multi-pii",
+    "host": {
+      "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+      "logical": 32,
+      "available": 32,
+      "ram": 67286507520,
+      "node": "v24.18.0",
+      "os": "linux",
+      "arch": "x64",
+      "ort": "1.27.0"
+    },
+    "source": "265dafecb16fd82dacd075773fc442d2d88dedeb067d351361b1ea87982b78ad",
+    "probe": "4cdd6706c5198dec88bfddb02d9c82e5c067394edadeba9eb1a68340a582769d",
+    "corpus": "c8a7859d80b205d27e89aad83b793b88903a8928c00111f3b4870b7880a1a78c",
+    "graphs": [
+      {
+        "mode": "roundtrip",
+        "nodes": 0,
+        "sha256": "36fea8e273fdc7da0e81ce3a0a2b33a7dcb88a6ddf61baa6009af6ec36603920"
+      },
+      {
+        "mode": "unsigned",
+        "nodes": 81,
+        "sha256": "af6b11b36ae91dd71ab43f30ea86014aa7c402dd2f910a43890a88ae7e35e74f"
+      }
+    ],
+    "signed": {
+      "alone": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 162,
+        "leaking": 374,
+        "full": 97,
+        "partial": 525,
+        "missed": 107,
+        "exact": 7,
+        "sensitive": 14750,
+        "exposed": 5226,
+        "clean": 45369,
+        "excess": 28865
+      },
+      "pipeline": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 71,
+        "leaking": 216,
+        "full": 439,
+        "partial": 26,
+        "missed": 264,
+        "exact": 317,
+        "sensitive": 14750,
+        "exposed": 4166,
+        "clean": 45369,
+        "excess": 4432
+      },
+      "scores": "538c81b40a439522a17895b83ffbcaed703487a1d769c9107c8426e4012dde03",
+      "ranges": "c57891a127a0950f1c2685731eaefce26222dea28754ab230be6aab0ae012407",
+      "text": "55ab1ce8c61d1d6704eb51c5ecdf61cf2c229ccde03d47157dd2a45bde28913f"
+    },
+    "unsigned": {
+      "alone": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 61,
+        "leaking": 195,
+        "full": 495,
+        "partial": 90,
+        "missed": 144,
+        "exact": 426,
+        "sensitive": 14750,
+        "exposed": 3966,
+        "clean": 45369,
+        "excess": 1924
+      },
+      "pipeline": {
+        "documents": 540,
+        "negatives": 162,
+        "falseAlarms": 16,
+        "leaking": 116,
+        "full": 588,
+        "partial": 13,
+        "missed": 128,
+        "exact": 540,
+        "sensitive": 14750,
+        "exposed": 2260,
+        "clean": 45369,
+        "excess": 382
+      },
+      "scores": "5827bb03f528108e43ce30f66e06f2903555d881882b6f1acdaf182aa9b2f671",
+      "ranges": "b63fdd7056836c7d1c36092eda97baf07ce970050e8fc35bde2546bbe101d248",
+      "text": "6991a5f4adbb39f04dc1d99c31e3185301adfe821be687bef7770c60d58648d6"
+    },
+    "changes": {
+      "text": 358,
+      "newFull": 190,
+      "lostFull": 41,
+      "newMiss": 51,
+      "recovered": 187,
+      "gained": 2738,
+      "lost": 832
+    }
+  }
+}

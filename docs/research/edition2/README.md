@@ -106,6 +106,36 @@ matrix outputs against exact integer accumulation for their actual
 activations. Repeat on an independent CPU with different integer
 instructions. Keep the published weights as the historical baseline.
 
+## Replication on the remaining 540 documents
+
+We excluded the 60 pilot documents and kept the same templates and
+locales. These are familiar cases. We had already seen the historical
+rerun totals when we chose this follow-up. This checks whether the
+effect extends beyond the pilot within the same corpus. It provides
+no independent estimate of generalization.
+
+The [replication](replication.json) covers 729 marked mentions and
+162 clean controls. Each host ran the current engine with two native
+threads and one session per encoding. The original signed results plus
+the pilot reconcile with the full 600-case current-engine results
+on each machine. Both hosts used the same two serialized graph hashes.
+
+| Multi PII pipeline  | Full | Partial | Whole miss | Controls changed | Unmarked units replaced |
+| ------------------- | ---: | ------: | ---------: | ---------------: | ----------------------: |
+| Ryzen, signed       |  439 |      26 |        264 |               71 |                    4432 |
+| Ryzen, unsigned     |  588 |      13 |        128 |               16 |                     382 |
+| M1, either encoding |  578 |      10 |        141 |               17 |                     422 |
+
+The Ryzen intervention changed 358 of 540 scrubbed texts. It took
+190 mentions to full coverage and moved 41 away from it. Of 264
+previously untouched mentions, 187 gained some coverage. **51 other
+mentions lost their last covered unit.** These transitions overlap
+and must not be added together. The unsigned version gained 2,738
+marked UTF-16 units and lost 832. The M1 stayed identical in scores,
+ranges and output text. The Ryzen unsigned result even exceeded the
+Mac full count here, so similar totals do not establish parity or
+make the new encoding a safe replacement.
+
 ## Reproduction
 
 Use the [worker setup](../worker.md) and the project Node version with
@@ -120,10 +150,14 @@ done
 for model in gliner-multi-pii multilang; do
   LESHY_LOAD=shared LESHY_RUN=e2-encoding-$model node --import ./scripts/record-timing.ts scripts/edition2/encoding.ts "$model" encoding || break
 done
+LESHY_LOAD=shared LESHY_RUN=e2-replication node --import ./scripts/record-timing.ts scripts/edition2/replicate.ts
 npm run test -- tests/edition2-runtime.test.ts
 ```
 
-The two JSON files here collect the sorted per-model summaries under
+The [replication runner](../../../scripts/edition2/replicate.ts) writes
+`.benchmark/edition2/replication.json` once per host. The versioned
+copy combines those summaries under the respective architectures.
+The two original host JSON files here collect the sorted per-model summaries under
 `data` and `controls` from the two directories under `.benchmark/edition2/`.
 The [tests](../../../tests/edition2-runtime.test.ts) check the archived
 pilot, probe hashes, runtime agreement, arithmetic and transformation.

@@ -1,0 +1,123 @@
+{
+  "identity": {
+    "host": {
+      "cpu": "Apple M1 Pro",
+      "logical": 10,
+      "available": 10,
+      "ram": 34359738368,
+      "node": "v24.18.0",
+      "os": "darwin",
+      "arch": "arm64",
+      "ort": "1.27.0"
+    },
+    "kernel": "27.0.0",
+    "old": "280f0def395100adec9739f2a41d10a15261fcd6d174fceebcab18716fef9774",
+    "source": "265dafecb16fd82dacd075773fc442d2d88dedeb067d351361b1ea87982b78ad",
+    "harness": "7386f37e5f2232587bdd002851a6bd2b3b6ed0d2f9e6e2d476c4a2532952791e",
+    "archive": "6583c8b7dd4e934f1d8a8af6be951f598f6853db382dc57d309ab1450dab8f85",
+    "load": "shared",
+    "threads": 2,
+    "workers": 1
+  },
+  "results": [
+    {
+      "model": "rules",
+      "split": "fresh",
+      "before": {
+        "documents": 600,
+        "negatives": 180,
+        "falseAlarms": 0,
+        "leaking": 327,
+        "full": 285,
+        "partial": 2,
+        "missed": 523,
+        "exact": 259,
+        "sensitive": 16379,
+        "exposed": 8265,
+        "clean": 50410,
+        "excess": 20
+      },
+      "after": {
+        "documents": 600,
+        "negatives": 180,
+        "falseAlarms": 0,
+        "leaking": 324,
+        "full": 342,
+        "partial": 2,
+        "missed": 466,
+        "exact": 316,
+        "sensitive": 16379,
+        "exposed": 7204,
+        "clean": 50410,
+        "excess": 20
+      },
+      "changedText": 57
+    },
+    {
+      "model": "rules",
+      "split": "original",
+      "before": {
+        "documents": 1920,
+        "negatives": 360,
+        "falseAlarms": 0,
+        "leaking": 601,
+        "full": 1935,
+        "partial": 1,
+        "missed": 824,
+        "exact": 1931,
+        "sensitive": 50355,
+        "exposed": 12931,
+        "clean": 87590,
+        "excess": 4
+      },
+      "after": {
+        "documents": 1920,
+        "negatives": 360,
+        "falseAlarms": 0,
+        "leaking": 485,
+        "full": 2073,
+        "partial": 1,
+        "missed": 686,
+        "exact": 2069,
+        "sensitive": 50355,
+        "exposed": 10976,
+        "clean": 87590,
+        "excess": 4
+      },
+      "changedText": 138
+    },
+    {
+      "model": "gliner-multi-pii",
+      "split": "fresh",
+      "before": {
+        "documents": 600,
+        "negatives": 180,
+        "falseAlarms": 20,
+        "leaking": 168,
+        "full": 598,
+        "partial": 17,
+        "missed": 195,
+        "exact": 536,
+        "sensitive": 16379,
+        "exposed": 3536,
+        "clean": 50410,
+        "excess": 483
+      },
+      "after": {
+        "documents": 600,
+        "negatives": 180,
+        "falseAlarms": 20,
+        "leaking": 128,
+        "full": 646,
+        "partial": 11,
+        "missed": 153,
+        "exact": 593,
+        "sensitive": 16379,
+        "exposed": 2692,
+        "clean": 50410,
+        "excess": 479
+      },
+      "changedText": 58
+    }
+  ]
+}

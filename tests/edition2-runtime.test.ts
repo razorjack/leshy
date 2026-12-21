@@ -105,3 +105,48 @@ it("preserves centered values at both signed limits and refuses shared tensors",
   expect(Array.from(weights.rawData, (x) => x - zeros.int32Data[0]!)).toEqual([-126, 1, 2, 129]);
   expect([weights.dataType, zeros.dataType]).toEqual([2, 2]);
 });
+
+it("reconciles the 540-case replication with the pilot and checks changes in both directions", () => {
+  const replication = read("edition2/replication");
+  const mac = read("edition2/arm-replay").results[2];
+  const ryzen = read("edition2/bridge").results.find(
+    (r: { model: string; split: string }) => r.model === "gliner-multi-pii" && r.split === "fresh",
+  );
+  const probe = sources(["scripts/edition2/replicate.ts", "scripts/edition2/integer.ts"]);
+  for (const [run, host, overall] of [
+    [replication.arm64, arm, mac],
+    [replication.x64, x64, ryzen],
+  ]) {
+    const sample = host.data[1];
+    expect(run).toMatchObject({
+      probe,
+      source: sample.source,
+      host: sample.host,
+      graphs: host.controls[0].graphs,
+    });
+    const left = run.signed.pipeline,
+      right = run.unsigned.pipeline;
+    for (const field of Object.keys(overall.after))
+      expect(left[field] + sample.native2.pipeline[field]).toBe(overall.after[field]);
+    for (const score of [left, right]) {
+      expect(score.documents).toBe(540);
+      expect(score.negatives).toBe(162);
+      expect(score.full + score.partial + score.missed).toBe(729);
+    }
+    const change = run.changes;
+    expect(change.newFull - change.lostFull).toBe(right.full - left.full);
+    expect(change.recovered - change.newMiss).toBe(left.missed - right.missed);
+    expect(change.gained - change.lost).toBe(left.exposed - right.exposed);
+  }
+  expect(replication.arm64.corpus).toBe(replication.x64.corpus);
+  expect(replication.arm64.signed).toEqual(replication.arm64.unsigned);
+  expect(replication.x64.changes).toEqual({
+    text: 358,
+    newFull: 190,
+    lostFull: 41,
+    newMiss: 51,
+    recovered: 187,
+    gained: 2738,
+    lost: 832,
+  });
+});
