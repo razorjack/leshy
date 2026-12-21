@@ -1,0 +1,10 @@
+[
+  ["awk", "Field", "awk: trying to access out of range field -@", "3", "9"],
+  ["head", "Line", "head: illegal line count -- @", "entry", "sample"],
+  ["ruby", "Key", "-e:1:in 'Hash#fetch': key not found: :@ (KeyError)", "sample", "entry"],
+  ["struct", "Pack", "struct.error: pack expected 0 items for packing (got @)", "2", "4"],
+  ["make", "Read", "Read FILE as a makefile."],
+  ["curl", "Long", "--expect100-timeout <seconds>   How long to wait for 100-continue"],
+  ["unzip", "Short", "-p  extract files to pipe, no messages     -l  list files (short format)"],
+  ["gzip", "Best", "-9 --best            best (slowest) compression"]
+]
