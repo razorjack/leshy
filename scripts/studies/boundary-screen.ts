@@ -135,7 +135,6 @@ const changes = (row: Case, a: Audit, b: Audit, aligned: Audit) => {
 type Counts = ReturnType<typeof changes>;
 const main = async () => {
   const [file, out, mode, ...suites] = process.argv.slice(2);
-  const frozen = process.env.LESHY_BOUNDARY_FINAL === "1";
   if (!file || !out || !mode || !suites.length)
     throw Error("Expected capture, output, mode and suites");
   const entries: Entry[] = readFileSync(file, "utf8")
@@ -207,96 +206,75 @@ const main = async () => {
             source: "semantic",
           }),
         }));
-        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "5") {
-          arms.delete("visible");
-          const original = restore(input, e.original);
-          const raw = restore(input, e.aligned);
-          const proposals = restore(view.text, visible).map(view.project);
-          const filter = (lower: boolean) =>
-            corroborate(old, tailPrune(input, old, original, lower), proposals, votes);
-          const guarded = filter(true);
-          arms.set("veto", filter(false));
-          arms.set("guarded", guarded);
-          arms.set("guardedKnown", extendKnown(input, guarded, raw));
-        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "4") {
-          arms.delete("visible");
-          const original = restore(input, e.original);
-          const raw = restore(input, e.aligned);
-          const repeated = repeatExtension(input, old, projected);
-          const supported = raw.filter((s) =>
-            old.some(
-              (h) => s.type === h.type && s.score === h.score && h.start < s.end && h.end > s.start,
-            ),
-          );
-          const narrow = tailPrune(input, old, original, true);
-          arms.set("tail", tailPrune(input, old, original, false));
-          arms.set("lower", narrow);
-          arms.set("repeat", repeated);
-          arms.set("rescue", complete(input, repeated, supported));
-          arms.set("selective", repeatExtension(input, extendKnown(input, narrow, raw), projected));
-        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "3") {
-          arms.delete("visible");
-          const raw = restore(input, e.aligned);
-          const known = extendKnown(input, old, raw);
-          arms.set("known", known);
-          arms.set("command", commandPrune(input, old, votes));
-          arms.set("narrow", commandPrune(input, known, votes));
-        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "2") {
-          arms.delete("visible");
-          const raw = restore(input, e.aligned);
-          const paired = interfacePair(input, old, votes);
-          const supported = raw.filter((s) =>
-            old.some(
-              (h) => s.type === h.type && s.score === h.score && h.start < s.end && h.end > s.start,
-            ),
-          );
-          arms.set("completion", complete(input, old, aligned));
-          arms.set("raw", complete(input, old, raw));
-          arms.set("supported", complete(input, old, supported));
-          arms.set("context", contextualPrune(input, old, votes));
-          arms.set("twoCues", paired);
-          arms.set("together", complete(input, paired, supported));
-        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "1") {
-          arms.delete("visible");
-          const completion = complete(input, old, aligned);
-          const agreed = aligned.filter((s) =>
-            projected.some((h) => s.type === h.type && h.start === s.start && h.end === s.end),
-          );
-          const contextual = contextualPrune(input, old, votes);
-          arms.set("completion", completion);
-          arms.set("agreement", complete(input, old, agreed));
-          arms.set("context", contextual);
-          arms.set("combined", complete(input, contextual, agreed));
-          arms.set("union", combine(input, old, aligned, "union", 0));
-          arms.set(
-            "contained",
-            cautiousAddition(
-              input,
-              old,
-              projected.filter((s) => old.some((h) => h.start >= s.start && h.end <= s.end)),
-              votes,
-            ),
-          );
-        } else if (frozen) {
-          const add = cautiousAddition(input, old, projected, votes);
-          const broad = reinforce(input, old, projected, votes, 0.9);
-          arms.set("precision", prune(old, votes, 0.5, 0.05));
-          arms.set("joint", prune(broad, votes, 0.5, 0.05));
-          arms.set("add", add);
-          arms.set("strict", cautiousPrune(old, votes));
-          arms.set("paired", cautiousPrune(add, votes));
-          if (e.compact) arms.set("compact", await resolved(input, e.compact));
-        } else {
-          assert(["pilot", "shift-short", "incidents", "develop"].includes(suite));
-          for (const [floor, margin] of [
-            [0.25, -1],
-            [0.4, 0],
-            [0.5, 0.05],
-            [0.6, 0.1],
-            [0.7, 0.1],
-          ] as const) {
-            arms.set("technical-" + floor, prune(old, votes, floor, margin));
-          }
+        const original = restore(input, e.original);
+        const raw = restore(input, e.aligned);
+        const add = cautiousAddition(input, old, projected, votes);
+        const broad = reinforce(input, old, projected, votes, 0.9);
+        arms.set("precision", prune(old, votes, 0.5, 0.05));
+        arms.set("joint", prune(broad, votes, 0.5, 0.05));
+        arms.set("add", add);
+        arms.set("strict", cautiousPrune(old, votes));
+        arms.set("paired", cautiousPrune(add, votes));
+        if (e.compact) arms.set("compact", await resolved(input, e.compact));
+        const completion = complete(input, old, aligned);
+        const agreed = aligned.filter((s) =>
+          projected.some((h) => s.type === h.type && h.start === s.start && h.end === s.end),
+        );
+        const contextual = contextualPrune(input, old, votes);
+        arms.set("completion", completion);
+        arms.set("agreement", complete(input, old, agreed));
+        arms.set("context", contextual);
+        arms.set("combined", complete(input, contextual, agreed));
+        arms.set("union", combine(input, old, aligned, "union", 0));
+        arms.set(
+          "contained",
+          cautiousAddition(
+            input,
+            old,
+            projected.filter((s) => old.some((h) => h.start >= s.start && h.end <= s.end)),
+            votes,
+          ),
+        );
+        const paired = interfacePair(input, old, votes);
+        const supported = raw.filter((s) =>
+          old.some(
+            (h) => s.type === h.type && s.score === h.score && h.start < s.end && h.end > s.start,
+          ),
+        );
+        arms.set("raw", complete(input, old, raw));
+        arms.set("supported", complete(input, old, supported));
+        arms.set("twoCues", paired);
+        arms.set("together", complete(input, paired, supported));
+        const known = extendKnown(input, old, raw);
+        arms.set("known", known);
+        arms.set("command", commandPrune(input, old, votes));
+        arms.set("narrow", commandPrune(input, known, votes));
+        const repeated = repeatExtension(input, old, projected);
+        const narrow = tailPrune(input, old, original, true);
+        arms.set("tail", tailPrune(input, old, original, false));
+        arms.set("lower", narrow);
+        arms.set("repeat", repeated);
+        arms.set("rescue", complete(input, repeated, supported));
+        arms.set("selective", repeatExtension(input, extendKnown(input, narrow, raw), projected));
+        const proposals = restore(view.text, visible).map(view.project);
+        const filter = (lower: boolean) =>
+          corroborate(old, tailPrune(input, old, original, lower), proposals, votes);
+        const guarded = filter(true);
+        arms.set("veto", filter(false));
+        arms.set("guarded", guarded);
+        arms.set("guardedKnown", extendKnown(input, guarded, raw));
+        for (const [floor, margin] of [
+          [0.25, -1],
+          [0.4, 0],
+          [0.5, 0.05],
+          [0.6, 0.1],
+          [0.7, 0.1],
+          [0.8, 0.1],
+          [0.9, 0.1],
+        ] as const) {
+          arms.set("technical-" + floor, prune(old, votes, floor, margin));
+        }
+        if (["pilot", "shift-short", "incidents", "develop"].includes(suite)) {
           for (const cutoff of [0.65, 0.75, 0.8, 0.85, 0.9, 0.95]) {
             const merged = reinforce(input, old, projected, votes, cutoff);
             arms.set("add-" + cutoff, merged);
@@ -326,11 +304,13 @@ const main = async () => {
           digest(before.result),
           digest(await scrub(input, { config, semantic: async () => restore(input, e.original) })),
         );
-      alignedOutputs.push(digest((await run(aligned)).result));
+      const reference = await run(aligned);
+      alignedOutputs.push(digest(reference.result));
       for (const [arm, spans] of arms) {
         const current = await run(spans);
-        const delta = changes(row, before, current, await run(aligned));
-        for (const group of new Set(["all", row.format])) {
+        const delta = changes(row, before, current, reference);
+        const groups = ["independent", "sealed"].includes(suite) ? ["all", row.format] : ["all"];
+        for (const group of groups) {
           const key = [suite, group, arm].join(",");
           const t = results.get(key);
           if (!t) results.set(key, { ...delta });

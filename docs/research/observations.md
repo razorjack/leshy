@@ -4036,3 +4036,47 @@ mask recount. The panels were open when we designed the intervention.
 The bypasses diagnose these inputs. Before adopting a repair, test new
 labels and organization names on both sides of delimiters and match
 the control alarm budget on development data.
+
+## A stable false-alarm count can hide more damage in the same documents
+
+In the [GLiNER boundary study](boundaries/README.md), filling uncovered
+words of an existing match fixed many partial exposures without adding
+a single clean-document alarm. The final rescue policy still replaced
+658 additional visible UTF-16 units across 87 December 20 controls
+and 262 across 32 December 21 controls. All had existing replacements.
+On the terminal suite it replaced 370 extra units without repairing
+a single miss. Count newly replaced offsets even when the document
+classification is unchanged. Check mapping changes separately when
+a name is split across independently generated fakes.
+
+The same [replay](boundaries/README.md#reproduction) fully covered all
+14 mentions newly missed by the corrected lookup. Six were fully and
+eight partly covered originally. Three partial cases that survived the
+first repair came from one chat transcript. The three December 21 losses
+were placements of one organization. These repairs use known failures.
+They neither establish transfer nor preserve most of the corrected
+lookup's gains on previously untouched mentions.
+
+## A technical classification does not establish where a label came from
+
+On [development incidents](boundaries/broad.csv), adding technical
+labels to a second GLiNER prompt and accepting a strong competing vote
+cleared 138 of 581 alarms without losing marked positions. On
+[matched suppliers and controls](boundaries/challenge.csv) that policy
+cleared 35 alarms and introduced 15 whole misses. Requiring two distinct
+UI classifications with separate cues still introduced six whole
+misses on [paired captions](boundaries/pair.csv). The displayed line
+was identical in each pair. The preceding sentence explained whether
+the label came from a person or from translation resources.
+
+Even an address predicted beyond the populated word grid can cover a
+real location. The most restrictive [ending filter](boundaries/locations.csv)
+cleared 16 alarms but exposed a city in a German shipping message.
+The same model supplied the technical vote and the absence of an
+ordinary visible-text prediction. These signals can fail together.
+In a [seven-setting sweep](boundaries/README.md#could-a-higher-technical-score-alone-be-enough),
+the only technical threshold that lost no marked positions changed no
+outputs. The [study and commands](boundaries/README.md#false-positive-experiments)
+document the adaptive sequence of stress tests. Its counts measure
+these synthetic renderings, not the frequency of ambiguous UI text in
+real logs.

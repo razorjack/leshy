@@ -150,3 +150,12 @@ this veto on both versions of tail suppression and pair the lowercase
 version with the known-name extension. Test previously unused place
 names including homonyms in six new log frames. These are exploratory
 tests of a heuristic using the same model with different inputs.
+
+## Threshold check
+
+After the consolidated replay, run every developmental technical
+threshold on all 17 suites and add 0.8 and 0.9 with the same 0.1
+margin used at 0.7. Count lost offsets and whole misses at each
+setting. A threshold with no changed outputs provides no evidence of
+a useful precision improvement. The addition and joint cutoff grids
+remain development diagnostics.

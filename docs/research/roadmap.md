@@ -23,22 +23,21 @@ explain a difference between the two desktop candidates.
 
 ### Next desktop session
 
-Keep GLiNER X-Small as the desktop default. The [coordinate
-replay](coordinates/README.md) found a large avoidable coverage loss.
-The isolated correction still introduces exposures, so keep it
-experimental. Both panels are now regression material.
+Keep GLiNER X-Small as the desktop default. The [boundary study](boundaries/README.md)
+recovered all 14 known coordinate regressions in replay, but added
+collateral replacements. Neither panel is blind.
 
-1. **Make the corrected boundaries safe.** Compare an aligned lookup,
-   a compacted grid and visible-text inference as separate interventions.
-   Preserve exact source ownership across windows and style commands.
-   Include organization labels followed by colons, internal style changes,
-   competing technical keys, linked replacements and output collisions.
-   Track new exposures even when a whole document already fails.
-2. **Control the false-alarm budget.** Tune on development material.
-   Compare shared settings and per-model policies with similar rates of
-   control damage. Include a plain-text control and report organization
-   and person results separately. Removing all lone-span cutoffs cost
-   117 additional control alarms on the December 21 aligned blocks.
+1. **Validate single-name expansion.** Freeze the known-person policy
+   before new authors create cases. Require a consistent pseudonym across
+   repeated names, overlapping windows, internal color changes and edits.
+   Include technical controls named after people and non-Latin names.
+   Check the 30 changed ranges separately from unchanged mappings.
+   Measure in the real worker before adopting a second decode.
+2. **Reduce false positives without silent releases.** Treat disagreements
+   about captions and terminal locations as possible review cues.
+   Compare review load and silent exposures at a fixed budget against
+   a random review queue. Count newly damaged control positions even on
+   inputs with existing alarms. Keep automatic suppression experimental.
 3. **Revise the article around the measured mechanism.** Show plain and
    styled results together, including full, partial and whole misses,
    surviving words and [role mix](observations.md#the-mix-of-people-and-organizations-can-change-the-winner-on-styled-blocks).
@@ -188,6 +187,19 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+### December 21 · GLiNER boundary repairs and false positives
+
+The [six screens](boundaries/README.md) compared grid compaction,
+visible-text inference, partial-match repair and competing labels.
+A [narrow extension](boundaries/README.md#boundary-repairs) fixed
+30 partial misses in 28 inputs without measured collateral damage.
+The larger repair increased unmarked replacements. Every policy that
+cleared alarms and ran on all 17 suites exposed marked text somewhere.
+The [threshold sweep](boundaries/README.md#could-a-higher-technical-score-alone-be-enough)
+found no useful cutoff without losses.
+The [notebook](observations.md#a-stable-false-alarm-count-can-hide-more-damage-in-the-same-documents)
+records why alarm counts and changes to individual offsets disagree.
 
 ### December 21 · GLiNER source coordinates
 
