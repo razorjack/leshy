@@ -153,6 +153,49 @@ const adapters: (string | number)[][] = [
     "lost",
   ],
 ];
+// Follow the same annotated mention and control across renderings, once per group.
+const stability: (string | number)[][] = [
+  [
+    "model",
+    "views",
+    "mentions",
+    "everWhole",
+    "alwaysWhole",
+    "alwaysFull",
+    "anyExposureDocs",
+    "everAlarm",
+    "alwaysAlarm",
+  ],
+];
+const across = (track: ApplicationReport["tracks"][number], includeColor: boolean) => {
+  const layouts = track.panel.filter(
+    (p) => includeColor || (p.view !== "block" && p.view !== "target"),
+  );
+  const documents = layouts.map((p) => {
+    const rows = locations.panel.find((group) => group.view === p.view)!.rows;
+    return p.rows.map((r, i) => annotated(rows[i]!, r).filter((t) => !t.ambiguous));
+  });
+  const marks = documents.map((rows) => rows.flat());
+  const states = marks[0]!.map((_, i) => marks.map((view) => view[i]!.level));
+  const affected = documents[0]!.filter((_, i) =>
+    documents.some((view) => view[i]!.some((m) => m.level !== 2)),
+  );
+  const controls = layouts[0]!.rows.flatMap((_, i) =>
+    i % 2 === 1 ? [layouts.map((view) => view.rows[i]!.changed)] : [],
+  );
+  assert.equal(controls.length, 96);
+  stability.push([
+    track.model,
+    includeColor ? "all" : "unstyled",
+    states.length,
+    states.filter((v) => v.includes(0)).length,
+    states.filter((v) => v.every((n) => n === 0)).length,
+    states.filter((v) => v.every((n) => n === 2)).length,
+    affected.length,
+    controls.filter((v) => v.some(Boolean)).length,
+    controls.filter((v) => v.every(Boolean)).length,
+  ]);
+};
 for (const track of report.tracks) {
   const { edits, behavior, model } = track;
   assert.equal(edits.corpus, digest(locations.edits));
@@ -163,6 +206,8 @@ for (const track of report.tracks) {
     track.panel.map((p) => p.view),
     views,
   );
+  across(track, false);
+  across(track, true);
   for (const [i, p] of track.panel.entries()) {
     const { rows, view } = locations.panel[i]!;
     assert.deepEqual(p.environment, track.panel[0]!.environment);
@@ -214,6 +259,7 @@ for (const [file, rows] of Object.entries({
   application: totals,
   "application-pairs": changes,
   "application-adapters": adapters,
+  "application-stability": stability,
 })) {
   assert(rows.every((r) => r.length === rows[0]!.length));
   const csv = rows.map((r) => r.join(",")).join("\n") + "\n";

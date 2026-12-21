@@ -4,10 +4,11 @@
 found backend-dependent output and a model-specific integer effect.
 The [Ryzen rerun](edition2/bridge.md) completed both historical
 sets with the original files and distinct cutoff policies. The
-[independent accuracy run](../evaluation/v2/README.md) is complete.
-Next, replay these cases on the actual desktop and demo workers
-on shakuras. Measure latency and memory under quiet conditions
-separately. Keep speed out of the accuracy tables until then.
+[independent accuracy run](../evaluation/v2/README.md) and
+[application correctness checks](../evaluation/v2/application.md)
+are complete. The [quiet run](edition2/quiet.md) is prepared.
+Wait for the user's all-clear on shakuras before measuring latency
+and memory. Keep speed out of the accuracy tables until then.
 
 Freeze the next comparison before
 any more detector tuning. Keep the [December 17 results](../evaluation/v1/README.md)

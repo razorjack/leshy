@@ -4316,3 +4316,40 @@ intersection would have discarded both styled views entirely.
 Report structural exclusions and failures before constructing a
 shared subset, retain successful track-specific evidence and verify
 the actual worker paths separately.
+
+## Exact coverage can hide a change of identity type
+
+In the [Ryzen application replay](../evaluation/v2/application.md),
+the experimental Nym Small worker covered both occurrences of a
+synthetic name in `a21` exactly. In the standalone record it replaced
+both as a person and used the same fake. Embedded early in the
+44-line log, the first edit had type `org` and the second `person`.
+The user saw two unrelated replacements in a record about a duplicate.
+A [fresh worker replay](edition2/application.md#checking-the-repeated-name-in-a21)
+reproduced both output hashes. This was the only inconsistent group
+of nine eligible in that view. Eligibility requires exact bounds at
+every occurrence. Do not extrapolate to aliases or partial matches.
+Record type and replacement agreement separately from coverage.
+Vary the prefix and suffix independently to test whether a position
+change alone is enough. We have no model-only trace for this case.
+
+## The application ranking depended on the formats we required it to handle
+
+On [139 clear mentions](../evaluation/v2/application-stability.csv)
+in 96 previously scored synthetic incidents, desktop GLiNER X-Small
+fully covered 133 in all three uncolored presentations. Experimental
+Nym Small fully covered 129. Requiring full coverage in both colored
+views as well gave 40 for GLiNER and 93 for Nym. Count each mention
+once across the required set. The ranking depends on the set, and
+highlighting values individually reveals annotation boundaries. These
+are post hoc stress tests, with no usage weights. The archived Nym
+adapter would have excluded both colored presentations entirely.
+
+On plain text the desktop workers missed the same organization.
+Nym exposed 14 additional identifying characters and changed 58 fewer
+controls. Even identical alarm counts can hide different errors.
+Between plain and whole-block color GLiNER changed 62 controls in
+each view, with nine new alarms and nine cleared. Nym changed four in
+each, with one new and one cleared. Reproduce from the
+[paired changes](../evaluation/v2/application-pairs.csv) and retain
+both directions when comparing future pipelines.

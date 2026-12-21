@@ -63,3 +63,41 @@ it("reverses every workload in a separate pass and distinguishes native Nym from
   expect(jobs).toContain("native-nym");
   expect(jobs).toContain("edits-nym");
 });
+
+it("rebuilds the worker tables from the verified Ryzen archive and checks the displayed counts in the research note", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { readFileSync } = await import("node:fs");
+  const { createHash } = await import("node:crypto");
+  const path = "docs/evaluation/v2/application";
+  const hash = createHash("sha256")
+    .update(readFileSync(path + ".json.gz"))
+    .digest("hex");
+  expect(hash).toEqual("47ce7c8477c2cd8505f289e4cb35d2e05e392abf8df62d7666520082f4496e50");
+  expect(
+    execFileSync(process.execPath, ["scripts/edition2/application-export.ts"], {
+      encoding: "utf8",
+    }).trim(),
+  ).toEqual("Verified 3e77296da96fb44af9f58c1edcabba8c69bdc0b7945c8c670e4d4eb20224af2a");
+  const lines = readFileSync(path + ".csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1);
+  const rows = lines.map((line) => line.split(","));
+  expect(rows).toHaveLength(15);
+  const table = readFileSync(path + ".md", "utf8")
+    .split("\n")
+    .map((line) =>
+      line
+        .split("|")
+        .slice(1, -1)
+        .map((s) => s.trim()),
+    )
+    .filter((cells) => cells.length === 8 && /^\d+$/.test(cells[2]!));
+  expect(table.map((row) => row.slice(2))).toEqual(
+    rows.map((row) => [4, 5, 6, 7, 10, 11].map((i) => row[i])),
+  );
+  for (const row of rows) {
+    expect(row.slice(2, 4)).toEqual(["96", "96"]);
+    expect(row.slice(4, 7).reduce((n, v) => n + Number(v), 0)).toBe(139);
+  }
+});

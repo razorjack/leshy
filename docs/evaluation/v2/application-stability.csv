@@ -1,0 +1,7 @@
+model,views,mentions,everWhole,alwaysWhole,alwaysFull,anyExposureDocs,everAlarm,alwaysAlarm
+gliner,unstyled,139,4,1,133,5,77,54
+gliner,all,139,87,0,40,72,88,33
+nym,unstyled,139,4,1,129,10,5,1
+nym,all,139,23,0,93,40,5,1
+demo,unstyled,139,28,9,106,29,31,6
+demo,all,139,69,9,58,59,32,4

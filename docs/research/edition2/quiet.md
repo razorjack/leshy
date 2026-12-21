@@ -51,7 +51,14 @@ starting a browser, loading a model or preloading the recorder.
 node e2e/edition2-quiet.ts --plan
 ```
 
-Expect 48 unique process IDs. Each pass has 12 native jobs and 12 app
+The dry run on shakuras verified 188 native inputs and worker batches
+of 192, 192, 192 and 576 requests. It returned runner digest
+`2e10b93885ed4189cab5eef219c4f4fee6d79d2332e2d452a82258b35a3baed0`
+and application report digest
+`3e77296da96fb44af9f58c1edcabba8c69bdc0b7945c8c670e4d4eb20224af2a`.
+The measurement path remains untested.
+
+Expect 48 unique job IDs. Each pass has 12 native jobs and 12 app
 jobs. Pass B reverses the order of pass A. Record the printed runner
 and report digests with the exact command, CPU governor, power source,
 thermal observations and other work, marking unknowns explicitly.
@@ -67,8 +74,8 @@ in both orders under a fresh prefix. Never overwrite the earlier results.
 
 ```bash
 set -euo pipefail
-unset ELECTRON_RUN_AS_NODE WAYLAND_DISPLAY
-export XDG_SESSION_TYPE=x11
+unset ELECTRON_RUN_AS_NODE WAYLAND_DISPLAY DISPLAY
+export XDG_SESSION_TYPE=x11 LIBGL_ALWAYS_SOFTWARE=1
 export TMPDIR="$(mktemp -d /tmp/leshy-quiet.XXXXXXXX)"
 export LESHY_LOAD=quiet LESHY_QUIET_CONFIRMED=yes
 prefix=e2-quiet-01

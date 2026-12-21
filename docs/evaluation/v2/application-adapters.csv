@@ -1,0 +1,17 @@
+model,view,adapter,pairs,changedPositives,changedControls,positiveMasksChanged,gained,lost
+gliner,plain,wasm-gliner-x-small,96,5,12,0,0,0
+gliner,plain,gliner-x-small,96,9,15,0,0,0
+gliner,block,wasm-gliner-x-small,96,7,15,0,0,0
+gliner,block,gliner-x-small,96,13,19,0,0,0
+gliner,target,wasm-gliner-x-small,96,11,15,0,0,0
+gliner,target,gliner-x-small,96,21,16,2,0,29
+gliner,early,wasm-gliner-x-small,96,5,12,1,0,2
+gliner,early,gliner-x-small,96,11,24,0,0,0
+gliner,late,wasm-gliner-x-small,96,7,5,0,0,0
+gliner,late,gliner-x-small,96,14,14,1,0,2
+nym,plain,nym-small,96,3,1,1,17,0
+nym,block,nym-small,0,0,0,0,0,0
+nym,target,nym-small,0,0,0,0,0,0
+demo,plain,pii-small,96,0,0,0,0,0
+demo,block,pii-small,96,0,1,0,0,0
+demo,target,pii-small,96,2,0,2,6,0

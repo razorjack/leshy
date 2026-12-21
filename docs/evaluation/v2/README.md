@@ -10,8 +10,9 @@ These are session 1 research results from **shakuras, AMD Ryzen 9 5950X,
 Linux x64, 64 GB RAM**, with Node 24.18.0 and ONNX Runtime 1.27.0.
 The experiment used the edition 1 adapters, original model files,
 [fixed cutoffs](../v1/runtime.csv) and current Leshy resolver. These
-are offline integrations. Separate measurements are required for
-Desktop, the browser demo, experimental Nym and published timings.
+are offline integrations. See the [application results](application.md)
+for Desktop, the browser demo and experimental Nym on these cases.
+[Quiet measurements](../../research/edition2/quiet.md) remain pending.
 The [December 17 archive](../v1/README.md) remains unchanged.
 
 ## Plain text on the same 94 pairs
@@ -155,11 +156,11 @@ single-window classifiers were excluded by design.
   ten eligible whole-block groups. The aggregate does not establish
   why they differed.
 
-**Recommendation.** Keep the desktop default unchanged during
-evaluation. In session 2, prioritize an actual worker replay on the
-same plain and styled incidents, especially the organizations lost
-after resolution. Check edits, repeated references, corrections and
-fallback. Measure speed and memory separately on an idle Ryzen.
+**Follow-up.** The [application replay](application.md) tested all
+five views, repeated references, edits, corrections and fallback.
+The experimental Nym worker processed all 384 colored requests that
+its historical Small adapter failed. Keep the desktop default unchanged
+during evaluation. Measure speed and memory separately on an idle Ryzen.
 These synthetic data do not determine the mix of formats users paste.
 
 ## Evidence and reproduction

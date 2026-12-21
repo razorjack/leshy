@@ -148,11 +148,16 @@ weights closed most of the GLiNER Multi PII gap. Keep this experiment
 separate from the [completed Ryzen rerun](edition2/bridge.md).
 The [independent panel](../evaluation/v2/README.md) found that
 the resolver reversed GLiNER X-Small and Nym Small on whole misses.
-Both original Nym adapters failed ANSI alignment. The next step in
-the [edition 2 plan](benchmark-refresh.md) is a separate Ryzen session
-for the actual desktop and browser workers, including colored logs,
-edits and Keep, then quiet speed and memory measurements. Keep the
-original independent results frozen. If tuning on these cases,
+Both original Nym adapters failed ANSI alignment. The
+[application replay](../evaluation/v2/application.md) found that
+experimental Nym Small handled both colored views, tied GLiNER on
+plain whole misses and changed far fewer controls. Both shipped
+interfaces passed Keep and fallback checks. Next in the
+[edition 2 plan](benchmark-refresh.md), run the [quiet comparison](edition2/quiet.md)
+only after the user confirms shakuras is free. For the next quality
+study, isolate the [repeated-name type change](edition2/application.md#checking-the-repeated-name-in-a21)
+and Nym's partial losses in uncolored logs. Keep the original independent
+results frozen. If tuning on these cases,
 collect a new panel before making further independent claims. Compare actual
 intermediate integer products if investigating the remaining gap.
 
