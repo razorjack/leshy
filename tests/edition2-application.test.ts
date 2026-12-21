@@ -53,3 +53,13 @@ it("keeps literal survival separate and never invents model proposals", () => {
   expect(same.changed).toBe(false);
   expect(same).not.toHaveProperty("rawChange");
 });
+
+it("reverses every workload in a separate pass and distinguishes native Nym from the desktop candidate", async () => {
+  const { schedule } = await import("../scripts/edition2/quiet-plan.ts");
+  expect(schedule.length).toBe(48);
+  expect(new Set(schedule.map((j) => j.id)).size).toBe(48);
+  const jobs = schedule.map((j) => j.id.slice(2));
+  expect(jobs.slice(24)).toEqual(jobs.slice(0, 24).reverse());
+  expect(jobs).toContain("native-nym");
+  expect(jobs).toContain("edits-nym");
+});
