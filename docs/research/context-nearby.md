@@ -29,3 +29,28 @@ as regressions. Reject adoption if there is any new whole miss,
 lost marked position, alarm, additional visible damage, new invalid
 result or unexplained mapping change. Avoid changing thresholds after
 the run.
+
+## Exploratory review signal
+
+After seeing the follow-up cue results, check the [review signal](../../scripts/studies/context-review.ts)
+without further inference. Take trial 147 as the result being reviewed.
+Compare the source positions of all its replacements with those from
+the isolated and neighboring-line supplements. Use four policies for
+flagging previously uncovered positions. Take the line reading, take
+the neighboring reading, take either, or require both to add coverage
+at the same position. Ignore recognized terminal commands. Count one
+flag per contiguous run of letters and digits that contains any such
+position. Use only jointly valid documents. No annotations are used
+to select a flag.
+
+For each policy, count flagged documents and words, flagged controls
+and words entirely outside the marks. Count trial 147 whole misses
+anywhere in flagged documents, those with at least one newly covered
+letter or digit, and those with every letter and digit newly covered.
+The full criterion includes conjunctions as well as identifying words.
+Compare the document count with the expected number of whole misses
+under uniform sampling without replacement at the same document budget.
+A document can contain several misses. This baseline does not charge
+for words or tell us how well a reviewer would do. These counts describe
+the frozen workers. They do not simulate a combined export or change
+what Leshy requires for review.

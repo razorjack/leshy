@@ -4,6 +4,7 @@ import type { Span } from "../../src/core/types.ts";
 import { verifyWeights } from "../climb/identity.ts";
 import { nymSmall } from "../climb/predict.ts";
 import { digest } from "../climb/score.ts";
+import { nearbySpans } from "./context-nearby.ts";
 import { organizationReading } from "./context-reading.ts";
 import { csv } from "./context-report.ts";
 import { desktopCases, desktopOutcome } from "./desktop-choice.ts";
@@ -22,9 +23,11 @@ const audit = async (left: string, right: string) => {
     b = readDesktopPass(right);
   const rows = desktopCases(a.suite);
   const reading = ["line", "nym-line"].includes(a.model);
-  if (!reading && !["native", "nym-cache", "nym-trace"].includes(a.model))
+  const neighboring = b.model === "nym-nearby" && a.model === "nym-context";
+  if (!neighboring && !reading && !["native", "nym-cache", "nym-trace"].includes(a.model))
     throw Error("Unknown baseline");
-  if (!["org-0.95-0-0", "nym-context"].includes(b.model)) throw Error("Unknown candidate");
+  if (!neighboring && !["org-0.95-0-0", "nym-context"].includes(b.model))
+    throw Error("Unknown candidate");
   const { baseline, candidate, delta } = desktopReport(rows, a, b);
   if (baseline.errors || candidate.errors) throw Error("Missing record");
   const totals = compareMappings([], []);
@@ -42,8 +45,18 @@ const audit = async (left: string, right: string) => {
       if (!cache.has(text)) cache.set(text, select(text, await predict(text)));
       return cache.get(text)!;
     };
-    const primary = reading ? await localReading(infer, policy)(row.input) : await infer(row.input);
-    const extra = await localReading(infer, policy, organizationReading)(row.input);
+    const first =
+      reading || neighboring
+        ? localReading(infer, policy, neighboring ? organizationReading : undefined)
+        : infer;
+    const second = localReading(
+      infer,
+      policy,
+      organizationReading,
+      neighboring ? nearbySpans : undefined,
+    );
+    const primary = await first(row.input);
+    const extra = await second(row.input);
     for (const salt of [config.salt, "context-audit"]) {
       const run = (spans: Span[]) =>
         scrub(row.input, { config: { ...config, salt }, semantic: async () => spans });
