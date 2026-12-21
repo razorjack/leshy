@@ -9,9 +9,9 @@ export interface Scene {
   show: (session: AppSession) => Promise<Rect>;
 }
 
-const WIDE = { width: 1360, height: 770 };
+const WIDE = { width: 1360, height: 710 };
 const COMPACT = { width: 900, height: 580 };
-const CLOSE_UP_MARGIN = 12;
+const CLOSE_UP_MARGIN = 6;
 const SCROLL_SETTLE_MS = 300;
 
 const showScrub = async ({ page }: AppSession): Promise<Rect> => {
