@@ -1,0 +1,124 @@
+---
+import { workerTime, editTime, models } from "../data/edition2.ts";
+import { workers } from "../data/evaluation.ts";
+const stages = [
+  ["original", "Original log"],
+  ["word", "TRACE → DEBUG"],
+  ["width", "Add ten spaces"],
+  ["one", "Restore width with TRACE a"],
+  ["nine", "Set TRACE a b c d e f g h i"],
+  ["undo", "Undo to original"],
+] as const;
+---
+
+<div class="scroll" tabindex="0" role="region" aria-label="Worker round trips in milliseconds">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Worker</th>
+        <th scope="col">Plain</th>
+        <th scope="col">Early in log</th>
+        <th scope="col">Late in log</th>
+        <th scope="col">Edits</th>
+      </tr>
+    </thead>
+    <tbody>
+      {workers.map(({ id, label }) => (
+        <tr>
+          <th scope="row">{label}</th>
+          {["plain", "early", "late", "edits"].map((suite) => (
+            <td>{workerTime(id, suite)("medianMs", suite === "plain" ? 1 : 0)}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="muted note">
+  Median milliseconds per request in runs A / B. Each run used 192 requests per text format and 576
+  for edits, including the initial logs. We reversed job order for B. Lower is faster.
+</p>
+<p>
+  Nym Small had the lowest median for all four workloads. The order reversed at the 95th percentile
+  on plain text. Nym took {workerTime("nym", "plain")("p95Ms", 1)} ms, compared with{" "}
+  {workerTime("gliner", "plain")("p95Ms", 1)} ms for GLiNER. The gap varied across runs.
+</p>
+<h3>When a five-letter edit favors GLiNER</h3>
+<p>
+  On the 480 revisions after the initial requests, Nym was faster 384 times in each run. GLiNER won
+  the same 96 edits both times. All we did in those edits was replace <code>TRACE</code> with{" "}
+  <code>DEBUG</code>.
+</p>
+<div
+  class="scroll"
+  tabindex="0"
+  role="region"
+  aria-label="Median latency by revision in milliseconds"
+>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Step in each script</th>
+        <th scope="col">GLiNER X-Small</th>
+        <th scope="col">Nym Small</th>
+      </tr>
+    </thead>
+    <tbody>
+      {stages.map(([id, label]) => (
+        <tr>
+          <th scope="row">{label}</th>
+          {["gliner", "nym"].map((model) => (
+            <td>{editTime(model, id)("medianMs")}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="muted note">
+  Median milliseconds in runs A / B for the same 96 sequences. The first request clears the cache.
+  The remaining requests reuse the previous revision’s work where possible.
+</p>
+<p>
+  GLiNER groups text into windows by word count. Nym uses tokens. Both words have five letters, but
+  Nym splits <code>DEBUG</code> into two tokens and reads <code>TRACE</code> as one. In a separate
+  replay that counted calls without running the models, GLiNER needed one new window and Nym needed
+  four or five. The edit mix matters when estimating interactive latency.
+</p>
+<details>
+  <summary>Native speed, startup and memory for all 11 models</summary>
+  <p>
+    Each Node process loaded once and warmed up on eight inputs. We timed detection and replacement
+    on the same 188 plain texts as the model comparison. Each cell gives A / B. Peak resident memory
+    includes the harness.
+  </p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Native Node performance">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Adapter</th>
+          <th scope="col">Median ms</th>
+          <th scope="col">p95 ms</th>
+          <th scope="col">Load ms</th>
+          <th scope="col">Peak MiB</th>
+        </tr>
+      </thead>
+      <tbody>
+        {models.map(({ name, time }) => (
+          <tr>
+            <th scope="row">{name}</th>
+            <td>{time("medianMs", 2)}</td>
+            <td>{time("p95Ms", 2)}</td>
+            <td>{time("loadMs", 1)}</td>
+            <td>{time("peakKiB", 0, 1024)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted note">
+    Newmean Nano and Small traded places. A busy-machine check paused run B before the last four
+    native jobs. Each passed its own idle check on resumption, but Small and Large saw higher CPU
+    activity. We would repeat close comparisons before choosing a model on speed.
+  </p>
+</details>

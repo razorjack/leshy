@@ -1,9 +1,8 @@
 ---
-import { documents, full, missed, partial, total } from "../data/evaluation.ts";
+import { desktop } from "../data/evaluation.ts";
 import { LINKS } from "../data/site.ts";
 import Shot from "./Shot.astro";
 
-const number = (value: number) => value.toLocaleString("en-US");
 const HALF = "(max-width: 860px) 92vw, 640px";
 ---
 
@@ -17,10 +16,10 @@ const HALF = "(max-width: 860px) 92vw, 640px";
           review, you can redact it or confirm you’ve checked it before copying or saving.
         </p>
         <p>
-          In our <a href={LINKS.evaluation + "#original"}>original test set</a> of{" "}
-          {number(documents)} synthetic documents, Leshy replaced {number(full)} of {number(total)}{" "}
-          sensitive values in full. It left {number(partial)} partly visible and missed{" "}
-          {missed || "none"} entirely.
+          In our <a href={LINKS.evaluation + "#examples"}>plain-text benchmark</a>, Leshy Desktop
+          covered all the letters and digits in {desktop.full} of {desktop.total} sensitive values.
+          It left {desktop.partial} partly visible and missed {desktop.missed} entirely. Adding
+          terminal color codes exposed more values.
         </p>
       </div>
       <div class="caption first">

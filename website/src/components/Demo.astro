@@ -82,10 +82,10 @@ import { LINKS } from "../data/site.ts";
         </tbody>
       </table>
       <p>
-        Sizes include the tokenizer before compression. Full coverage is the share of{" "}
-        {desktop.total.toLocaleString("en-US")} sensitive values Leshy replaced completely in our{" "}
-        <a href={LINKS.evaluation + "#original"} target="_blank" rel="noopener noreferrer">
-          synthetic benchmark
+        Sizes include the tokenizer before compression. Full coverage means Leshy covered every
+        letter and digit of a sensitive value. We tested {desktop.total} values in the{" "}
+        <a href={LINKS.evaluation + "#examples"} target="_blank" rel="noopener noreferrer">
+          plain-text benchmark
         </a>
         .
       </p>

@@ -155,8 +155,8 @@ plain whole misses and changed far fewer controls. Both shipped
 interfaces passed Keep and fallback checks. The [quiet Ryzen runs](../evaluation/v2/timing.md)
 found that the faster desktop worker depended on the edit. The
 [cache controls](observations.md#equal-width-edits-can-reverse-window-reuse)
-separated word-count changes from token-count changes. Next in the
-[edition 2 plan](benchmark-refresh.md), review the tables for publication.
+separated word-count changes from token-count changes. The [Edition 2 website draft](benchmark-refresh.md)
+is ready for editorial review. Publication remains a separate decision.
 Omit renderer peaks pending a [validated memory probe](edition2/quiet.md#renderer-memory).
 For the next quality
 study, isolate the [repeated-name type change](edition2/application.md#checking-the-repeated-name-in-a21)

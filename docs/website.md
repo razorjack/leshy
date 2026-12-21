@@ -54,14 +54,23 @@ model download. Review the size shown in the hero when changing the bundle.
 - Check [site copy](../website/src/components/) when shortcuts, installers,
   network access or local storage change. [site.ts](../website/src/data/site.ts)
   contains links, including the README's `#run-locally` heading.
-- [Detection figures](../website/src/data/evaluation.ts) come from the GLiNER
-  and Newmean Small `legacy` rows in [edition 1](evaluation/v1/scores.csv) at build time.
-  The [benchmark article](../website/src/pages/benchmarks.astro) uses the new set and
-  [archived predictions](evaluation/v1/predictions.jsonl.gz). Engine changes do not
-  update the measurements. Keep each edition frozen and review the conclusions
-  against the new data when publishing a new one. Run
-  `npm --prefix website run test:benchmarks` after building to exercise the chart,
-  filters, examples, downloads and links offline in Chromium.
+- The [homepage and demo figures](../website/src/data/evaluation.ts) use the
+  plain-text GLiNER and Newmean rows in the [worker results](evaluation/v2/application.csv).
+  The [Edition 2 article](../website/src/pages/benchmarks.astro) compares 139
+  unambiguous mentions across 96 pairs in the app. Its native model table
+  restricts all adapters to the same 94 pairs. The [example explorer](../website/src/data/benchmark-examples.ts)
+  checks the fixture order against the panel manifest and the archived
+  coverage masks against the worker totals. Use the original model sizes
+  from Edition 1 and the [Ryzen timings](evaluation/v2/timing.md) from Edition 2.
+- Keep the [December 17 article](../website/src/pages/benchmarks/edition-1.astro)
+  at `/benchmarks/edition-1/` with its original M1 Pro results and downloads.
+  Before changing a benchmark page, verify the frozen evidence from the
+  repository root with `node scripts/edition2/panel-export.ts --check`,
+  `node scripts/edition2/application-export.ts` and `node scripts/edition2/timing-export.ts`.
+  After building, run `npm --prefix website run test:benchmarks` to exercise
+  both editions offline and compare the downloads with the versioned files.
+  Before deployment, confirm that the repository revision linked from the
+  article is public so readers can open the pinned methods and analysis.
 - The app and site import [tokens.css](../src/tokens.css) and
   [theme.ts](../src/lib/theme.ts). [Base.astro](../website/src/layouts/Base.astro)
   also reads the theme key before first paint. Test the switch with both sets

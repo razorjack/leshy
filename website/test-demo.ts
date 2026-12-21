@@ -72,6 +72,17 @@ try {
     desktopCard,
   );
 
+  assert.deepEqual(await comparison.locator("tbody td:last-child").allInnerTexts(), [
+    "87.1%",
+    "98.6%",
+  ]);
+  assert.equal(
+    await page
+      .locator("#demo")
+      .getByRole("link", { name: "plain-text benchmark" })
+      .getAttribute("href"),
+    "/benchmarks/#examples",
+  );
   const loaded = requests.length;
   const prefix = "status=ok\n".repeat(180) + "📦 Cafe\u0301\n";
   await input.fill(prefix + "handed over to Carol Johnson");

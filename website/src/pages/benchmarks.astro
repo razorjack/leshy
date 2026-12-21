@@ -2,164 +2,284 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import BenchmarkTable from "../components/BenchmarkTable.astro";
-import BenchmarkCases from "../components/BenchmarkCases.astro";
-import BenchmarkPlot from "../components/BenchmarkPlot.astro";
+import CoverageExplorer from "../components/CoverageExplorer.astro";
+import ModelComparison from "../components/ModelComparison.astro";
+import WorkerTiming from "../components/WorkerTiming.astro";
+import { desktop, score, workers } from "../data/evaluation.ts";
 import { LINKS } from "../data/site.ts";
-import { desktop, demo } from "../data/evaluation.ts";
-import scores from "../../../docs/evaluation/v1/scores.csv?url";
-import runtime from "../../../docs/evaluation/v1/runtime.csv?url&no-inline";
-import calibration from "../../../docs/evaluation/v1/calibration.csv?url&no-inline";
-import predictions from "../../../docs/evaluation/v1/predictions.jsonl.gz?url";
+import scores from "../../../docs/evaluation/v2/scores.csv?url&no-inline";
+import transitions from "../../../docs/evaluation/v2/transitions.csv?url&no-inline";
+import application from "../../../docs/evaluation/v2/application.csv?url&no-inline";
+import changes from "../../../docs/evaluation/v2/application-pairs.csv?url&no-inline";
+import edits from "../../../docs/evaluation/v2/timing-edits.csv?url&no-inline";
+import native from "../../../docs/evaluation/v2/timing-native.csv?url&no-inline";
+import latency from "../../../docs/evaluation/v2/timing-workers.csv?url&no-inline";
+import timing from "../../../docs/evaluation/v2/timing.json.gz?url&no-inline";
+import panel from "../../../docs/evaluation/v2/ryzen.json.gz?url&no-inline";
+import masks from "../../../docs/evaluation/v2/application.json.gz?url&no-inline";
+
+const revision = "96d346b064943447e27f8a22a8c72a08bcf91711";
+const docs = LINKS.repository + "/blob/" + revision + "/docs/";
+const archive = "/benchmarks/edition-1/";
+const highlighted = score("gliner", "target");
+const downloads = [
+  [scores, "scores.csv", "Model scores"],
+  [transitions, "transitions.csv", "Coverage changes"],
+  [application, "application.csv", "Worker scores"],
+  [changes, "application-pairs.csv", "Paired worker results"],
+  [native, "timing-native.csv", "Native timings"],
+  [latency, "timing-workers.csv", "Worker timings"],
+  [edits, "timing-edits.csv", "Edit timings"],
+  [panel, "ryzen.json.gz", "Model report"],
+  [masks, "application.json.gz", "Worker report"],
+  [timing, "timing.json.gz", "Ordered timings"],
+] as const;
 ---
 
 <Base
-  title="11 local PII models on debugging data – Leshy benchmarks"
-  description="Compare redaction coverage, false alarms, speed and size across 11 local models. Inspect mistakes in synthetic logs, JSON and stack traces in English, Polish and German."
+  title="11 local PII models and the effect of terminal color – Leshy benchmarks, Edition 2"
+  description="Follow 139 sensitive values through five versions of the same logs. Compare 11 models, see what Leshy changes and explore Ryzen 9 5950X timings in Electron and Chromium."
 >
   <Header />
   <main class="page">
     <article>
       <div class="intro">
-        <p class="eyebrow">
-          Leshy benchmarks &nbsp; / &nbsp; Edition 01 &nbsp; / &nbsp; 17 Dec 2026
-        </p>
-        <h1>How well do local models redact debugging data?</h1>
+        <div class="eyebrow">
+          <span>Leshy benchmarks &nbsp; / &nbsp; Edition 02</span>
+          <time datetime="2026-12-21">21 Dec 2026</time>
+        </div>
+        <h1>How terminal color changes what Leshy catches</h1>
         <p class="lead">
-          We tested 11 local PII detection models on 600 synthetic documents in English, Polish and
-          German. Nym Base covered the most values in full. GLiNER X-Small, our desktop model,
-          missed fewer values entirely.
+          Leshy Desktop fully covered{" "}
+          <strong>
+            {desktop.full} of {desktop.total}
+          </strong>{" "}
+          sensitive values in plain text. When we added terminal color codes around individual
+          values, it fully covered <strong>just {highlighted.full}</strong>. The words stayed the
+          same.
         </p>
         <nav aria-label="Article">
-          <a href="#results">Compare results</a>
-          <a href="#examples">Inspect mistakes</a>
+          <a href="#results">Compare 11 models</a>
+          <a href="#desktop">The desktop decision</a>
+          <a href="#performance">Speed</a>
           <a href="#method">Method and data</a>
+          <a href={archive}>Edition 1</a>
         </nav>
       </div>
-      <BenchmarkPlot />
+      <CoverageExplorer />
       <section class="reading">
-        <h2>What counts as a miss?</h2>
+        <h2>One company, three outcomes</h2>
         <p>
-          Imagine sharing a failed delivery log. Leaving a surname visible can identify a customer.
-          Removing <code>no-store</code> from a cache header can hide the cause of the bug. We
-          counted both kinds of error.
+          Take{" "}
+          <a href="#examples" id="example-link">
+            Duskfell Optics LLC
+          </a>{" "}
+          in the billing example. In plain text, the desktop worker covered the entire company name.
+          With one pair of color codes around the whole message, it left <code>LLC</code> visible.
+          When we highlighted the individual values, the full name survived.
         </p>
         <p>
-          We marked 810 names, organizations and addresses. With Leshy,{" "}
-          <strong>Nym Base covered 790 completely</strong>. It left 13 partly visible and missed
-          seven organizations entirely. It left all 180 clean documents untouched.
+          We scored each unambiguous occurrence of a person’s name, organization or address by
+          checking its letters and digits. <strong>Full</strong> means Leshy covered all of them,{" "}
+          <strong>partial</strong> means it covered some, and <strong>missed</strong> means it
+          covered none. The distinction matters. A visible company suffix gives away less than a
+          whole name, even though neither counts as full coverage.
         </p>
         <p>
-          <strong>GLiNER X-Small</strong>, our desktop model, fully covered all 420 personal names
-          and all 180 addresses. It missed just one organization entirely, but left 70 partly
-          visible. In 65 of those partial matches at least one letter or digit remained. It also
-          changed 96 clean documents, including every HTTP response in the clean set.
+          Across the 96 synthetic incidents, the two color treatments produced similar full counts
+          for Desktop, 42 and 40. They left very different numbers of values <em>entirely</em>{" "}
+          visible, five and 85. Both desktop workers preserved the color commands themselves.
         </p>
         <p>
-          <strong>Nym Small</strong> covered 784 values with 151 MB of local files. That puts it six
-          full matches behind Nym Base at less than half the size. Its median processing time was
-          12.5 ms, compared with 30.6 ms for Base and 9.3 ms for GLiNER X-Small.
-        </p>
-        <p>
-          Size alone told us little. OpenAI Privacy Filter used 945 MB and changed only ten clean
-          documents. It covered 678 values in full. The 38 MB BalticML model covered 705 but changed
-          90 clean documents. Neither model has a dedicated organization label.
+          Whole-block color wraps the message once. Individual highlighting deliberately wraps each
+          marked value, including technical strings. That gives the detector clues about where
+          values start and end. It’s a stress test. We don’t know how often users paste logs like
+          these.
         </p>
       </section>
-      <section id="results">
-        <h2>Compare the models</h2>
+      <section id="results" class="wide">
+        <h2>What happens after the model runs?</h2>
         <p>
-          Switch off Leshy’s rules to see what each model found on its own. Select a language,
-          entity or format to see where the differences come from. Select a column heading to sort.
+          We ran 11 models through the same Leshy engine on plain text. The model proposes ranges.
+          Leshy combines them with rules and resolves conflicts before replacing text. Switch
+          between the two stages or select a column to sort.
         </p>
-        <BenchmarkTable />
+        <p>
+          Each incident has a related clean example with no marked sensitive values. OpenAI Privacy
+          Filter couldn’t process two pairs, so this table uses the same <strong>94 pairs</strong>{" "}
+          for everyone. These runs used native Node adapters, separate from the app workers above.
+        </p>
+        <ModelComparison />
+        <p class="muted note">
+          BalticML, Multilang and Privacy Filter lack an organization label. Multilang and GLiNER
+          Multi PII don’t list Polish. We included these inputs because people can still paste them
+          into Leshy.
+        </p>
       </section>
-      <section id="examples" class="reading">
-        <h2>What stayed visible?</h2>
+      <section class="reading">
+        <h2>The order reversed</h2>
         <p>
-          These are the original inputs. The highlights show which parts Leshy replaced, which
-          sensitive fragments it left visible and which unrelated text it changed.
-        </p>
-        <BenchmarkCases />
-        <h3>When Leshy discards a correct prediction</h3>
-        <p>
-          Choose the German exception and Nym Base. The model found <code>Gutjahr-Breuer</code>.
-          After Leshy applied its rules, the entire company name remained in the log.
+          On these 136 values, Nym Small missed none entirely before Leshy applied its rules. GLiNER
+          X-Small missed two addresses. Leshy recovered both addresses but lost one organization
+          with GLiNER. With Nym it lost two organizations. That put GLiNER ahead on whole misses by
+          one. The margin is too small to treat as a reliable ranking. Even on the larger set of 96
+          pairs both completed, leaving out one author’s cases could erase the difference.
         </p>
         <p>
-          Nym Base alone covered 797 occurrences and changed 60 clean documents. With Leshy it
-          changed none of those documents, but lost seven full matches overall. The same rules
-          helped GLiNER X-Small go from 596 to 739 full matches. A rule that improves one model can
-          discard useful predictions from another.
+          Nym Small’s full count stayed at 131. Two partial matches became full while two full
+          matches became complete misses. Those gains and losses cancel in the total, but each
+          complete miss leaves an organization’s name visible.
         </p>
-        <h3>What we would test next</h3>
         <p>
-          Nym Small is the first alternative we’d try in the desktop app. Before switching, we’d
-          investigate the ten complete misses, retest thresholds on independent examples and measure
-          memory and latency in Electron. For the browser demo, even the smaller Nym model would
-          take over 15 times the storage of Newmean Small.
+          The difference on clean inputs was larger. Nym Small with Leshy changed three of the 94
+          controls. GLiNER changed 67. A system that removes a service name or command can make a
+          bug report harder to use.
         </p>
+      </section>
+      <section id="desktop" class="reading">
+        <h2>Why Desktop still uses GLiNER</h2>
+        <p>
+          We tested the actual Electron worker, an experimental Nym Small worker in the same shell
+          and the browser demo. All three processed the full set of <strong>96 pairs</strong>. The
+          worker results below use plain text and the app configurations.
+        </p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Plain-text worker results">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Worker</th>
+                <th scope="col">Full</th>
+                <th scope="col">Partial</th>
+                <th scope="col">Missed</th>
+                <th scope="col">Exposed</th>
+                <th scope="col">Alarms</th>
+              </tr>
+            </thead>
+            <tbody>
+              {workers.map(({ id, label }) => {
+                const result = score(id, "plain");
+                return (
+                  <tr>
+                    <th scope="row">{label}</th>
+                    <td>{result.full}</td>
+                    <td>{result.partial}</td>
+                    <td>{result.missed}</td>
+                    <td>{result.exposed}</td>
+                    <td>{result.alarms}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted note">
+          139 sensitive values and 96 clean controls. Exposed counts individual letters and digits.
+          Alarms count controls with changed text.
+        </p>
+        <p>
+          Both desktop workers missed the same organization. Nym changed 58 fewer controls and
+          touched only two of 152 marked technical strings on the sensitive inputs. GLiNER touched
+          39. But Nym left parts of an additional company name and address visible.
+        </p>
+        <p>
+          With individual highlighting, switching to Nym recovered 69 of GLiNER’s complete misses
+          and introduced five new ones. Three were people’s names. Without color, moving an incident
+          from early to late in a log left Nym with fewer whole misses than GLiNER, yet twice as
+          many logs with some exposure.
+        </p>
+        <p>
+          We also tried 96 six-step editing sequences using 16 names in long, uncolored logs. GLiNER
+          fully covered the central name on all 576 requests. Nym missed the name on all six steps
+          of six sequences and partially covered it on 123 requests. Clearing the cache left the
+          results unchanged.
+        </p>
+        <p>
+          <strong>We’re keeping GLiNER as the default.</strong> The losses on uncolored logs make a
+          switch hard to justify. Nym’s advantage on colored text and clean controls makes it worth
+          pursuing. With either model, review the result before sharing it.
+        </p>
+      </section>
+      <section id="performance" class="reading">
+        <h2>How long does a scan take?</h2>
+        <p>
+          We measured on an <strong>AMD Ryzen 9 5950X</strong> with 16 cores, 32 threads and 64 GB
+          of RAM running Linux. We timed each request from the moment it went to the warmed worker
+          until the result came back. That includes copying messages and excludes editor delay, app
+          launch and downloads.
+        </p>
+        <WorkerTiming />
       </section>
       <section id="original" class="reading">
-        <h2>Why the homepage numbers differ</h2>
+        <h2>What changed since December 17?</h2>
         <p>
-          We also reran our original 1,920-document benchmark with the same engine revision. At the
-          app’s settings, GLiNER X-Small covered {desktop.full.toLocaleString("en-US")} of 2,760
-          occurrences ({desktop.coverage}) and Newmean Small covered{" "}
-          {demo.full.toLocaleString("en-US")} ({demo.coverage}). These are the figures on the{" "}
-          <a href="/#check">homepage</a>.
+          We reran both versions of Leshy on the same Ryzen using the{" "}
+          <a href={archive}>first edition’s 600 documents</a>. With GLiNER X-Small, full coverage
+          rose from 739 to 775 of 810 occurrences. Changed controls fell from 96 to 67 of 180. We
+          had already used these documents during development, so we kept them separate from the new
+          comparison.
         </p>
         <p>
-          That set includes emails and IP addresses, which rules handle well. We used its results to
-          improve Leshy. GLiNER X-Small changed none of its 360 clean documents. The new set uses
-          different templates and independently selected score cutoffs. We checked both shipping
-          configurations on the new set too. The full, partial and missed counts matched the
-          calibrated runs, though some boundaries differed. Neither result predicts the odds of a
-          mistake in your logs.
+          The machine mattered. GLiNER Multi PII fully covered 598 values in the original Apple M1
+          Pro run. The new Ryzen result was 486. That looks like a loss of 112. But the old engine
+          on Ryzen covered only 440. Holding the machine fixed showed a <strong>gain of 46</strong>.
+        </p>
+        <p>
+          In a <a href={docs + "research/edition2/README.md"}>60-document diagnostic</a>, the first
+          difference appeared inside native ONNX inference with identical model inputs.
+          Single-threaded WebAssembly produced matching tensors on both machines for all four models
+          we checked.
         </p>
       </section>
       <section id="method" class="reading">
-        <h2>How we measured</h2>
+        <h2>Method and data</h2>
         <p>
-          Each model ran offline on an Apple M1 Pro using Node 24.18.0 and ONNX Runtime 1.27.0. We
-          tested the same Leshy engine at{" "}
-          <a href={LINKS.repository + "/tree/87e68dee19d9a07be529cf9d8021a0f9fbf768d8"}>
-            <code>87e68de</code>
-          </a>
-          . Timing includes detection and generation after warmup. Browser and Electron performance
-          can differ.
+          Three separate author sessions using the same AI model family wrote synthetic incidents in
+          English, German and Polish. They shared a brief and workspace. We froze the analysis
+          before reading the cases and the cases before scoring. The five formats reuse the same 96
+          incidents. We count each incident once when estimating uncertainty. Each language has
+          different incidents, so a language comparison also changes the subject matter.
         </p>
         <p>
-          We tried eight score cutoffs per model on 480 separate documents, favoring recall. We then
-          froze the cutoffs and tested 20 new templates with ten variations per language. The
-          examples share wording and vocabulary. Even the longer traces fit in one model window.
+          The worker comparison covers 65 personal names, 44 organizations and 30 addresses. We
+          scored ten ambiguous occurrences separately. Coverage checks positions in the original
+          text. A replacement can cover a value and still use the wrong type or give the same person
+          two different names. These numbers cannot certify that a document is safe to share.
         </p>
         <p>
-          We count a value as covered if the predicted ranges span all its characters. A wrong label
-          can still get full credit. We also searched the output for each complete original value.
-          For Nym Base, seven marked occurrences still appeared verbatim. For GLiNER X-Small, one
-          did. Neither check can establish that a document is safe to share.
+          The native runs used Node 24.18.0, ONNX Runtime 1.27.0, two inference threads and the
+          original model files and score cutoffs. The original Nym adapters failed to align all 768
+          colored requests before inference. The experimental worker handled color, so the two Nym
+          results describe different integrations.
         </p>
         <p>
-          These results describe our adapters. BalticML, Multilang and OpenAI Privacy Filter have no
-          organization label. Multilang and GLiNER Multi PII don’t list Polish among their supported
-          languages. Their scores include those cases because Leshy needs to handle them. See the{" "}
-          <a href={LINKS.methodology}>methodology and reproduction steps</a> for model revisions,
-          label mappings and limitations.
+          Electron 44.12.2 used six WebAssembly threads. Chromium 153 used one for the demo. Across
+          eight fresh starts per worker, GLiNER took 2.10–2.23 seconds to reach ready, Nym 2.27–2.37
+          and the demo 0.35–0.37. The demo had already loaded its example in a separate worker. We
+          left OS caches intact.
         </p>
-        <nav aria-label="Download benchmark data">
-          <a href={scores} download="scores.csv">
-            Scores (CSV)
-          </a>
-          <a href={runtime} download="runtime.csv">
-            Timing and output checks (CSV)
-          </a>
-          <a href={calibration} download="calibration.csv">
-            Calibration (CSV)
-          </a>
-          <a href={predictions} download="predictions.jsonl.gz">
-            Raw predictions (JSONL.gz)
-          </a>
+        <p>
+          We ran accuracy checks separately from two timing passes with a 95% CPU idle requirement
+          before each job. All 11,424 timed requests matched the reference results. The renderer
+          memory probe returned no readings, so we report peak memory only for Node.
+        </p>
+        <p>
+          See the{" "}
+          <a href={docs + "evaluation/v2/README.md"}>frozen analysis and reproduction steps</a>,{" "}
+          <a href={docs + "evaluation/v2/application.md"}>worker results</a>,{" "}
+          <a href={docs + "evaluation/v2/timing.md"}>timing protocol and results</a> and{" "}
+          <a href={docs + "research/edition2/bridge.md"}>historical comparison</a>.
+        </p>
+        <h3>Download the evidence</h3>
+        <nav aria-label="Download benchmark data" class="downloads">
+          {downloads.map(([href, file, label]) => (
+            <a href={href} download={file}>
+              {label} <small>{file.endsWith(".gz") ? "JSON.gz" : "CSV"}</small>
+            </a>
+          ))}
+        </nav>
+        <nav aria-label="More from Leshy">
+          <a href={archive}>Edition 1 · 17 Dec 2026</a>
+          <a href="/#check">Review a result in Leshy</a>
         </nav>
       </section>
     </article>
@@ -168,28 +288,37 @@ import predictions from "../../../docs/evaluation/v1/predictions.jsonl.gz?url";
 </Base>
 <style>
   .intro {
-    padding: clamp(44px, 6vw, 84px) 0 38px;
+    padding: clamp(38px, 5vw, 70px) 0 36px;
   }
   .eyebrow {
+    display: flex;
+    gap: 6px 22px;
+    flex-wrap: wrap;
     font: 550 14px var(--mono);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--primary);
   }
+  time {
+    color: var(--muted-foreground);
+  }
   h1 {
-    font-size: clamp(42px, 6vw, 84px);
-    max-width: 22ch;
-    margin: 22px 0;
+    font-size: clamp(41px, 5.9vw, 80px);
+    max-width: 23ch;
+    margin: 20px 0;
   }
   .lead {
+    max-width: 65ch;
     font-size: clamp(19px, 1.8vw, 25px);
-    max-width: 68ch;
     line-height: 1.42;
+  }
+  .lead strong {
+    color: var(--primary);
   }
   nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 26px;
+    gap: 10px 24px;
     margin-top: 24px;
     color: var(--primary);
     font-size: 16px;
@@ -199,28 +328,25 @@ import predictions from "../../../docs/evaluation/v1/predictions.jsonl.gz?url";
     margin-top: var(--section);
   }
   .reading {
-    max-width: 780px;
+    max-width: 800px;
     margin-inline: auto;
   }
-  .reading p,
-  #results > p {
+  section :global(p) {
     margin-top: 20px;
     max-width: 72ch;
     line-height: 1.65;
   }
+  section :global(.note) {
+    font-size: 16px;
+    margin-top: 14px;
+    max-width: 96ch;
+  }
   h2 {
-    font-size: clamp(34px, 4vw, 50px);
+    font-size: clamp(33px, 4vw, 49px);
   }
-  h3 {
-    margin-top: 40px;
-  }
-  article :global(label) {
-    display: grid;
-    gap: 5px;
-    font-size: 14px;
-    color: var(--muted-foreground);
-    font-weight: 550;
-    max-width: 100%;
+  article :global(h3) {
+    margin-top: 36px;
+    font-size: clamp(21px, 2.4vw, 28px);
   }
   article :global(select) {
     min-height: 44px;
@@ -233,22 +359,93 @@ import predictions from "../../../docs/evaluation/v1/predictions.jsonl.gz?url";
     cursor: pointer;
     max-width: 100%;
   }
-  article :global(.note) {
-    max-width: 96ch;
-    margin-top: 18px;
-    font-size: 16px;
+  article :global(details) {
+    margin-top: 26px;
+    border-block: 1px solid var(--input);
+    padding: 18px 0;
   }
-  @media (max-width: 600px) {
+  article :global(summary) {
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  article :global(.scroll) {
+    margin-top: 22px;
+    overflow: auto;
+    border-block: 1px solid var(--input);
+  }
+  article :global(table) {
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    text-align: right;
+    white-space: nowrap;
+    width: 100%;
+    border-spacing: 0;
+  }
+  article :global(td),
+  article :global(th) {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  article :global(th:first-child) {
+    position: sticky;
+    left: 0;
+    background: var(--background);
+    text-align: left;
+    padding-left: 4px;
+    padding-right: 18px;
+    white-space: normal;
+    min-width: 132px;
+  }
+  article :global(th) {
+    font-weight: 550;
+  }
+  article :global(thead th) {
+    background: var(--muted);
+  }
+  article :global(thead th:first-child) {
+    background: var(--muted);
+    padding-left: 8px;
+  }
+  article :global(tbody tr:hover :is(td, th)) {
+    background: var(--secondary);
+  }
+  .downloads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+  .downloads a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  small {
+    font: 500 13px var(--mono);
+    color: var(--muted-foreground);
+  }
+  @media (max-width: 650px) {
     .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0;
+      font-size: 12px;
+      gap: 6px 12px;
     }
     nav {
-      gap: 8px 16px;
       font-size: 15px;
+      gap: 9px 16px;
     }
-    .intro {
-      padding-bottom: 26px;
+    .downloads {
+      grid-template-columns: 1fr;
+    }
+    article :global(table) {
+      font-size: 14px;
+    }
+    article :global(th:first-child) {
+      min-width: 105px;
+      max-width: 120px;
+      padding-right: 8px;
     }
   }
 </style>

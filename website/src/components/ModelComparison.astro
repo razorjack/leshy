@@ -1,0 +1,148 @@
+---
+import { models } from "../data/edition2.ts";
+const labels = ["Full", "Partial", "Missed", "Alarms", "Exposed", "Damage", "MB"];
+---
+
+<div class="filters">
+  <label>
+    Detection
+    <select id="stage">
+      <option value="final">Model + Leshy</option>
+      <option value="raw">Model alone</option>
+    </select>
+  </label>
+  <span class="muted" role="status" id="sample-count">
+    136 values · 94 clean controls
+  </span>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Compare native models">
+  <table id="models">
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        {labels.map((label, i) => (
+          <th scope="col" aria-sort={i === 0 ? "descending" : "none"}>
+            <button type="button" aria-label={label}>
+              {label}
+            </button>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {models.map(({ id, name, url, raw, final, damaged, mb }) => (
+        <tr data-id={id}>
+          <th scope="row">{url ? <a href={url}>{name}</a> : name}</th>
+          {final.map((value, i) => (
+            <td data-final={value} data-raw={raw[i]}>
+              {value}
+            </td>
+          ))}
+          <td>{damaged}</td>
+          <td>{mb.toFixed(1)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="muted note">
+  Full, partial and missed count sensitive values. Alarms count clean controls with a proposed or
+  actual change. Exposed counts uncovered letters and digits. Damage counts technical strings Leshy
+  touched out of 148 marked in the sensitive inputs. Size includes the tokenizer.
+</p>
+<script>
+  const stage = document.querySelector<HTMLSelectElement>("#stage")!;
+  const table = document.querySelector<HTMLTableElement>("#models")!;
+  const body = table.tBodies[0]!;
+  const buttons = table.querySelectorAll("button");
+  let column = 1;
+  let direction = -1;
+  const update = () => {
+    const raw = stage.value === "raw";
+    const count = document.querySelector("#sample-count")!;
+    count.textContent =
+      (raw ? "11 models" : "11 models + rules") + " · 136 values · 94 clean controls";
+    for (const row of table.rows) row.cells[6]!.hidden = raw;
+    if (raw && column === 6) {
+      column = 1;
+      direction = -1;
+    }
+    const rows = Array.from(body.rows);
+    for (const row of rows) {
+      row.hidden = raw && row.dataset.id === "rules";
+      for (const cell of row.querySelectorAll<HTMLElement>("[data-raw]"))
+        cell.textContent = cell.dataset[stage.value]!;
+    }
+    const value = (row: HTMLTableRowElement) => Number(row.cells[column]!.textContent);
+    rows.sort((a, b) => direction * (value(a) - value(b)));
+    body.append(...rows);
+    buttons.forEach((button, i) => {
+      const order = direction === 1 ? "ascending" : "descending";
+      button.parentElement!.ariaSort = i + 1 === column ? order : "none";
+    });
+  };
+  buttons.forEach((button, i) => {
+    button.onclick = () => {
+      const next = i + 1;
+      const initialDirection = next === 1 ? -1 : 1;
+      direction = next === column ? -direction : initialDirection;
+      column = next;
+      update();
+    };
+  });
+  stage.onchange = update;
+  update();
+</script>
+<style>
+  .filters,
+  label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+  .filters {
+    justify-content: space-between;
+    margin: 26px 0 16px;
+  }
+  label {
+    font-weight: 550;
+  }
+  button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 5px 0;
+  }
+  button:hover,
+  th:not([aria-sort="none"]) button {
+    color: var(--primary);
+  }
+  button:after {
+    content: " ↕";
+    opacity: 0.6;
+  }
+  [aria-sort="descending"] button:after {
+    content: " ↓";
+    opacity: 1;
+  }
+  [aria-sort="ascending"] button:after {
+    content: " ↑";
+    opacity: 1;
+  }
+  td:nth-child(2) {
+    font-weight: 650;
+    color: var(--primary);
+  }
+  @media (scripting: none) {
+    .filters {
+      display: none;
+    }
+    button:after {
+      display: none;
+    }
+  }
+</style>

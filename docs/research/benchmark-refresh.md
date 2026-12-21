@@ -1,6 +1,6 @@
-# Proposed second benchmark edition
+# Benchmark Edition 2
 
-**Evaluation in progress.** The [runtime study](edition2/README.md)
+**Website draft prepared locally.** The [runtime study](edition2/README.md)
 found backend-dependent output and a model-specific integer effect.
 The [Ryzen rerun](edition2/bridge.md) completed both historical
 sets with the original files and distinct cutoff policies. The
@@ -8,16 +8,13 @@ sets with the original files and distinct cutoff policies. The
 [application correctness checks](../evaluation/v2/application.md)
 are complete. The [quiet runs](../evaluation/v2/timing.md) measured
 worker latency and native adapter speed and peak RSS in both orders.
-Report the edit breakdown and avoid ranking close native adapters.
-Omit renderer memory unless a separate validated measurement succeeds.
-Keep speed separate from accuracy. The website still needs an editorial
-review and a publication decision.
-
-Freeze the next comparison before
-any more detector tuning. Keep the [December 17 results](../evaluation/v1/README.md)
-and their downloads reproducible under their original revision. The
-website can lead with edition 2 once the new results are reviewed.
-This plan does not authorize publication.
+The [website draft](../../website/src/pages/benchmarks.astro) separates
+the two accuracy panels and reports both timing passes. It omits
+renderer peaks because no readings were available. The [December 17
+archive](../../website/src/pages/benchmarks/edition-1.astro) retains
+the original results and downloads. See the [website guide](../website.md)
+for verification. Publishing the benchmark and publishing the separate
+article each require a decision.
 
 ## Questions to answer
 

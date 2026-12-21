@@ -1,0 +1,449 @@
+---
+import { examples, series } from "../data/benchmark-examples.ts";
+import { views, workers } from "../data/evaluation.ts";
+import { state, states, stripPaths, visible } from "../data/coverage.ts";
+
+const initial = examples.findIndex((item) => item.id === "a05");
+const example = examples[initial]!;
+const rows = series[0]!;
+const width = examples.length * 5;
+---
+
+<figure id="examples" aria-labelledby="chart-title" data-series={JSON.stringify(series)}>
+  <div class="field">
+    <div class="toolbar">
+      <h2 id="chart-title">
+        <span>{examples.length}</span> values, five formats
+      </h2>
+      <label>
+        Sample
+        <select id="sample">
+          <option value="all">All values</option>
+          <optgroup label="Type">
+            <option value="person">People</option>
+            <option value="org">Organizations</option>
+            <option value="address">Addresses</option>
+          </optgroup>
+          <optgroup label="Language">
+            <option value="en">English</option>
+            <option value="de">German</option>
+            <option value="pl">Polish</option>
+          </optgroup>
+        </select>
+      </label>
+      <label>
+        Worker
+        <select id="worker">
+          {workers.map(({ id, label }) => (
+            <option value={id}>{label}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <p class="guide">
+      Each column follows one sensitive value. Select a mark or use the controls below to inspect
+      it.
+    </p>
+    <div class="grid" role="table" aria-label="Coverage counts by format" aria-live="polite">
+      <div class="head line" role="row">
+        <span role="columnheader">Format</span>
+        <span aria-hidden="true"></span>
+        {states.map((s, i) => (
+          <span role="columnheader" class={"s" + i}>
+            {s}
+          </span>
+        ))}
+      </div>
+      {views.map(({ label }, i) => {
+        const { counts, masks } = rows[i]!;
+        return (
+          <div class="line result" role="row">
+            <span role="rowheader">{label}</span>
+            <svg aria-hidden="true" viewBox={"0 0 " + width + " 24"} preserveAspectRatio="none">
+              {stripPaths(masks).map((d, j) => (
+                <path d={d} class={"s" + j} />
+              ))}
+              <rect
+                x={initial * 5 - 1}
+                y="-3"
+                width="7"
+                height="30"
+                fill="none"
+                stroke="white"
+                vector-effect="non-scaling-stroke"
+                stroke-width="1.5"
+              />
+            </svg>
+            {[counts.full, counts.partial, counts.missed].map((n, j) => (
+              <span role="cell" class={"s" + j}>
+                {n}
+              </span>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+  <figcaption>
+    <div class="picker">
+      <label>
+        Inspect a value
+        <select id="mention">
+          {examples.map(({ id, value, locale, role, before, after }, i) => (
+            <option
+              value={i}
+              data-role={role}
+              data-locale={locale}
+              data-before={before}
+              data-after={after}
+              data-value={value}
+              selected={i === initial}
+            >
+              {i + 1} · {value} ({locale}, {id})
+            </option>
+          ))}
+        </select>
+      </label>
+      <div class="arrows">
+        <button type="button" aria-label="Previous value">
+          ←
+        </button>
+        <button type="button" aria-label="Next value">
+          →
+        </button>
+      </div>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <pre><span>{example.before}</span><mark>{example.value}</mark><span>{example.after}</span></pre>
+      <dl>
+        {views.map(({ label }, i) => {
+          const mask = rows[i]!.masks[initial]!;
+          return (
+            <div>
+              <dt>{label}</dt>
+              <dd>
+                <strong>{states[state(mask)]}</strong>
+                <code>{visible(example.value, mask)}</code>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+    <p class="muted">
+      Each dot stands for a letter or digit Leshy covered. The remaining letters and digits were
+      exposed. These are annotations on the synthetic input. Leshy generates replacements in the
+      app.
+    </p>
+  </figcaption>
+</figure>
+<script>
+  import type { series } from "../data/benchmark-examples.ts";
+  import { state, states, stripPaths, visible } from "../data/coverage.ts";
+  const figure = document.querySelector<HTMLElement>("#examples")!;
+  const seriesData: typeof series = JSON.parse(figure.dataset.series!);
+  const worker = figure.querySelector<HTMLSelectElement>("#worker")!;
+  const mention = figure.querySelector<HTMLSelectElement>("#mention")!;
+  const sample = figure.querySelector<HTMLSelectElement>("#sample")!;
+  const options = Array.from(mention.options);
+  const rows = figure.querySelectorAll<HTMLElement>(".result");
+  const descriptions = figure.querySelectorAll("dd");
+  const excerpt = figure.querySelector("pre")!;
+  const updateExample = () => {
+    const index = mention.selectedIndex;
+    const { before, after, value } = mention.options[index]!.dataset;
+    excerpt.firstElementChild!.textContent = before!;
+    excerpt.querySelector("mark")!.textContent = value!;
+    excerpt.lastElementChild!.textContent = after!;
+    rows.forEach((row, i) => {
+      row.querySelector("rect")!.setAttribute("x", String(5 * index - 1));
+      const mask = seriesData[worker.selectedIndex]![i]!.masks[Number(mention.value)]!;
+      const dd = descriptions[i]!;
+      dd.querySelector("strong")!.textContent = states[state(mask)];
+      dd.querySelector("code")!.textContent = visible(value!, mask);
+    });
+  };
+  const updateWorker = () => {
+    rows.forEach((row, i) => {
+      const source = seriesData[worker.selectedIndex]![i]!.masks;
+      const masks = Array.from(mention.options, (option) => source[Number(option.value)]!);
+      row.querySelector("svg")!.setAttribute("viewBox", "0 0 " + masks.length * 5 + " 24");
+      const counts = states.map((_, j) => masks.filter((mask) => state(mask) === j).length);
+      const paths = stripPaths(masks);
+      row.querySelectorAll("path").forEach((path, j) => path.setAttribute("d", paths[j]!));
+      row.querySelectorAll('[role="cell"]').forEach((cell, j) => {
+        cell.textContent = String(counts[j]);
+      });
+    });
+    updateExample();
+  };
+  const choose = (index: number) => {
+    const length = mention.length;
+    mention.selectedIndex = (index + length) % length;
+    updateExample();
+  };
+  figure.querySelectorAll("button").forEach((button, i) => {
+    button.onclick = () => choose(mention.selectedIndex + (i === 0 ? -1 : 1));
+  });
+  rows.forEach((row) => {
+    const strip = row.querySelector("svg")!;
+    strip.onclick = (event) => {
+      const { left, width } = strip.getBoundingClientRect();
+      choose(
+        Math.min(
+          mention.length - 1,
+          Math.max(0, Math.floor(((event.clientX - left) / width) * mention.length)),
+        ),
+      );
+    };
+  });
+  const updateSample = () => {
+    const selected = mention.value;
+    const matches = options.filter(
+      ({ dataset }) =>
+        sample.value === "all" || dataset.role === sample.value || dataset.locale === sample.value,
+    );
+    mention.replaceChildren(...matches);
+    mention.value = matches.find((option) => option.value === selected)?.value ?? matches[0]!.value;
+    figure.querySelector("#chart-title span")!.textContent = String(matches.length);
+    updateWorker();
+  };
+  sample.onchange = updateSample;
+  worker.onchange = updateWorker;
+  mention.onchange = updateExample;
+  document.querySelector("#example-link")!.addEventListener("click", () => {
+    sample.value = "all";
+    worker.value = "gliner";
+    updateSample();
+    choose(options.findIndex((option) => option.defaultSelected));
+  });
+  updateSample();
+</script>
+<style>
+  figure {
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--border);
+    --pad: clamp(18px, 3vw, 40px);
+  }
+  .field {
+    background: var(--deep);
+    color: var(--on-deep);
+    padding: var(--pad);
+    border-radius: 18px 18px 0 0;
+  }
+  .toolbar,
+  .picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .toolbar {
+    gap: 16px 24px;
+  }
+  h2 {
+    margin-right: auto;
+    font-size: clamp(25px, 3vw, 36px);
+  }
+  .guide {
+    font-size: 16px;
+    color: var(--on-deep-muted);
+    margin: 8px 0 24px;
+    max-width: none;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 550;
+    min-width: 0;
+  }
+  .field select {
+    background: var(--deep);
+    color: var(--on-deep);
+    border-color: #648d84;
+    color-scheme: dark;
+  }
+  .s0 {
+    color: var(--on-deep-accent);
+  }
+  .s1 {
+    color: #ffd179;
+  }
+  .s2 {
+    color: #ff998b;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: minmax(160px, 17%) minmax(0, 1fr) repeat(3, 68px);
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    text-align: right;
+    font-size: 16px;
+    font-weight: 520;
+    border-top: 1px solid #ffffff24;
+  }
+  .line span:first-child {
+    text-align: left;
+  }
+  .head {
+    min-height: 36px;
+    font-size: 14px;
+    border: 0;
+  }
+  [role="cell"] {
+    font: 600 17px var(--mono);
+  }
+  svg {
+    width: 100%;
+    height: 26px;
+    cursor: crosshair;
+    overflow: visible;
+  }
+  path {
+    fill: currentColor;
+  }
+  figcaption {
+    padding: 26px var(--pad);
+  }
+  .picker {
+    gap: 8px;
+  }
+  .picker select {
+    max-width: min(360px, 100%);
+    min-width: 0;
+    text-overflow: ellipsis;
+  }
+  .arrows {
+    display: flex;
+    gap: 6px;
+  }
+  button {
+    width: 44px;
+    height: 44px;
+    font: 500 22px var(--sans);
+    color: var(--primary);
+    background: var(--card);
+    border: 1px solid var(--input);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button:hover {
+    background: var(--secondary);
+  }
+  pre {
+    margin: 20px 0;
+    padding: 16px;
+    background: var(--muted);
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 15px/1.6 var(--mono);
+  }
+  mark {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: 3px;
+    padding: 2px 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    font-size: 15px;
+  }
+  dt {
+    color: var(--muted-foreground);
+  }
+  code {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+  .muted {
+    font-size: 15px;
+    max-width: 90ch;
+    margin-top: 18px;
+  }
+  @media (max-width: 900px) {
+    .line {
+      grid-template-columns: 1fr repeat(3, 54px);
+      gap: 6px;
+      font-size: 14px;
+    }
+    .result {
+      padding: 10px 0;
+    }
+    .head span:empty {
+      display: none;
+    }
+    svg {
+      grid-row: 2;
+      grid-column: 1/-1;
+      height: 20px;
+    }
+    [role="cell"] {
+      font-size: 15px;
+    }
+    dl {
+      grid-template-columns: 1fr;
+    }
+    dl div {
+      display: grid;
+      grid-template-columns: 38% 1fr;
+      gap: 10px;
+    }
+    dd {
+      min-width: 0;
+    }
+    .picker {
+      align-items: end;
+    }
+    .picker label {
+      display: grid;
+      gap: 4px;
+      grid-template-columns: minmax(0, 1fr);
+      flex: 1;
+    }
+  }
+  @media (max-width: 520px) {
+    .toolbar label {
+      display: grid;
+      gap: 5px;
+      width: 100%;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .line {
+      grid-template-columns: 1fr repeat(3, 44px);
+      font-size: 12px;
+    }
+    .guide,
+    .muted,
+    dl,
+    pre {
+      font-size: 14px;
+    }
+    figcaption {
+      padding-block: 18px;
+    }
+    .arrows {
+      gap: 4px;
+    }
+    .picker {
+      flex-wrap: nowrap;
+    }
+  }
+  @media (scripting: none) {
+    label,
+    .arrows {
+      display: none;
+    }
+    .guide {
+      display: none;
+    }
+  }
+</style>
