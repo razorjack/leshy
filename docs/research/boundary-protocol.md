@@ -89,3 +89,19 @@ Evaluate the policies as written before inspecting those predictions.
 Check the fate of each new aligned whole miss, distinguishing full
 protection from partial coverage. Also track newly whole desktop misses
 including literal collisions, and exact, expanded and resegmented ranges.
+
+## Second follow-up
+
+After the caption screen, test whether requiring a second distinct
+technical classification with its own UI cue on the same line and
+no competing identity prediction on that line helps. The new pairs
+use the same 16 names and vary the preceding sentence to explain where
+the label came from. Each display now has two cues. A UI label can
+still carry an identity. Treat reductions in alarms as provisional.
+
+Also try completing an existing span from aligned proposals before the
+engine filters them, with and without requiring an overlapping prediction
+of the same type and exact score in the accepted original spans. Equal
+scores alone cannot establish common origin. Count newly covered unmarked
+text on positives and controls separately. Report unchanged control alarm
+counts alongside damage within already affected controls.

@@ -75,25 +75,25 @@ export const challenge = (): Case[] => {
 
 // A UI caption can itself be personal data. Cross the same field values
 // with documented sources so the key alone cannot determine the label.
+const captionValues = [
+  "Alex Marsh",
+  "Judith Schneider",
+  "Roman Forest",
+  "Miles Austin",
+  "Robin Green",
+  "Victor Young",
+  "Chart Builder",
+  "Atlas Search",
+  "Project Compass",
+  "Access Point",
+  "Quick Print",
+  "Remote Desktop",
+  "Power Tools",
+  "Sheet Music",
+  "Work Station",
+  "Office Space",
+];
 export const captions = (): Case[] => {
-  const values = [
-    "Alex Marsh",
-    "Judith Schneider",
-    "Roman Forest",
-    "Miles Austin",
-    "Robin Green",
-    "Victor Young",
-    "Chart Builder",
-    "Atlas Search",
-    "Project Compass",
-    "Access Point",
-    "Quick Print",
-    "Remote Desktop",
-    "Power Tools",
-    "Sheet Music",
-    "Work Station",
-    "Office Space",
-  ];
   const frames = [
     ['Invoice recipient copied into button: "~"', 'Disabled button: "~"'],
     [
@@ -106,7 +106,7 @@ export const captions = (): Case[] => {
     ['// account holder name\n tabLabel = "~"', '// translated navigation\n tabLabel = "~"'],
   ];
   const rows: Case[] = [];
-  for (const [i, name] of values.entries())
+  for (const [i, name] of captionValues.entries())
     for (const [j, pair] of frames.entries()) {
       for (const [side, line] of pair.entries()) {
         for (const [format, input] of Object.entries({
@@ -120,6 +120,41 @@ export const captions = (): Case[] => {
             format,
             id: [i, j, side, format].join("/"),
             gold: side ? [] : [{ start, end: start + name.length, type: i < 6 ? "person" : "org" }],
+          });
+        }
+      }
+    }
+  return rows;
+};
+
+export const pairedCaptions = (): Case[] => {
+  const frames = [
+    ["button ~ in panel Alert Settings", "This button displays the account holder."],
+    ['menu item "~" beside command Clear Filters', "Menu entries use each recipient's full name."],
+    ["tab ~ | shortcut Next Page", "Each tab is named after the supplier."],
+    ['{"caption":"~","tooltip":"Close Account"}', "The caption is the customer name."],
+    ["panel ~ contains button View Order", "Panels show the vendor's legal name."],
+    ["dialog ~, toggle Read Only", "The title is taken from the payee field."],
+  ] as const;
+  const rows: Case[] = [];
+  for (const [i, name] of captionValues.entries())
+    for (const [j, [line, note]] of frames.entries()) {
+      for (const sensitive of [false, true]) {
+        const prefix = (sensitive ? note : "All labels are static translation strings.") + "\n";
+        const text = prefix + line.replace("~", name);
+        for (const [format, input] of Object.entries({
+          plain: text,
+          block: paint(text),
+          target: prefix + line.replace("~", paint(name)),
+        })) {
+          const start = input.indexOf(name);
+          rows.push({
+            input,
+            format,
+            id: [i, j, sensitive, format].join("/"),
+            gold: sensitive
+              ? [{ start, end: start + name.length, type: i < 6 ? "person" : "org" }]
+              : [],
           });
         }
       }

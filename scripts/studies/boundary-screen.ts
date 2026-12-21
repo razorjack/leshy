@@ -16,6 +16,7 @@ import {
   combine,
   complete,
   contextualPrune,
+  interfacePair,
   prune,
   reinforce,
   type Vote,
@@ -114,6 +115,10 @@ const changes = (row: Case, a: Audit, b: Audit, aligned: Audit) => {
     lost: delta.lost,
     gained: delta.gained,
     damaged: delta.visibleDamaged,
+    positiveDamage: row.gold.length ? delta.visibleDamaged : 0,
+    controlDamage: row.gold.length ? 0 : delta.visibleDamaged,
+    damagedControls: +(!row.gold.length && !!delta.visibleDamaged),
+    damagedPositives: +(!!row.gold.length && !!delta.visibleDamaged),
     restored: delta.visibleRestored,
     fixed: mapping.sameRange,
     churn: mapping.sameRangeChanged,
@@ -197,7 +202,22 @@ const main = async () => {
             source: "semantic",
           }),
         }));
-        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "1") {
+        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "2") {
+          arms.delete("visible");
+          const raw = restore(input, e.aligned);
+          const paired = interfacePair(input, old, votes);
+          const supported = raw.filter((s) =>
+            old.some(
+              (h) => s.type === h.type && s.score === h.score && h.start < s.end && h.end > s.start,
+            ),
+          );
+          arms.set("completion", complete(input, old, aligned));
+          arms.set("raw", complete(input, old, raw));
+          arms.set("supported", complete(input, old, supported));
+          arms.set("context", contextualPrune(input, old, votes));
+          arms.set("twoCues", paired);
+          arms.set("together", complete(input, paired, supported));
+        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "1") {
           arms.delete("visible");
           const completion = complete(input, old, aligned);
           const agreed = aligned.filter((s) =>

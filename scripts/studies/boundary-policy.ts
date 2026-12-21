@@ -156,3 +156,34 @@ export const contextualPrune = (input: string, old: Span[], votes: Vote[]) => {
     return !cue.test(prefix);
   });
 };
+
+// A second interface label must have its own cue on the same line.
+// Count only distinct phrases and veto conflicting identity evidence.
+export const interfacePair = (input: string, old: Span[], votes: Vote[]) => {
+  const kept = new Set(contextualPrune(input, old, votes));
+  if (kept.size === old.length) return old;
+  const tags = votes.filter(
+    (v) =>
+      v.technical &&
+      v.score >= 0.5 &&
+      cue.test(unstyled(input.slice(0, v.start))) &&
+      /^[\p{L}\p{M}]+(?:[ -][\p{L}\p{M}]+){1,3}$/u.test(unstyled(input.slice(v.start, v.end))),
+  );
+  return old.filter((s) => {
+    if (kept.has(s)) return true;
+    const here = tags.find((v) => v.start <= s.start && v.end >= s.end);
+    if (!here) return true;
+    const start = input.lastIndexOf("\n", s.start) + 1;
+    const newline = input.indexOf("\n", s.end);
+    const end = newline === -1 ? input.length : newline;
+    if (votes.some((v) => !v.technical && v.start < end && v.end > start)) return true;
+    const text = unstyled(input.slice(here.start, here.end)).toLowerCase();
+    return !tags.some(
+      (v) =>
+        v.start >= start &&
+        v.end <= end &&
+        (v.end <= here.start || v.start >= here.end) &&
+        unstyled(input.slice(v.start, v.end)).toLowerCase() !== text,
+    );
+  });
+};

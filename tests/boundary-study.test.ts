@@ -9,9 +9,10 @@ import {
   combine,
   complete,
   contextualPrune,
+  interfacePair,
   prune,
 } from "../scripts/studies/boundary-policy.ts";
-import { captions, challenge } from "../scripts/studies/boundary-challenge.ts";
+import { captions, challenge, pairedCaptions } from "../scripts/studies/boundary-challenge.ts";
 
 const person = (text: string, start = 0): Span => ({
   start,
@@ -159,6 +160,30 @@ it("pairs technical and sensitive captions without changing the displayed value"
       const mark = row.gold[0]!;
       expect(mark.start).toBeGreaterThanOrEqual(0);
       expect(control.input).toContain(row.input.slice(mark.start, mark.end));
+      expect(control.gold).toHaveLength(0);
+    }
+});
+
+it("requires a distinct cue on the same line and respects an identity vote", () => {
+  for (const join of [" in panel ", "\npanel ", " alongside "]) {
+    const input = "button Rendering Options" + join + "Review Settings";
+    const s = { ...person("Rendering Options", 7), score: 0.51 };
+    const second = person("Review Settings", input.indexOf("Review"));
+    const votes = [vote(s, true), vote(second, true)];
+    expect(interfacePair(input, [s], votes)).toEqual(join === " in panel " ? [] : [s]);
+    expect(interfacePair(input, [s], [...votes, vote(second, false)])).toEqual([s]);
+  }
+});
+
+it("changes provenance without changing the displayed line in paired captions", () => {
+  const rows = pairedCaptions();
+  expect(new Set(rows.map((r) => r.id)).size).toBe(576);
+  for (let i = 0; i < rows.length; i += 6)
+    for (let j = 0; j < 3; j++) {
+      const control = rows[i + j]!,
+        row = rows[i + j + 3]!;
+      expect(row.input.split("\n")[1]).toBe(control.input.split("\n")[1]);
+      expect(row.gold[0]!.start).toBeGreaterThan(row.input.indexOf("\n"));
       expect(control.gold).toHaveLength(0);
     }
 });
