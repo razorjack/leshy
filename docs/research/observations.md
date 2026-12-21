@@ -3706,3 +3706,19 @@ changed 82 controls. Report how many distinct values a proposed
 repair touches, including on panels where no regressions appear.
 Both comparisons use authored synthetic controls. Test on new
 incident types before inferring how often this happens in use.
+
+## December 21 · Changing the label on a record
+
+The [cue experiment](context-cues.md) held a sentence fixed and
+changed a record type to give the same words a different meaning.
+With both supplementary readings, Nym Small recovered 30 whole misses
+when the type was on a different line. Every matching technical
+control became a new alarm. When the type was inline, the same
+strategy recovered 52 and left 44 matching controls clean. The
+additional readings gained 48 successful pairs and lost one, all
+inline. A successful pair requires coverage and a clean control.
+The number of successful pairs changed from 119 to 166 of 1,152.
+GLiNER X-Small succeeded on six. All workers struggled with these
+deliberate homonyms. A useful follow-up would vary the size of the
+local input, retaining adjacent type information without changing
+the target sentence or acceptance criteria.

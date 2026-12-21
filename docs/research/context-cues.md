@@ -27,3 +27,61 @@ Group positions separately. Only the inline condition lets the
 additional line reading see the type. The full model always sees
 the type. Changing lines also changes punctuation, tokenization or
 order, so this is a behavioral comparison.
+
+## Results
+
+All four Electron workers returned valid results on all 1,152 pairs.
+The [paired counts](context-cues.csv) use the frozen protocol from
+`8c326f4`. A whole miss leaves the identity exposed. A pair succeeds
+when its positive has neither a whole nor a partial miss and the
+control stays clean. A strict success also leaves unmarked visible
+text in the positive alone.
+
+| Worker                                | Whole | Partial | Changed controls | Successful pairs | Strict successes |
+| ------------------------------------- | ----: | ------: | ---------------: | ---------------: | ---------------: |
+| GLiNER X-Small                        |   576 |      13 |              628 |                6 |                5 |
+| Nym Small trial 147                   |   533 |      95 |              457 |              119 |              119 |
+| Plus person reading                   |   483 |      50 |              502 |              134 |              134 |
+| Plus person and organization readings |   451 |      50 |              502 |              166 |              166 |
+
+Changing only the placement of the record type gives a different
+picture of the extra readings. Each row has 288 pairs.
+
+| Type location       | Trial 147 successes | Both readings | Whole misses recovered | Matching controls newly changed |
+| ------------------- | ------------------: | ------------: | ---------------------: | ------------------------------: |
+| Same line           |                  61 |           108 |                     52 |                               5 |
+| Immediately above   |                  35 |            35 |                      7 |                               7 |
+| Immediately below   |                   5 |             5 |                     12 |                              12 |
+| Eight lines earlier |                  18 |            18 |                     11 |                              11 |
+
+Every one of the 30 additional whole recoveries outside the inline
+condition came with a new alarm on the corresponding control.
+The sentence seen in isolation is identical for both sides. The
+full-document predictions can still affect which local proposals
+are accepted. On the same line, the extra readings won 48 pairs and
+lost one. Of the 52 whole recoveries, 44 matching controls stayed
+clean, five became alarms and three were already alarms. The
+organization addition alone won 32 pairs across ten values and
+31 value and frame combinations. Of those wins, 31 involved color.
+
+On plain text GLiNER left 11 of 576 positives wholly exposed but
+changed 559 controls. With color it left 565 of 576 positives wholly
+exposed and changed 69 controls, of which only 16 touched the label.
+Nym trial 147 had 137 and 396 whole misses respectively. Six of
+GLiNER's pairs changed from failures under Nym to successes. All six
+involved the same value. The low success rates concern difficult
+homonyms. Choosing to redact a possible person on both sides can
+be reasonable when the type declaration is untrusted. These counts
+do not establish the correct product policy.
+
+Use the [context worker recipe](context-results.md#reproduction)
+with suite `cues` and models `nym-cache`, `nym-line`, `nym-context`
+and `gliner`. Save each pass as `$dir/cues-$model.json`. Run the
+following in a shell with brace expansion. The first file supplies
+the reference for the subsequent files in each call.
+
+```sh
+node scripts/studies/context-cue-report.ts "$dir/cues-nym-cache.json" \
+  "$dir/cues-"{nym-cache,nym-line,nym-context,gliner}.json
+node scripts/studies/context-cue-report.ts "$dir/cues-nym-line.json" "$dir/cues-nym-context.json"
+```
