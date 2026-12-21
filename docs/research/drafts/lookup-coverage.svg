@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="418" viewBox="0 0 876 418" role="img" aria-labelledby="title desc">
+<title id="title">Coverage before and after the resolver on terminal-styled blocks</title>
+<desc id="desc">The original GLiNER adapter mostly found fragments. Reusing the same scores with the corrected word lookup recovered most entire names. Counts are shown for each stage.</desc>
+<rect width="876" height="418" fill="white"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#16293a">
+<text x="22" y="31" font-size="18" font-weight="bold">Replication · 447 mentions per row</text>
+<rect x="638" y="19" width="12" height="12" fill="#006b60"/><text x="656" y="31">Full</text>
+<rect x="714" y="19" width="12" height="12" fill="#e1bb69"/><text x="732" y="31">Partial</text>
+<rect x="790" y="19" width="12" height="12" fill="#8d3e2d"/><text x="808" y="31">Whole</text>
+<path d="M22 51H854 M22 171H854 M22 291H854" stroke="#cdd7dc"/>
+<text x="22" y="76" font-weight="bold">GLiNER X-Small · original lookup</text>
+<text x="22" y="106">Adapter</text>
+<rect x="102.00" y="90" width="18.26" height="21" fill="#006b60"/>
+<text text-anchor="end" x="686" y="106">16</text>
+<rect x="120.26" y="90" width="460.94" height="21" fill="#e1bb69"/>
+<text text-anchor="end" x="762" y="106">404</text>
+<rect x="581.19" y="90" width="30.81" height="21" fill="#8d3e2d"/>
+<text text-anchor="end" x="838" y="106">27</text>
+<text x="22" y="140">Final</text>
+<rect x="102.00" y="124" width="34.23" height="21" fill="#006b60"/>
+<text text-anchor="end" x="686" y="140">30</text>
+<rect x="136.23" y="124" width="402.75" height="21" fill="#e1bb69"/>
+<text text-anchor="end" x="762" y="140">353</text>
+<rect x="538.98" y="124" width="73.02" height="21" fill="#8d3e2d"/>
+<text text-anchor="end" x="838" y="140">64</text>
+<text x="22" y="196" font-weight="bold">GLiNER X-Small · corrected lookup</text>
+<text x="22" y="226">Adapter</text>
+<rect x="102.00" y="210" width="500.87" height="21" fill="#006b60"/>
+<text text-anchor="end" x="686" y="226">439</text>
+<rect x="602.87" y="210" width="2.28" height="21" fill="#e1bb69"/>
+<text text-anchor="end" x="762" y="226">2</text>
+<rect x="605.15" y="210" width="6.85" height="21" fill="#8d3e2d"/>
+<text text-anchor="end" x="838" y="226">6</text>
+<text x="22" y="260">Final</text>
+<rect x="102.00" y="244" width="496.31" height="21" fill="#006b60"/>
+<text text-anchor="end" x="686" y="260">435</text>
+<rect x="598.31" y="244" width="4.56" height="21" fill="#e1bb69"/>
+<text text-anchor="end" x="762" y="260">4</text>
+<rect x="602.87" y="244" width="9.13" height="21" fill="#8d3e2d"/>
+<text text-anchor="end" x="838" y="260">8</text>
+<text x="22" y="316" font-weight="bold">Nym Small · trial 147</text>
+<text x="22" y="346">Adapter</text>
+<rect x="102.00" y="330" width="366.24" height="21" fill="#006b60"/>
+<text text-anchor="end" x="686" y="346">321</text>
+<rect x="468.24" y="330" width="37.65" height="21" fill="#e1bb69"/>
+<text text-anchor="end" x="762" y="346">33</text>
+<rect x="505.89" y="330" width="106.11" height="21" fill="#8d3e2d"/>
+<text text-anchor="end" x="838" y="346">93</text>
+<text x="22" y="380">Final</text>
+<rect x="102.00" y="364" width="386.78" height="21" fill="#006b60"/>
+<text text-anchor="end" x="686" y="380">339</text>
+<rect x="488.78" y="364" width="38.79" height="21" fill="#e1bb69"/>
+<text text-anchor="end" x="762" y="380">34</text>
+<rect x="527.57" y="364" width="84.43" height="21" fill="#8d3e2d"/>
+<text text-anchor="end" x="838" y="380">74</text>
+</g></svg>
