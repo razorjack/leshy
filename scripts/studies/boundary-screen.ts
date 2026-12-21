@@ -19,6 +19,7 @@ import {
   interfacePair,
   extendKnown,
   commandPrune,
+  corroborate,
   repeatExtension,
   tailPrune,
   prune,
@@ -206,7 +207,18 @@ const main = async () => {
             source: "semantic",
           }),
         }));
-        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "4") {
+        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "5") {
+          arms.delete("visible");
+          const original = restore(input, e.original);
+          const raw = restore(input, e.aligned);
+          const proposals = restore(view.text, visible).map(view.project);
+          const filter = (lower: boolean) =>
+            corroborate(old, tailPrune(input, old, original, lower), proposals, votes);
+          const guarded = filter(true);
+          arms.set("veto", filter(false));
+          arms.set("guarded", guarded);
+          arms.set("guardedKnown", extendKnown(input, guarded, raw));
+        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "4") {
           arms.delete("visible");
           const original = restore(input, e.original);
           const raw = restore(input, e.aligned);

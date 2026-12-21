@@ -256,3 +256,51 @@ export const tails = (): Case[] => {
     }
   return rows;
 };
+
+export const locations = (): Case[] => {
+  const pairs = [
+    ["reading", "reading"],
+    ["split", "split"],
+    ["nice", "nice"],
+    ["mobile", "mobile"],
+    ["bath", "ready"],
+    ["boston", "retrying"],
+    ["berlin", "removed"],
+    ["essen", "angelegt"],
+    ["zug", "abgeschlossen"],
+    ["münchen", "gelöscht"],
+    ["savannah", "pending"],
+    ["victoria", "offline"],
+  ];
+  const formats = [
+    ["dispatch for ", "thread state "],
+    ["customer moved to ", "worker is "],
+    ["recipient location: ", "job state: "],
+    ["destination=", "phase="],
+    ["versandt nach ", "vorgang "],
+    ["office | ", "process | "],
+  ] as const;
+  const rows: Case[] = [];
+  for (const [i, pair] of pairs.entries())
+    for (const [j, layout] of formats.entries()) {
+      for (const [side, value] of pair.entries()) {
+        const prefix = layout[side]!;
+        for (const [format, head] of Object.entries({
+          plain: "DEBUG " + prefix,
+          level: paint("DEBUG") + " " + prefix,
+          context: paint("DEBUG") + " " + paint("sync") + " " + prefix,
+          prefix: "DEBUG " + paint(prefix),
+        })) {
+          rows.push({
+            id: [i, j, side, format].join("/"),
+            format,
+            input: head + value + ".",
+            gold: side
+              ? []
+              : [{ start: head.length, end: head.length + value.length, type: "address" }],
+          });
+        }
+      }
+    }
+  return rows;
+};

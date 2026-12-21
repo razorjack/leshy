@@ -139,3 +139,14 @@ that upper bound. Also test limiting this to one lowercase word and
 a period, and combining that version with known and repeated extensions.
 Exercise address endings and ordinary terminal messages in a new small
 stress suite. Do not extrapolate to other tokenizers.
+
+## Fifth follow-up
+
+After seeing the address failures, require a technical prediction on
+the ending, no overlapping identity vote and no overlapping ordinary
+proposal on the unstyled text. Count even weak proposals before the
+engine filters them, using each detector's adapter threshold. Compare
+this veto on both versions of tail suppression and pair the lowercase
+version with the known-name extension. Test previously unused place
+names including homonyms in six new log frames. These are exploratory
+tests of a heuristic using the same model with different inputs.

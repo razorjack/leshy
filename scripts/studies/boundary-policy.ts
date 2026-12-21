@@ -268,3 +268,13 @@ export const tailPrune = (input: string, old: Span[], original: Span[], conserva
     );
   });
 };
+
+export const corroborate = (old: Span[], kept: Span[], visible: Span[], votes: Vote[]) => {
+  const retained = new Set(kept);
+  return old.filter((s) => {
+    if (retained.has(s)) return true;
+    const overlaps = (h: Vote | Span) => h.start < s.end && h.end > s.start;
+    if (visible.some(overlaps) || votes.some((v) => !v.technical && overlaps(v))) return true;
+    return !votes.some((v) => v.technical && overlaps(v));
+  });
+};

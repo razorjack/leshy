@@ -12,6 +12,7 @@ import {
   interfacePair,
   extendKnown,
   commandPrune,
+  corroborate,
   repeatExtension,
   tailPrune,
   prune,
@@ -247,4 +248,13 @@ it("checks exact ownership before suppressing an address beyond the grid", () =>
   expect(tailPrune(input, [s], [], true)).toEqual([s]);
   expect(tailPrune(input + " extra words", [s], [s], true)).toEqual([s]);
   expect(tailPrune(input + " extra".repeat(300), [s], [s], false)).toEqual([s]);
+});
+
+it("vetoes removal on even a weak overlapping prediction of an identity", () => {
+  const s = person("running.", 5),
+    v = vote(s, true);
+  expect(corroborate([s], [], [], [v])).toEqual([]);
+  expect(corroborate([s], [], [], [])).toEqual([s]);
+  expect(corroborate([s], [], [{ ...s, score: 0.25 }], [v])).toEqual([s]);
+  expect(corroborate([s], [], [], [v, vote(s, false)])).toEqual([s]);
 });
