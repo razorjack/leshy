@@ -100,6 +100,45 @@ all formats and the paired transitions to Nym. Count each historical
 placement and keep the two panels separate. No threshold selection
 on either panel. These are familiar incidents, not blind evidence.
 
+The [first panel](independent.csv) and [second panel](sealed.csv) each
+include 864 controls. Count 2,061 and 1,341 rendered mentions
+respectively. We committed the settings at `2f62ba7`. All default
+counts reconcile with the [earlier replay](../coordinates/README.md).
+
+| Policy          | Person / organization / address | First alarms | First whole | Second alarms | Second whole |
+| --------------- | ------------------------------- | -----------: | ----------: | ------------: | -----------: |
+| Original GLiNER | Defaults                        |          406 |         593 |           340 |          268 |
+| Original GLiNER | 0.75 each                       |           28 |       1,223 |            21 |          610 |
+| Original GLiNER | 0.60 / 0.75 / 0.55              |          141 |         895 |            74 |          455 |
+| Aligned GLiNER  | Defaults                        |          429 |         181 |           319 |           86 |
+| Aligned GLiNER  | 0.75 each                       |           36 |       1,108 |            21 |          554 |
+| Aligned GLiNER  | 0.50 / 0.80 / 0.65              |          153 |         539 |            79 |          315 |
+| Nym Small       | All three fits kept defaults    |           86 |         670 |             3 |          442 |
+
+With one shared cutoff, Nym left fewer mentions wholly exposed on
+both panels. With per-label cutoffs, aligned GLiNER left fewer on
+both, but the cost varied. The first panel exceeded the cap at
+153/864 (17.7%). The second stayed under it at 79/864 (9.1%).
+Nym changed only 3/864 (0.35%) on the second. A common ceiling
+still allowed very different levels of technical damage.
+
+**The GLiNER advantage with per-label thresholds depended on the
+highlighted values.** Relative to Nym, aligned GLiNER had 23 and 13
+more whole misses in plain text, one and three fewer on whole blocks,
+and 153 and 137 fewer under individual highlighting. Omitting that
+last format changes the preferred policy on both panels. We do not
+know how often users paste these formats.
+
+For example, the second panel had 71 versus 74 whole misses on
+whole blocks. Switching from aligned GLiNER to Nym recovered 49 and
+introduced 52. Of the 52, 51 had previously been fully covered. A
+three-mention difference in totals hides 101 changes of state across
+the whole-miss boundary. The two-letter columns in the transfer files
+give the row policy first and Nym second. C, P and W denote covered,
+partial and whole. The other change counts compare the policy with
+its own default. The results are deterministic replays, with no new
+independent incidents.
+
 ## Reproduction
 
 Run at this study's revision using Node 24.18.0 on macOS arm64 with
@@ -115,6 +154,16 @@ dir=$(mktemp -d .benchmark/budgets.XXXXXX)
 node scripts/studies/budget-capture.ts budget "$dir/budget.json"
 node scripts/studies/budget-replay.ts "$dir/budget.json" "$dir"
 node scripts/studies/budget-fit.ts "$dir/budget.json" "$dir"
+```
+
+For each historical panel use the corresponding paired GLiNER capture
+and Nym trace from the [coordinate replay](../coordinates/README.md#verification-and-reproduction).
+Set `suite` to `independent` or `sealed`. The latter requires the
+original panel under `LESHY_SEALED_PANEL`. No incident text is exported.
+
+```sh
+node scripts/studies/budget-transfer.ts "$dir" "$suite" "$dir/pair.jsonl" "$n"
+npm run test -- tests/alarm-budget.test.ts
 ```
 
 The two formats overlapping the older Electron incident runs gave
