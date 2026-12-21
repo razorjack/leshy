@@ -253,6 +253,18 @@ button:focus-visible {
   }
 }
 
+.desktop .pane {
+  --inset: 0.875rem;
+}
+
+.desktop .pane-top {
+  height: 3.25rem;
+}
+
+.desktop .pane-bottom {
+  height: 2.5rem;
+}
+
 .empty-state {
   @apply grid place-items-center text-center font-sans text-sm text-muted-foreground;
   grid-template-rows: 1fr auto 1fr;

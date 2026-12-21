@@ -22,8 +22,8 @@
 
 <svelte:window onkeydown={onShortcut} />
 
-<div class="workspace">
-  <header class="flex items-center justify-between gap-2" class:desktop>
+<div class="workspace" class:desktop>
+  <header class="flex items-center justify-between gap-2">
     {#if desktop}
       <h1 class="sr-only">Leshy</h1>
     {:else}
@@ -87,7 +87,16 @@
     height: clamp(4.25rem, 9.5vh, 5.25rem);
   }
 
-  header.desktop {
+  .workspace.desktop {
+    --gutter: 1rem;
+  }
+
+  .desktop header > div,
+  .desktop main {
+    gap: 0.75rem;
+  }
+
+  .desktop header {
     /* The available rectangle excludes window buttons on either edge. On macOS,
        titlebar-area-x already includes spacing after the traffic lights and is
        measured from the window edge, so the workspace gutter must not add to it. */
@@ -98,20 +107,25 @@
     top: 0;
     z-index: 1;
     background: var(--background);
-    height: max(3.5rem, env(titlebar-area-height, 64px));
+    height: max(3.25rem, env(titlebar-area-height, 52px));
     flex-shrink: 0;
     -webkit-app-region: drag;
   }
 
-  header.desktop :global(button),
-  header.desktop :global(.switcher),
-  :global(body:has([data-slot="dialog-overlay"])) header.desktop {
+  .desktop header :global(button),
+  .desktop header :global(.switcher),
+  :global(body:has([data-slot="dialog-overlay"])) .desktop header {
     -webkit-app-region: no-drag;
   }
 
   footer {
     min-height: clamp(2.875rem, 6.5vh, 3.75rem);
     padding: 0.6rem 0.25rem;
+  }
+
+  .desktop footer {
+    min-height: 2.5rem;
+    padding-block: 0.375rem;
   }
 
   kbd {

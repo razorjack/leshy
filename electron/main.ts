@@ -95,7 +95,7 @@ const lockDown = (): void => {
 // Match the workspace and muted text in app.css before the renderer sets its theme.
 const darkControls = { color: "#0c1112", symbolColor: "#9fafaf" };
 const lightControls = { color: "#f3f6f5", symbolColor: "#546661" };
-const titleBarHeight = 64;
+const titleBarHeight = 52;
 
 // Electron reports the page's theme-color in uppercase. The page updates it for
 // both manual theme selection and changes to the system preference.
@@ -110,7 +110,7 @@ const syncWindowControls = (window: BrowserWindow): void => {
 
 const createWindow = (): BrowserWindow => {
   const controls = nativeTheme.shouldUseDarkColors ? darkControls : lightControls;
-  const placement = loadPlacement({ width: 1100, height: 820 });
+  const placement = loadPlacement({ width: 1080, height: 780 });
   const window = new BrowserWindow({
     ...placement.bounds,
     minWidth: 560,
@@ -119,7 +119,7 @@ const createWindow = (): BrowserWindow => {
     backgroundColor: controls.color,
     titleBarStyle: "hidden",
     titleBarOverlay: { ...controls, height: titleBarHeight },
-    trafficLightPosition: { x: 18, y: titleBarHeight / 2 - 7 },
+    trafficLightPosition: { x: 16, y: titleBarHeight / 2 - 7 },
     // On Windows and Linux, Alt reveals the menu and accelerators stay active.
     autoHideMenuBar: true,
     show: false,
