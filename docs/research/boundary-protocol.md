@@ -123,3 +123,19 @@ to the contextual checks. Test each policy and both together. Add a
 palette stress test before running them. It includes technical-looking
 trading names and built-in commands named after people. These are
 deliberate counterexamples to the proposed assumptions.
+
+## Fourth follow-up
+
+Three remaining partial mentions in the supported replay share a single
+December 20 transcript. Test enlarging a detected person to a complete
+individually styled name when the visible pipeline returns the same
+name twice. Combine this with supported additions. This is a retrospective
+repair designed with the failure visible.
+
+On development controls some false address matches ended outside the
+token-emitting grid. In uncondensed single-window inputs, count each ESC
+as a skipped word. Test dropping an exact address prediction outside
+that upper bound. Also test limiting this to one lowercase word and
+a period, and combining that version with known and repeated extensions.
+Exercise address endings and ordinary terminal messages in a new small
+stress suite. Do not extrapolate to other tokenizers.

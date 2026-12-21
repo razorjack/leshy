@@ -19,6 +19,8 @@ import {
   interfacePair,
   extendKnown,
   commandPrune,
+  repeatExtension,
+  tailPrune,
   prune,
   reinforce,
   type Vote,
@@ -204,7 +206,23 @@ const main = async () => {
             source: "semantic",
           }),
         }));
-        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "3") {
+        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "4") {
+          arms.delete("visible");
+          const original = restore(input, e.original);
+          const raw = restore(input, e.aligned);
+          const repeated = repeatExtension(input, old, projected);
+          const supported = raw.filter((s) =>
+            old.some(
+              (h) => s.type === h.type && s.score === h.score && h.start < s.end && h.end > s.start,
+            ),
+          );
+          const narrow = tailPrune(input, old, original, true);
+          arms.set("tail", tailPrune(input, old, original, false));
+          arms.set("lower", narrow);
+          arms.set("repeat", repeated);
+          arms.set("rescue", complete(input, repeated, supported));
+          arms.set("selective", repeatExtension(input, extendKnown(input, narrow, raw), projected));
+        } else if (process.env.LESHY_BOUNDARY_FOLLOWUP === "3") {
           arms.delete("visible");
           const raw = restore(input, e.aligned);
           const known = extendKnown(input, old, raw);

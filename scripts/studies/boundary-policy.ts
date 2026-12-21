@@ -1,5 +1,8 @@
+import { followsStyle } from "../../src/core/detect/terminalStyle.ts";
+import { WordSplitter } from "../../src/core/detect/semantic/gliner/processor.ts";
+import { condense } from "../../src/core/detect/semantic/repeatedLines.ts";
 import { isInterfaceLabel } from "../../src/core/detect/operational.ts";
-import { isKnownPerson } from "../../src/core/detect/names.ts";
+import { isDisplayName, isKnownPerson } from "../../src/core/detect/names.ts";
 import { hasLegalForm } from "../../src/core/detect/companies.ts";
 import type { Span } from "../../src/core/types.ts";
 import { unstyled } from "../../src/core/detect/terminal.ts";
@@ -225,4 +228,43 @@ export const commandPrune = (input: string, old: Span[], votes: Vote[]) => {
       !isInterfaceLabel(unstyled(s.text), true) ||
       !votes.some((v) => v.technical && v.start === s.start && v.end === s.end),
   );
+};
+
+export const repeatExtension = (input: string, old: Span[], visible: Span[]) => {
+  const names = visible.filter(
+    (s) =>
+      s.type === "person" &&
+      !s.name &&
+      followsStyle(input, s.start) &&
+      input.startsWith("\x1b[", s.end) &&
+      isDisplayName(s.text),
+  );
+  return old.map((hit) => {
+    if (hit.type !== "person" || hit.source !== "semantic" || hit.name || hit.validated) return hit;
+    const full = names.find((n) => n.start <= hit.start && hit.end <= n.end && n.text !== hit.text);
+    if (!full || !names.some((n) => n !== full && n.text === full.text)) return hit;
+    if (old.some((h) => h !== hit && h.start < full.end && h.end > full.start)) return hit;
+    return full;
+  });
+};
+
+// On a single unchanged window, each emitted word can supply at most
+// one row. ESC alone gives a lower bound on the number of skipped words.
+export const tailPrune = (input: string, old: Span[], original: Span[], conservative: boolean) => {
+  if (!input.includes("\x1b") || condense(input).text !== input) return old;
+  const words = Array.from(new WordSplitter().split(input), ([word, , end]) => ({ word, end }));
+  if (words.length > 250) return old;
+  const limit = words.length - words.filter(({ word }) => word === "\x1b").length;
+  return old.filter((s) => {
+    if (s.source !== "semantic" || s.type !== "address" || s.validated || s.name) return true;
+    if (conservative && !/^\p{Ll}+\.$/u.test(s.text)) return true;
+    return !original.some(
+      (h) =>
+        h.score === s.score &&
+        h.type === s.type &&
+        h.start === s.start &&
+        h.end === s.end &&
+        words.findIndex(({ end }) => end === h.end) >= limit,
+    );
+  });
 };

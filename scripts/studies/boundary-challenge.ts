@@ -204,3 +204,55 @@ export const palette = (): Case[] => {
   ] as const;
   return displayCases(names, 6, frames, "Built-in command palette.");
 };
+
+export const tails = (): Case[] => {
+  const names = [
+    "london",
+    "Paris",
+    "San Diego",
+    "łódź",
+    "zürich",
+    "Main Street",
+    "avenue de clichy",
+    "baker street",
+    "Oak Road 12",
+    "Rosenstraße 8",
+    "Nieuwe Kerkstraat",
+    "104 Grove Ln",
+  ];
+  const frames = [
+    ["Last known location: ", "job status: "],
+    ["The parcel arrived in ", "the task is now "],
+    ["Standort: ", "Menüpunkt wurde "],
+    ["Sent to ", "request "],
+    ["address=", "result="],
+    ["user lives at ", "upload "],
+  ] as const;
+  const rows: Case[] = [];
+  for (const [i, name] of names.entries())
+    for (const [j, pair] of frames.entries()) {
+      for (const [side, prefix] of pair.entries()) {
+        const value = side
+          ? ["completed", "aborted", "entfernt", "cancelled", "unknown", "skipped"][j]!
+          : name;
+        for (const [format, head] of Object.entries({
+          plain: "INFO ",
+          level: paint("INFO") + " ",
+          both: paint("INFO") + " " + paint("step") + " ",
+          prefix: "INFO " + paint(prefix),
+        })) {
+          const start = head + (format === "prefix" ? "" : prefix);
+          if (side && i) continue;
+          rows.push({
+            id: [i, j, side, format].join("/"),
+            format,
+            input: start + value + ".",
+            gold: side
+              ? []
+              : [{ start: start.length, end: start.length + value.length, type: "address" }],
+          });
+        }
+      }
+    }
+  return rows;
+};

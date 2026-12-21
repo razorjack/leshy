@@ -12,6 +12,8 @@ import {
   interfacePair,
   extendKnown,
   commandPrune,
+  repeatExtension,
+  tailPrune,
   prune,
 } from "../scripts/studies/boundary-policy.ts";
 import {
@@ -221,4 +223,28 @@ it("checks the existing interface grammar in addition to the competing prompt", 
       label === "Open File" ? [] : [s],
     );
   }
+});
+
+it("extends only an existing fragment of a repeated separately styled name", () => {
+  const text = "\x1b[34mMaria Smith\x1b[0m";
+  const input = text + " " + text;
+  const first = person("Maria", 5),
+    full = person("Maria Smith", 5);
+  const both = [full, person("Maria Smith", text.length + 6)];
+  expect(repeatExtension(input, [first], both)).toEqual([full]);
+  expect(repeatExtension(input, [first], [full])).toEqual([first]);
+  expect(repeatExtension(input, [], both)).toEqual([]);
+});
+
+it("checks exact ownership before suppressing an address beyond the grid", () => {
+  const input = "\x1b[36mINFO\x1b[0m done.";
+  const s = {
+    ...person("done.", input.indexOf("done.")),
+    type: "address" as const,
+    detector: "address",
+  };
+  expect(tailPrune(input, [s], [s], true)).toEqual([]);
+  expect(tailPrune(input, [s], [], true)).toEqual([s]);
+  expect(tailPrune(input + " extra words", [s], [s], true)).toEqual([s]);
+  expect(tailPrune(input + " extra".repeat(300), [s], [s], false)).toEqual([s]);
 });
