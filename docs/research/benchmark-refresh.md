@@ -6,9 +6,12 @@ The [Ryzen rerun](edition2/bridge.md) completed both historical
 sets with the original files and distinct cutoff policies. The
 [independent accuracy run](../evaluation/v2/README.md) and
 [application correctness checks](../evaluation/v2/application.md)
-are complete. The [quiet run](edition2/quiet.md) is prepared.
-Wait for the user's all-clear on shakuras before measuring latency
-and memory. Keep speed out of the accuracy tables until then.
+are complete. The [quiet runs](../evaluation/v2/timing.md) measured
+worker latency and native adapter speed and peak RSS in both orders.
+Report the edit breakdown and avoid ranking close native adapters.
+Omit renderer memory unless a separate validated measurement succeeds.
+Keep speed separate from accuracy. The website still needs an editorial
+review and a publication decision.
 
 Freeze the next comparison before
 any more detector tuning. Keep the [December 17 results](../evaluation/v1/README.md)

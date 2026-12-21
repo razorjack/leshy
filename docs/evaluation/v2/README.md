@@ -12,7 +12,7 @@ The experiment used the edition 1 adapters, original model files,
 [fixed cutoffs](../v1/runtime.csv) and current Leshy resolver. These
 are offline integrations. See the [application results](application.md)
 for Desktop, the browser demo and experimental Nym on these cases.
-[Quiet measurements](../../research/edition2/quiet.md) remain pending.
+See the [separate Ryzen timings](timing.md) for native adapters and workers.
 The [December 17 archive](../v1/README.md) remains unchanged.
 
 ## Plain text on the same 94 pairs
@@ -160,7 +160,7 @@ single-window classifiers were excluded by design.
 five views, repeated references, edits, corrections and fallback.
 The experimental Nym worker processed all 384 colored requests that
 its historical Small adapter failed. Keep the desktop default unchanged
-during evaluation. Measure speed and memory separately on an idle Ryzen.
+during evaluation. The [quiet runs](timing.md) measured latency and native process memory separately.
 These synthetic data do not determine the mix of formats users paste.
 
 ## Evidence and reproduction

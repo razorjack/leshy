@@ -4353,3 +4353,52 @@ each view, with nine new alarms and nine cleared. Nym changed four in
 each, with one new and one cleared. Reproduce from the
 [paired changes](../evaluation/v2/application-pairs.csv) and retain
 both directions when comparing future pipelines.
+
+## Equal-width edits can reverse window reuse
+
+The [Edition 2 timings](../evaluation/v2/timing.md) on shakuras showed
+a reversal within the same 96 edit scripts. On the first revision,
+`TRACE` to `DEBUG`, desktop GLiNER was faster on every sequence in
+both passes. On the other four revisions experimental Nym was faster
+every time. The median difference between paired requests was less
+than 55% of the difference between the two marginal medians in both
+passes. An aggregate speed ranking hides which edits benefit.
+
+GLiNER splits text into overlapping windows by word count and caches
+each window's text. Nym splits by token count and caches token IDs.
+Its tokenizer represents `TRACE` with one token and `DEBUG` with two.
+An edit can shift every downstream window in one pipeline while
+leaving the other's later windows unchanged.
+
+We tested this explanation on Voidray after inspecting the timings.
+We ran the same window and cache code with empty GLiNER predictions
+and zero Nym logits. Clearing both caches before each request caused
+four GLiNER calls and four or five Nym calls per input. Under normal
+reuse the first edit required one GLiNER call and four or five Nym
+calls. The later change from padded `DEBUG` to padded `TRACE a`
+required four GLiNER calls and one Nym call.
+
+For a separate control we primed fresh caches with the `DEBUG` revision
+of each log. We changed just those five characters, keeping the padding
+and suffix byte-identical. Each row describes 96 independent cache
+initializations on the same set of synthetic logs. Token counts exclude
+the unchanged padding and special tokens.
+
+| Replacement for `DEBUG` | Words | Nym tokens | GLiNER calls | Nym calls |
+| ----------------------- | ----: | ---------: | -----------: | --------: |
+| `ERROR`                 |     1 |          2 |            1 |         1 |
+| `TRACE`                 |     1 |          1 |            1 |       4–5 |
+| `A BUG`                 |     2 |          2 |            4 |         1 |
+| `A DBG`                 |     2 |          3 |            4 |       4–5 |
+
+The controls distinguish character width from segmentation. They
+demonstrate changes in cache reuse. We did not measure the latency of
+the four controls or isolate how much time each cache saved. Repeated
+filler can itself permit reuse. Repeat with varied suffixes, other
+positions and the caches disabled before generalizing to typical edits.
+The [correctness checks](../evaluation/v2/application.md) found identical
+responses with and without caching on the original scripts.
+
+Run `node scripts/edition2/edit-windows.ts` with the verified Nym Small
+assets to check the [counts](../evaluation/v2/edit-windows.csv). The
+script prints the header tokens. No inference runtime is required.

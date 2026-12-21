@@ -152,9 +152,13 @@ Both original Nym adapters failed ANSI alignment. The
 [application replay](../evaluation/v2/application.md) found that
 experimental Nym Small handled both colored views, tied GLiNER on
 plain whole misses and changed far fewer controls. Both shipped
-interfaces passed Keep and fallback checks. Next in the
-[edition 2 plan](benchmark-refresh.md), run the [quiet comparison](edition2/quiet.md)
-only after the user confirms shakuras is free. For the next quality
+interfaces passed Keep and fallback checks. The [quiet Ryzen runs](../evaluation/v2/timing.md)
+found that the faster desktop worker depended on the edit. The
+[cache controls](observations.md#equal-width-edits-can-reverse-window-reuse)
+separated word-count changes from token-count changes. Next in the
+[edition 2 plan](benchmark-refresh.md), review the tables for publication.
+Omit renderer peaks pending a [validated memory probe](edition2/quiet.md#renderer-memory).
+For the next quality
 study, isolate the [repeated-name type change](edition2/application.md#checking-the-repeated-name-in-a21)
 and Nym's partial losses in uncolored logs. Keep the original independent
 results frozen. If tuning on these cases,
@@ -163,8 +167,9 @@ intermediate integer products if investigating the remaining gap.
 
 For future throughput work, compare a long batch on each host with a
 split batch, including setup and transfer time. Keep both hosts' scores
-separate. Recheck [interactive edits](desktop-transfer.md#repeated-edits-in-electron)
-under quiet conditions before any product latency claim.
+separate. Extend the [interactive edits](desktop-transfer.md#repeated-edits-in-electron)
+with varied suffixes, edit positions and timed cache resets before
+generalizing to everyday use.
 
 ## Questions for a possible paper
 

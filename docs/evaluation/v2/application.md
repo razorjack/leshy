@@ -148,8 +148,8 @@ and required review again after an edit.
   and [verified score archive](application.json.gz)
 - [Complete scores](application.csv), [paired changes](application-pairs.csv),
   [adapter comparisons](application-adapters.csv) and [stability](application-stability.csv)
-- [Quiet performance plan](../../research/edition2/quiet.md) prepared
-  separately for Ryzen. No timing job has started.
+- [Separate Ryzen performance results](timing.md) and
+  [measurement protocol](../../research/edition2/quiet.md).
 
 Do not switch the default on alarm counts alone. Check Nym's new
 exposures on fresh uncolored logs and repeated names. If we tune on this panel,

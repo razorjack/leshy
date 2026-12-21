@@ -1,6 +1,8 @@
 # Edition 2 performance protocol
 
-**Prepared only.** Wait for an explicit all-clear for shakuras. A passing
+**Both passes completed on December 21, 2026.** See the
+[Ryzen results](../../evaluation/v2/timing.md). For any new run,
+wait for an explicit all-clear for shakuras. A passing
 idle check cannot detect every competing game or research job. Do not
 start a timer, background watcher or scheduled run in response to a
 passing check. Use the same Ryzen build and verified checkpoints as
@@ -56,7 +58,7 @@ of 192, 192, 192 and 576 requests. It returned runner digest
 `2e10b93885ed4189cab5eef219c4f4fee6d79d2332e2d452a82258b35a3baed0`
 and application report digest
 `3e77296da96fb44af9f58c1edcabba8c69bdc0b7945c8c670e4d4eb20224af2a`.
-The measurement path remains untested.
+Both passes used these digests.
 
 Expect 48 unique job IDs. Each pass has 12 native jobs and 12 app
 jobs. Pass B reverses the order of pass A. Record the printed runner
@@ -97,3 +99,65 @@ sample counts, nearest-rank median and p95 by workload and pass, and
 break edits down by revision. Report individual load and warmup samples.
 If the ordering reverses or variation between passes is as large as
 the difference, report the uncertainty and repeat before making a claim.
+
+## Recorded run
+
+Shakuras ran the [application build](application.md#reproduction-on-shakuras)
+with the frozen runner from `2025cb9`. The outer checkout reported
+`0740c6e`. The runner and application hashes above identify the code in
+the ignored build. The host ran Linux 7.3.9-300.fc45.x86_64 on an AMD
+Ryzen 9 5950X with 32 logical CPUs available. The governor read
+`performance` at observation points. Temperature readings were 48.375 °C
+before A, 77.125 °C between passes, 67.125 °C before resumption and
+55.125 °C after B. Power source, thermal warnings and competing activity
+beyond the user's all-clear and the recorded counters are unknown.
+
+Prefix `e2-quiet-01` completed 44 jobs. The idle check for
+`b-native-pii-large` failed before any measurement. The worker kept
+the failed attempt's log and stopped. A separate 15-second check
+observed 95.14% idle. Prefix `e2-quiet-02` resumed with that same job,
+then ran Newmean Small, GLiNER X-Small and rules. Each job repeated
+the normal idle check. The minimum accepted baseline was 95.247%.
+No timed attempt was replaced. For the native Small and Large jobs,
+pass B showed higher CPU activity and slower timings. Do not rank
+them against close alternatives without another quiet comparison.
+
+The [conditions table](../../evaluation/v2/timing-conditions.csv)
+reports preflight idle and aggregate busy percentages. Busy uses
+one minus the idle share of system CPU ticks between the last recorder
+sample at or before job start and the first at or after job end. This
+bracket includes loading and warmup and can extend beyond short runs.
+Load and free-memory extrema cover the full recorder lifetime. The
+system figures include the job itself.
+
+The [archive](../../evaluation/v2/timing.json.gz) contains all 48 job
+JSON objects ordered by start time. Each includes the unrounded
+durations in request order and a summary of the matching recorder log
+with its SHA-256, header, exit, sample count, time bounds, tick deltas
+and extrema. The raw logs, failed preflight and session recipe remain
+in the scratch build under `.benchmark/timings/`. The archive SHA-256
+is `21e28576b69c509941e10a9a87a374506bc376c2e0974c40cbddd39a51a459ef`.
+
+The [exporter](../../../scripts/edition2/timing-export.ts) reconstructs
+the corpus hashes, excluding pairs `b02` and `c01` only for native jobs.
+It verifies the application output digests against the correctness
+archive. For native jobs the worker checked individual hashes against
+the session 1 checkpoints. The exporter checks the two ordered output
+digests agree per adapter. It also checks schedule, baseline, host,
+versions, sample bounds and exits. CSVs round to three decimals after
+computing nearest ranks. Positive paired deltas mean Nym took less time.
+
+## Renderer memory
+
+The [runner](../../../e2e/edition2-quiet.ts) enumerated Linux process
+descendants through each thread's children file and looked for the
+exact argument `--type=renderer` before reading `VmHWM`. All 24 jobs
+returned empty arrays. Reading the recorder's own process files worked.
+We cannot distinguish missing descendants, a short-lived process,
+argument mismatch or a missing counter from these arrays.
+
+Before a memory rerun, obtain the Electron window's OS process ID
+directly and cross-check Chromium's process list against the live
+page. Require an unambiguous renderer and a positive peak in a smoke
+test for each runtime. Record failures separately. Keep the existing
+latency samples and report memory from a separate run if available.

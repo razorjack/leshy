@@ -1,0 +1,30 @@
+cache,stage,n,glinerMisses,nymMisses
+normal,original,84,4,5
+normal,original,12,4,4
+normal,word,54,1,5
+normal,word,42,1,4
+normal,width,96,1,1
+normal,one,96,4,1
+normal,nine,40,4,4
+normal,nine,56,4,5
+normal,undo,68,4,5
+normal,undo,12,4,4
+normal,undo,16,4,3
+reset,original,84,4,5
+reset,original,12,4,4
+reset,word,84,4,5
+reset,word,12,4,4
+reset,width,84,4,5
+reset,width,12,4,4
+reset,one,84,4,5
+reset,one,12,4,4
+reset,nine,85,4,5
+reset,nine,11,4,4
+reset,undo,84,4,5
+reset,undo,12,4,4
+control,ERROR,96,1,1
+control,TRACE,54,1,5
+control,TRACE,42,1,4
+control,A BUG,96,4,1
+control,A DBG,54,4,5
+control,A DBG,42,4,4
