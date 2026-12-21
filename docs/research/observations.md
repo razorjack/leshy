@@ -3683,3 +3683,26 @@ to test how the resolver derives repeat evidence from merged names.
 The placement comparison alone cannot isolate the cause. The linked
 report gives source offsets, control edits and the distinct opportunity
 counts for both pipelines.
+
+## December 21 · Local predictions and terminal names
+
+On the [matched context panels](context-results.md), Nym Small's
+token classifier supplied no winning person or company label for any
+whole miss. In isolation it predicted all 101 transfer person misses
+exactly. Four names accounted for the 101 cases. Forty-nine predictions
+fell below the extra reading's score cutoff and 52 lacked supporting
+evidence. The resolver alone cannot recover a prediction it never
+receives. A key substitution at fixed token count recovered 168 whole
+misses and introduced five, so document length alone cannot explain
+this behavior. The repeated log keys also change the nearest context.
+
+Adding an organization reading to the person reading recovered 41
+transfer whole misses across four companies and introduced three
+alarms on one technical label. The [GLiNER terminal proposal](context-style.md)
+also looked promising until tested on controls that began with given
+names. Neither earlier independent panel triggered that proposal.
+On fresh terminal cases it improved 180 positive documents and newly
+changed 82 controls. Report how many distinct values a proposed
+repair touches, including on panels where no regressions appear.
+Both comparisons use authored synthetic controls. Test on new
+incident types before inferring how often this happens in use.

@@ -66,3 +66,29 @@ and the [sealed protocol](sealed-protocol.md#reproduction). Use
 the narrow candidate with the same suite and batch directory or just
 the GLiNER trace. Use the same Electron command with suite `painted`
 and model `gliner-trace`. All results concern accuracy under shared load.
+
+## The known given name check did not transfer
+
+Reject the narrow proposal. The [paired results](style-name.csv)
+show why a regression panel with no triggered examples has limited
+value. All counts below use the frozen `known` mode. A touched input
+gets an extra proposal. The resolver can still discard it.
+
+| Suite       | Inputs | Touched | Changed results | Recovered whole | Newly safe | New alarms | Extra visible units damaged |
+| ----------- | -----: | ------: | --------------: | --------------: | ---------: | ---------: | --------------------------: |
+| Shift       |  5,760 |     231 |             231 |             231 |        231 |          0 |                           0 |
+| Incidents   |  2,304 |      58 |              50 |              53 |          6 |          0 |                           0 |
+| December 20 |  1,728 |       0 |               0 |               0 |          0 |          0 |                           0 |
+| December 21 |  1,728 |       0 |               0 |               0 |          0 |          0 |                           0 |
+| Painted     |  3,072 |     350 |             280 |             180 |        180 |         82 |                       1,281 |
+
+The 180 recoveries involve ten names. The 82 new alarms involve
+eight technical labels. A recognized first name can also begin a
+product or color name. Both broader variants recovered 264 whole
+misses at the cost of 116 new alarms. No variant lost a marked unit
+or changed the pseudonym of a retained range on this panel. The
+literal brackets lack the required ESC and cannot trigger the rule.
+The native engine replay reproduced all 3,072 original Electron
+records. A separate uninstrumented GLiNER worker agreed on every
+record as well. This isolates an intervention on the proposals after
+inference. It does not repair how the model tokenizes its input.

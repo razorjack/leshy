@@ -29,20 +29,16 @@ partial misses. On plain inputs it introduced 63 whole misses and
 recovered seven. This reinforces the [earlier comparison](desktop-transfer.md).
 Treat both opened panels as regression material from now on.
 
-1. Prioritize a new source of evidence for plain, unstructured text.
-   On development cases, trace the winning token label, competing
-   identity scores, adapter decisions, policy and resolver separately.
-   Include organizations and people. Test complete words, additional
-   context and controlled position changes. Compare against both
-   trial 147 and the frozen supplementary line reading. Keep the
-   opened incident pairs for regression only.
-2. Investigate GLiNER's tokenless words and the semantic filter's
-   treatment of style commands as separate problems. First verify
-   alignment from word mask to decoded source span. Then test a
-   projection that distinguishes a recognized SGR command from a
-   literal bracket in code. Keep label and syntax controls. Reject
-   lost marked positions, new clean alarms, extra mixed damage and
-   unexplained mapping changes even if the unsafe count falls.
+1. The [matched context study](context-results.md) traced both models
+   through the resolver. The Nym organization reading failed on a
+   technical control. Test whether a [paired record type](context-cues.md)
+   can expose a cost of removing surrounding evidence. For future
+   candidates, count silent misses and the extra work of review as
+   separate outcomes.
+2. The [terminal experiments](context-style.md) rejected both the
+   punctuation change and a narrower known-name repair. Keep technical
+   labels beginning with given names in future evaluations. Check how
+   often each rule actually fires before relying on a regression suite.
 3. Audit [linked name ownership](desktop-transfer.md#unchanged-boundaries-can-still-produce-different-pseudonyms)
    through terminal projection. Compare visible owners, component
    generation and retry behavior under at least two salts. Establish
