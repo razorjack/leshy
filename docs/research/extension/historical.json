@@ -1,0 +1,82 @@
+{
+  "version": "44.12.2",
+  "panels": [
+    {
+      "author": "old-shift-short",
+      "corpus": "7d911b2c0093c0d43dddc066132a2d9e583026c6b10bb56ecb753fb143209380",
+      "pairedOutputs": "aa15c807a9ef7519e3752141787f75f77b12424395e3dc1dc13e4dfc1e236323"
+    },
+    {
+      "author": "old-independent",
+      "corpus": "1af03e068ace2365c69f3657d080d2048558a515f135d59bbb1fcfb6b74e83c0",
+      "pairedOutputs": "ccd80a3761c06b2fd0f3fbb4f9dd4d0eb794f40750ddd3289c7c75b0f594d255"
+    },
+    {
+      "author": "old-sealed",
+      "corpus": "e011f5a59e0155f2a4b70c6f3f8d4c11e8ef538bb95aeb8b736f4eb615edf4b7",
+      "pairedOutputs": "3ded86d1557a0bb1346ee0db7d5fe08cd6dd277628a24cbdc57ffb8cdac1805e"
+    }
+  ],
+  "passes": [
+    {
+      "mode": "original",
+      "isolated": true,
+      "cores": 10,
+      "summary": [
+        {
+          "suite": "old-shift-short",
+          "unique": 10,
+          "changed": 10,
+          "undo": 0,
+          "mismatches": 0
+        },
+        {
+          "suite": "old-independent",
+          "unique": 15,
+          "changed": 15,
+          "undo": 0,
+          "mismatches": 0
+        },
+        {
+          "suite": "old-sealed",
+          "unique": 3,
+          "changed": 3,
+          "undo": 0,
+          "mismatches": 0
+        }
+      ],
+      "reference": "db8affef47091f084eb288fda9625a4e3a744138954c276652216eb99c7f4537",
+      "outputs": "db8affef47091f084eb288fda9625a4e3a744138954c276652216eb99c7f4537"
+    },
+    {
+      "mode": "candidate",
+      "isolated": true,
+      "cores": 10,
+      "summary": [
+        {
+          "suite": "old-shift-short",
+          "unique": 10,
+          "changed": 10,
+          "undo": 0,
+          "mismatches": 0
+        },
+        {
+          "suite": "old-independent",
+          "unique": 15,
+          "changed": 15,
+          "undo": 0,
+          "mismatches": 0
+        },
+        {
+          "suite": "old-sealed",
+          "unique": 3,
+          "changed": 3,
+          "undo": 0,
+          "mismatches": 0
+        }
+      ],
+      "reference": "ebaf03ce71c111f6b5566b34bb701bb7b4cc5c5fab3324b3313ab8bb80495bdc",
+      "outputs": "ebaf03ce71c111f6b5566b34bb701bb7b4cc5c5fab3324b3313ab8bb80495bdc"
+    }
+  ]
+}

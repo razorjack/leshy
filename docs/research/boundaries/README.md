@@ -4,7 +4,9 @@ Keep the shipping GLiNER X-Small pipeline unchanged. One experimental
 repair fully covered all 14 mentions that the [coordinate correction](../coordinates/README.md)
 had made completely visible on two opened panels. It also replaced more
 text in 119 already affected controls. The best small change expanded
-30 partial person matches with no measured collateral damage. It addressed
+30 partial matches with no additional visible units replaced. A later
+[role audit](../extension/old-independent.csv) found that three were
+placements of an organization classified as a person. It addressed
 only one of the 14 regressions beyond the original level of protection.
 Every policy that cleared control alarms and ran on all 17 suites
 exposed marked text in at least one of them.

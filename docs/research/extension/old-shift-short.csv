@@ -1,0 +1,3 @@
+salt,format,docs,clean,marks,changed,expanded,fixed,churn,whole,partial,repaired,newWhole,newDesktopWhole,newLiteral,unsafe,afterUnsafe,newUnsafe,alarms,newAlarm,lost,gained,damaged,damagedControls,invalid,newInvalid,styleFailure,repeated,newRepeat,resolvedRepeat,newConflict,changedConflict,edits,newEdit,resolvedEdit,offTarget,wrongFake,literal,frames,names,repairedFrames,repairedNames
+0,changed,10,0,10,10,10,10,0,0,10,10,0,0,0,10,0,0,0,0,0,71,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1,changed,10,0,10,10,10,10,0,0,10,10,0,0,0,10,0,0,0,0,0,71,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

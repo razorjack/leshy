@@ -4080,3 +4080,22 @@ outputs. The [study and commands](boundaries/README.md#false-positive-experiment
 document the adaptive sequence of stress tests. Its counts measure
 these synthetic renderings, not the frequency of ambiguous UI text in
 real logs.
+
+## Complete coverage can still produce the wrong type of replacement
+
+The [single-name audit](extension/methods.md) revisited the 30 expansions
+from the [boundary study](boundaries/README.md). All 30 covered the
+complete marked string and matched direct generation as a person under
+two salts. Only 27 were annotated people. In three [December 20
+placements](extension/old-independent.csv) of a single support incident,
+the company `Opal Fen` was partly masked as a person in the baseline.
+Expansion turned that partial match into a complete person replacement.
+It introduced no extra unmarked replacement and no type change at an
+unchanged range. Neither check required the new range to have the right
+type. The [worker comparison](extension/historical.json) reproduced
+the outputs on all 28 changed documents.
+
+Count expanded ranges by both boundaries and annotated role. Checking
+a replacement against a generator that has already been told the type
+tests the derivation, leaving the classification assumption untested.
+These were previously selected changes, excluded from the new comparison.
