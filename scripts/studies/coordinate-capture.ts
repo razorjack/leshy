@@ -27,7 +27,7 @@ const id = "gliner-x-small";
 const spec = models[id]!;
 const read = (file: string) => readFileSync(directory(id) + "/" + file);
 const json = (file: string) => JSON.parse(read(file).toString("utf8"));
-const tokenizer = glinerTokenizer(
+export const tokenizer = glinerTokenizer(
   new Tokenizer(json(spec.files.tokenizer), json(spec.files.tokenizerConfig)),
   spec.tokenizerStyle,
 );
