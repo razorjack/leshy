@@ -72,3 +72,57 @@ export const challenge = (): Case[] => {
   }
   return rows;
 };
+
+// A UI caption can itself be personal data. Cross the same field values
+// with documented sources so the key alone cannot determine the label.
+export const captions = (): Case[] => {
+  const values = [
+    "Alex Marsh",
+    "Judith Schneider",
+    "Roman Forest",
+    "Miles Austin",
+    "Robin Green",
+    "Victor Young",
+    "Chart Builder",
+    "Atlas Search",
+    "Project Compass",
+    "Access Point",
+    "Quick Print",
+    "Remote Desktop",
+    "Power Tools",
+    "Sheet Music",
+    "Work Station",
+    "Office Space",
+  ];
+  const frames = [
+    ['Invoice recipient copied into button: "~"', 'Disabled button: "~"'],
+    [
+      '// customer name from CRM\nwidget.caption = "~"',
+      '// translated resource\nwidget.caption = "~"',
+    ],
+    ["Contact picker shows a real name in menu item ~", "Accessibility test for menu item ~"],
+    ['{"source":"payee.fullName","tooltip":"~"}', '{"source":"i18n","tooltip":"~"}'],
+    ["The shortcut ~ is named after the client.", "The shortcut ~ is hidden."],
+    ['// account holder name\n tabLabel = "~"', '// translated navigation\n tabLabel = "~"'],
+  ];
+  const rows: Case[] = [];
+  for (const [i, name] of values.entries())
+    for (const [j, pair] of frames.entries()) {
+      for (const [side, line] of pair.entries()) {
+        for (const [format, input] of Object.entries({
+          plain: line.replace("~", name),
+          block: paint(line.replace("~", name)),
+          target: line.replace("~", paint(name)),
+        })) {
+          const start = input.indexOf(name);
+          rows.push({
+            input,
+            format,
+            id: [i, j, side, format].join("/"),
+            gold: side ? [] : [{ start, end: start + name.length, type: i < 6 ? "person" : "org" }],
+          });
+        }
+      }
+    }
+  return rows;
+};

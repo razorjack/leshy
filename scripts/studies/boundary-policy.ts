@@ -111,3 +111,48 @@ export const cautiousPrune = (old: Span[], votes: Vote[]) =>
       return true;
     return votes.some((v) => !v.technical && v.start < s.end && v.end > s.start);
   });
+
+// A displaced span can cover a prefix outside the corrected name. Keep
+// its original mapping and add only uncovered words from the same name.
+export const complete = (input: string, old: Span[], corrected: Span[]) => {
+  if (unstyled(input) === input) return old;
+  const ranges = sortMerged(old);
+  const added: Span[] = [];
+  for (const s of corrected) {
+    if (s.source !== "semantic" || s.name || !["person", "org"].includes(s.type)) continue;
+    const hits = old.filter((h) => h.start < s.end && s.start < h.end);
+    if (hits.length !== 1) continue;
+    const hit = hits[0]!;
+    if (hit.type !== s.type || hit.name || hit.source !== "semantic") continue;
+    const common = unstyled(input.slice(Math.max(s.start, hit.start), Math.min(s.end, hit.end)));
+    if (!/\p{L}/u.test(common)) continue;
+    for (const gap of subtract(ranges, s)) {
+      const raw = input.slice(gap.start, gap.end);
+      const text = raw.trim();
+      if (!/^\p{L}[\p{L}\p{M}’'.-]*(?:[ \t]+\p{L}[\p{L}\p{M}’'.-]*)*$/u.test(text)) continue;
+      const start = gap.start + raw.indexOf(text);
+      const end = start + text.length;
+      if (/\p{L}$/u.test(input.slice(0, start)) || /^\p{L}/u.test(input.slice(end))) continue;
+      added.push({ ...s, text, start, end });
+    }
+  }
+  return [...old, ...added].sort((a, b) => a.start - b.start);
+};
+
+const cue =
+  /\b(?:action|button|shortcut|command|menu|toolbar|panel|caption|tooltip|toggle|hotkey|checkbox|dropdown|dialog|tab)(?:[-_ ]?(?:text|item|label|caption))?["']?(?:[ \t]*[:=][ \t]*|[ \t]+)["']?$/i;
+
+export const contextualPrune = (input: string, old: Span[], votes: Vote[]) => {
+  const kept = new Set(prune(old, votes, 0.5, 0.05));
+  return old.filter((s) => {
+    if (kept.has(s)) return true;
+    const label = votes.find((v) => v.technical && v.start <= s.start && v.end >= s.end)!;
+    const text = unstyled(input.slice(label.start, label.end));
+    if (!/^[\p{L}\p{M}]+(?:[ -][\p{L}\p{M}]+){1,3}$/u.test(text)) return true;
+    if (hasLegalForm(text) || isKnownPerson(text)) return true;
+    if (old.some((h) => h !== s && (h.name?.of === text || unstyled(h.text) === unstyled(s.text))))
+      return true;
+    const prefix = unstyled(input.slice(0, label.start));
+    return !cue.test(prefix);
+  });
+};

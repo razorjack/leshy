@@ -14,6 +14,8 @@ import {
   cautiousAddition,
   cautiousPrune,
   combine,
+  complete,
+  contextualPrune,
   prune,
   reinforce,
   type Vote,
@@ -60,6 +62,7 @@ const analyze = (row: Case, result: ScrubResult) => {
     partial: states.filter((s) => s === "partial").length,
     unsafe: r.unsafeDocuments,
     desktop: r.whole,
+    wholeIndexes: r.wholeIndexes,
     alarm: r.falseAlarms,
     excess,
     mixed: +!!(row.gold.length && excess),
@@ -68,7 +71,7 @@ const analyze = (row: Case, result: ScrubResult) => {
   };
 };
 type Audit = ReturnType<typeof analyze>;
-const changes = (row: Case, a: Audit, b: Audit) => {
+const changes = (row: Case, a: Audit, b: Audit, aligned: Audit) => {
   const before = a.result.replacements,
     after = b.result.replacements;
   const delta = coverageDelta(row, before, after);
@@ -77,6 +80,18 @@ const changes = (row: Case, a: Audit, b: Audit) => {
     a.states.filter((s, j) => s === v && b.states[j] === w).length;
   return {
     docs: 1,
+    newDesktopWhole: b.wholeIndexes.filter((i) => !a.wholeIndexes.includes(i)).length,
+    alignedLossCovered: a.states.filter(
+      (v, j) => v !== "whole" && aligned.states[j] === "whole" && b.states[j] === "covered",
+    ).length,
+    alignedLossPartial: a.states.filter(
+      (v, j) => v !== "whole" && aligned.states[j] === "whole" && b.states[j] === "partial",
+    ).length,
+    fullRecovery: n("whole", "covered"),
+    repairedPartial: n("partial", "covered"),
+    newRanges: mapping.newRanges,
+    expanded: mapping.expanded,
+    resegmented: mapping.resegmented,
     clean: +!row.gold.length,
     marks: row.gold.length,
     whole: b.whole,
@@ -182,7 +197,28 @@ const main = async () => {
             source: "semantic",
           }),
         }));
-        if (frozen) {
+        if (process.env.LESHY_BOUNDARY_FOLLOWUP === "1") {
+          arms.delete("visible");
+          const completion = complete(input, old, aligned);
+          const agreed = aligned.filter((s) =>
+            projected.some((h) => s.type === h.type && h.start === s.start && h.end === s.end),
+          );
+          const contextual = contextualPrune(input, old, votes);
+          arms.set("completion", completion);
+          arms.set("agreement", complete(input, old, agreed));
+          arms.set("context", contextual);
+          arms.set("combined", complete(input, contextual, agreed));
+          arms.set("union", combine(input, old, aligned, "union", 0));
+          arms.set(
+            "contained",
+            cautiousAddition(
+              input,
+              old,
+              projected.filter((s) => old.some((h) => h.start >= s.start && h.end <= s.end)),
+              votes,
+            ),
+          );
+        } else if (frozen) {
           const add = cautiousAddition(input, old, projected, votes);
           const broad = reinforce(input, old, projected, votes, 0.9);
           arms.set("precision", prune(old, votes, 0.5, 0.05));
@@ -234,7 +270,7 @@ const main = async () => {
       alignedOutputs.push(digest((await run(aligned)).result));
       for (const [arm, spans] of arms) {
         const current = await run(spans);
-        const delta = changes(row, before, current);
+        const delta = changes(row, before, current, await run(aligned));
         for (const group of new Set(["all", row.format])) {
           const key = [suite, group, arm].join(",");
           const t = results.get(key);

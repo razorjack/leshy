@@ -61,3 +61,31 @@ It was written during the session after the development pilot. Treat it
 as a deliberate stress test. Avoid tuning on its outcomes. The broader
 screen includes standalone transfer prose, short painted values, history,
 terminal, variable logs and the two prior incident panels.
+
+## Exploratory follow-up
+
+After seeing the native screen and December 20 results, keep the same
+rejection criteria. A stricter technical score still lost coverage, and
+disjoint additions caused control alarms. Compare the following policies
+on the same data. The [caption stress test](../../scripts/studies/boundary-challenge.ts)
+adds 16 spellings in six paired contexts and three renderings. In half
+of these examples, the UI actually displays a customer or supplier name.
+Evaluate the policies as written before inspecting those predictions.
+
+- **Context** requires a UI cue immediately before the technical vote,
+  in addition to the precision thresholds. Keep known people, legal forms,
+  repeats and values outside the two- to four-word pattern.
+- **Completion** retains all original spans. On styled text add uncovered
+  words from an aligned person or organization prediction overlapping a
+  single unlinked semantic span of the same kind on a letter. **Agreement**
+  also requires the same type and endpoints in the visible interpretation.
+  **Combined** runs agreement after context. Watch for separate fakes
+  within one name and for extra damage on controls with existing alarms.
+- **Contained** restricts add to extensions of existing matches.
+  **Union** accepts even disjoint semantic additions from the aligned
+  pipeline and fills gaps at crossing spans. It provides a high-coverage
+  comparison. It can change mappings and resegment values.
+
+Check the fate of each new aligned whole miss, distinguishing full
+protection from partial coverage. Also track newly whole desktop misses
+including literal collisions, and exact, expanded and resegmented ranges.

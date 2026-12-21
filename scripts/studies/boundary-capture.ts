@@ -17,12 +17,13 @@ import { models } from "../../src/core/detect/semantic/models.ts";
 import { glinerTokenizer } from "../../src/core/detect/semantic/tokenizer.ts";
 import { verifyWeights } from "../climb/identity.ts";
 import { digest } from "../climb/score.ts";
-import { challenge } from "./boundary-challenge.ts";
+import { captions, challenge } from "./boundary-challenge.ts";
 import { desktopCases } from "./desktop-choice.ts";
 import { modelView } from "./style-projection.ts";
 
 export const boundaryCases = (suite: string) => {
   if (suite === "challenge") return challenge();
+  if (suite === "captions") return captions();
   if (["shift-short", "incidents", "develop", "history", "terminal", "variable"].includes(suite))
     return desktopCases(suite);
   if (suite === "pilot" || suite === "transfer")
