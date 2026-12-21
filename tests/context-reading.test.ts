@@ -1,6 +1,10 @@
 import { expect, it } from "vite-plus/test";
-import { supportedReading, supportedSpans } from "../scripts/studies/context-reading.ts";
-import { tokenVote } from "../scripts/studies/context-logits.ts";
+import {
+  organizationReading,
+  supportedReading,
+  supportedSpans,
+} from "../scripts/studies/context-reading.ts";
+import { tokenVote } from "../scripts/studies/context-votes.ts";
 import { pairedContext } from "../scripts/studies/context-report.ts";
 import { desktopOutcome } from "../scripts/studies/desktop-choice.ts";
 import type { Span } from "../src/core/types.ts";
@@ -81,4 +85,14 @@ it("compares marked positions relative to a moved value and reports invalid pair
     valid: 0,
     lost: 0,
   });
+});
+
+it("adds complete disjoint companies in prose while keeping the existing predictions", () => {
+  const input = "Maple Vale called today\nopen";
+  const local = { ...span, score: 0.95 };
+  expect(organizationReading(input, [], [local])).toEqual([local]);
+  expect(organizationReading(input, [], [span])).toEqual([]);
+  expect(organizationReading(input, [span], [local])).toEqual([span]);
+  expect(organizationReading("Maple Vale\rrequest response", [], [local])).toEqual([]);
+  expect(organizationReading(input, [], [{ ...local, type: "person" }])).toEqual([]);
 });

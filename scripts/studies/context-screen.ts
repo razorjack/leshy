@@ -14,7 +14,7 @@ import { localSpans } from "./local-reading.ts";
 import { supplement } from "./reading.ts";
 import { modelView } from "./style-projection.ts";
 import type { ContextRecord } from "./context-logits.ts";
-import { supportedReading, supportedSpans, type Support } from "./context-reading.ts";
+import { inProse, supportedReading, supportedSpans, type Support } from "./context-reading.ts";
 import { csv } from "./context-report.ts";
 
 const trialGrid = () => {
@@ -31,17 +31,18 @@ const trialGrid = () => {
   }
   return grid;
 };
-const [file, prefix, choice] = process.argv.slice(2);
+const [file, prefix, choice, mode] = process.argv.slice(2);
+const prose = mode === "prose";
 if (!file || !prefix) throw Error("Supply a vote ledger and new output prefix");
 const [first, ...lines] = readFileSync(file, "utf8").trimEnd().split("\n");
 const { suite, corpus } = JSON.parse(first!) as { suite: string; corpus: string };
 const rows = desktopCases(suite);
 const grid = trialGrid();
-if (!choice && ["independent", "sealed", "context-transfer"].includes(suite))
+if ((!choice || choice === "grid") && ["independent", "sealed", "context-transfer"].includes(suite))
   throw Error("Choose strategy before regression or transfer");
-if (choice && !grid.has(choice)) throw Error("Unknown choice");
+if (choice && choice !== "grid" && !grid.has(choice)) throw Error("Unknown choice");
 if (lines.length !== rows.length || corpus !== digest(rows)) throw Error("Inputs changed");
-const plans = choice ? new Map([[choice, grid.get(choice)!]]) : grid;
+const plans = choice && choice !== "grid" ? new Map([[choice, grid.get(choice)!]]) : grid;
 await verifyWeights("nym-small");
 const { select, config } = desktopNym({});
 const predict = await nymSmall(1);
@@ -60,7 +61,15 @@ for (const [i, row] of rows.entries()) {
   const raw = select(input, restore(input, adapter));
   const visible = modelView(input).text;
   const local = input === visible && !/[\r\n]/.test(input) ? [] : await localSpans(visible, read);
-  const possible = supportedSpans(input, raw, local, votes);
+  const line = supplement(input, raw, local, {
+    support: "either",
+    minimum: 0.8,
+    unconditional: 0.98,
+  });
+  const base = prose ? line : raw;
+  const possible = supportedSpans(input, base, local, votes).filter(
+    (c) => !prose || inProse(input, c.span),
+  );
   const prior = new Map<string, DesktopOutcome>();
   const record = async (name: string, list: Span[]) => {
     const hash = digest(list);
@@ -74,11 +83,8 @@ for (const [i, row] of rows.entries()) {
     results.get(name)!.push(outcome);
   };
   await record("native", raw);
-  await record(
-    "line",
-    supplement(input, raw, local, { support: "either", minimum: 0.8, unconditional: 0.98 }),
-  );
-  for (const [key, policy] of plans) await record(key, supportedReading(raw, possible, policy));
+  await record("line", line);
+  for (const [key, policy] of plans) await record(key, supportedReading(base, possible, policy));
   if ((i + 1) % 1024 === 0) console.error(suite, i + 1, cached.size);
 }
 const pass = (model: string) => {

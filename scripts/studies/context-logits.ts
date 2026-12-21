@@ -3,44 +3,20 @@ import { closeSync, openSync, readFileSync, writeSync } from "node:fs";
 import { basename } from "node:path";
 import { Tokenizer } from "@huggingface/tokenizers";
 import * as ort from "onnxruntime-node";
-import { classifyWindows } from "../../src/core/detect/semantic/classifier.ts";
+import { voteCollector, type TokenVote } from "./context-votes.ts";
 import { backends, directory } from "../benchmark/v1/models.ts";
 import { tensor } from "../benchmark/classifier.ts";
 import { verifyWeights } from "../climb/identity.ts";
-import { nymUnits, nymInference } from "../climb/nym.ts";
+import { nymInference } from "../climb/nym.ts";
 import { predict, type Prediction } from "../climb/evaluate.ts";
 import { digest } from "../climb/score.ts";
 import { desktopCases } from "./desktop-choice.ts";
 
-export type TokenVote = [
-  start: number,
-  end: number,
-  winner: number,
-  probability: number,
-  person: number,
-  org: number,
-];
 export interface ContextRecord {
   id: string;
   adapter: Prediction[];
   votes: TokenVote[];
 }
-
-export const tokenVote = (labels: string[], scores: Float32Array) => {
-  if (scores.length !== labels.length || !scores.length) throw Error("Incomplete scores");
-  const max = Math.max(...scores);
-  let total = 0,
-    person = 0,
-    org = 0;
-  for (const [j, label] of labels.entries()) {
-    const weight = Math.exp(scores[j]! - max);
-    total += weight;
-    if (/^[BI]-(GIVEN_NAME|SURNAME)$/.test(label)) person += weight;
-    if (/^[BI]-COMPANY_NAME$/.test(label)) org += weight;
-  }
-  if (!Number.isFinite(total)) throw Error("Nonfinite token scores");
-  return [scores.indexOf(max), 1 / total, person / total, org / total] as const;
-};
 
 const load = async () => {
   await verifyWeights("nym-small");
@@ -69,21 +45,11 @@ const load = async () => {
     cache.set(key, logits);
     return logits;
   };
-  const nym = nymInference(tokenizer, labels, infer);
   const trace = async (input: string) => {
-    const adapter = await predict(input, nym);
+    const { capture, extract } = voteCollector(infer);
+    const adapter = await predict(input, nymInference(tokenizer, labels, capture));
     if (!adapter) throw Error("Nym failure");
-    const { ids, tokens } = tokenizer.encode(input);
-    const before = calls;
-    const logits = await classifyWindows(ids, labels.length, infer, async () => {});
-    if (calls !== before) throw Error("Missing primary window");
-    const votes: TokenVote[] = [];
-    for (const { start, end, position } of nymUnits(input, tokens)) {
-      if (!/\p{L}/u.test(input.slice(start, end))) continue;
-      const offset = position * labels.length;
-      const scores = logits.subarray(offset, offset + labels.length);
-      votes.push([start, end, ...tokenVote(labels, scores)]);
-    }
+    const votes = await extract(input, tokenizer, labels);
     return { id: digest(input), adapter, votes };
   };
   return { trace, labels, release: () => session.release(), calls: () => calls };

@@ -1,5 +1,5 @@
 import type { Span } from "../../src/core/types.ts";
-import type { TokenVote } from "./context-logits.ts";
+import type { TokenVote } from "./context-votes.ts";
 import { modelView } from "./style-projection.ts";
 
 export interface Support {
@@ -62,4 +62,28 @@ export const supportedReading = (
     )
     .map((c) => c.span);
   return raw.concat(additions);
+};
+
+// A bare component label is a poor source of new identities. Count separate
+// words with lowercase letters outside the candidate, on this line only.
+export const inProse = (input: string, span: Span) => {
+  const before = input
+    .slice(0, span.start)
+    .split(/[\r\n]/)
+    .at(-1)!;
+  const after = input.slice(span.end).split(/[\r\n]/, 1)[0]!;
+  const words = (before + " " + after).match(/[\p{L}\p{M}\p{N}_]+/gu) ?? [];
+  return words.filter((word) => /^\p{Lu}?[\p{Ll}\p{M}]{2,}$/u.test(word)).length >= 2;
+};
+
+export const organizationReading = (input: string, primary: Span[], local: Span[]) => {
+  const candidates = supportedSpans(input, primary, local, []).filter((c) =>
+    inProse(input, c.span),
+  );
+  return supportedReading(primary, candidates, {
+    minimum: 0.95,
+    mass: 0,
+    overlap: false,
+    type: "org",
+  });
 };

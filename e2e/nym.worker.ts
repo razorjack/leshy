@@ -6,6 +6,7 @@ import mjsUrl from "onnxruntime-web/ort-wasm-simd-threaded.jsep.mjs?url";
 import { nymInference } from "../scripts/climb/nym.ts";
 import { desktopNym } from "../scripts/studies/nym-config.ts";
 import { windowCache } from "../scripts/studies/nym-cache.ts";
+import { organizationReading } from "../scripts/studies/context-reading.ts";
 import { localReading } from "../scripts/studies/local-reading.ts";
 import { modelView } from "../scripts/studies/style-projection.ts";
 import { resolveConfig } from "../src/core/config.ts";
@@ -36,8 +37,13 @@ const withView =
         text: input.slice(span.start, span.end),
       }));
     }
-    if (options.has("line")) {
-      return localReading(infer, { support: "either", minimum: 0.8, unconditional: 0.98 })(input);
+    if (options.has("line") || options.has("context")) {
+      const extra = options.has("context") ? organizationReading : undefined;
+      return localReading(
+        infer,
+        { support: "either", minimum: 0.8, unconditional: 0.98 },
+        extra,
+      )(input);
     }
     if (!options.has("visible")) return infer(input);
     const view = modelView(input);
