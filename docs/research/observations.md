@@ -3648,3 +3648,38 @@ templates supplied the advantage. Excluding the name line from repeat
 evidence reduced desktop accuracy to 33 but also broke all 11 observed
 surname matches on genuine references at the default salt. The names
 were deliberately chosen for collisions. No real-world rate follows.
+
+## The pipeline narrowed the gap again, but the ranking held
+
+The [December 21 replication](sealed-results.md) followed a protocol
+frozen before receipt of a new synthetic panel. Across 447 whole-block
+mentions the Nym minus GLiNER gap fell from +66 to +10 whole misses.
+GLiNER lost all identifying coverage on 43 mentions and recovered some
+on six. Nym lost none and recovered 19. Most of the movement came from
+the initial leader losing coverage. The historical change of winner
+did not repeat on the primary comparison.
+
+The standalone block did reverse (+12 to −6). The same incidents placed
+early in longer text did not (+31 to +13). Both gaps moved by exactly
+18 mentions. Omitting one family changed the primary winner even though
+its own gap stayed at +13. Report the change and the starting gap
+separately. Vary context and placement independently before attributing
+this difference to position. See the [86 groups](sealed-stages.csv)
+and [frozen protocol](sealed-protocol.md) for reproduction and limits.
+
+## Completing a name can turn a given name into an interior word
+
+In the [single-addition replay](sealed-results.md#adding-a-correct-prediction-can-uncover-a-later-reference),
+one of 88 eligible GLiNER incidents lost coverage on another line.
+An overlapping prediction captured a preposition before a given name.
+After adding the exact full name, the replacement included the preposition,
+given name and surname. A later reference to the given name lost all
+five letters of coverage. The full name gained nine source units.
+Both the net count and the unchanged unsafe flag concealed the loss.
+
+Two placements reproduced it. In a third the final span started at
+the true name and the reference remained covered. This is a reason
+to test how the resolver derives repeat evidence from merged names.
+The placement comparison alone cannot isolate the cause. The linked
+report gives source offsets, control edits and the distinct opportunity
+counts for both pipelines.

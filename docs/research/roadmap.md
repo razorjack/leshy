@@ -22,17 +22,12 @@ explain a difference between the two desktop candidates.
 
 ### Next desktop session
 
-The [paired protocol](sealed-protocol.md) is frozen in `6c56351`.
-The historical rehearsal reproduced all 48 desktop comparison rows.
-The author still holds the fresh panel. Verify the [manifest](blind-manifest.txt)
-before parsing, run the four Electron passes and report every result
-under the frozen protocol. Keep this comparison separate from tuning.
-
-Keep GLiNER X-Small in production. Nym Small remains an experimental
-desktop candidate. The [independent comparison](desktop-transfer.md)
-found a substantial preservation benefit and a recurring coverage
-deficit. A lower threshold at the resolver cannot supply proposals
-that the adapter never emitted.
+Keep GLiNER X-Small in production. In the [December 21 replication](sealed-results.md)
+the gap moved toward Nym Small, but GLiNER still missed fewer whole
+mentions on the primary comparison. Nym reduced false alarms and
+partial misses. On plain inputs it introduced 63 whole misses and
+recovered seven. This reinforces the [earlier comparison](desktop-transfer.md).
+Treat both opened panels as regression material from now on.
 
 1. Prioritize a new source of evidence for plain, unstructured text.
    On development cases, trace the winning token label, competing
@@ -40,7 +35,7 @@ that the adapter never emitted.
    Include organizations and people. Test complete words, additional
    context and controlled position changes. Compare against both
    trial 147 and the frozen supplementary line reading. Keep the
-   96 incident pairs for regression only.
+   opened incident pairs for regression only.
 2. Investigate GLiNER's tokenless words and the semantic filter's
    treatment of style commands as separate problems. First verify
    alignment from word mask to decoded source span. Then test a
@@ -61,8 +56,12 @@ that the adapter never emitted.
    failures to reverse. Report sensitivity to the scenario mix and
    separate the effect of replacing a model from changing its inputs.
    The [trace](desktop-transfer.md#the-engine-reversed-the-order-on-the-same-proposed-spans)
-   isolates stages on the same recorded predictions. Replicate on
-   another independent collection before claiming a general effect.
+   isolates stages on the same recorded predictions. The
+   [replication](sealed-results.md) separates the direction of change
+   from the final winner. Next vary the amount of surrounding text
+   independently of placement on development inputs. Keep the same
+   number of tokens and compare early and late insertions with neutral
+   and incident-related context.
 
 ## Queued experiments
 
@@ -171,7 +170,15 @@ These are open questions, not claims of novelty.
 
 - [Historical stage replay](replication-history.csv) shows that the
   direction of a change can be more stable than the final winner.
-  Check both incident and mention weighting on the sealed panel.
+  The [fresh comparison](sealed-results.md) replicated the direction
+  of change under both weighting choices. It did not replicate the
+  primary reversal. One family affected the final winner without
+  contributing to the change in gap.
+- [Correct additions](sealed-results.md#adding-a-correct-prediction-can-uncover-a-later-reference)
+  exposed a later reference in two placements of one incident. On new
+  development cases, isolate the effect of a leading extra word on
+  repeat evidence. Include true middle names, unrelated labels and
+  ambiguous first names. Check deletions separately.
 - [Disjoint additions](repeat-interventions.md) reproduced remote losses
   on three adapters. Test preserving distinct pre-merge evidence while
   retaining joined names. Check mixed content and mappings before any

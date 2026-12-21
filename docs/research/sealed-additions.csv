@@ -1,0 +1,11 @@
+model,group,edits,incidents,atRiskIncidents,otherLetterIncidents,remoteLetterIncidents,aloneOtherIncidents,atRisk,changed,targetFull,targetLoss,otherLoss,otherLetter,remoteLoss,remoteLetter,lostLetter,exposed,gained,lost,damaged,newUnsafe,nowSafe,aloneOther,lostUnits,gainedUnits,damagedUnits
+gliner,all,473,96,39,1,1,0,265,435,470,0,2,2,2,2,2,2,421,2,22,0,180,0,10,4008,29
+gliner,strict,406,88,36,1,1,0,235,394,403,0,2,2,2,2,2,2,394,2,7,0,172,0,10,3708,11
+gliner,partial,13,5,0,0,0,0,0,4,13,0,0,0,0,0,0,0,4,0,0,0,0,0,0,4,0
+gliner,disjoint,29,8,5,0,0,0,16,29,29,0,0,0,0,0,0,0,22,0,15,0,8,0,0,266,18
+gliner,covered,25,19,11,0,0,0,14,8,25,0,0,0,0,0,0,0,1,0,0,0,0,0,0,30,0
+nym,all,204,51,23,0,0,0,89,142,200,0,0,0,0,0,0,0,131,0,0,0,87,0,0,1961,0
+nym,strict,43,21,9,0,0,0,21,43,43,0,0,0,0,0,0,0,43,0,0,0,36,0,0,463,0
+nym,partial,4,3,1,0,0,0,1,4,4,0,0,0,0,0,0,0,4,0,0,0,0,0,0,5,0
+nym,disjoint,112,27,15,0,0,0,53,93,108,0,0,0,0,0,0,0,84,0,0,0,51,0,0,1493,0
+nym,covered,45,13,4,0,0,0,14,2,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

@@ -2,10 +2,12 @@
 
 ## Current recommendation
 
-The [independent follow-up](desktop-transfer.md) supports keeping
-GLiNER X-Small on desktop. It also brings the experimental worker
-up to date and tests the pipeline ranking on independently authored
-incidents. The original decision and its evidence follow.
+Keep GLiNER X-Small as the desktop default. In the [December 21
+replication](sealed-results.md), Nym Small reduced false alarms on
+864 controls from 340 to three. On plain inputs it wholly missed 66
+mentions against GLiNER's ten. The [December 20 follow-up](desktop-transfer.md)
+also found recurring whole misses. Maintain Nym as an experimental
+candidate while investigating the plain-text coverage gap.
 
 ### Before the independent comparison
 
