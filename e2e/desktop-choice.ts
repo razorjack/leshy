@@ -30,7 +30,9 @@ if (!model || !variants.has(model)) throw Error("Unknown study model");
 const capture = model.endsWith("-trace");
 if (
   capture &&
-  !["independent", "sealed", "context-pilot", "context-transfer", "painted"].includes(suite)
+  !["independent", "sealed", "context-pilot", "context-transfer", "painted", "owner"].includes(
+    suite,
+  )
 )
   throw Error("Trace only the fixed synthetic panel");
 const root = resolve(".benchmark", study, "desktop");

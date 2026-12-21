@@ -8,7 +8,12 @@ import { desktopOutcome } from "./desktop-choice.ts";
 
 const forms = ["plain", "exact", "preceding"] as const;
 type Form = (typeof forms)[number];
-export const repeatedName = async (name: string, form: Form, salt: string) => {
+export const repeatedName = async (
+  name: string,
+  form: Form,
+  salt: string,
+  engine = { detect, scrub },
+) => {
   const display = form === "plain" ? name : "\x1b[35m" + name + "\x1b[0m";
   const input = "with " + display + "\nrequested by " + display;
   const gold = [input.indexOf(name), input.lastIndexOf(name)].map((start) => ({
@@ -31,9 +36,9 @@ export const repeatedName = async (name: string, form: Form, salt: string) => {
     config: resolveConfig({ salt, locale: "en" }),
     semantic: async () => [proposal],
   };
-  const spans = await detect(input, context);
+  const spans = await engine.detect(input, context);
   const owners = spans.filter((s) => s.end <= gold[0]!.end && s.name).map((s) => s.name!.of);
-  const result = await scrub(input, context);
+  const result = await engine.scrub(input, context);
   const record = desktopOutcome({ id: "pair", input, format: form, gold }, result);
   if (record.violations || styles(input) !== styles(result.output)) throw Error("Invalid output");
   const [first, second] = unstyled(result.output).split("\n");
