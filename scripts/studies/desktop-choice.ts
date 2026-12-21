@@ -7,6 +7,7 @@ import { development, validation } from "../race/corpus.ts";
 import { accentCases } from "./accents.ts";
 import { bareLines } from "./bare-lines.ts";
 import { paintedCases } from "./painted.ts";
+import { cueCases } from "./context-cues.ts";
 import { contextCases } from "./context-panel.ts";
 import { desktopIncidents, plainInspect } from "./desktop-incidents.ts";
 import { emptyLines } from "./empty-lines.ts";
@@ -39,6 +40,7 @@ const alignmentCases = (): Case[] => {
 
 const suites = new Map<string, () => Case[]>([
   ["painted", paintedCases],
+  ["cues", cueCases],
   ["context-pilot", () => contextCases("pilot")],
   ["context-transfer", () => contextCases("transfer")],
   ["independent", transferPanel],
