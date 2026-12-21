@@ -15,43 +15,44 @@ const dir = resolve(".benchmark", study);
 const outDir = join(dir, "desktop/dist");
 assert(existsSync(outDir + "/index.html") && !existsSync(outDir + "/assets/extension.worker.js"));
 const read = (file: string) => readFileSync(file, "utf8").trim().split("\n");
-for (const suite of ["incidents", "clients"]) {
-  const rows = extensionCases(suite);
-  const entries = read(join(captures, suite + ".jsonl"));
-  const selected = new Set<number>();
-  const changes = new Map<number, string[]>();
-  for (const line of read(join(dir, "display/names-" + suite + "-changes.csv")).slice(1)) {
-    const fields = line.split(",");
-    if (fields[2] !== "display" || fields[3] !== "0") continue;
-    const i = Number(fields[1]);
-    changes.set(i, fields);
-    selected.add(i);
-    if (rows[i]!.format === "edit") selected.add(i - 1);
-    if (rows[i]!.format === "block") selected.add(i + 1);
-  }
-  const subset = [];
-  for (const i of Array.from(selected).sort((a, b) => a - b)) {
-    const row = rows[i]!;
-    const entry = JSON.parse(entries[i]!) as { i: number; input: string; original: Prediction[] };
-    assert.equal(entry.i, i);
-    assert.equal(entry.input, digest(row.input));
-    const original = digest(
-      await scrub(row.input, {
-        config: resolveConfig(),
-        semantic: async () => restore(row.input, entry.original),
-      }),
+if (captures !== "--worker-only")
+  for (const suite of ["incidents", "clients"]) {
+    const rows = extensionCases(suite);
+    const entries = read(join(captures, suite + ".jsonl"));
+    const selected = new Set<number>();
+    const changes = new Map<number, string[]>();
+    for (const line of read(join(dir, "display/names-" + suite + "-changes.csv")).slice(1)) {
+      const fields = line.split(",");
+      if (fields[2] !== "display" || fields[3] !== "0") continue;
+      const i = Number(fields[1]);
+      changes.set(i, fields);
+      selected.add(i);
+      if (rows[i]!.format === "edit") selected.add(i - 1);
+      if (rows[i]!.format === "block") selected.add(i + 1);
+    }
+    const subset = [];
+    for (const i of Array.from(selected).sort((a, b) => a - b)) {
+      const row = rows[i]!;
+      const entry = JSON.parse(entries[i]!) as { i: number; input: string; original: Prediction[] };
+      assert.equal(entry.i, i);
+      assert.equal(entry.input, digest(row.input));
+      const original = digest(
+        await scrub(row.input, {
+          config: resolveConfig(),
+          semantic: async () => restore(row.input, entry.original),
+        }),
+      );
+      const change = changes.get(i);
+      if (change) assert.equal(change.at(-2), original);
+      subset.push({ i, original, candidate: change?.at(-1) ?? original, changed: !!change });
+    }
+    assert(subset.length);
+    writeFileSync(
+      join(dir, suite + ".check.json"),
+      JSON.stringify({ suite, corpus: digest(rows), subset }),
+      { flag: "wx" },
     );
-    const change = changes.get(i);
-    if (change) assert.equal(change.at(-2), original);
-    subset.push({ i, original, candidate: change?.at(-1) ?? original, changed: !!change });
   }
-  assert(subset.length);
-  writeFileSync(
-    join(dir, suite + ".check.json"),
-    JSON.stringify({ suite, corpus: digest(rows), subset }),
-    { flag: "wx" },
-  );
-}
 
 // Independently implement the projection in the output loop. The generator
 // and collision table still see the complete original spans.

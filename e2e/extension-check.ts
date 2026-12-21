@@ -3,9 +3,10 @@ import { mkdtempDisposableSync, readFileSync, readdirSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { _electron, type Page } from "@playwright/test";
+import { separatorCases } from "../scripts/studies/separator-cases.ts";
 import { panelRows } from "../scripts/studies/extension-replay.ts";
 import { digest } from "../scripts/climb/score.ts";
-import type { WorkerRequest, WorkerResponse } from "../src/worker/protocol.ts";
+import type { ScrubOverrides, WorkerRequest, WorkerResponse } from "../src/worker/protocol.ts";
 import type { ScrubResult } from "../src/core/types.ts";
 
 const [study, out, ...suites] = process.argv.slice(2);
@@ -16,11 +17,17 @@ const files = readdirSync(join(root, "dist/assets")).filter((f) =>
   /^detect\.worker-.*\.js$/.test(f),
 );
 assert.equal(files.length, 1);
-type Check = { i: number; original: string; candidate: string; changed: boolean };
+type Check = {
+  i: number;
+  original: string;
+  candidate: string;
+  changed: boolean;
+  overrides?: ScrubOverrides;
+};
 type RecordCheck = Check & { suite: string; input: string; format: string; undo: boolean };
 const sequence: RecordCheck[] = [];
 for (const suite of suites) {
-  const rows = panelRows(suite);
+  const rows = suite.startsWith("separator-") ? separatorCases(suite.slice(10)) : panelRows(suite);
   const check = JSON.parse(readFileSync(join(dir, suite + ".check.json"), "utf8")) as {
     corpus: string;
     suite: string;
@@ -32,7 +39,7 @@ for (const suite of suites) {
     const row = rows[item.i]!;
     const previous = sequence.at(-1);
     sequence.push({ ...item, input: row.input, format: row.format, suite, undo: false });
-    if (row.format === "edit") {
+    if (!item.overrides && row.format === "edit") {
       assert(previous?.format === "block" && previous.i === item.i - 1);
       sequence.push({ ...previous, undo: true });
     }
@@ -61,9 +68,9 @@ const scan = (page: Page, file: string) =>
         const startup = performance.now() - start;
         const results: ScrubResult[] = [];
         const durations: number[] = [];
-        for (const [id, input] of inputs.entries()) {
+        for (const [id, { input, overrides }] of inputs.entries()) {
           const begin = performance.now();
-          const response = await ask({ kind: "scrub", id, input });
+          const response = await ask({ kind: "scrub", id, input, overrides });
           durations.push(performance.now() - begin);
           if (response.kind !== "result" || response.warning)
             throw Error("Worker fallback at " + id);
@@ -80,7 +87,7 @@ const scan = (page: Page, file: string) =>
         worker.terminate();
       }
     },
-    { file, inputs: sequence.map((r) => r.input) },
+    { file, inputs: sequence.map(({ input, overrides }) => ({ input, overrides })) },
   );
 
 const profile = mkdtempDisposableSync(join(tmpdir(), "leshy-extension-"));
@@ -109,13 +116,16 @@ try {
       const summary = suites.map((suite) => {
         const rows = sequence.filter((r) => r.suite === suite);
         const wrong = mismatches.filter((i) => sequence[i]!.suite === suite);
-        return {
+        const result = {
           suite,
-          unique: rows.filter((r) => !r.undo).length,
-          changed: rows.filter((r) => !r.undo && r.changed).length,
+          unique: new Set(rows.map((r) => r.i)).size,
+          changed: rows.filter((r) => !r.undo && !r.overrides && r.changed).length,
           undo: rows.filter((r) => r.undo).length,
           mismatches: wrong.length,
         };
+        const corrections = rows.filter((r) => r.overrides).length;
+        if (suite.startsWith("separator-")) return { ...result, corrections };
+        return result;
       });
       console.log(mode, summary);
       passes.push({
