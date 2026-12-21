@@ -28,6 +28,7 @@ export interface Ledger {
   revision: string;
   cache: string;
   predictions: string;
+  preparation?: { workers: number; threads: number; source: string; corpus: string };
   sessions: Session[];
   entries: Entry[];
   verified?: number;

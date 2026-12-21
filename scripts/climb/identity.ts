@@ -3,12 +3,12 @@ import { readFileSync, readdirSync, statSync, createReadStream } from "node:fs";
 import { pipeline } from "node:stream/promises";
 import { basename } from "node:path";
 import { execFileSync } from "node:child_process";
-import { backends, directory } from "../benchmark/v1/models.ts";
+import { backends, directory, type Backend } from "../benchmark/v1/models.ts";
 import { digest } from "./score.ts";
 import type { Model } from "./predict.ts";
 
 const manifest = "docs/evaluation/v1/models.sha256";
-export const verifyWeights = async (model: Model) => {
+export const verifyWeights = async (model: Backend | "rules") => {
   if (model === "rules") return;
   const hashes = readFileSync(manifest, "utf8").trim().split("\n");
   for (const file of backends[model].files) {
@@ -26,7 +26,7 @@ const files = (path: string): string[] => {
     .sort()
     .flatMap((name) => files(path + "/" + name));
 };
-const sources = (paths: string[]) =>
+export const sources = (paths: string[]) =>
   digest(
     paths
       .flatMap(files)

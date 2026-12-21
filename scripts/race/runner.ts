@@ -73,7 +73,16 @@ export const prepare = async (
   sources: Sources,
   version: { protocol: string; revision: string },
 ) => {
-  const rows = await collect(data.cases, sources, () => {});
+  return prepareRows(store, data, await collect(data.cases, sources, () => {}), version);
+};
+
+export const prepareRows = async (
+  store: Store,
+  data: Data,
+  rows: Pair[],
+  version: { protocol: string; revision: string },
+  preparation?: Ledger["preparation"],
+) => {
   if (rows.some((row) => !row.gliner.spans || !row.nym.spans))
     throw new Error("Baseline inference failed");
   const ledger: Ledger = {
@@ -83,6 +92,7 @@ export const prepare = async (
     sessions: [],
     entries: [],
   };
+  if (preparation) ledger.preparation = preparation;
   const splits = partitions(data, rows);
   for (const track of tracks) {
     const id = ledger.entries.length;

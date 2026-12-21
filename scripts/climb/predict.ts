@@ -27,7 +27,7 @@ export const nymSmall = async (intraOpNumThreads?: number): Promise<Inference> =
   const weights = backends["nym-small"].files.find((file) => file.endsWith(".onnx"))!;
   const session = await ort.InferenceSession.create(
     dir + basename(weights),
-    intraOpNumThreads === undefined ? {} : { intraOpNumThreads },
+    intraOpNumThreads === undefined ? {} : { intraOpNumThreads, interOpNumThreads: 1 },
   );
   return nymInference(tokenizer, labels, async (ids) => {
     const result = await session.run({

@@ -16,6 +16,7 @@ import { models } from "../../src/core/detect/semantic/models.ts";
 export const loadGlinerNode = async (
   modelId: string,
   modelDirectory = path.join("public", "models", modelId),
+  threads?: number,
 ): Promise<Gliner> => {
   const model = models[modelId];
   if (!model) throw new Error(`unknown model '${modelId}'`);
@@ -27,7 +28,10 @@ export const loadGlinerNode = async (
     readJson(model.files.tokenizerConfig),
   );
 
-  const session = await ort.InferenceSession.create(path.join(modelDirectory, model.files.weights));
+  const session = await ort.InferenceSession.create(
+    path.join(modelDirectory, model.files.weights),
+    threads === undefined ? {} : { intraOpNumThreads: threads, interOpNumThreads: 1 },
+  );
   const makeTensor: MakeTensor = (kind, data, dims) =>
     new ort.Tensor(kind, data as unknown as bigint[], dims);
 

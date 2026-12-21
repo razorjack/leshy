@@ -14,13 +14,13 @@ import {
   type Ledger,
 } from "./ledger.ts";
 import { grid, tracks } from "./pipeline.ts";
-import { finish, prepare, replay, search, verify } from "./runner.ts";
+import { finish, prepare, prepareRows, replay, search, verify } from "./runner.ts";
 import { matches, read, storage, version } from "./storage.ts";
 import { smoke } from "./smoke.ts";
 
 const usage = `npm run race -- <command>
   smoke                                       Check local models on four development examples
-  prepare NAME                                Cache models and measure baselines before timing
+  prepare NAME [WORKERS THREADS]              Cache models and measure baselines before timing
   start NAME [MINUTES RESERVE TRIALS]         Open a timed session (90 8 150)
   status NAME                                 Show leaders, pending IDs, clock and verification
   history [NAME]                              List attempts across sessions or campaigns
@@ -53,6 +53,7 @@ const status = (ledger: Ledger) => {
   const current = ledger.sessions.at(-1);
   return {
     revision: ledger.revision,
+    preparation: ledger.preparation,
     matchesProtocol: ledger.protocol === version().protocol,
     sessions: ledger.sessions.length,
     session: current && {
@@ -123,7 +124,24 @@ const run = async (dir: string, command: string, args: string[]) => {
   if (command === "prepare") {
     if (existsSync(file)) throw new Error("Campaign already exists");
     const revision = version();
-    return status(await prepare(store, dataset(), await loadModels(), revision));
+    const data = dataset();
+    if (!args.length) return status(await prepare(store, data, await loadModels(), revision));
+    const { runPool } = await import("../worker/pool.ts");
+    const { pairsFrom } = await import("../worker/work.ts");
+    const options = {
+      name: dir.split("/").at(-1)!,
+      workers: Number(args[0]),
+      threads: Number(args[1]),
+    };
+    const { results, meta, progress } = await runPool({ ...options, suite: "race" }, data.cases);
+    const { workers, threads, source, corpus } = meta;
+    const ledger = await prepareRows(store, data, pairsFrom(results, data.cases.length), revision, {
+      workers,
+      threads,
+      source,
+      corpus,
+    });
+    return { ...status(ledger), meta, progress };
   }
   const ledger = read<Ledger>(file);
   if (command === "status") return status(ledger);
@@ -148,9 +166,11 @@ const run = async (dir: string, command: string, args: string[]) => {
     store.guard(ledger, [entry]);
     decide(ledger, entry, "select", args[1]!);
     store.save(ledger);
-  } else if (command === "verify") await verify(store, ledger, dataset(), loadModels);
-  else if (command === "finish") await finish(store, ledger, loadModels);
-  else throw new Error(usage);
+  } else if (command === "verify" || command === "finish") {
+    const load = () => loadModels(ledger.preparation?.threads);
+    if (command === "verify") await verify(store, ledger, dataset(), load);
+    else await finish(store, ledger, load);
+  } else throw new Error(usage);
   return status(ledger);
 };
 
@@ -165,7 +185,7 @@ const main = async () => {
   if (!name || !/^[a-z0-9][a-z0-9_-]{0,62}$/.test(name)) throw new Error(usage);
   if (command === "history" && !args.length) return history(name);
   const arities: Record<string, number[]> = {
-    prepare: [0],
+    prepare: [0, 2],
     start: [0, 3],
     status: [0],
     frontier: [0],

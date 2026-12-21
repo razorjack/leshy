@@ -61,7 +61,7 @@ const tokenizerFor = (id: Backend) => {
   return newmeanTokens;
 };
 
-const classifier = async (id: Backend): Promise<Inference> => {
+const classifier = async (id: Backend, threads?: number): Promise<Inference> => {
   const dir = directory(id) + "/";
   const json = <T>(path: string): T => JSON.parse(readFileSync(dir + path + ".json", "utf8")) as T;
   const tokenizer = new Tokenizer(json("tokenizer"), json("tokenizer_config"));
@@ -69,7 +69,10 @@ const classifier = async (id: Backend): Promise<Inference> => {
     mapped,
   );
   const weights = backends[id].files.find((file) => file.endsWith(".onnx"))!;
-  const session = await ort.InferenceSession.create(dir + basename(weights));
+  const session = await ort.InferenceSession.create(
+    dir + basename(weights),
+    threads === undefined ? {} : { intraOpNumThreads: threads, interOpNumThreads: 1 },
+  );
   const infer = async (ids: number[]) => {
     if (ids.length > 256) throw new Error("Benchmark input exceeds one window");
     const result = await session.run({
@@ -100,10 +103,10 @@ const classifier = async (id: Backend): Promise<Inference> => {
   };
 };
 
-export const load = async (id: Backend | "rules"): Promise<Inference> => {
+export const load = async (id: Backend | "rules", threads?: number): Promise<Inference> => {
   if (id === "rules") return async () => [];
-  if (!id.startsWith("gliner")) return classifier(id);
-  const model = await loadGlinerNode(id, directory(id));
+  if (!id.startsWith("gliner")) return classifier(id, threads);
+  const model = await loadGlinerNode(id, directory(id), threads);
   const config = resolveConfig({ semantic: { threshold: 0.15 } });
   return (input) => detectSemantic(input, config.detectors, model, 0.15);
 };

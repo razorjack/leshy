@@ -4,7 +4,7 @@ import { detectSemantic } from "../../src/core/detect/semantic/detect.ts";
 import type { Case } from "../climb/data.ts";
 import { verifyWeights } from "../climb/identity.ts";
 import { predict, type Prediction } from "../climb/evaluate.ts";
-import { predictor } from "../climb/predict.ts";
+import { nymSmall } from "../climb/predict.ts";
 import { digest } from "../climb/score.ts";
 import { loadGlinerNode } from "../spike/gliner-node.ts";
 import type { Inference } from "../benchmark/v1/inference.ts";
@@ -12,15 +12,15 @@ import type { Model } from "./pipeline.ts";
 
 export type Pair = Record<Model, { spans: Prediction[] | null; ms: number }>;
 export type Sources = Record<Model, Inference>;
-export const loadModels = async (): Promise<Sources> => {
+export const loadModels = async (threads?: number): Promise<Sources> => {
   const config = resolveConfig(userConfig);
   if (config.semantic.model !== "gliner-x-small") throw new Error("Desktop model changed");
   await verifyWeights("gliner-x-small");
   await verifyWeights("nym-small");
-  const model = await loadGlinerNode(config.semantic.model);
+  const model = await loadGlinerNode(config.semantic.model, undefined, threads);
   return {
     gliner: (input) => detectSemantic(input, config.detectors, model, config.semantic.threshold),
-    nym: await predictor("nym-small"),
+    nym: await nymSmall(threads),
   };
 };
 

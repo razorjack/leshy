@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { sep } from "node:path";
-import { identity } from "../climb/identity.ts";
+import { identity, sources } from "../climb/identity.ts";
 import { digest } from "../climb/score.ts";
 import type { Candidate, Track } from "./pipeline.ts";
 import type { Store } from "./runner.ts";
@@ -20,7 +20,13 @@ export const version = () => {
     .sort();
   const harness = files.map((file) => [file, readFileSync("scripts/race/" + file, "utf8")]);
   return {
-    protocol: digest([protocol, code, harness, readFileSync("tests/race.test.ts", "utf8")]),
+    protocol: digest([
+      protocol,
+      code,
+      harness,
+      sources(["scripts/worker"]),
+      readFileSync("tests/race.test.ts", "utf8"),
+    ]),
     revision: head,
   };
 };

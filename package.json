@@ -33,6 +33,7 @@
     "benchmark:v1:fetch": "node scripts/benchmark/v1/fetch.ts",
     "benchmark:v1": "node scripts/benchmark/v1/all.ts",
     "climb": "node scripts/climb/cli.ts",
+    "research:worker": "node scripts/worker/cli.ts",
     "race": "node scripts/race/cli.ts"
   },
   "dependencies": {
