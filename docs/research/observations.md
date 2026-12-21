@@ -4099,3 +4099,29 @@ Count expanded ranges by both boundaries and annotated role. Checking
 a replacement against a generator that has already been told the type
 tests the derivation, leaving the classification assumption untested.
 These were previously selected changes, excluded from the new comparison.
+
+## An exact name prediction can still be unusable for expansion
+
+In the [independent validation](extension/README.md), the client panel
+had 1,093 partially covered person mentions. For 958 of them the aligned
+GLiNER prediction matched the complete name in styled input. In every
+one of those 958 cases the old match extended outside the name. A policy
+that only enlarges an existing match could use none of those predictions.
+Measure containment separately from overlap before tuning recognition
+or confidence. Moving the old match instead could expose text.
+
+The operations panel had one complete repair. Behind a colored DEBUG
+prefix, changing only the role of `Nadia El Idrissi` from `employee`
+to `monitoring_plugin` preserved the expansion from the first word to
+the entire display name. The [person score](extension/expanded.csv)
+rose from 0.888 to 0.899. A minimum score cannot keep the repair and
+exclude this control. The other 29 additional replacements on controls
+came from variants of a single fixture template. All 30 controls already
+had alarms, so the document alarm count stayed flat.
+
+The [trace](extension/trace.csv) is a diagnostic after the frozen
+comparison. The two authors used the same model family and assigned
+roles to synthetic strings. The matched pair demonstrates a failure
+of this policy, without establishing how often it occurs. The
+[reproduction steps](extension/methods.md) cover both panels and
+the worker check.

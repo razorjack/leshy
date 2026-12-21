@@ -1,0 +1,5 @@
+panel,role,partial,styled,exactPerson,overlap,contained,semantic,score,recognized,expanded
+incidents,positive,982,981,872,872,48,1,1,1,1
+incidents,control,980,980,777,777,51,40,40,30,30
+clients,positive,1093,1087,958,958,0,0,0,0,0
+clients,control,986,975,784,784,0,0,0,0,0

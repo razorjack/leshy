@@ -1,0 +1,137 @@
+{
+  "version": "44.12.2",
+  "panels": [
+    {
+      "author": "incidents",
+      "corpus": "e3826c17636b185d897d4867ae77791fc97bebc9a311e4c6b0db232988781688",
+      "pairedOutputs": "e649ae86308ad4d436e66d55f21e1c7bbdcf7f46fe6c836d82dc736e8685c1be",
+      "both": 1,
+      "all": {
+        "names": 20,
+        "cells": 480,
+        "changed": 13,
+        "repaired": 1,
+        "harmed": 13,
+        "partialMentions": 982,
+        "repairedMentions": 1
+      },
+      "recognized": {
+        "names": 12,
+        "cells": 288,
+        "changed": 13,
+        "repaired": 1,
+        "harmed": 13,
+        "partialMentions": 711,
+        "repairedMentions": 1
+      },
+      "other": {
+        "names": 8,
+        "cells": 192,
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "partialMentions": 271,
+        "repairedMentions": 0
+      },
+      "nonLatin": {
+        "names": 6,
+        "cells": 144,
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "partialMentions": 179,
+        "repairedMentions": 0
+      }
+    },
+    {
+      "author": "clients",
+      "corpus": "08af08bd24d4cb406acd534c2061e4eef05dcf5a55b15f730d2b2d0c736236b6",
+      "pairedOutputs": "00eb8bb02ef4d093e287948d0b0535dfc61db61ec33199005aa0190482fe25fc",
+      "both": 0,
+      "all": {
+        "names": 20,
+        "cells": 480,
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "partialMentions": 1093,
+        "repairedMentions": 0
+      },
+      "recognized": {
+        "names": 11,
+        "cells": 264,
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "partialMentions": 684,
+        "repairedMentions": 0
+      },
+      "other": {
+        "names": 9,
+        "cells": 216,
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "partialMentions": 409,
+        "repairedMentions": 0
+      },
+      "nonLatin": {
+        "names": 6,
+        "cells": 144,
+        "changed": 0,
+        "repaired": 0,
+        "harmed": 0,
+        "partialMentions": 244,
+        "repairedMentions": 0
+      }
+    }
+  ],
+  "passes": [
+    {
+      "mode": "original",
+      "isolated": true,
+      "cores": 10,
+      "summary": [
+        {
+          "suite": "incidents",
+          "unique": 364,
+          "changed": 31,
+          "undo": 59,
+          "mismatches": 0
+        },
+        {
+          "suite": "clients",
+          "unique": 336,
+          "changed": 0,
+          "undo": 48,
+          "mismatches": 0
+        }
+      ],
+      "reference": "6faf29559c22164b2780b7ad17245e1c7efbea41397ecea2824e7b1728f69f9d",
+      "outputs": "6faf29559c22164b2780b7ad17245e1c7efbea41397ecea2824e7b1728f69f9d"
+    },
+    {
+      "mode": "candidate",
+      "isolated": true,
+      "cores": 10,
+      "summary": [
+        {
+          "suite": "incidents",
+          "unique": 364,
+          "changed": 31,
+          "undo": 59,
+          "mismatches": 0
+        },
+        {
+          "suite": "clients",
+          "unique": 336,
+          "changed": 0,
+          "undo": 48,
+          "mismatches": 0
+        }
+      ],
+      "reference": "dd6859c3f93bb6f385edd455ffda18584e84dc82e908dd5b1773a0010fecd478",
+      "outputs": "dd6859c3f93bb6f385edd455ffda18584e84dc82e908dd5b1773a0010fecd478"
+    }
+  ]
+}

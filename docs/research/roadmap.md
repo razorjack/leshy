@@ -27,12 +27,13 @@ Keep GLiNER X-Small as the desktop default. The [boundary study](boundaries/READ
 recovered all 14 known coordinate regressions in replay, but added
 collateral replacements. Neither panel is blind.
 
-1. **Validate single-name expansion.** Freeze the known-person policy
-   before new authors create cases. Require a consistent pseudonym across
-   repeated names, overlapping windows, internal color changes and edits.
-   Include technical controls named after people and non-Latin names.
-   Check the 30 changed ranges separately from unchanged mappings.
-   Measure in the real worker before adopting a second decode.
+1. **Separate crossing spans from contained spans.** The
+   [independent validation](extension/README.md) rejected single-name
+   expansion. Keep those cases for regression tests. On development
+   data, trace where crossing matches acquired the extra text and
+   whether independent role evidence distinguishes people from named
+   tools. Require no lost offsets when moving a boundary. Use new
+   authors and cases for any subsequent validation.
 2. **Reduce false positives without silent releases.** Treat disagreements
    about captions and terminal locations as possible review cues.
    Compare review load and silent exposures at a fixed budget against
@@ -188,12 +189,24 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+### December 21 · Independent validation of single-name expansion
+
+The [frozen candidate](extension-protocol.md) repaired one partial
+employee name and expanded 30 technical labels in operations logs.
+It changed no client inputs. The [study](extension/README.md) reports
+both panels, two salts, the Electron subset and a separate historical
+audit. The [notebook](observations.md#an-exact-name-prediction-can-still-be-unusable-for-expansion)
+explains why 958 exact aligned predictions yielded no client repairs.
+Keep the candidate out of production.
+
 ### December 21 · GLiNER boundary repairs and false positives
 
 The [six screens](boundaries/README.md) compared grid compaction,
 visible-text inference, partial-match repair and competing labels.
-A [narrow extension](boundaries/README.md#boundary-repairs) fixed
-30 partial misses in 28 inputs without measured collateral damage.
+A [narrow extension](boundaries/README.md#boundary-repairs) covered
+30 partial misses in 28 inputs without newly masking unmarked text.
+The [role audit](extension/README.md#worker-and-historical-checks)
+found three organization mentions rendered as people.
 The larger repair increased unmarked replacements. Every policy that
 cleared alarms and ran on all 17 suites exposed marked text somewhere.
 The [threshold sweep](boundaries/README.md#could-a-higher-technical-score-alone-be-enough)

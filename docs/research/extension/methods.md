@@ -177,3 +177,23 @@ strata partition names using the existing person-name predicate. The
 non-Latin subset overlaps those strata. The `both` count is the number
 of matched renderings with a repair and damage in its paired control.
 The ordered historical output digest covers changed documents only.
+
+## Diagnostic after scoring
+
+The [trace script](../../../scripts/studies/extension-trace.ts) uses the
+same fresh captures. For each partial label, read the columns from left
+to right as cumulative conditions. On controls, locate the displayed
+text from the paired positive in occurrence order. The aligned span must
+match the complete label. Check overlap, containment, eligibility of
+the original semantic person hit, score equality, name recognition and
+finally actual expansion by the frozen policy. This order explains
+eligibility for an exact repair and does not instrument the decoder.
+The detailed output lists the exact expansions among these partial
+labels. Cross-check their count against the replay's full expansion count.
+
+```bash
+run_study trace scripts/studies/extension-trace.ts "$d" > "$d/trace.csv"
+run_study details scripts/studies/extension-trace.ts "$d" --expanded > "$d/expanded.csv"
+diff -u docs/research/extension/trace.csv "$d/trace.csv"
+diff -u docs/research/extension/expanded.csv "$d/expanded.csv"
+```
