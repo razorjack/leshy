@@ -154,3 +154,54 @@ source incidents. All 103 reduced technical damage. Of 97 with some
 prior unambiguous sensitive coverage, none lost a position. This agrees
 with the zero losses in [192 desktop deletion trials](../repeat-evidence/README.md#public-incidents-and-joint-deletions)
 on the same panel. Neither test estimates prevalence in user documents.
+
+## What else became visible?
+
+We [specified](review-plan.md) an exploratory preview for a single
+correction on an unchanged document. The [simulation](../../../scripts/studies/transfer/review.ts)
+uses no annotations to decide what to show. Group the old replacements
+whose complete source text equals the chosen value as direct matches.
+Then list other old ranges if any previously covered letter or number
+is now outside replacements. A broader comparator lists any other
+old range whose boundaries, type or fake changed. Counts refer to
+requests with at least one such range. We also count how many individual
+ranges the narrower preview would have to show.
+
+| Set | Requests | Any other change | Other releases | Ranges released | Sources with any release |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Collision selections](review.csv) | 347 | 12 | 11 | 14 | 7 |
+| [Edition 2](review-public.csv), clean | 464 | 12 | 12 | 32 | 7 |
+| Positive, selected inside technical mark | 103 | 3 | 3 | 13 | 3 |
+| Positive, selected overlapping sensitive mark | 578 | 22 | 4 | 5 | 2 |
+| Positive, other | 188 | 0 | 0 | 0 | 0 |
+
+On the collision set the 11 notices included all 87 newly exposed
+reference positions outside the direct group. All 92 exact cases had
+two direct matches. On Edition 2 we tried every distinct baseline
+replacement string, even values no reasonable reviewer might keep.
+The 464 clean requests came from 305 documents across 88 source cases.
+The 869 positive requests came from 455 documents across 96 cases.
+We included ambiguous marks when classifying selected strings and
+excluded them when scoring loss. No positive selection belonged to both
+the technical and sensitive subsets.
+
+Two details emerged after examining the notices.
+
+- In three views of `c17`, restoring `Retry Queue` restored 11
+  lowercase instances of `queue` in repeated filler per request.
+  Grouping identical released strings within each clean request would
+  reduce 32 rows to 12. It would leave all 14 collision rows separate.
+- The only other marked losses on Edition 2 were two views of `c22`,
+  each losing ten letters. The selected `Firma Haferton AG` already
+  included the sensitive organization. Another literal occurrence lay
+  under an edit with different boundaries. None of the 20 newly uncovered
+  letters outside the direct group lay outside the literal selected
+  string, whereas all 87 did in the collision study. We added the
+  literal containment and grouping counts after seeing these examples.
+
+An independent per-position comparison checks the range calculation.
+Finding a previously covered letter that is now visible is true by
+construction. It does not show that the letter is sensitive or that
+a person would act on the notice. This preview cannot discover earlier
+misses, exposures within a direct match or information inferred from
+fakes. It assumes the same input revision throughout.

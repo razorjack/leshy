@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { panel, expand, select } from "../scripts/studies/transfer/incidents.ts";
 import { project, logRecord } from "../scripts/studies/transfer/programs.ts";
 import { projectRaw } from "../scripts/studies/transfer/raw.ts";
+import { review } from "../scripts/studies/transfer/review.ts";
 import { intervene, mask } from "../scripts/studies/repeat-intervention.ts";
 import type { Span } from "../src/core/types.ts";
 
@@ -21,6 +22,49 @@ const witness = (r: Record<string, string>) =>
   [r.model, r.id, r.relation, r.first, r.start, r.end].join("/");
 const sum = (rows: Record<string, string>[], key: string) =>
   rows.reduce((s, r) => s + Number(r[key]), 0);
+
+it("separates exact Keep targets, changed fakes and uncovered characters by source offset", () => {
+  const edit = (sourceStart: number, sourceEnd: number, fake = "a") => ({
+    sourceStart,
+    sourceEnd,
+    fake,
+    type: "person" as const,
+  });
+  const input = "One One AB-CD 𝛀";
+  const before = [edit(0, 3), edit(4, 7), edit(8, 13), edit(14, 16)];
+  const after = [edit(8, 10), edit(11, 13)];
+  const report = review(input, before, after, "One");
+  expect(report.direct).toEqual([
+    { start: 0, end: 3 },
+    { start: 4, end: 7 },
+  ]);
+  expect(report.changed).toEqual([
+    { start: 8, end: 13 },
+    { start: 14, end: 16 },
+  ]);
+  expect(report.released).toEqual([{ start: 14, end: 16 }]);
+  const changed = review(input, before, [edit(8, 13, "b"), edit(14, 16)], "One");
+  expect(changed.changed).toEqual([{ start: 8, end: 13 }]);
+  expect(changed.released).toEqual([]);
+});
+
+it("reconciles post-Keep review counts with all technical and clean requests", () => {
+  const rows = records("review");
+  const keep = records("keep");
+  expect(rows.map((r) => [r.index, Number(r.directLoss) + Number(r.otherLoss)])).toEqual(
+    keep.map((r) => [r.index, Number(r.lost)]),
+  );
+  expect(rows.filter((r) => Number(r.released) > 0)).toHaveLength(11);
+  expect(sum(rows, "outsideLiteral")).toBe(87);
+  const all = records("review-public");
+  const technical = all.filter((r) => r.side === "positive" && r.technical === "1");
+  const clean = all.filter((r) => r.side === "clean");
+  expect(technical).toHaveLength(sum(records("public-keep"), "trials"));
+  expect(sum(technical, "otherLoss")).toBe(0);
+  expect([clean.length, sum(clean, "released"), sum(clean, "strings")]).toEqual([464, 32, 12]);
+  expect(all.filter((r) => Number(r.otherLoss) > 0).map((r) => r.id)).toEqual(["c22", "c22"]);
+  expect(sum(all, "outsideLiteral")).toBe(0);
+});
 
 it("preserves both intended source ranges in each of the 16 incident views", () => {
   const cases = panel();

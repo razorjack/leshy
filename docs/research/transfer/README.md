@@ -15,7 +15,8 @@ December 22, 2026 · Leshy Desktop 0.9.2 · voidray, macOS arm64
 The [protocol](../transfer-protocol.md) at `76e2d98` precedes scoring.
 The [incidents](../../../scripts/studies/transfer/incidents.ts) and
 selectors were fixed at `3127d66`. The [first follow-up](follow-up.md),
-[scope tests](scope-plan.md) and [reciprocal intervention](keep-plan.md)
+[scope tests](scope-plan.md), [reciprocal intervention](keep-plan.md)
+and [review screen](review-plan.md)
 record what we already knew when we chose each subsequent test.
 The terminal display probe was exploratory. No engine changes.
 
@@ -56,6 +57,7 @@ node "$t/keep.ts" "$work" "$out"
 node "$t/exchange.ts" "$work" "$out"
 node scripts/studies/budget-application.ts "$work/application.json" capture
 node "$t/scope.ts" "$work" "$work/application.json" "$out"
+node "$t/review.ts" "$work" "$work/application.json" "$out"
 for table in "$out"/*.csv "$out"/reference.json; do
   cmp "$table" "docs/research/transfer/$(basename "$table")"
 done
