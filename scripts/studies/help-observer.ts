@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { names, tokens, type Message } from "./help-sample.ts";
+import { chooseDecoy, names, tokens, type Message } from "./help-sample.ts";
 import { install, intervene } from "./repeat-intervention.ts";
 import type { Prediction } from "../climb/evaluate.ts";
 import { digest } from "../climb/score.ts";
@@ -28,12 +28,6 @@ assert.equal(digest(names), source.dictionary);
 const candidates = (line: string) => {
   const seen = tokens(line);
   return names.filter((n) => seen.has(n.toLowerCase()));
-};
-const chooseDecoy = ({ name, line, program }: Message) => {
-  const options = names.filter((n) => n.length === name.length && n !== name);
-  const hash = (candidate: string) => digest([program, line, candidate]);
-  options.sort((a, b) => hash(a).localeCompare(hash(b)));
-  return options[0]!;
 };
 const examples = () => {
   const rows = [];

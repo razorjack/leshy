@@ -84,3 +84,10 @@ if (import.meta.main) {
   const messages = selected.flatMap((s) => s.messages);
   console.log(JSON.stringify({ dictionary: digest(names), counts, messages }, null, 2));
 }
+
+export const chooseDecoy = ({ name, line, program }: Message) => {
+  const options = names.filter((n) => n.length === name.length && n !== name);
+  const hash = (candidate: string) => digest([program, line, candidate]);
+  options.sort((a, b) => hash(a).localeCompare(hash(b)));
+  return options[0]!;
+};
