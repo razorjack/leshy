@@ -1,0 +1,41 @@
+{
+  "version": "0.9.2",
+  "controls": [
+    {
+      "id": "ops01",
+      "relation": "last",
+      "first": "local",
+      "control": "text",
+      "exposed": true,
+      "undo": true
+    },
+    {
+      "id": "ops01",
+      "relation": "last",
+      "first": "local",
+      "control": "table",
+      "exposed": true,
+      "undo": true
+    },
+    {
+      "id": "ui02",
+      "relation": "compact",
+      "first": "local",
+      "control": "text",
+      "exposed": true,
+      "undo": true
+    },
+    {
+      "id": "ui02",
+      "relation": "compact",
+      "first": "local",
+      "control": "table",
+      "exposed": true,
+      "undo": true
+    }
+  ],
+  "trials": 347,
+  "differences": [],
+  "expected": "dadc08b07f28b0b527147448cce98e5d8f25a91c527df9ee5492633d13fc6ce7",
+  "actual": "dadc08b07f28b0b527147448cce98e5d8f25a91c527df9ee5492633d13fc6ce7"
+}

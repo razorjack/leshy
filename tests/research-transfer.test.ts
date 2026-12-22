@@ -1,0 +1,189 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vite-plus/test";
+import { panel, expand, select } from "../scripts/studies/transfer/incidents.ts";
+import { project, logRecord } from "../scripts/studies/transfer/programs.ts";
+import { projectRaw } from "../scripts/studies/transfer/raw.ts";
+import { intervene, mask } from "../scripts/studies/repeat-intervention.ts";
+import type { Span } from "../src/core/types.ts";
+
+const records = (name: string) => {
+  const [header, ...lines] = readFileSync("docs/research/transfer/" + name + ".csv", "utf8")
+    .trimEnd()
+    .split("\n");
+  const keys = header!.split(",");
+  return lines.map((line) => {
+    const values = line.split(",");
+    if (keys.length !== values.length) throw Error("Invalid record in " + name);
+    return Object.fromEntries(keys.map((k, i) => [k, values[i]!]));
+  });
+};
+const witness = (r: Record<string, string>) =>
+  [r.model, r.id, r.relation, r.first, r.start, r.end].join("/");
+const sum = (rows: Record<string, string>[], key: string) =>
+  rows.reduce((s, r) => s + Number(r[key]), 0);
+
+it("preserves both intended source ranges in each of the 16 incident views", () => {
+  const cases = panel();
+  expect(cases).toHaveLength(48);
+  for (const item of cases) {
+    const views = expand(item);
+    expect(views).toHaveLength(16);
+    for (const row of views) {
+      const { input, local, remote, line } = row;
+      expect(input.slice(line.start, line.end)).toBe(item[row.role].replace("@@", item.label));
+      expect(input.slice(local.start, local.end)).toBe(item.label);
+      const name = input.slice(remote.start, remote.end);
+      expect(input.split("\n")[row.first === "local" ? 1 : 0]).toBe(
+        item.reference.replace("@@", name),
+      );
+      expect(name).toBeTruthy();
+    }
+  }
+});
+
+it("selects by syntax without treating a substring of a key as an assignment", () => {
+  const input = "label='Ana Zee' owner=\"Amy Lee\" order_label='Ben Ray'";
+  const spans = (keys: boolean) => select(input, keys).map((s) => input.slice(s.start, s.end));
+  expect(spans(false)).toEqual(["Ana Zee", "Amy Lee", "Ben Ray"]);
+  expect(spans(true)).toEqual(["Ana Zee"]);
+});
+it("abstains for a crossing edit without blocking another eligible occurrence", async () => {
+  const input = "abc def ghi";
+  const span = (start: number, end: number): Span => ({
+    start,
+    end,
+    text: input.slice(start, end),
+    source: "semantic",
+    detector: "person",
+    type: "person",
+    score: 1,
+  });
+  const edits = [span(0, 1), span(2, 5), span(8, 11)];
+  const control = { start: 0, end: 3 };
+  const trial = {
+    input,
+    control,
+    removed: control,
+    withhold: false,
+    restore: false,
+    excluded: 0,
+    crossing: false,
+    restoreRegions: [control, { start: 8, end: 11 }],
+  };
+  const result = await intervene(trial, async () => mask(edits, input));
+  expect(result).toEqual(edits.slice(0, 2));
+  expect(mask(edits, input)).toEqual(edits);
+});
+it("maps escaped message offsets and ignores digits inside grep commands", () => {
+  const input = 'x="q"\nZoë: hey';
+  const gold = { start: 6, end: 9 };
+  const encoded = logRecord(input);
+  const p = project(
+    {
+      input,
+      side: "positive",
+      marks: [{ ...gold, id: "name", role: "person", group: "p", ambiguous: false }],
+    },
+    encoded,
+  );
+  expect(encoded.slice(p.marks[0]!.start, p.marks[0]!.end)).toBe("Zoë");
+  const colored = input.replace("Zoë:", "\x1b[1;35m\x1b[KZoë:\x1b[m\x1b[K");
+  const row = projectRaw(
+    { input, sensitive: [gold], gold: [gold], id: "one", clean: false, panel: "test" },
+    colored,
+    "1;35",
+  );
+  expect(row.overlap).toBe(true);
+  expect(row.targets[0]!.map((m) => colored.slice(m.start, m.end)).join("")).toBe("Zoë");
+});
+
+describe("independent collision replay", () => {
+  const documents = records("documents"),
+    deletions = records("deletions"),
+    mechanism = records("mechanism");
+  const selectors = records("selectors");
+  for (const [model, losses, incidents] of [
+    ["gliner", 21, 9],
+    ["demo", 44, 18],
+    ["nym", 16, 9],
+  ] as const) {
+    it("reconciles deletion, evidence and output interventions on " + model, () => {
+      const match = (r: Record<string, string>) => r.model === model;
+      const trials = deletions.filter(match);
+      const bad = trials.filter((r) => Number(r.lost) > 0);
+      expect(sum(documents.filter(match), "eligible")).toBe(trials.length);
+      expect(bad).toHaveLength(losses);
+      expect(new Set(bad.map((r) => r.id)).size).toBe(incidents);
+      expect(bad.every((r) => r.relation !== "unrelated" && r.label === "1")).toBe(true);
+      const attributed = mechanism.filter(match);
+      expect(attributed.map(witness)).toEqual(bad.map(witness));
+      expect(
+        attributed.every(
+          (r) =>
+            r.crossing === "0" &&
+            r.sameLossMask === "1" &&
+            r.oracleClean === "1" &&
+            r.oracleSameLine === "1" &&
+            r.oracleLoss === "0",
+        ),
+      ).toBe(true);
+      const tested = selectors.filter(match);
+      expect(tested).toHaveLength(1536);
+      expect(
+        tested.some(
+          (r) => r.role === "private" && r.selector === "quotes" && Number(r.localLost) > 0,
+        ),
+      ).toBe(true);
+      expect(
+        new Set(tested.filter((r) => r.selector === "keys" && r.changed === "1").map((r) => r.id)),
+      ).toEqual(new Set(["data01"]));
+    });
+  }
+  it("checks remote output literally, including spelling changes, and verifies both salts", () => {
+    const keep = records("keep");
+    expect(keep).toHaveLength(347);
+    expect(keep.filter((r) => r.absent === "1" && Number(r.lost) > 0)).toHaveLength(11);
+    const scope = records("scope");
+    for (const seed of ["0", "1"]) {
+      const rows = scope.filter((r) => r.seed === seed);
+      expect(rows.map((r) => r.index)).toEqual(keep.map((r) => r.index));
+      expect(rows.every((r) => r.unchanged === "1" && r.priorLiteral === r.scopedLiteral)).toBe(
+        true,
+      );
+      expect(rows.map((r) => Number(r.keepLiteral) - Number(r.priorLiteral))).toEqual(
+        keep.map((r) => Number(Number(r.lost) > 0)),
+      );
+      if (seed === "0") expect(rows.map((r) => r.kept)).toEqual(keep.map((r) => r.kept));
+    }
+    const publicRows = records("public-keep");
+    expect([sum(publicRows, "trials"), sum(publicRows, "lost")]).toEqual([103, 0]);
+  });
+});
+it("reconciles original and corrected invoice decodes for every order", () => {
+  const invoice = records("invoice");
+  const desktop = invoice.filter((r) => r.track === "original");
+  expect(new Set(desktop.map((r) => r.order)).size).toBe(32);
+  expect(desktop.filter((r) => r.types !== "none")).toHaveLength(12);
+  expect(
+    desktop.every((r) => r.types !== "person" && (r.order!.startsWith("B") || r.types === "none")),
+  ).toBe(true);
+  expect(
+    invoice.every((r) => r.person === r.only && r.person === r.onA && !r.without!.includes("1")),
+  ).toBe(true);
+  expect(invoice.filter((r) => r.track === "aligned" && r.types === "person")).toHaveLength(32);
+});
+it("counts changed identifying masks separately from damaged terminal commands", () => {
+  const messages = records("messages");
+  for (const group of records("programs")) {
+    const rows = messages.filter((r) => r.program === group.program && r.track === group.track);
+    expect(rows).toHaveLength(192);
+    const mentions = rows
+      .filter((r) => r.side === "positive")
+      .flatMap((r) => r.a!.split("|").map((a, i) => [a, r.b!.split("|")[i]]));
+    expect(mentions).toHaveLength(139);
+    expect(mentions.filter(([a, b]) => a !== b)).toHaveLength(Number(group.changed));
+    expect(sum(rows, "commandsBrokenA")).toBe(Number(group.damagedA));
+    expect(sum(rows, "commandsBrokenB")).toBe(Number(group.damagedB));
+    expect(rows.every((r) => r.a === r.heldA && r.b === r.heldB)).toBe(true);
+  }
+});

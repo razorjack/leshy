@@ -1,0 +1,74 @@
+[
+  {
+    "name": "invoice",
+    "version": "0.9.2",
+    "inputs": "4667c6c820e99d961a50b83260a74828e22887490942d69f921c49b775499012",
+    "outputs": "48406bb3f2bccbedde0fbb6f58eefbd819b547fb76809e441bf362f0fb71c652",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 32
+  },
+  {
+    "name": "plain",
+    "version": "0.9.2",
+    "inputs": "5256ee351e41c5ce016f9d55e44d635f0493acb2e4312e654cf3387e7fb21e18",
+    "outputs": "9f8202bca0605c734e6870e9fac37c4f69fc52712fb2f05a35526f1fb920ada6",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 192
+  },
+  {
+    "name": "jq",
+    "version": "0.9.2",
+    "inputs": "1ff8c1e021effe57ca572b540fa5cbbfab91e7d512583108b135c0a65db4e029",
+    "outputs": "d3b71e60405ea0551a914bb0fc087b4ba01f362fa024d2d85758fdfec3acc914",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 384
+  },
+  {
+    "name": "grep",
+    "version": "0.9.2",
+    "inputs": "332889301fe8ea80ca2c7d18dd98cb9be593447c07c317bc5d11867c46e13762",
+    "outputs": "5ff257393493928ac9a81133efa1fb9c8d6fccde473396a07b8bbe08e5b4771e",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 384
+  },
+  {
+    "name": "gliner",
+    "version": "0.9.2",
+    "inputs": "6573f00a24b60483c54e6d00b5f943a3f3195483b0120fc32dbb3f40a5bad8da",
+    "outputs": "e9c947977676328b5855690d5adced71056b76eb92d049eb8c66ad4f843f46ce",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 768
+  },
+  {
+    "name": "raw",
+    "version": "0.9.2",
+    "inputs": "366bba2a70dc7f2c4dfe840d60a2a0d266c7fccc9ca58e81b6a23b46e27c461f",
+    "outputs": "357a1f866958108665eb0e25818d88c8c3ad9698c6e48e119da524b9b6ba4be1",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 768
+  }
+]

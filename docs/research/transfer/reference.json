@@ -1,0 +1,23 @@
+[
+  {
+    "model": "gliner",
+    "rows": 768,
+    "corpus": "e1561e5b24bca870ae280089a6da1f1f5d6e8e8b0653c4d028607d869684b23c",
+    "proposals": "f08b50eb750dc7fef4482267f54213bad2969b19b2e3771411090a9ff16d2793",
+    "outputs": "74a2d7fe79662f2defbe54cc8389804dbb372183830561c032a78fd6f8ad29a5"
+  },
+  {
+    "model": "demo",
+    "rows": 768,
+    "corpus": "e1561e5b24bca870ae280089a6da1f1f5d6e8e8b0653c4d028607d869684b23c",
+    "proposals": "791393c3858b75f7b1a8adc24014a3c899d03131c80419dcc800058ff393c8c6",
+    "outputs": "e83eff2249f5f984669d41de34ddfb9aba7f40a6c854cc9b8b74827b42c45f55"
+  },
+  {
+    "model": "nym",
+    "rows": 768,
+    "corpus": "e1561e5b24bca870ae280089a6da1f1f5d6e8e8b0653c4d028607d869684b23c",
+    "proposals": "5a5f1f7c1738935f5526c635e36b4e6484cbbc4792aaf08bfb348416952c115f",
+    "outputs": "eb6cfe8c9fbc51d8340403ea307d53abf2ef0ddc74ef6e90506de364af5c3250"
+  }
+]

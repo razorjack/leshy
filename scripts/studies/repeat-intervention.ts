@@ -15,6 +15,7 @@ export interface Intervention {
   excluded: number;
   observed?: Span[];
   substitute?: Span[];
+  restoreRegions?: Range[];
 }
 
 let active: Intervention | undefined;
@@ -49,6 +50,12 @@ export const supply = (spans: Span[], input: string) => {
 export const mask = (spans: Span[], input: string) => {
   const trial = active;
   if (!trial || input !== trial.input) return spans;
+  if (trial.restoreRegions) {
+    const safe = trial.restoreRegions.filter((region) =>
+      spans.every((span) => !overlaps(span, region) || inside(span, region)),
+    );
+    return spans.filter((span) => !safe.some((region) => inside(span, region)));
+  }
   return spans.filter((s) => {
     if (!overlaps(s, trial.control)) return true;
     if (!inside(s, trial.control)) trial.crossing = true;
