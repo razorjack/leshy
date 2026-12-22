@@ -16,7 +16,8 @@ The [protocol](../transfer-protocol.md) at `76e2d98` precedes scoring.
 The [incidents](../../../scripts/studies/transfer/incidents.ts) and
 selectors were fixed at `3127d66`. The [first follow-up](follow-up.md),
 [scope tests](scope-plan.md), [reciprocal intervention](keep-plan.md),
-the [review screen](review-plan.md) and [boundary test](boundary-plan.md)
+the [review screen](review-plan.md), [boundary test](boundary-plan.md)
+and [JSON projection](projection-plan.md)
 record what we already knew when we chose each subsequent test.
 The terminal display probe was exploratory. No engine changes.
 
@@ -51,6 +52,8 @@ node "$t/program-score.ts" "$work" "$out"
 node "$t/raw-score.ts" "$work" "$out"
 node "$t/erase.ts" "$work" "$out"
 node "$t/invoice.ts" "$out"
+node "$t/projection.ts" "$work" "$out"
+node "$t/record-example.ts" "$work" "$out"
 for m in gliner demo nym; do node "$t/capture.ts" "$work" "$m"; done
 for mode in reference study; do node "$t/replay.ts" "$work" "$out" "$mode"; done
 node "$t/keep.ts" "$work" "$out"
@@ -59,7 +62,7 @@ node scripts/studies/budget-application.ts "$work/application.json" capture
 node "$t/scope.ts" "$work" "$work/application.json" "$out"
 node "$t/review.ts" "$work" "$work/application.json" "$out"
 node "$t/boundary.ts" "$work" "$work/application.json" "$out"
-for table in "$out"/*.csv "$out"/reference.json; do
+for table in "$out"/*.csv "$out"/reference.json "$out"/record-example.json; do
   cmp "$table" "docs/research/transfer/$(basename "$table")"
 done
 ```

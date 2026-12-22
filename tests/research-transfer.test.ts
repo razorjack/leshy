@@ -4,6 +4,8 @@ import { panel, expand, select } from "../scripts/studies/transfer/incidents.ts"
 import { project, logRecord } from "../scripts/studies/transfer/programs.ts";
 import { projectRaw } from "../scripts/studies/transfer/raw.ts";
 import { review } from "../scripts/studies/transfer/review.ts";
+import { projection, fidelity } from "../scripts/studies/transfer/projection.ts";
+import { digest } from "../scripts/climb/score.ts";
 import { intervene, mask } from "../scripts/studies/repeat-intervention.ts";
 import type { Span } from "../src/core/types.ts";
 
@@ -22,6 +24,82 @@ const witness = (r: Record<string, string>) =>
   [r.model, r.id, r.relation, r.first, r.start, r.end].join("/");
 const sum = (rows: Record<string, string>[], key: string) =>
   rows.reduce((s, r) => s + Number(r[key]), 0);
+
+it("keeps adjacent commands outside a projection and drops control-only proposals", () => {
+  const { lift, drop } = projection("\x1b[32mA\x1b[K𝛀\x1b[m", "A𝛀");
+  const source = { type: "person" as const, detector: "person", start: 0, end: 3, score: 0.6 };
+  expect(lift(source)).toEqual({ ...source, start: 5, end: 11 });
+  expect(drop({ ...source, start: 6, end: 9 })).toEqual([]);
+  expect(drop({ ...source, start: 1, end: 8 })).toEqual([{ ...source, end: 1 }]);
+  const example = logRecord("ok");
+  expect(fidelity(example, example)).toEqual({ invalid: 0, altered: 0, damaged: 0 });
+  expect(fidelity(example, example.replace("retry", "other"))).toEqual({
+    invalid: 0,
+    altered: 1,
+    damaged: 0,
+  });
+  expect(fidelity(example, example.replace("false", "none"))).toEqual({
+    invalid: 1,
+    altered: 1,
+    damaged: 0,
+  });
+});
+
+it("matches each projection to its original captures and checks record fidelity separately", () => {
+  const rows = records("projection");
+  expect(rows).toHaveLength(2 * 2 * 192 * 3 * 4);
+  const totals = records("programs");
+  for (const program of ["jq", "grep"]) {
+    for (const order of ["A", "B"]) {
+      for (const track of ["original", "aligned", "nym"]) {
+        const group = rows.filter(
+          (r) => r.program === program && r.order === order && r.track === track,
+        );
+        const arm = (name: string) => group.filter((r) => r.arm === name);
+        const hashes = (name: string) => digest(arm(name).map((r) => r.hash));
+        const summary = (name: string) =>
+          totals.find((r) => r.program === name && r.track === track)!;
+        expect(hashes("ee")).toBe(summary(program)["digest" + order]);
+        expect(hashes("pp")).toBe(summary("plain").digestA);
+        for (const [a, b] of [
+          ["pp", "pe"],
+          ["ee", "ep"],
+        ] as const) {
+          expect(arm(a).map((r) => r.mask)).toEqual(arm(b).map((r) => r.mask));
+        }
+        expect(sum(arm("ep"), "altered")).toBe(0);
+        if (track === "original") {
+          const invalid = program === "jq" ? [13, 4] : [33, 34];
+          expect(sum(arm("ee"), "invalid")).toBe(invalid[order === "A" ? 0 : 1]);
+          expect(sum(arm("pe"), "altered")).toBe(program === "jq" ? 5 : 0);
+        }
+      }
+    }
+  }
+  const cases = JSON.parse(readFileSync("docs/research/transfer/record-example.json", "utf8")) as {
+    program: string;
+    order: string;
+    side: string;
+    baseline: string;
+    initial: Record<string, unknown>;
+    final: Record<string, unknown>;
+  }[];
+  expect(cases).toHaveLength(8);
+  for (const c of cases) {
+    const r = rows.find(
+      (r) =>
+        r.id === "c17" &&
+        r.program === c.program &&
+        r.order === c.order &&
+        r.side === c.side &&
+        r.track === "original" &&
+        r.arm === "pe",
+    );
+    expect(r?.hash).toBe(c.baseline);
+    expect(c.initial[c.program === "jq" ? "bridget" : "retry"]).toBe(false);
+    expect(c.final).toEqual({ level: "warn", message: c.initial.message, retry: false });
+  }
+});
 
 it("separates exact Keep targets, changed fakes and uncovered characters by source offset", () => {
   const edit = (sourceStart: number, sourceEnd: number, fake = "a") => ({

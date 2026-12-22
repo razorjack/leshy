@@ -254,6 +254,50 @@ But a previously covered mention became a whole miss, and another
 recovered nine positions. Preserving command boundaries and preserving
 sensitive coverage require separate tests.
 
+## Why not give the model plain text?
+
+We tried it. First we captured predictions on the uncolored JSON.
+Then we mapped them back to the original colored record and let Leshy
+finish the job there. We also tried the reverse, mapping predictions
+from the colored text to the plain record. A proposal that covered
+only command bytes disappeared in that direction.
+
+On these records, every sensitive coverage mask followed the input
+the model had seen. The rest of the output told a different story.
+
+| Desktop GLiNER on jq, order A              | Fully covered / 139 | Clean alarms / 96 | Invalid JSON / 192 |
+| ------------------------------------------ | ------------------: | ----------------: | -----------------: |
+| Colored throughout                         |                  38 |                14 |                 13 |
+| Model reads plain, engine receives colored |                 137 |                74 |                  3 |
+| Model reads colored, engine receives plain |                  38 |                10 |                  0 |
+| Plain throughout                           |                 137 |                74 |                  0 |
+
+We removed intact formatter commands before parsing each output.
+Even without changing which letters Leshy covered, swapping A for B
+in the original desktop pipeline made eleven jq records start parsing
+and two stop parsing. A test of coverage alone would have missed all
+thirteen changes.
+
+The plain-input experiment recovered at least some coverage on
+all 98 whole misses in the first row. It also introduced 61 clean
+alarms and cleared one. It left the conjunction `i` visible in the
+company name `Luneta i Kłos`. Our metric counts that letter even
+though it tells a reader little on its own.
+
+Three projected jq records still failed to parse. In one, a replacement
+consumed the `n` in an escaped newline, leaving a backslash in front
+of a fake name. Two more records parsed successfully but had a new
+key called `bridget` in place of `retry`.
+
+The message in both mentioned `Retry Queue`, which became `Bridget Hintz`.
+We [withheld that one match](../transfer/record-example.json) from
+the code that looks for repeats. The key went back to `retry` and
+the message stayed exactly the same. In the corresponding grep
+records the key stayed intact either way. This happened in our
+experimental projection. We would reject it as a general fix on these
+results. The [full comparison](../transfer/terminal.md#what-if-only-the-model-reads-plain-json)
+includes both orders, programs and other pipelines.
+
 ## What to test in a redactor
 
 1. **Keep the raw input alongside its expected display in synthetic

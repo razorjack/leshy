@@ -143,3 +143,67 @@ check mixed records as a result, so we discarded its output comparison
 and isolated the probes. The spelling of the fake depends on salt.
 These counts concern one salt and repeated inputs. They describe a
 terminal interpreting the output, not the Leshy text preview.
+
+## What if only the model reads plain JSON?
+
+In an [exploratory crossover](projection-plan.md), we reused the
+captured proposals on both inputs. In [projection.csv](projection.csv)
+the first letter denotes the input to the model adapter and the second
+the input to the rest of the system, including Nym selection. `p` means
+plain JSON and `e` means emitted text. Both ordinary runs (`pp` and
+`ee`) must reproduce the earlier result hashes. For each emitted record
+we [mapped](../../../scripts/studies/transfer/projection.ts) positions
+through only the known control sequences. We kept commands between
+the first and last visible characters of a prediction. Every plain
+proposal mapped to emitted text and back exactly.
+
+Across all three pipelines, both programs and both orders, **every
+identifying mask followed the model input**. On these records `pe`
+agreed with `pp` and `ep` agreed with `ee` for every mention. This
+does not imply equal clean edits, fakes, key names or syntax. In the
+reverse direction (`ep`), commands alone have no plain-text span.
+For jq we dropped 990 of 1,762 desktop proposals in A and 980 of
+1,731 in B. For grep the counts were 239 of 1,140 and 274 of 1,162.
+They are projections to an empty range, not thousands of independent
+false positives.
+
+The table compares `ee` with `pe`. Identifying losses and gains count
+letters and numbers. Added and cleared alarms count clean inputs out
+of 96. Invalid counts parse failures out of 192 records after stripping
+only intact commands from the tested vocabulary. Shape failures include
+invalid JSON, plus changes to the parsed keys, their order, `level`,
+`retry` or the string type of `message`. The check is on the parsed
+object and cannot detect duplicate keys collapsed by JSON.parse.
+
+| Program | Pipeline | Lost / gained A | Lost / gained B | Alarms added / cleared A | Added / cleared B | Invalid A / B → projected A / B | Shape failures A / B → projected A / B |
+| ------- | -------- | --------------: | --------------: | -----------------------: | ----------------: | ------------------------------: | -------------------------------------: |
+| jq      | Desktop  |       1 / 1,404 |       1 / 1,404 |                   61 / 1 |            64 / 2 |                  13 / 4 → 3 / 3 |                         16 / 6 → 5 / 5 |
+| jq      | Aligned  |           0 / 9 |           0 / 9 |                    9 / 4 |            13 / 4 |                   5 / 5 → 3 / 3 |                          6 / 5 → 5 / 5 |
+| jq      | Nym      |         0 / 131 |         0 / 122 |                    1 / 0 |             1 / 0 |                   0 / 0 → 1 / 1 |                          0 / 0 → 1 / 1 |
+| grep    | Desktop  |       1 / 1,235 |       1 / 1,235 |                   30 / 3 |            28 / 4 |                 33 / 34 → 0 / 0 |                        33 / 34 → 0 / 0 |
+| grep    | Aligned  |           0 / 9 |           0 / 9 |                    6 / 6 |             8 / 3 |                  22 / 8 → 0 / 0 |                         22 / 8 → 0 / 0 |
+| grep    | Nym      |          0 / 36 |          0 / 40 |                    1 / 0 |             1 / 0 |                   0 / 0 → 0 / 0 |                          0 / 0 → 0 / 0 |
+
+Neither plain-output arm had any shape failure. No `pe` run damaged
+the control sequence stream. On desktop `pe` recovered all 98 jq and
+80 grep whole misses, with no new whole misses. The one lost position
+in each comparison was the conjunction `i` in `Luneta i Kłos` (`b32`).
+This is a loss under the metric, with little identifying value alone.
+The alternate lookup recovered its one whole miss per program and
+order. Nym recovered seven in each jq order and one and two in grep.
+The two colored orders gave identical `pe` masks.
+
+On the original desktop pipeline, switching A to B made two jq records
+stop parsing while eleven started parsing. For grep the respective
+counts were ten and nine. Across the same pairs no sensitive mask
+changed. This is a separate reason to compare results per document.
+
+Two failure modes survived projection. In `a19` the replacement took
+the `n` of an escaped newline, leaving a backslash before a fake
+name. In `c17` the parsed JSON had a key named `bridget` instead
+of `retry`. In a post hoc [replay](record-example.json) we withheld
+just the settled evidence overlapping `Retry Queue` from repeat
+discovery. That restored the key and left the message byte-for-byte
+identical after parsing, on the positive and clean jq records in
+both orders. Both grep orders kept the key throughout. This check
+concerns the proposed plain-input experiment, not the desktop default.
