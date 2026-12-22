@@ -1,13 +1,13 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import type { Prediction } from "../climb/evaluate.ts";
 import type { Span } from "../../src/core/types.ts";
 import type { PrecisionCase } from "./precision.ts";
 import { remoteCases } from "./remote-cases.ts";
 import { install, intervene } from "./repeat-intervention.ts";
 
-const [file, mode] = process.argv.slice(2);
+const [file, mode, identity] = process.argv.slice(2);
 assert(file && (mode === "reference" || mode === "factorial" || mode === "rescue"));
 const verify = mode !== "reference" ? install() : undefined;
 const { restore } = await import("../climb/evaluate.ts");
@@ -187,8 +187,8 @@ for (const [i, row] of rows.entries()) {
     if (mode === "rescue") await rescue(experiment);
   }
 }
-console.error(
-  JSON.stringify({
+const provenance = JSON.stringify(
+  {
     corpus: batch.corpus,
     predictions: digest(batch.data.map(digest)),
     reference: digest(hashes),
@@ -196,8 +196,12 @@ console.error(
     eligible,
     crossing,
     lost: losses.length,
-  }),
+  },
+  null,
+  2,
 );
+if (identity) writeFileSync(identity, provenance + "\n", { flag: "wx" });
+else console.error(provenance);
 if (mode === "rescue") {
   console.log(
     "deletion,before,after,sameEvidence,sameOutside,restoredMask,restoredLine,unchangedControlStatus,clean,deletionClean,deletionMaskIntact,blockedMatchesDeletion,count",

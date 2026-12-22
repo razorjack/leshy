@@ -139,7 +139,7 @@ dir=$(mktemp -d .benchmark/repeats.XXXXXX)
 for suite in collisions demo nym; do
   node scripts/studies/budget-capture.ts "$suite" "$dir/$suite.json"
   for mode in reference factorial rescue; do
-    node scripts/studies/repeat-factorial.ts "$dir/$suite.json" "$mode" > "$dir/$suite-$mode.csv" 2> "$dir/$suite-$mode.json"
+    node scripts/studies/repeat-factorial.ts "$dir/$suite.json" "$mode" "$dir/$suite-$mode.json" > "$dir/$suite-$mode.csv"
     cmp "$dir/$suite-reference.json" "$dir/$suite-$mode.json"
   done
   node scripts/studies/technical-deletion.ts "$dir/$suite.json" "$suite" "$dir"
