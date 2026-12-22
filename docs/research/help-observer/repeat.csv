@@ -1,0 +1,17 @@
+backend,salt,mode,index,n,privateFull,excluded,bothFull,exact,agree
+rules,default,standard,all,164,164,0,148,148,148
+rules,default,blocked,all,164,164,164,0,0,0
+rules,second,standard,all,164,164,0,148,148,144
+rules,second,blocked,all,164,164,164,0,0,0
+gliner,default,standard,all,164,164,0,164,164,145
+gliner,default,blocked,all,164,164,164,164,164,0
+gliner,second,standard,all,164,164,0,164,164,141
+gliner,second,blocked,all,164,164,164,164,164,0
+demo,default,standard,all,164,164,0,164,162,146
+demo,default,blocked,all,164,164,164,143,143,0
+demo,second,standard,all,164,164,0,164,162,142
+demo,second,blocked,all,164,164,164,143,143,0
+nym,default,standard,all,164,164,0,160,158,32
+nym,default,blocked,all,164,164,164,126,126,0
+nym,second,standard,all,164,164,0,160,158,32
+nym,second,blocked,all,164,164,164,126,126,0
