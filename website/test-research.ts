@@ -48,7 +48,18 @@ try {
   assert.equal(await page.locator(".paper table").count(), 9);
   assert.equal(await page.locator(".paper pre").count(), 2);
   const images = await page.locator(".paper img").all();
-  assert.equal(images.length, 3);
+  assert.equal(images.length, 4);
+  assert.match(
+    await page.locator(".paper").innerText(),
+    /Desktop\s+v0\.9\.1 uses this original lookup/,
+  );
+  assert.match((await images[2]!.getAttribute("alt")) ?? "", /16 changed controls.*591.*145/);
+  assert.deepEqual(
+    await page
+      .locator("#revisions a")
+      .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href"))),
+    [ranking.source, ranking.firstDraft],
+  );
   for (const image of images) {
     await image.scrollIntoViewIfNeeded();
     await image.evaluate((img: HTMLImageElement) => img.decode());
@@ -65,7 +76,7 @@ try {
     } else if (link !== LINKS.research) {
       const url = new URL(link);
       assert.equal(url.protocol, "https:");
-      if (link.startsWith(LINKS.repository)) {
+      if (link.startsWith(LINKS.repository) && link !== ranking.firstDraft) {
         assert.ok(url.pathname.startsWith(repo), link);
         await readFile("../" + url.pathname.slice(repo.length));
       }
