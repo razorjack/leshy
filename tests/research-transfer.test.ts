@@ -139,6 +139,31 @@ describe("independent collision replay", () => {
       ).toEqual(new Set(["data01"]));
     });
   }
+  it("recovers the other line by restoring evidence only for nonidentical references", () => {
+    const keep = records("keep");
+    const rows = records("exchange");
+    expect(rows.map((r) => [r.index, r.before, r.after])).toEqual(
+      keep.map((r) => [r.index, r.before, r.after]),
+    );
+    expect(
+      rows.every((r) => r.crossing === "0" && r.localHidden === "1" && r.localKept === "1"),
+    ).toBe(true);
+    const distinct = rows.filter((r) => r.relation !== "exact");
+    expect(distinct.filter((r) => r.before !== r.after)).toHaveLength(11);
+    expect(
+      distinct.every(
+        (r) =>
+          r.supplied === r.before &&
+          r.withheld === r.after &&
+          r.matchesKeptLine === "1" &&
+          r.matchesBaselineLine === "1",
+      ),
+    ).toBe(true);
+    const same = rows.filter((r) => r.relation === "exact");
+    expect(same).toHaveLength(92);
+    expect(same.every((r) => r.supplied === r.after && !r.after!.includes("1"))).toBe(true);
+    expect(same.filter((r) => r.withheld === r.after)).toHaveLength(10);
+  });
   it("checks remote output literally, including spelling changes, and verifies both salts", () => {
     const keep = records("keep");
     expect(keep).toHaveLength(347);

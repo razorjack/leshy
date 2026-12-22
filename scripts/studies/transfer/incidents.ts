@@ -1,3 +1,4 @@
+import type { ScrubResult } from "../../../src/core/types.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
@@ -94,3 +95,11 @@ export const select = (input: string, keyed: boolean) => {
   }
   return regions;
 };
+
+export const mask = (input: string, region: Range, result: ScrubResult) =>
+  Array.from(input.slice(region.start, region.end).matchAll(/[\p{L}\p{N}]/gu), (m) => {
+    const i = region.start + m.index;
+    return result.replacements.some((e) => e.sourceStart <= i && e.sourceEnd >= i + m[0].length)
+      ? "1"
+      : "0";
+  }).join("");

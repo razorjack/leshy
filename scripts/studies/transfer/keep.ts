@@ -7,8 +7,7 @@ import { restore, type Prediction } from "../../climb/evaluate.ts";
 import { digest } from "../../climb/score.ts";
 import { verifyEdits } from "../../edition2/application.ts";
 import { delta } from "../../edition2/panel/score.ts";
-import type { ScrubResult } from "../../../src/core/types.ts";
-import { panel, expand, type Range } from "./incidents.ts";
+import { panel, expand, mask } from "./incidents.ts";
 import { save } from "../budget-replay.ts";
 
 const [dir, out] = process.argv.slice(2);
@@ -21,13 +20,6 @@ const batch = JSON.parse(readFileSync(dir + "/gliner.json", "utf8")) as {
 };
 assert.equal(digest(rows), batch.corpus);
 assert.equal(digest(batch.data), batch.hash);
-const mask = (input: string, region: Range, result: ScrubResult) =>
-  Array.from(input.slice(region.start, region.end).matchAll(/[\p{L}\p{N}]/gu), (m) => {
-    const i = region.start + m.index;
-    return result.replacements.some((e) => e.sourceStart <= i && e.sourceEnd >= i + m[0].length)
-      ? "1"
-      : "0";
-  }).join("");
 const trials = [],
   requests = [];
 for (const [index, row] of rows.entries()) {
