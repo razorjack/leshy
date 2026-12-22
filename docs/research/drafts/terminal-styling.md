@@ -2,7 +2,7 @@
 
 _How the formatting of an event on one line changed what a local redactor did to a name on the next_
 
-_Working draft v0.1 · December 22, 2026 · Unpublished_
+_Working draft v0.2 · December 22, 2026 · Unpublished_
 
 ## Abstract
 
@@ -10,8 +10,9 @@ We swapped the order of two terminal formatting parameters while
 keeping the displayed text, attributes and source offsets fixed.
 When we highlighted individual fields in 96 synthetic incidents,
 Leshy Desktop left 85 of 139 sensitive mentions completely visible
-in each version. The totals hid three new misses and three recoveries.
-Even changing only the formatting on technical terms affected two
+in each version. Three partially covered mentions became fully
+visible. Three previously visible mentions gained coverage. Changing
+only the formatting on technical terms improved coverage on two
 sensitive mentions elsewhere.
 
 The same swap on JSON keys colored by jq or grep changed **no**
@@ -179,9 +180,12 @@ a clean example changed.
 | Alternate GLiNER lookup |                            9 |                  7 |              3 → 2 |                   1 / 2 |            51 → 52 |
 | Experimental Nym        |                           16 |                 13 |            21 → 23 |                   2 / 0 |              1 → 1 |
 
-The desktop missed 85 mentions completely in each version. Three
-mentions previously covered at least in part became whole misses.
-Three went the other way. Six clean examples acquired an alarm and
+The desktop missed 85 mentions completely in each version. All
+three new whole misses had been partial misses. Two were copies
+of the same company in [one incident](../../../scripts/edition2/panel/fixtures/a.json)
+(`a23`). Of the three recoveries, two reached full coverage and one
+reached partial coverage. All 40 initially fully covered mentions
+remained fully covered. Six clean examples acquired an alarm and
 six lost one.
 Counting whole misses and alarms alone would have suggested that
 nothing happened.

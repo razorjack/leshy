@@ -319,6 +319,47 @@ describe("independent collision replay", () => {
       ).toEqual(new Set(["data01"]));
     });
   }
+  it("compares Keep and deletion only on the same eligible technical range", () => {
+    const views = panel().flatMap(expand);
+    const desktop = deletions.filter((r) => r.model === "gliner");
+    const atRisk = records("keep").filter((r) => r.before!.includes("1"));
+    const matched = atRisk.flatMap((request) => {
+      const { id, relation, first, local } = views[Number(request.index)]!;
+      expect([request.id, request.relation, request.first]).toEqual([id, relation, first]);
+      const proposals = desktop.filter(
+        (r) =>
+          r.id === id &&
+          r.relation === relation &&
+          r.first === first &&
+          Number(r.start) === local.start &&
+          Number(r.end) === local.end,
+      );
+      expect(proposals.length).toBeLessThanOrEqual(1);
+      return proposals.map((proposal) => {
+        expect(proposal.before).toBe(request.before);
+        return {
+          relation,
+          keptLoss: Number(request.lost) > 0,
+          deletedLoss: Number(proposal.lost) > 0,
+        };
+      });
+    });
+    const related = atRisk.filter((r) => r.relation === "compact" || r.relation === "last");
+    expect(related).toHaveLength(153);
+    expect(new Set(related.map((r) => r.id)).size).toBe(44);
+    for (const [relation, count, both, keepOnly] of [
+      ["exact", 91, 8, 83],
+      ["compact", 85, 10, 0],
+      ["last", 67, 1, 0],
+      ["unrelated", 84, 0, 0],
+    ] as const) {
+      const pairs = matched.filter((r) => r.relation === relation);
+      expect(pairs).toHaveLength(count);
+      expect(pairs.filter((r) => r.keptLoss && r.deletedLoss)).toHaveLength(both);
+      expect(pairs.filter((r) => r.keptLoss && !r.deletedLoss)).toHaveLength(keepOnly);
+      expect(pairs.some((r) => r.deletedLoss && !r.keptLoss)).toBe(false);
+    }
+  });
   it("recovers the other line by restoring evidence only for nonidentical references", () => {
     const keep = records("keep");
     const rows = records("exchange");

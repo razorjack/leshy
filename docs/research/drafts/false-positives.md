@@ -2,7 +2,7 @@
 
 _A controlled study of corrections in a local redactor_
 
-_Working draft v0.1 · December 22, 2026 · Unpublished_
+_Working draft v0.2 · December 22, 2026 · Unpublished_
 
 ## Abstract
 
@@ -185,12 +185,26 @@ If someone keeps `Max Power`, the same text can appear in both the
 button and the transcript. A useful interface should make that scope
 clear.
 
-The other eleven losses are harder to anticipate. They came from
-seven source cases. The selected string was absent from the entire
-reference line in every case. The same eleven documents had lost
-coverage during the deletion test. Two other last-word cases lost
-coverage only under deletion. The interventions overlap, but one
-does not stand in for the other.
+The other eleven losses are harder to anticipate. Of 153 joined or
+last-word references with some previous coverage, eleven became
+entirely visible. They came from seven of the 44 source cases
+represented in those trials. The selected string was absent from
+the entire reference line in every loss.
+
+### Did deleting a prediction and clicking Keep agree?
+
+Our first draft counted two apparent disagreements. Both were line
+orders of the same example. We could delete a prediction on `Fox`,
+but neither document offered Keep on the full label `Kit Fox`.
+We had compared an observed loss with an unavailable action.
+
+We [matched the trials](../transfer/corrections.md#matching-deletion-to-keep)
+where both actions targeted exactly the same technical range.
+Of the 153 opportunities above, 152 qualified. Both actions lost
+coverage on the same eleven references and neither lost coverage on
+the other 141. The result was different for identical spellings.
+Of 91 comparable references, Keep exposed all 91 as instructed,
+while deleting the prediction exposed eight.
 
 The exposed text could even come **before** the correction. In eight
 trials the label came first. In three others the personal reference
@@ -242,9 +256,12 @@ redactor has to decide. Consider two fields from the ticketing case.
 
 We tried a simple rule after repeat detection. Restore a two-word
 value inside matching quotes if no replacement crosses the boundary.
-This preserved the separate reference, but it improved 151 technical
-views and exposed previously covered letters in 152 personal views
-under desktop GLiNER. Those personal failures span 19 source cases.
+Under desktop GLiNER it improved 151 technical views. **Every one**
+had a personal counterpart where the rule exposed previously covered
+letters. One further personal view lost coverage, for 152 across
+19 source cases. The same pairing held for all 103 Newmean and 138
+Nym repairs. These were deliberately conflicting uses of the same
+label. The separate reference lost no coverage.
 
 A narrower rule required a key from a fixed list including `button`,
 `label` and `service`. It improved eight views and exposed zero private
@@ -354,8 +371,12 @@ is also the only clue. Try the actual correction a person can make.
 There is precedent for each part of this approach.
 [Neamatullah et al. (2008)](https://link.springer.com/article/10.1186/1472-6947-8-32)
 describe rescanning clinical text using names already identified.
-[Liu et al. (2010)](https://www.vldb.org/pvldb/vol3/R52.pdf) trace
-how extraction decisions depend on earlier rules. [Xie et al. (2021)](https://aclanthology.org/2021.acl-long.515/)
+[Liu et al. (2010)](https://www.vldb.org/pvldb/vol3/R52.pdf) explicitly
+consider how removing false positives can also remove correct extractions.
+Here a reviewer can trigger that dependency by correcting one label.
+We can reverse the effect on a differently spelled reference while
+leaving the correction in place.
+[Xie et al. (2021)](https://aclanthology.org/2021.acl-long.515/)
 study individual regressions during model updates. We held the model
 fixed and varied one piece of evidence inside a single document.
 The [Text Anonymization Benchmark](https://aclanthology.org/2022.cl-4.19/)

@@ -4603,3 +4603,36 @@ what should happen to longer matches containing the selected text.
 
 The [reproduction guide](transfer/README.md) covers the Node replays,
 Electron, terminal checks and limits of these synthetic studies.
+
+## December 22 · What changed after matching the available corrections
+
+The GPT Pro review of `1cfea3a` identified an error in the original
+comparison. We rechecked the [matched actions](transfer/corrections.md#matching-deletion-to-keep).
+Neither order of the last-word `Kit Fox` example offered the full-label
+Keep action. On 152 comparable joined and last-word trials, desktop
+proposal deletion and Keep lost coverage on the same eleven references.
+On 91 exact matches, they disagreed 83 times. Count unavailable actions
+separately. Test whether the agreement persists with multiple competing
+predictions for one technical label.
+
+Two other retrospective checks concern the same synthetic inputs.
+Pair [quoted selections](transfer/selectors.csv) by model, ID, spelling
+and line order, then compare positive `localLost` in the two roles.
+Every technical improvement had a private counterpart that lost coverage
+(151 GLiNER, 103 Newmean, 138 Nym). Separately, filtering
+[deletions](transfer/deletions.csv) for `gained > 0` yields four Newmean
+trials from just two cases (`ui08` and `data14`). A smaller proposal set
+can protect additional positions. Trace the downstream decisions before
+attributing those gains to repeat discovery.
+
+## December 22 · Changing both highlights can hide a loss
+
+Compare `base`, `technical`, `sensitive` and `both` in the
+[per-mention masks](style-order/crossed.csv) at default thresholds.
+On desktop, all three new whole misses in the global swap had been
+partial. Two were the same organization in `a23`. With the alternate
+GLiNER lookup, two people and one organization (`a11`, `b20`, `c16`)
+lost a total of 19 prefix positions when either set of highlights
+changed alone. Changing both restored all 19. The review found this
+interaction retrospectively. Test both backgrounds with fixed proposals
+and fresh examples before inferring why it happens.

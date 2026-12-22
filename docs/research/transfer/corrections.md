@@ -109,10 +109,32 @@ verified baseline, Keep and undo against the replay. On `ops01` and
 
 Keep applies to the selected value throughout the input. Report the 92
 identical matches separately. In the other 11 losses (seven sources)
-the selected string occurs nowhere on the reference line. All 11 also
-lost coverage in a deletion trial. The reverse correspondence fails.
-Deletion lost only eight exact references and lost two last-word
-references that Keep did not lose.
+the selected string occurs nowhere on the reference line.
+
+### Matching deletion to Keep
+
+After review, we joined [deletions](deletions.csv) to [Keep](keep.csv)
+by source ID, reference spelling condition and line order. Require
+desktop GLiNER, identical baseline coverage with at least one covered
+position, and a deleted proposal exactly spanning the label in the
+[rendered input](../../../scripts/studies/transfer/incidents.ts).
+Keep already requires a final replacement with those bounds. Compare
+whether any position lost coverage, irrespective of other output changes.
+
+| Spelling  | At risk under Keep | Matched | Loss under both | Keep alone | Deletion alone | Neither |
+| --------- | -----------------: | ------: | --------------: | ---------: | -------------: | ------: |
+| Exact     |                 92 |      91 |               8 |         83 |              0 |       0 |
+| Joined    |                 86 |      85 |              10 |          0 |              0 |      75 |
+| Last word |                 67 |      67 |               1 |          0 |              0 |      66 |
+| Unrelated |                 85 |      84 |               0 |          0 |              0 |      84 |
+
+The 153 joined and last-word opportunities span 44 sources.
+`data07` joined, technical line first, had a crossing proposal and
+was excluded from deletion. In the other direction, both last-word
+orders of `ops16` lost protection when deleting just `Fox`. Neither
+offered Keep on `Kit Fox`. The initial report incorrectly treated
+those two unavailable comparisons as disagreements. The agreement
+on the matched subset concerns binary loss on one reference only.
 
 ### Exchange the evidence
 
