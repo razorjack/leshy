@@ -40,17 +40,17 @@ const showRedact = async ({ page }: AppSession): Promise<Rect> => {
   return around(originalPane(page), CLOSE_UP_MARGIN);
 };
 
-/** The detectors' switches, one rule of the user's own and a second one being written. */
+/** One saved rule and a second one being written. */
 const showSettings = async ({ page }: AppSession): Promise<Rect> => {
   await page.getByRole("button", { name: "Settings" }).click();
   const dialog = page.getByRole("dialog");
-  const rules = dialog.locator("div.space-y-2", { hasText: "Your rules" });
-  const label = rules.getByPlaceholder("Label");
+  const rules = dialog.getByRole("region", { name: "Your rules" });
+  const label = rules.getByLabel("Label", { exact: true });
   await label.fill("Badge number");
-  await rules.getByPlaceholder(/^Key pattern/).fill("^badge_no$");
+  await rules.getByLabel("Key pattern").fill("^badge_no$");
   await rules.getByRole("button", { name: "Add rule" }).click();
   await label.fill("Support ticket");
-  await rules.getByPlaceholder(/^Text pattern/).fill(String.raw`\bTKT-\d{6}\b`);
+  await rules.getByLabel("Text pattern").fill(String.raw`\bTKT-\d{6}\b`);
 
   // The dialog keeps the focus inside itself and scrolls to whatever has it, so it takes it.
   await dialog.evaluate((element) => element.focus({ preventScroll: true }));
