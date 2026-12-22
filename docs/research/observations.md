@@ -4402,3 +4402,80 @@ responses with and without caching on the original scripts.
 Run `node scripts/edition2/edit-windows.ts` with the verified Nym Small
 assets to check the [counts](../evaluation/v2/edit-windows.csv). The
 script prints the header tokens. No inference runtime is required.
+
+## December 22 · An alarm ceiling can reverse a model ranking twice
+
+On the [development folds](budgets/README.md) aligned GLiNER X-Small
+went from 43 to 379 whole misses in 1,392 mentions when tightening
+one score floor under a 10% training cap. Nym Small stayed at 145.
+Per-label floors recovered much of the difference but exceeded the cap
+on held-out cells in aggregate. The fitted per-label pipeline then
+missed fewer mentions than Nym on both historical panels, entirely
+because of individually highlighted values. On the [public replay](budgets/application.csv)
+it lost even that comparison. On those 139 mentions the systems
+fully covered 93 and 95, with only 68 in common. Recheck with a
+predeclared tolerance for achieved alarms on fresh cases. These panels
+were previously opened and the calibration set contained no addresses.
+
+## December 22 · Changing the color command on a different value
+
+Reordering the two parameters of bold magenta only around technical
+terms changed coverage of 11/139 public mentions with aligned GLiNER
+and 7/139 with Nym. The words, offsets and input dimensions stayed
+fixed. Neither direction changed coverage when we kept the predictions
+fixed. The [global swap](style-order/README.md) also exposed a second
+path through repeated names when a proposal included command digits.
+Reordering a command after the last visible character changed some
+clean alarms but no sensitive masks at defaults. These highlighted
+cases use known boundaries. Repeat on naturally emitted color sequences.
+
+## December 22 · Two paths from runtime variation to an edit
+
+In the [single-Mac runtime replay](runtime-flow/README.md), logits
+differed on all 540 inputs for each of six adapters with identical
+exports. For GLiNER Multi PII, one shared proposal's score alone
+explained four export changes on a single control template. In four
+other mention comparisons across two adapters the mask followed only
+disjoint predictions. Blocking evidence from the other occurrence at
+repeat discovery eliminated those differences. These targeted
+interventions follow the measurements. Cross-machine replication
+requires the same verified inputs and adapters.
+
+## December 22 · Retaining evidence and retaining an edit are separate choices
+
+In the [factorial replay](repeat-evidence/README.md), preserving
+settled evidence and removing final replacements inside an annotated
+technical region kept every original marked line in the GLiNER,
+Newmean and Nym deletion-loss groups. Reinserting evidence alone
+restored the marked line but edited the technical region again.
+Removing overlapping settled evidence can also remove structural
+evidence that survives deleting the original model prediction.
+No pair of predictions exposed a position that survived both individual
+deletions. The ordinary public examples showed no single-deletion
+losses, with only three Nym opportunities. The stress cases require
+an oracle for the technical region. Test any inferred boundaries
+against actual surname references too.
+
+## December 22 · A model prediction can carry information about a separate field
+
+In the [dictionary observer](help-observer/README.md), an observer
+who saw a program line before and after redaction recovered 33 of 132
+matching GLiNER assignments and guessed incorrectly on four of 132
+decoys. After blocking repeat evidence from the private field, six
+pairs still distinguished the two inputs. In all six the guess followed
+the source of the predictions when we swapped them across equal-length
+names. The lines were selected to contain exactly one dictionary word.
+The result describes this setup, not the risk of identifying a user.
+
+## December 22 · Repeating the same surname conceals a coverage gap
+
+Across [five constructions](help-observer/README.md#is-the-same-person-recognized-in-a-different-sentence)
+with 64 surnames and two orders, GLiNER and Nym respectively missed
+two and three matching references, but 117 and 420 distinct-person
+references. Of the 420 Nym misses, 407 had no touching proposal.
+GLiNER had a touching proposal for all 117, of which 116 were
+timestamped speakers. Explicit surname ownership favored GLiNER
+in the original question form but Nym across all five forms.
+Deleting overlapping predictions restored many links while exposing
+other people. Test authors and languages outside these short synthetic
+English sentences before drawing a product conclusion.

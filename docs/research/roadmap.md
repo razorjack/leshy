@@ -13,9 +13,8 @@ requires a separate decision.
    current pipelines under the [decision protocol](desktop-choice.md).
 2. The [unpublished draft of Does the Best Model Stay the Best After
    Engineering the Pipeline?](drafts/model-ranking.md) covers the paired
-   traces and replication. Include the [fixed-score comparison](coordinates/README.md)
-   alongside the original results. Compare false-alarm budgets on development data before
-   using fresh incidents for model selection.
+   traces, [fixed-score comparison](coordinates/README.md), replication
+   and [alarm budgets](budgets/README.md). Keep it unpublished.
 
 Prefer new incident formats and structural repairs over expanding word
 lists. The other questions below support these priorities when they
@@ -40,15 +39,14 @@ collateral replacements. Neither panel is blind.
    Compare review load and silent exposures at a fixed budget against
    a random review queue. Count newly damaged control positions even on
    inputs with existing alarms. Keep automatic suppression experimental.
-3. **Revise the article around the measured mechanism.** Show plain and
-   styled results together, including full, partial and whole misses,
-   surviving words and [role mix](observations.md#the-mix-of-people-and-organizations-can-change-the-winner-on-styled-blocks).
-   Preserve the original directional prediction and label new analyses
-   retrospective. Link all planned outcomes, disclose authorship and
-   configuration differences, and make the aggregate checks reproducible.
-   Keep the draft unpublished until a separate decision.
-4. **Before a switch**, calibrate the two candidates to comparable
-   clean-control alarm rates on development data. Test new authors,
+3. **Test standalone surnames independently.** The [ownership study](help-observer/README.md)
+   found little difference on repeats but 305 distinct-person references
+   fully covered by GLiNER and wholly missed by Nym. Separate missing
+   adapter proposals from downstream speaker rejection. Include new
+   languages, multiple owners, no declaration and clean technical matches.
+4. **Before a switch**, define an acceptable range of realized
+   clean-control alarm rates before evaluating the frozen cutoffs.
+   Calibration on prior layouts did not transfer. Test new authors,
    layouts and terminal formats with both roles represented. Keep the
    evaluation independent of tuning.
 
@@ -207,6 +205,26 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+### December 22 · Model choice, repeat evidence and reproducibility
+
+- [Alarm budgets](budgets/README.md) reversed the development ranking.
+  The per-label choice failed to retain its advantage on Edition 2.
+  Recheck on independently authored cases after fixing application costs.
+- [Equivalent commands](style-order/README.md) changed coverage even
+  when the sensitive text was untouched. Test unannotated program logs
+  and command boundaries before considering a projection repair.
+- [Runtime differences](runtime-flow/README.md) reached the export
+  through lone-score thresholds and distant repeats. Compare the same
+  540 inputs on another host only when explicitly requested.
+- [Repeat discovery](repeat-evidence/README.md) and local masking could
+  be separated using an oracle. Test a boundary detector with genuine
+  references in the same positions. Single and pair deletions produced
+  no public-panel losses. Keep the synthetic stress cases separate.
+- [Program wording and ownership](help-observer/README.md) distinguished
+  propagation from an effect carried by the proposal list itself.
+  Test previously unseen templates, candidate priors and missing arguments.
+  Coverage alone did not establish a correct link.
 
 ### December 21 · Independent validation of separator restoration
 

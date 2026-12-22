@@ -510,6 +510,24 @@ exposed, including seven organizations. The public benchmark used
 different incidents and styling. We cannot attribute the reversal
 to either change alone.
 
+![Of 139 individually highlighted values in the public panel, 68 were fully covered by both systems. Switching to Nym introduced 12 whole misses and restored some coverage on 35.](paired-coverage.svg)
+
+_Figure 3. Read across a row to see where each GLiNER outcome ended
+up under Nym. Of the 93 fully covered values, 14 became partial misses
+and 11 became whole misses. The [generator](../../../scripts/studies/paired-figure.ts)
+checks both margins against the archived results._
+
+We checked one formatting difference directly. We [reordered the two
+parameters](../style-order/README.md) that make text bold and magenta.
+The rendered words, their offsets and model input dimensions stayed
+the same. Changing only the commands on **technical terms** changed
+which characters were covered in 11 sensitive mentions with aligned
+GLiNER at defaults and seven with Nym. Holding each stream of model
+predictions fixed eliminated those differences. When the styling
+wrapped the entire incident instead, reordering the opening parameters
+changed no sensitive coverage in either system. Where formatting
+occurs matters to this comparison.
+
 ## What else could we fix?
 
 ### Changing only what the models read reversed the ranking
@@ -594,6 +612,17 @@ The plain-text regressions were decisive. A team that reviews every
 output by hand might reasonably put more weight on the number of
 documents requiring edits or on retaining technical labels. We did
 not measure human review time.
+
+A later [surname experiment](../help-observer/README.md#is-the-same-person-recognized-in-a-different-sentence)
+helps explain why repeated names deserve their own controls. We paired
+a declared full name with a standalone surname. When both referred to
+one person, GLiNER and Nym missed the surname entirely in two and
+three of 640 cases, respectively. When the surname belonged to someone
+else, GLiNER missed 117 and Nym missed 420. In 407 of those 420 cases,
+Nym proposed nothing over the surname. Testing only repeated identities
+would have concealed that difference. These five short English
+constructions are a stress test. We do not know their frequency in
+real logs.
 
 Both panels were generated, each in a single authoring run. They
 shared a renderer, and the same names appeared in multiple contexts.
