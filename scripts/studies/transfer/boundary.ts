@@ -74,16 +74,20 @@ const measure = (input: string, gold: Range[], before: ScrubResult, selected: Ra
     };
   };
 };
-const rows = [];
-for (const name of ["keep", "review-public"]) {
+const requests = (name: string) => {
   const [header, ...lines] = readFileSync(out + "/" + name + ".csv", "utf8")
     .trimEnd()
     .split("\n");
   const keys = header!.split(",");
-  for (const line of lines) {
+  return lines.map((line) => {
     const values = line.split(",");
     assert.equal(values.length, keys.length);
-    const r = Object.fromEntries(keys.map((k, i) => [k, values[i]!]));
+    return Object.fromEntries(keys.map((k, i) => [k, values[i]!]));
+  });
+};
+const rows = [];
+for (const name of ["keep", "review-public"]) {
+  for (const r of requests(name)) {
     const index = Number(r.index);
     const local = name === "keep" ? collisions[index] : undefined;
     const pub = publicRows[index]!;
