@@ -40,11 +40,11 @@ position was covered before deletion. The strict denominator also
 requires a related spelling and a deleted proposal overlapping the
 label. A cleaner label has fewer covered positions after deletion.
 
-| Adapter | Crossed inputs | Eligible inputs | [Deletions](deletions.csv) | At risk | Strict | Cleaner labels, all trials | Losses | Affected inputs / sources |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Desktop GLiNER | 7 | 371 | 629 | 582 | 258 | 209 | 21 | 21 / 9 |
-| Demo Newmean | 4 | 178 | 211 | 171 | 116 | 122 | 44 | 43 / 18 |
-| Experimental Nym | 0 | 278 | 310 | 286 | 186 | 132 | 16 | 16 / 9 |
+| Adapter          | Crossed inputs | Eligible inputs | [Deletions](deletions.csv) | At risk | Strict | Cleaner labels, all trials | Losses | Affected inputs / sources |
+| ---------------- | -------------: | --------------: | -------------------------: | ------: | -----: | -------------------------: | -----: | ------------------------: |
+| Desktop GLiNER   |              7 |             371 |                        629 |     582 |    258 |                        209 |     21 |                    21 / 9 |
+| Demo Newmean     |              4 |             178 |                        211 |     171 |    116 |                        122 |     44 |                   43 / 18 |
+| Experimental Nym |              0 |             278 |                        310 |     286 |    186 |                        132 |     16 |                    16 / 9 |
 
 Every loss was in the strict subset, reduced label coverage and started
 from a fully covered reference. The entire technical line returned to
@@ -54,10 +54,10 @@ proposals create different opportunities for each system. Do not rank
 models by these counts or treat views as independent observations.
 
 | Adapter | Exact losses | Joined | Last word | Unrelated losses / at risk | Whole misses after loss | Partial |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GLiNER | 8 | 10 | 3 | 0 / 142 | 21 | 0 |
-| Newmean | 6 | 26 | 12 | 0 / 44 | 36 | 8 |
-| Nym | 1 | 9 | 6 | 0 / 81 | 10 | 6 |
+| ------- | -----------: | -----: | --------: | -------------------------: | ----------------------: | ------: |
+| GLiNER  |            8 |     10 |         3 |                    0 / 142 |                      21 |       0 |
+| Newmean |            6 |     26 |        12 |                     0 / 44 |                      36 |       8 |
+| Nym     |            1 |      9 |         6 |                     0 / 81 |                      10 |       6 |
 
 On each [loss trial](mechanism.csv) we then kept all proposals and
 withheld the settled spans overlapping the deleted proposal from repeat
@@ -79,10 +79,10 @@ matching ASCII quotes. The narrow one also requires a preceding key
 from the fixed [list](../../../scripts/studies/transfer/incidents.ts).
 
 | Adapter | Quotes, technical views improved / 384 | Quotes, personal views losing coverage / 384 | With key, same two counts |
-| --- | ---: | ---: | ---: |
-| GLiNER | 151 | 152 | 8 / 0 |
-| Newmean | 103 | 125 | 8 / 0 |
-| Nym | 138 | 151 | 8 / 0 |
+| ------- | -------------------------------------: | -------------------------------------------: | ------------------------: |
+| GLiNER  |                                    151 |                                          152 |                     8 / 0 |
+| Newmean |                                    103 |                                          125 |                     8 / 0 |
+| Nym     |                                    138 |                                          151 |                     8 / 0 |
 
 No surviving fake changed and no reference on the other line lost
 coverage. The broad rule still exposed the local private value. The
@@ -101,11 +101,11 @@ verified baseline, Keep and undo against the replay. On `ops01` and
 `ui02`, we also checked both controls in the renderer.
 
 | Other spelling | Requests | At risk | Fully covered → whole miss | With restored evidence, still missed among losses |
-| --- | ---: | ---: | ---: | ---: |
-| Exact | 92 | 92 | 92 | 92 |
-| Joined | 89 | 86 | 10 | 0 |
-| Last word | 81 | 67 | 1 | 0 |
-| Unrelated | 85 | 85 | 0 | 0 |
+| -------------- | -------: | ------: | -------------------------: | ------------------------------------------------: |
+| Exact          |       92 |      92 |                         92 |                                                92 |
+| Joined         |       89 |      86 |                         10 |                                                 0 |
+| Last word      |       81 |      67 |                          1 |                                                 0 |
+| Unrelated      |       85 |      85 |                          0 |                                                 0 |
 
 Keep applies to the selected value throughout the input. Report the 92
 identical matches separately. In the other 11 losses (seven sources)
@@ -167,13 +167,13 @@ old range whose boundaries, type or fake changed. Counts refer to
 requests with at least one such range. We also count how many individual
 ranges the narrower preview would have to show.
 
-| Set | Requests | Any other change | Other releases | Ranges released | Sources with any release |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [Collision selections](review.csv) | 347 | 12 | 11 | 14 | 7 |
-| [Edition 2](review-public.csv), clean | 464 | 12 | 12 | 32 | 7 |
-| Positive, selected inside technical mark | 103 | 3 | 3 | 13 | 3 |
-| Positive, selected overlapping sensitive mark | 578 | 22 | 4 | 5 | 2 |
-| Positive, other | 188 | 0 | 0 | 0 | 0 |
+| Set                                           | Requests | Any other change | Other releases | Ranges released | Sources with any release |
+| --------------------------------------------- | -------: | ---------------: | -------------: | --------------: | -----------------------: |
+| [Collision selections](review.csv)            |      347 |               12 |             11 |              14 |                        7 |
+| [Edition 2](review-public.csv), clean         |      464 |               12 |             12 |              32 |                        7 |
+| Positive, selected inside technical mark      |      103 |                3 |              3 |              13 |                        3 |
+| Positive, selected overlapping sensitive mark |      578 |               22 |              4 |               5 |                        2 |
+| Positive, other                               |      188 |                0 |              0 |               0 |                        0 |
 
 On the collision set the 11 notices included all 87 newly exposed
 reference positions outside the direct group. All 92 exact cases had
@@ -205,3 +205,54 @@ construction. It does not show that the letter is sensitive or that
 a person would act on the notice. This preview cannot discover earlier
 misses, exposures within a direct match or information inferred from
 fakes. It assumes the same input revision throughout.
+
+## Can the app keep the selected text?
+
+In 16 Edition 2 requests the full worker result after Keep was identical
+to the baseline. We checked the [entire worker series](review-worker.json)
+and tried these 16 via both [desktop controls](review-controls.json).
+In every UI trial the value appeared in the Kept list but the displayed
+output stayed unchanged. Nine were on clean documents. For example, on
+the clean `a01` plain input, `sn HEAD` remained replaced inside the Git
+command. These are results on the shipping engine, separate from the
+[rejected separator prototype](../separator-validation/README.md).
+
+Our [follow-up](boundary-plan.md) checked every source unit of every
+old replacement equal to the selected string. Include punctuation and
+spaces. Count a request as incomplete if any such unit remains replaced.
+Compare unselected ranges, types and fakes in source coordinates. Score
+newly exposed unambiguous sensitive letters and numbers outside those
+selected ranges separately.
+
+| Intervention                | Incomplete, Edition 2 / 1,333 | Other edits changed | Other sensitive losses | Incomplete, collisions / 347 | Other edits changed | Other sensitive losses |
+| --------------------------- | ----------------------------: | ------------------: | ---------------------: | ---------------------------: | ------------------: | ---------------------: |
+| Shipping Keep               |                            18 |                  37 |                      2 |                            0 |                  12 |                     11 |
+| Keep plus early protection  |                             0 |                  40 |                      2 |                            0 |                  12 |                     11 |
+| Remove the final group only |                             0 |                   0 |                      0 |                            0 |                   0 |                      0 |
+
+These are requests, including repeated views. The 18 incomplete requests
+come from seven source cases. Seventeen retained coverage throughout
+the selected group, including one where other edits changed. One
+restored only one of two selected occurrences. The 16 identical results
+alone therefore undercounted failed corrections.
+
+The [resolver](../../../src/core/detect/resolve.ts) checks candidate
+text against Keep before merging. In the [traces](boundary.csv), none
+of the selected occurrences in the 18 failures matched a candidate at
+the same bounds then. In 17 requests a matching range existed after
+the merge and weak-guess filter. Missing an early match was insufficient
+to predict failure. Another 138 requests lacked at least one early
+match and still fully restored the group.
+
+The [research hooks](../../../scripts/studies/transfer/boundary-hook.ts)
+run only in the replay process on the original input. We verified
+baseline and Keep hashes for every request. Adding the exact selected
+ranges to protected regions before merging fixed the local failures
+but retained the other losses. The alternative ran with Keep off
+and suppressed only the final replacements in the exact group. Every
+other range, type and fake survived here. This changes the scope
+of the action. In a retrospective check, 15 longer replacements also
+contained the selected string across 14 Edition 2 requests. All 15
+retained their bounds in the late intervention, compared with twelve
+under Keep. Neither experiment covers a sequence of edits or how to
+apply an old correction to a different revision.

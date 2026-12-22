@@ -66,6 +66,35 @@ it("reconciles post-Keep review counts with all technical and clean requests", (
   expect(sum(all, "outsideLiteral")).toBe(0);
 });
 
+it("reconciles failed Keep actions and both range interventions with the desktop checks", () => {
+  const rows = records("boundary");
+  const pub = rows.filter((r) => r.name === "review-public");
+  const ids = (r: { index?: string | number; start?: string | number }) => r.index + "/" + r.start;
+  expect(pub.map(ids)).toEqual(records("review-public").map(ids));
+  const failed = pub.filter((r) => r.kept !== "0");
+  expect(failed).toHaveLength(18);
+  expect(failed.every((r) => r.candidates === "0")).toBe(true);
+  expect(failed.filter((r) => r.merged !== "0")).toHaveLength(17);
+  expect(failed.filter((r) => r.kept === r.length)).toHaveLength(17);
+  const noop = failed.filter((r) => r.unchanged === "1").map(ids);
+  expect(noop).toHaveLength(16);
+  const { controls } = JSON.parse(
+    readFileSync("docs/research/transfer/review-controls.json", "utf8"),
+  ) as {
+    controls: { index: number; start: number; control: string; unchanged: boolean }[];
+  };
+  for (const view of ["text", "table"])
+    expect(controls.filter((r) => r.control === view && r.unchanged).map(ids)).toEqual(noop);
+  const collision = rows.filter((r) => r.name === "keep");
+  expect(collision).toHaveLength(347);
+  expect([sum(collision, "earlyLost"), sum(pub, "earlyLost")]).toEqual([87, 20]);
+  expect(
+    rows.every(
+      (r) => r.early === "0" && r.late === "0" && r.lateLost === "0" && r.lateChanged === "0",
+    ),
+  ).toBe(true);
+});
+
 it("preserves both intended source ranges in each of the 16 incident views", () => {
   const cases = panel();
   expect(cases).toHaveLength(48);

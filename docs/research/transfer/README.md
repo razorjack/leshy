@@ -15,8 +15,8 @@ December 22, 2026 · Leshy Desktop 0.9.2 · voidray, macOS arm64
 The [protocol](../transfer-protocol.md) at `76e2d98` precedes scoring.
 The [incidents](../../../scripts/studies/transfer/incidents.ts) and
 selectors were fixed at `3127d66`. The [first follow-up](follow-up.md),
-[scope tests](scope-plan.md), [reciprocal intervention](keep-plan.md)
-and [review screen](review-plan.md)
+[scope tests](scope-plan.md), [reciprocal intervention](keep-plan.md),
+the [review screen](review-plan.md) and [boundary test](boundary-plan.md)
 record what we already knew when we chose each subsequent test.
 The terminal display probe was exploratory. No engine changes.
 
@@ -58,6 +58,7 @@ node "$t/exchange.ts" "$work" "$out"
 node scripts/studies/budget-application.ts "$work/application.json" capture
 node "$t/scope.ts" "$work" "$work/application.json" "$out"
 node "$t/review.ts" "$work" "$work/application.json" "$out"
+node "$t/boundary.ts" "$work" "$work/application.json" "$out"
 for table in "$out"/*.csv "$out"/reference.json; do
   cmp "$table" "docs/research/transfer/$(basename "$table")"
 done
@@ -84,6 +85,8 @@ node e2e/transfer.ts "$work"
 node e2e/transfer.ts "$work" raw
 node "$t/worker-check.ts" "$work" "$out"
 node e2e/transfer-keep.ts "$work" "$out"
+node e2e/transfer-review.ts "$work/application.json" "$out" worker
+node e2e/transfer-review.ts "$work/application.json" "$out" controls
 node "$t/display.ts" "$work" "$out"
 npm run test -- tests/research-transfer.test.ts
 ```
@@ -95,7 +98,12 @@ inputs. For the 32 invoice inputs the comparison was on output text
 after removing styling. All worker records passed the range and output
 checks. The [Keep check](keep-worker.json) matched all 1,041 results
 from 347 baseline, Keep and undo sequences. Four additional UI checks
-used the actual Text and Table controls. None of these checks verifies
+used the actual Text and Table controls. The [broader replay](review-worker.json)
+matched all 3,999 results from 1,333 Edition 2 sequences. The
+[interface check](review-controls.json) tried each of 16 unchanged
+results through both controls in another temporary profile. The UI
+comparison uses the displayed text before and after each action within
+that session. None of these checks verifies
 experimental Nym or the alternate GLiNER lookup in Electron.
 
 The [display script](../../../scripts/studies/transfer/display.ts) starts

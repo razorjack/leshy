@@ -28,13 +28,13 @@ lookups use the same GLiNER scores within each input. A and B get
 separate inference. Nym Small uses the experimental desktop policy.
 
 | Program | Pipeline | Masks changed | Full A → B | Whole A → B | Clean alarms A → B | Added / cleared |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| jq | Desktop | 0 | 38 → 38 | 98 → 98 | 14 → 12 | 2 / 4 |
-| jq | Aligned | 0 | 137 → 137 | 1 → 1 | 69 → 65 | 1 / 5 |
-| jq | Nym | 1 | 124 → 125 | 8 → 8 | 1 → 1 | 0 / 0 |
-| grep | Desktop | 0 | 50 → 50 | 80 → 80 | 47 → 50 | 5 / 2 |
-| grep | Aligned | 0 | 137 → 137 | 1 → 1 | 74 → 69 | 2 / 7 |
-| grep | Nym | 1 | 132 → 132 | 2 → 3 | 1 → 1 | 0 / 0 |
+| ------- | -------- | ------------: | ---------: | ----------: | -----------------: | --------------: |
+| jq      | Desktop  |             0 |    38 → 38 |     98 → 98 |            14 → 12 |           2 / 4 |
+| jq      | Aligned  |             0 |  137 → 137 |       1 → 1 |            69 → 65 |           1 / 5 |
+| jq      | Nym      |             1 |  124 → 125 |       8 → 8 |              1 → 1 |           0 / 0 |
+| grep    | Desktop  |             0 |    50 → 50 |     80 → 80 |            47 → 50 |           5 / 2 |
+| grep    | Aligned  |             0 |  137 → 137 |       1 → 1 |            74 → 69 |           2 / 7 |
+| grep    | Nym      |             1 |  132 → 132 |       2 → 3 |              1 → 1 |           0 / 0 |
 
 Without color both GLiNER lookups fully covered 137 mentions and missed
 none completely, with 74 alarms. Nym covered 136 fully, missed one
@@ -57,10 +57,10 @@ context lines. We separated any match overlapping a sensitive annotation,
 including ambiguous marks, before scoring. The table counts [changes](raw.csv)
 only where grep highlighted something and touched no sensitive mark.
 
-| Panel | Positive inputs | Mentions | Changed masks, desktop / aligned / Nym | Clean inputs with highlights | Alarm status changes, same order |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Edition 2 | 46 | 70 | 1 / 0 / 0 | 42 | 5 / 3 / 0 |
-| [December 20](../desktop-transfer.md) | 20 | 45 | 0 / 1 / 2 | 25 | 3 / 1 / 0 |
+| Panel                                 | Positive inputs | Mentions | Changed masks, desktop / aligned / Nym | Clean inputs with highlights | Alarm status changes, same order |
+| ------------------------------------- | --------------: | -------: | -------------------------------------: | ---------------------------: | -------------------------------: |
+| Edition 2                             |              46 |       70 |                              1 / 0 / 0 |                           42 |                        5 / 3 / 0 |
+| [December 20](../desktop-transfer.md) |              20 |       45 |                              0 / 1 / 2 |                           25 |                        3 / 1 / 0 |
 
 In Edition 2, the second `Cora Vennlake` in `a21` lost coverage of the
 surname. The full name was already visible on the first line where it
@@ -103,10 +103,10 @@ grep erase to the right of the cursor. The commands have different
 semantics in the [terminal specification](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html).
 
 | Pipeline | Damaged records A / B out of 192 each | Missing erases A / B | Records with a fragment A / B |
-| --- | ---: | ---: | ---: |
-| Desktop | 32 / 33 | 33 / 33 | 26 / 25 |
-| Aligned | 20 / 8 | 20 / 8 | 20 / 8 |
-| Nym | 0 / 0 | 0 / 0 | 0 / 0 |
+| -------- | ------------------------------------: | -------------------: | ----------------------------: |
+| Desktop  |                               32 / 33 |              33 / 33 |                       26 / 25 |
+| Aligned  |                                20 / 8 |               20 / 8 |                        20 / 8 |
+| Nym      |                                 0 / 0 |                0 / 0 |                         0 / 0 |
 
 For a [matched control](erase.csv), replace opening plus erase with
 reset plus opening, and closing reset plus erase with two resets.

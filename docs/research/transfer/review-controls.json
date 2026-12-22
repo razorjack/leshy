@@ -1,0 +1,229 @@
+{
+  "version": "0.9.2",
+  "controls": [
+    {
+      "index": 1,
+      "start": 16,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 1,
+      "start": 16,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 58,
+      "start": 83,
+      "detector": "address",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 58,
+      "start": 83,
+      "detector": "address",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 60,
+      "start": 27,
+      "detector": "pl-address",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 60,
+      "start": 27,
+      "detector": "pl-address",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 131,
+      "start": 53,
+      "detector": "address",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 131,
+      "start": 53,
+      "detector": "address",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 136,
+      "start": 43,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 136,
+      "start": 43,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 170,
+      "start": 10,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 170,
+      "start": 10,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 170,
+      "start": 80,
+      "detector": "person",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 170,
+      "start": 80,
+      "detector": "person",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 577,
+      "start": 104,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 577,
+      "start": 104,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 650,
+      "start": 157,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 650,
+      "start": 157,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 713,
+      "start": 139,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 713,
+      "start": 139,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 747,
+      "start": 98,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 747,
+      "start": 98,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 769,
+      "start": 1225,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 769,
+      "start": 1225,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 899,
+      "start": 1276,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 899,
+      "start": 1276,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 905,
+      "start": 1274,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 905,
+      "start": 1274,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 938,
+      "start": 1250,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 938,
+      "start": 1250,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    },
+    {
+      "index": 939,
+      "start": 1233,
+      "detector": "org",
+      "control": "text",
+      "unchanged": true
+    },
+    {
+      "index": 939,
+      "start": 1233,
+      "detector": "org",
+      "control": "table",
+      "unchanged": true
+    }
+  ]
+}
