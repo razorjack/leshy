@@ -11,10 +11,12 @@ requires a separate decision.
 1. Decide whether Nym Small should replace GLiNER X-Small in Leshy
    Desktop. Keep GLiNER in production during evaluation. Compare the
    current pipelines under the [decision protocol](desktop-choice.md).
-2. The [unpublished draft of Does the Best Model Stay the Best After
-   Engineering the Pipeline?](drafts/model-ranking.md) covers the paired
-   traces, [fixed-score comparison](coordinates/README.md), replication
-   and [alarm budgets](budgets/README.md). Keep it unpublished.
+2. The [working draft of Does the Best Model Stay the Best After
+   Engineering the Pipeline?](https://leshy.razorjack.net/research/model-ranking/)
+   covers the paired traces, [fixed-score comparison](coordinates/README.md),
+   replication and [alarm budgets](budgets/README.md). Update the
+   [manuscript](drafts/model-ranking.md) and revision history when new
+   evidence changes the conclusions.
 
 Prefer new incident formats and structural repairs over expanding word
 lists. The other questions below support these priorities when they
