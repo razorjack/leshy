@@ -1,0 +1,16 @@
+track,group,documents,regions,crossed,eligible,singles,atRisk,changed,cleaner,lost,gained,lossDocuments,remote,pairs,pairsAtRisk,pairsChanged,pairsCleaner,pairsLost,jointOnly,jointDocuments,strict,strictDocuments,distinctEligibleAcrossGroups
+original,plain,96,152,4,50,58,58,36,36,0,0,0,0,1,1,0,0,0,0,0,0,0,65
+aligned,plain,96,152,4,50,58,58,36,36,0,0,0,0,1,1,0,0,0,0,0,0,0,65
+nym,plain,96,152,1,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+original,block,96,152,24,5,5,5,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,65
+aligned,block,96,152,10,45,51,51,34,34,0,0,0,0,0,0,0,0,0,0,0,0,0,65
+nym,block,96,152,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+original,target,96,152,37,6,6,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,65
+aligned,target,96,152,83,6,6,6,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,65
+nym,target,96,152,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+original,early,96,152,15,49,57,56,28,28,0,0,0,0,1,1,0,0,0,0,0,0,0,65
+aligned,early,96,152,15,49,57,56,28,28,0,0,0,0,1,1,0,0,0,0,0,0,0,65
+nym,early,96,152,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+original,late,96,152,10,56,66,65,28,28,0,0,0,0,1,1,0,0,0,0,0,0,0,65
+aligned,late,96,152,10,56,66,65,28,28,0,0,0,0,1,1,0,0,0,0,0,0,0,65
+nym,late,96,152,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2

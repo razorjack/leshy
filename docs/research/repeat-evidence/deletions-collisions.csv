@@ -1,0 +1,5 @@
+track,group,documents,regions,crossed,eligible,singles,atRisk,changed,cleaner,lost,gained,lossDocuments,remote,pairs,pairsAtRisk,pairsChanged,pairsCleaner,pairsLost,jointOnly,jointDocuments,strict,strictDocuments,distinctEligibleAcrossGroups
+original,exact,1920,1920,8,1791,1806,1600,368,248,233,0,233,233,15,14,5,4,0,0,0,0,0,7167
+original,compact,1920,1920,13,1768,1782,1581,661,658,393,0,393,393,14,14,7,7,1,0,0,0,0,7167
+original,part,1920,1920,9,1797,2097,1102,1045,1043,30,13,30,30,304,214,105,105,13,0,0,0,0,7167
+original,rotated,1920,1920,3,1811,1927,1535,1084,1084,0,0,0,0,119,98,74,74,0,0,0,0,0,7167

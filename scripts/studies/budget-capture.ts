@@ -38,7 +38,7 @@ export const budgetCases = () => {
   });
 };
 
-const loadNym = async () => {
+export const loadNym = async (onInput?: (shape: number[], ids: number[]) => void) => {
   await verifyWeights("nym-small");
   const dir = directory("nym-small") + "/";
   const json = (file: string) => JSON.parse(readFileSync(dir + file + ".json", "utf8"));
@@ -53,6 +53,7 @@ const loadNym = async () => {
     tokenizer,
     Object.values<string>(json("config").id2label),
     async (ids) => {
+      onInput?.([1, ids.length], ids);
       const out = await session.run({
         input_ids: tensor(ids),
         attention_mask: tensor(ids.map(() => 1)),
@@ -88,9 +89,14 @@ export const capture = async (rows: { input: string; id: string }[]) => {
   }
 };
 
-const collisions = async () => {
+const collisions = async (suite: string) => {
   const rows = remoteCases();
-  const runtime = await loadWasm();
+  const load = async () => {
+    if (suite === "nym") return loadNym();
+    if (suite === "demo") return (await import("./shipping.ts")).loadDemo(true);
+    return loadWasm();
+  };
+  const runtime = await load();
   const data: Prediction[][] = [];
   try {
     for (const row of rows) {
@@ -98,7 +104,7 @@ const collisions = async () => {
       assert(entries, row.id);
       data.push(entries);
     }
-    return { corpus: digest(rows), data };
+    return { corpus: digest(rows), data, suite };
   } finally {
     await runtime.release();
   }
@@ -106,8 +112,8 @@ const collisions = async () => {
 
 if (import.meta.main) {
   const [suite, file] = process.argv.slice(2);
-  assert(file && (suite === "budget" || suite === "collisions"));
-  const batch = suite === "budget" ? await capture(budgetCases()) : await collisions();
+  assert(file && suite && ["budget", "collisions", "nym", "demo"].includes(suite));
+  const batch = suite === "budget" ? await capture(budgetCases()) : await collisions(suite);
   const hash = digest(batch.data);
   writeFileSync(file, JSON.stringify({ ...batch, hash }), { flag: "wx" });
   console.log(suite, batch.data.length, batch.corpus, hash);

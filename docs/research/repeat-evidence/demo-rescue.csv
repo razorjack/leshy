@@ -1,0 +1,8 @@
+deletion,before,after,sameEvidence,sameOutside,restoredMask,restoredLine,unchangedControlStatus,clean,deletionClean,deletionMaskIntact,blockedMatchesDeletion,count
+loss,semantic,none,0,1,1,1,0,0,1,0,1,722
+loss,semantic,none,0,1,1,1,1,0,0,0,1,17
+other,structural,structural,1,1,1,1,1,0,0,1,0,95
+other,structural,structural,1,1,1,1,1,1,1,1,0,19
+loss,semantic,none,0,0,1,1,1,0,0,0,0,20
+loss,semantic,none,0,0,1,1,1,0,0,0,1,35
+other,semantic,none,0,0,1,0,1,0,0,1,0,9
