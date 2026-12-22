@@ -1,6 +1,6 @@
 {
   "name": "leshy",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "description": "Local-first PWA that scrubs PII out of debugging data before it reaches an LLM. Nothing leaves the woods.",
   "license": "MIT",
