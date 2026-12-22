@@ -1,0 +1,130 @@
+[
+  {
+    "id": "data01",
+    "label": "Mark Read",
+    "decoy": "Darren Clarke",
+    "technical": "inbox.audit ticket=4816 action=\"@@\" channel=web result=ok",
+    "private": "inbox.audit ticket=4816 actor=\"@@\" channel=web result=ok",
+    "reference": "14:36 @@ reopened ticket 4816 after the unread count jumped back to 1."
+  },
+  {
+    "id": "data02",
+    "label": "Crystal Lake",
+    "decoy": "Anika Verma",
+    "technical": "Snowflake sync #802: warehouse '@@' suspended during inventory backfill",
+    "private": "Snowflake sync #802: user '@@' suspended during inventory backfill",
+    "reference": "Backfill handoff: ask @@ for the last batch number before resuming."
+  },
+  {
+    "id": "data03",
+    "label": "Hunter Green",
+    "decoy": "Reece Patel",
+    "technical": "SKU 9041-B | swatch: @@ | missing from vendor feed",
+    "private": "SKU 9041-B | buyer: @@ | missing from vendor feed",
+    "reference": "Vendor call, 09:10 – @@ has the corrected sample in hand."
+  },
+  {
+    "id": "data04",
+    "label": "June Cash",
+    "decoy": "Isabel Turner",
+    "technical": "Reconciliation failed for ledger [@@] at row 87 (unmatched deposit)",
+    "private": "Reconciliation failed for cashier [@@] at row 87 (unmatched deposit)",
+    "reference": "Till 3 was still open when @@ clocked out."
+  },
+  {
+    "id": "data05",
+    "label": "Max Power",
+    "decoy": "Owen Fletcher",
+    "technical": "{\"event\":\"meter_import\",\"column\":\"@@\",\"file\":\"readings-04.csv\",\"status\":\"unknown\"}",
+    "private": "{\"event\":\"meter_import\",\"operator\":\"@@\",\"file\":\"readings-04.csv\",\"status\":\"unknown\"}",
+    "reference": "From: @@ <field-ops@example.test> | Subject: Re: readings-04.csv"
+  },
+  {
+    "id": "data06",
+    "label": "Rosa Claro",
+    "decoy": "Mariana Correia",
+    "technical": "Falha na importação do pedido 6702: cor '@@' não cadastrada na loja.",
+    "private": "Falha na importação do pedido 6702: vendedora '@@' não cadastrada na loja.",
+    "reference": "Atendimento #6702: falei com @@ e ela vai reenviar o pedido."
+  },
+  {
+    "id": "data07",
+    "label": "August Freitag",
+    "decoy": "Tobias Kühn",
+    "technical": "Schichtplan: Tabellenblatt »@@« fehlt im Export für Filiale 18.",
+    "private": "Schichtplan: Mitarbeiter »@@« fehlt im Export für Filiale 18.",
+    "reference": "07:42 | @@ hat den Dienst am Freitag übernommen."
+  },
+  {
+    "id": "data08",
+    "label": "Róża Biała",
+    "decoy": "Marta Król",
+    "technical": "Błąd zapisu zamówienia 351: pozycja „@@” występuje dwa razy.",
+    "private": "Błąd zapisu zamówienia 351: odbiorczyni „@@” występuje dwa razy.",
+    "reference": "Zwrot potwierdzony telefonicznie przez klientkę (podpis na formularzu: @@)."
+  },
+  {
+    "id": "data09",
+    "label": "Summer Lane",
+    "decoy": "Tessa Walsh",
+    "technical": "dispatch.lookup(stop=12, street='@@') returned 2 matches in zone 4",
+    "private": "dispatch.lookup(stop=12, driver='@@') returned 2 matches in zone 4",
+    "reference": "Route 4 / @@: “I already scanned both crates at stop 12.”"
+  },
+  {
+    "id": "data10",
+    "label": "Sterling Price",
+    "decoy": "Cedric Hughes",
+    "technical": "Quote export Q-702 skipped: field <@@> is hidden by the dealer profile.",
+    "private": "Quote export Q-702 skipped: contact <@@> is hidden by the dealer profile.",
+    "reference": "Q-702 revision history | 16:51 | @@ | changed currency to GBP"
+  },
+  {
+    "id": "data11",
+    "label": "Ay Yıldız",
+    "decoy": "Derya Özkan",
+    "technical": "Baskı kuyruğu / iş 233 / desen: @@ / durum: onay bekliyor",
+    "private": "Baskı kuyruğu / iş 233 / tasarımcı: @@ / durum: onay bekliyor",
+    "reference": "Destek kaydı 233: @@ aradı, önizlemede ikinci sayfa görünmüyormuş."
+  },
+  {
+    "id": "data12",
+    "label": "Jade Forest",
+    "decoy": "Nolan Brooks",
+    "technical": "WARN theme_cache: no preview for theme \"@@\" on storefront 62",
+    "private": "WARN theme_cache: no preview for reviewer \"@@\" on storefront 62",
+    "reference": "Participants in the storefront 62 screen share: @@ (guest), support desk."
+  },
+  {
+    "id": "data13",
+    "label": "Bill Farmer",
+    "decoy": "Ronan Murphy",
+    "technical": "Co-op billing | workflow = @@ | run 547 aborted before invoice creation",
+    "private": "Co-op billing | initiated by = @@ | run 547 aborted before invoice creation",
+    "reference": "Run 547 was the last one before @@ went on leave."
+  },
+  {
+    "id": "data14",
+    "label": "Luz Verde",
+    "decoy": "Natalia Ríos",
+    "technical": "CRM → ERP: no se pudo asignar la etiqueta «@@» al expediente 829.",
+    "private": "CRM → ERP: no se pudo asignar la asesora «@@» al expediente 829.",
+    "reference": "Expediente 829 | @@ solicitó acceso desde su cuenta de ventas."
+  },
+  {
+    "id": "data15",
+    "label": "Rose Gold",
+    "decoy": "Mélanie Gagnon",
+    "technical": "Catalogue #92 : la finition « @@ » est absente de la fiche produit.",
+    "private": "Catalogue #92 : la créatrice « @@ » est absente de la fiche produit.",
+    "reference": "Message de @@ : « Je viens de renvoyer les photos du catalogue. »"
+  },
+  {
+    "id": "data16",
+    "label": "April Sales",
+    "decoy": "Naomi Bishop",
+    "technical": "BI refresh 0083: could not resolve workbook name '@@' in the finance workspace",
+    "private": "BI refresh 0083: could not resolve owner name '@@' in the finance workspace",
+    "reference": "Access log for refresh 0083: @@ signed in via SSO at 08:15."
+  }
+]

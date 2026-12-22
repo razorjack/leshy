@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ui01",
+    "label": "Mark Read",
+    "decoy": "Derek Nolan",
+    "technical": "Inbox swipe test failed: VoiceOver announced the action \"@@\" twice.",
+    "private": "Inbox swipe test failed: VoiceOver announced the sender \"@@\" twice.",
+    "reference": "The last two messages from @@ are still unread after the swipe."
+  },
+  {
+    "id": "ui02",
+    "label": "Will Call",
+    "decoy": "Sofia Mendes",
+    "technical": "ticket_sheet.restore { \"pickupMethod\": \"@@\", \"focused\": false }",
+    "private": "ticket_sheet.restore { \"pickupContact\": \"@@\", \"focused\": false }",
+    "reference": "Box office chat | @@: I can pick up both tickets if that helps."
+  },
+  {
+    "id": "ui03",
+    "label": "Max Power",
+    "decoy": "Tessa Bishop",
+    "technical": "Ride summary / chart legend: metric=“@@” clipped at 200% font scale",
+    "private": "Ride summary / chart legend: rider=“@@” clipped at 200% font scale",
+    "reference": "Lap 4 was the first time @@ overtook me on the climb."
+  },
+  {
+    "id": "ui04",
+    "label": "Rose Gold",
+    "decoy": "Henrik Olsen",
+    "technical": "Fiche produit : le filtre « Couleur » affiche encore « @@ » après réinitialisation.",
+    "private": "Fiche produit : le filtre « Créateur » affiche encore « @@ » après réinitialisation.",
+    "reference": "J’ai demandé à @@ de vérifier la fiche sur sa tablette."
+  },
+  {
+    "id": "ui05",
+    "label": "Ivy Lane",
+    "decoy": "Marcus Hsu",
+    "technical": "DispatchMapTest > tap pin > expected street label '@@' above the fold",
+    "private": "DispatchMapTest > tap pin > expected driver label '@@' above the fold",
+    "reference": "14:06  @@ accepted the pickup while the map was still loading."
+  },
+  {
+    "id": "ui06",
+    "label": "Summer Fields",
+    "decoy": "Elena Torres",
+    "technical": "Wallpaper preview: TalkBack skips the collection title (@@) on first open.",
+    "private": "Wallpaper preview: TalkBack skips the photographer's name (@@) on first open.",
+    "reference": "Credit in the full-screen viewer reads “Shot by @@”."
+  },
+  {
+    "id": "ui07",
+    "label": "Dawn Bell",
+    "decoy": "Pavel Novak",
+    "technical": "AlarmEditor: restored selection [sound: @@] but the radio button is unchecked",
+    "private": "AlarmEditor: restored selection [caregiver: @@] but the radio button is unchecked",
+    "reference": "The reminder reached @@ five minutes before it rang on my phone."
+  },
+  {
+    "id": "ui08",
+    "label": "May Day",
+    "decoy": "Nadia Becker",
+    "technical": "Calendar grid regression on iPad: holiday “@@” spans two cells in week view.",
+    "private": "Calendar grid regression on iPad: attendee “@@” spans two cells in week view.",
+    "reference": "RSVP history • @@ changed Maybe to Going."
+  },
+  {
+    "id": "ui09",
+    "label": "Chase Miles",
+    "decoy": "Felix Duarte",
+    "technical": "Run club home: tapping the challenge banner labeled \"@@\" opens a blank sheet.",
+    "private": "Run club home: tapping the coach banner labeled \"@@\" opens a blank sheet.",
+    "reference": "I could still start a group run from the invite @@ sent yesterday."
+  },
+  {
+    "id": "ui10",
+    "label": "Crystal Lake",
+    "decoy": "Anton Weber",
+    "technical": "Reserva móvil | Al girar la pantalla se pierde el destino seleccionado: @@",
+    "private": "Reserva móvil | Al girar la pantalla se pierde el pasajero seleccionado: @@",
+    "reference": "Soporte confirmó que @@ ya había facturado una maleta."
+  },
+  {
+    "id": "ui11",
+    "label": "Page Turner",
+    "decoy": "Bianca Russo",
+    "technical": "Reader setup failed at getByRole('option', { name: '@@' }) in the accessory picker",
+    "private": "Reader setup failed at getByRole('option', { name: '@@' }) in the student picker",
+    "reference": "Classroom sync: @@ joined the reading session from a second device."
+  },
+  {
+    "id": "ui12",
+    "label": "Amber Light",
+    "decoy": "Jonas Fischer",
+    "technical": "Driving lesson replay [landscape] OCR missed the signal caption “@@” at 00:17.",
+    "private": "Driving lesson replay [landscape] OCR missed the instructor caption “@@” at 00:17.",
+    "reference": "At 00:18 you can hear @@ ask me to slow down."
+  },
+  {
+    "id": "ui13",
+    "label": "Clay Brown",
+    "decoy": "Mina Patel",
+    "technical": "Próbnik farb: po zmianie motywu czytnik pomija pole „Odcień” z wartością „@@”.",
+    "private": "Próbnik farb: po zmianie motywu czytnik pomija pole „Projektant” z wartością „@@”.",
+    "reference": "Notatka od @@ nadal pojawia się pod próbką."
+  },
+  {
+    "id": "ui14",
+    "label": "Hope Hall",
+    "decoy": "Leonard Brooks",
+    "technical": "Conference app / agenda / session 12 – room chip <@@> has no accessible name",
+    "private": "Conference app / agenda / session 12 – speaker chip <@@> has no accessible name",
+    "reference": "Stage manager: Can someone get @@ a spare mic before the session starts?"
+  },
+  {
+    "id": "ui15",
+    "label": "Hunter Chase",
+    "decoy": "Clara Novak",
+    "technical": "Racecard snapshot mismatch on Android: event type = '@@' (expected a single line)",
+    "private": "Racecard snapshot mismatch on Android: jockey = '@@' (expected a single line)",
+    "reference": "The replay tile still shows @@ in last season's silks."
+  },
+  {
+    "id": "ui16",
+    "label": "Sunny Day",
+    "decoy": "Gabriel Costa",
+    "technical": "Camera FX → Favorites → @@ : preset thumbnail flashes on return from editor",
+    "private": "Camera FX → Favorites → @@ : creator thumbnail flashes on return from editor",
+    "reference": "Activity feed says @@ shared a new preset with me."
+  }
+]

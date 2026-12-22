@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ops01",
+    "label": "Ivy Bridge",
+    "decoy": "Diana Costa",
+    "technical": "vmctl: CPU profile '@@' rejected for guest ci-08 (missing feature: aes)",
+    "private": "vmctl: request by '@@' rejected for guest ci-08 (missing feature: aes)",
+    "reference": "09:12 <@@> I can move the guest to the other rack after lunch."
+  },
+  {
+    "id": "ops02",
+    "label": "Ruby Weaver",
+    "decoy": "Nolan Price",
+    "technical": "build #412 | plugin: @@ | failed to expand Gemfile.lock",
+    "private": "build #412 | author: @@ | failed to expand Gemfile.lock",
+    "reference": "Reverting the patch that @@ sent on Friday cleared the build."
+  },
+  {
+    "id": "ops03",
+    "label": "Crystal Lake",
+    "decoy": "Tomas Vega",
+    "technical": "WARN replica lag=94s site=\"@@\" shard=03",
+    "private": "WARN replica lag=94s on_call_engineer=\"@@\" shard=03",
+    "reference": "Escalation acknowledged by @@ from the storage team."
+  },
+  {
+    "id": "ops04",
+    "label": "Trace Walker",
+    "decoy": "Marta Rossi",
+    "technical": "[perf] @@ collected 841 stack samples before the pod exited",
+    "private": "[perf] Dr. @@ collected 841 stack samples before the pod exited",
+    "reference": "Cc: @@ (please check the last two frames)"
+  },
+  {
+    "id": "ops05",
+    "label": "Hunter Green",
+    "decoy": "Lucas Martin",
+    "technical": "Test de rendu du terminal : thème « @@ », 13 pixels différents",
+    "private": "Test de rendu du terminal : auteur « @@ », 13 pixels différents",
+    "reference": "J'ai demandé à @@ de refaire la capture sur Linux."
+  },
+  {
+    "id": "ops06",
+    "label": "Amber Bell",
+    "decoy": "Evan Kim",
+    "technical": "pager[183]: retrying delivery to channel [@@] in 30s",
+    "private": "pager[183]: retrying delivery to technician [@@] in 30s",
+    "reference": "Shift handoff: @@ is covering for me until 18:00 UTC."
+  },
+  {
+    "id": "ops07",
+    "label": "Logan Pass",
+    "decoy": "Nadia Ali",
+    "technical": "vpn audit: gateway=@@, action=disconnect, reason=idle",
+    "private": "vpn audit: employee=@@, action=disconnect, reason=idle",
+    "reference": "The last successful login was just before @@ left the office."
+  },
+  {
+    "id": "ops08",
+    "label": "Grant Holder",
+    "decoy": "Alice Patel",
+    "technical": "iam diff: drop role \"@@\" from project sandbox-2?",
+    "private": "iam diff: drop user \"@@\" from project sandbox-2?",
+    "reference": "Ticket reopened after @@ reported losing access to both projects."
+  },
+  {
+    "id": "ops09",
+    "label": "Hazel Park",
+    "decoy": "Daniel Weber",
+    "technical": "Błąd wdrożenia | klaster: @@ | przekroczono limit czasu (90 s)",
+    "private": "Błąd wdrożenia | osoba zatwierdzająca: @@ | przekroczono limit czasu (90 s)",
+    "reference": "Na spotkaniu z @@ ustaliliśmy nowy termin wdrożenia."
+  },
+  {
+    "id": "ops10",
+    "label": "Piper Lane",
+    "decoy": "Victor Chen",
+    "technical": "Jenkins #76: waiting for agent '@@' to come online",
+    "private": "Jenkins #76: waiting for reviewer '@@' to come online",
+    "reference": "14:06  @@ joined the build triage call."
+  },
+  {
+    "id": "ops11",
+    "label": "Raven Black",
+    "decoy": "Ines Silva",
+    "technical": "assetlint: duplicate palette entry at line 28 (swatch: @@)",
+    "private": "assetlint: duplicate palette entry at line 28 (designer: @@)",
+    "reference": "Last change to palettes.yml: @@, 3 hours ago"
+  },
+  {
+    "id": "ops12",
+    "label": "River Stone",
+    "decoy": "Jonas Klein",
+    "technical": "release metadata: {\"codename\":\"@@\",\"tag\":\"v4.8.0-rc2\",\"signed\":false}",
+    "private": "release metadata: {\"maintainer\":\"@@\",\"tag\":\"v4.8.0-rc2\",\"signed\":false}",
+    "reference": "Ask @@ whether we should cut another release candidate."
+  },
+  {
+    "id": "ops13",
+    "label": "Ash Grove",
+    "decoy": "Elena Ortiz",
+    "technical": "Backup fehlgeschlagen (Standort: @@) - kein Speicherplatz mehr",
+    "private": "Backup fehlgeschlagen (Ansprechpartner: @@) - kein Speicherplatz mehr",
+    "reference": "Rückruf von @@ um 07:40 Uhr, das Backup läuft wieder."
+  },
+  {
+    "id": "ops14",
+    "label": "Misty Dawn",
+    "decoy": "Felix Wong",
+    "technical": "image-inspect: LABEL org.opencontainers.image.title=\"@@\" missing from arm64 image config",
+    "private": "image-inspect: LABEL org.opencontainers.image.authors=\"@@\" missing from arm64 image config",
+    "reference": "Signed-off-by: @@ <builder@example.invalid>"
+  },
+  {
+    "id": "ops15",
+    "label": "Summer Frost",
+    "decoy": "David Novak",
+    "technical": "Despliegue pausado en producción (versión: @@, progreso: 20 %)",
+    "private": "Despliegue pausado en producción (responsable: @@, progreso: 20 %)",
+    "reference": "Según @@, la nueva versión tarda más en arrancar."
+  },
+  {
+    "id": "ops16",
+    "label": "Kit Fox",
+    "decoy": "Sara Ahmed",
+    "technical": "10:31:52 [canary] @@ (health probe) marked api-4 unhealthy",
+    "private": "10:31:52 [canary] @@ (duty engineer) marked api-4 unhealthy",
+    "reference": "bridge transcript | @@: Give me a minute to drain that node."
+  }
+]
