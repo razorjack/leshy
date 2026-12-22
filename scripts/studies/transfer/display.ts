@@ -12,16 +12,17 @@ const [dir, out] = process.argv.slice(2);
 assert(dir && out);
 const tmux = (...args: string[]) =>
   execFileSync("tmux", args, { encoding: "utf8", timeout: 10000, maxBuffer: 8 * 1024 * 1024 });
-const display = (lines: string[]) => {
+const display = (documents: string[]) => {
+  const lines = documents.flatMap((text) => text.split("\n"));
+  assert(lines.every((line) => line.length < 550));
   const scratch = mkdtempDisposableSync("/tmp/leshy-pane-");
   const prefix = ["-S", join(scratch.path, "socket"), "-f", "/dev/null"];
   const file = join(scratch.path, "input");
   assert(/^\/tmp\/leshy-pane-[a-zA-Z0-9]+\/input$/.test(file));
-  assert(lines.every((line) => line.length < 550 && !line.includes("\n")));
   const marker = "end-of-transfer-fixtures";
   const height = lines.length + 3;
   try {
-    writeFileSync(file, lines.map((line) => line + "\x1b[0m\n").join("") + marker + "\n");
+    writeFileSync(file, documents.map((text) => text + "\x1b[0m\n").join("") + marker + "\n");
     tmux(
       ...prefix,
       "new-session",
@@ -56,7 +57,7 @@ const compare = (source: string, pairs: readonly (readonly string[])[]) => {
     assert(chunks.every((c) => c.length === chunks[0]!.length));
     return chunks;
   });
-  const result = display(lines.flat(2));
+  const result = display(pairs.flat());
   let i = 0;
   for (const group of lines) {
     const screens = group.map((chunk) => {
@@ -82,6 +83,11 @@ const aa = pub(codes[0]),
 compare(
   "individual",
   aa.map((r, i) => [r.input, bb[i]!.input, technical[i]!.input, sensitive[i]!.input]),
+);
+const controls = codes.map((code) => variant(code).filter((r) => r.panel === "public" && r.clean));
+compare(
+  "individual controls",
+  controls[0]!.map((r, i) => [r.input, controls[1]![i]!.input]),
 );
 const invoice = aa.find(
   (r) => r.input.includes("Ridgepetal Labs") && r.input.includes("invoice.created"),
