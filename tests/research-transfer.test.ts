@@ -187,3 +187,55 @@ it("counts changed identifying masks separately from damaged terminal commands",
     expect(rows.every((r) => r.a === r.heldA && r.b === r.heldB)).toBe(true);
   }
 });
+
+it("keeps the original-log comparison separate from commands that touch sensitive text", () => {
+  const raw = records("raw");
+  expect(raw).toHaveLength(384 * 3);
+  expect(raw.every((r) => r.sameShape === "1" && r.a === r.heldA && r.b === r.heldB)).toBe(true);
+  const changed = raw.filter((r) => r.a !== r.b);
+  expect(changed.every((r) => r.overlap === "0" && Number(r.events) > 0)).toBe(true);
+  expect(
+    changed.map((r) => [r.track, r.id]).sort((a, b) => a.join("/").localeCompare(b.join("/"))),
+  ).toEqual([
+    ["aligned", "glyph"],
+    ["nym", "broadcast"],
+    ["nym", "glyph"],
+    ["original", "a21"],
+  ]);
+});
+
+it("joins each isolated terminal probe to a damaged erase command in worker order", () => {
+  const { fragments } = JSON.parse(readFileSync("docs/research/transfer/display.json", "utf8")) as {
+    fragments: {
+      index: number;
+      id: string;
+      side: string;
+      priorChanged: boolean;
+      lineChanged: boolean;
+      suffix: string;
+    }[];
+  };
+  const rows = records("erase").filter((r) => r.arm === "reset" && r.track === "original");
+  expect(rows).toHaveLength(384);
+  expect(
+    rows.every((r) => r.sameShape === "1" && r.damagedB === "0" && r.damagedHeld === "0"),
+  ).toBe(true);
+  expect(rows.every((r) => r.held === r.before && r.reverse === r.after)).toBe(true);
+  expect(rows.filter((r) => r.before !== r.after).map((r) => r.id)).toEqual([
+    "b18",
+    "b28",
+    "b18",
+    "b28",
+  ]);
+  expect(fragments.map((r) => r.index)).toEqual(
+    rows.flatMap((r, i) => (r.fragment === "1" ? [i] : [])),
+  );
+  expect(fragments).toHaveLength(51);
+  for (const fragment of fragments) {
+    const row = rows[fragment.index]!;
+    expect([row.id, row.side, row.damagedA]).toEqual([fragment.id, fragment.side, "1"]);
+    expect(fragment.lineChanged).toBe(true);
+    expect(fragment.priorChanged).toBe(fragment.suffix === "S");
+  }
+  expect(fragments.filter((r) => r.priorChanged)).toHaveLength(12);
+});

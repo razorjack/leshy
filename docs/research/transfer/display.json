@@ -1,0 +1,508 @@
+{
+  "version": "tmux 3.8a",
+  "totals": [
+    {
+      "source": "individual",
+      "groups": 96,
+      "documents": 384,
+      "lines": 532,
+      "screen": "48bb6ccc2cc9aa7e73bc8377f465c9bf6e9a73179ec51dfd12fc38405192d719"
+    },
+    {
+      "source": "invoice",
+      "groups": 1,
+      "documents": 32,
+      "lines": 64,
+      "screen": "cab169e6cc4454de9e24809245ceab8ae70a7027ffaa3c39e2e234fd50ade7ba"
+    },
+    {
+      "source": "block",
+      "groups": 192,
+      "documents": 1152,
+      "lines": 1596,
+      "screen": "a621e37b15687a5cf6c395384803c6bf7d59b0aa836dc67d262c35e40103baf0"
+    },
+    {
+      "source": "jq",
+      "groups": 192,
+      "documents": 384,
+      "lines": 384,
+      "screen": "ccbabc03c85587053e92a1c3741216a89a4a96ac800733bcdea06b19b17825bb"
+    },
+    {
+      "source": "grep",
+      "groups": 192,
+      "documents": 1152,
+      "lines": 1152,
+      "screen": "cf40932da5835a761a76ca35eef6525dc7702cf60238f00702caf7e1cd7d8ace"
+    },
+    {
+      "source": "original messages",
+      "groups": 384,
+      "documents": 768,
+      "lines": 1796,
+      "screen": "7a082767e56fb4f8db2a01bc090b1d01bfa13980376a8e92de220bba98963939"
+    }
+  ],
+  "fragments": [
+    {
+      "index": 0,
+      "id": "a01",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 15,
+      "id": "a08",
+      "side": "clean",
+      "order": "A",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 26,
+      "id": "a14",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 27,
+      "id": "a14",
+      "side": "clean",
+      "order": "A",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 35,
+      "id": "a18",
+      "side": "clean",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 40,
+      "id": "a21",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 42,
+      "id": "a22",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 54,
+      "id": "a28",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 56,
+      "id": "a29",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 72,
+      "id": "b05",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 79,
+      "id": "b08",
+      "side": "clean",
+      "order": "A",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 83,
+      "id": "b10",
+      "side": "clean",
+      "order": "A",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 96,
+      "id": "b17",
+      "side": "positive",
+      "order": "A",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 97,
+      "id": "b17",
+      "side": "clean",
+      "order": "A",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 106,
+      "id": "b22",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 146,
+      "id": "c10",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 150,
+      "id": "c12",
+      "side": "positive",
+      "order": "A",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 151,
+      "id": "c12",
+      "side": "clean",
+      "order": "A",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 153,
+      "id": "c13",
+      "side": "clean",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 158,
+      "id": "c16",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 163,
+      "id": "c18",
+      "side": "clean",
+      "order": "A",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 168,
+      "id": "c21",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 176,
+      "id": "c25",
+      "side": "positive",
+      "order": "A",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 186,
+      "id": "c30",
+      "side": "positive",
+      "order": "A",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 187,
+      "id": "c30",
+      "side": "clean",
+      "order": "A",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 191,
+      "id": "c32",
+      "side": "clean",
+      "order": "A",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 211,
+      "id": "a10",
+      "side": "clean",
+      "order": "B",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 218,
+      "id": "a14",
+      "side": "positive",
+      "order": "B",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 219,
+      "id": "a14",
+      "side": "clean",
+      "order": "B",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 234,
+      "id": "a22",
+      "side": "positive",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 235,
+      "id": "a22",
+      "side": "clean",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 236,
+      "id": "a23",
+      "side": "positive",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 252,
+      "id": "a31",
+      "side": "positive",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 271,
+      "id": "b08",
+      "side": "clean",
+      "order": "B",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 272,
+      "id": "b09",
+      "side": "positive",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 275,
+      "id": "b10",
+      "side": "clean",
+      "order": "B",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 281,
+      "id": "b13",
+      "side": "clean",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 288,
+      "id": "b17",
+      "side": "positive",
+      "order": "B",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 289,
+      "id": "b17",
+      "side": "clean",
+      "order": "B",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 293,
+      "id": "b19",
+      "side": "clean",
+      "order": "B",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 298,
+      "id": "b22",
+      "side": "positive",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 303,
+      "id": "b24",
+      "side": "clean",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 312,
+      "id": "b29",
+      "side": "positive",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 342,
+      "id": "c12",
+      "side": "positive",
+      "order": "B",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 343,
+      "id": "c12",
+      "side": "clean",
+      "order": "B",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 345,
+      "id": "c13",
+      "side": "clean",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 355,
+      "id": "c18",
+      "side": "clean",
+      "order": "B",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 360,
+      "id": "c21",
+      "side": "positive",
+      "order": "B",
+      "suffix": "975 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 378,
+      "id": "c30",
+      "side": "positive",
+      "order": "B",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    },
+    {
+      "index": 379,
+      "id": "c30",
+      "side": "clean",
+      "order": "B",
+      "suffix": "S",
+      "priorChanged": true,
+      "lineChanged": true
+    },
+    {
+      "index": 383,
+      "id": "c32",
+      "side": "clean",
+      "order": "B",
+      "suffix": "274 K",
+      "priorChanged": false,
+      "lineChanged": true
+    }
+  ]
+}
