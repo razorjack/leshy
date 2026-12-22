@@ -275,9 +275,20 @@ document in five renderings.
   The selected string occurred literally in both places. That rules
   out treating these as further examples of the missing-space effect.
 
-These are possible actions, not a log of what people chose. We have
-no measurement of whether a preview would prevent a mistaken export
-or how much review people would accept.
+**How many chances did the benchmark have to catch this failure?**
+We went back and [checked the text](../transfer/corrections.md#did-the-benchmark-contain-this-kind-of-collision).
+Only twelve of the 103 technical corrections had a scored sensitive
+mention on a different line. None of the 103 matched any sensitive
+mention in the same document by exact spelling, joined spelling or
+last word. Even a search for a single shared word or number found
+none. The same was true of all 152 complete technical labels in
+the original plain examples, before selecting any replacements.
+
+The benchmark tested many corrections but gave us **zero direct tests
+of these spelling collisions**. Its reassuring total says little about
+the risk when one occurs. And these were possible actions. We have no
+measurement of which ones people would choose, whether the preview
+would prevent a mistaken export or how much review people would accept.
 
 ### Did the selected correction work?
 
@@ -329,9 +340,10 @@ We can demonstrate the dependency in a shipping application and
 reverse it under controlled conditions. We cannot estimate how often
 it occurs in real debugging sessions. The independent cases were
 deliberately constructed, several names are unusual and every model
-used the same downstream engine. The broader panel produced no loss
-from a correction inside a marked technical term. Both results belong
-in the decision about what to build next.
+used the same downstream engine. For the next benchmark we would count
+opportunities for the failure alongside losses. A technical label,
+a related spelling on another line and prior coverage of that spelling
+all need to be present for this particular regression to show up.
 
 [Original study](../repeat-evidence/README.md) ·
 [Independent cases, controls and interventions](../transfer/corrections.md) ·

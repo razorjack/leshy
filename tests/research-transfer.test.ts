@@ -173,6 +173,34 @@ it("reconciles failed Keep actions and both range interventions with the desktop
   ).toBe(true);
 });
 
+it("checks which spelling collisions are even possible on the public inputs", () => {
+  const rows = records("opportunities");
+  const designed = rows.filter((r) => r.sample === "collision");
+  expect(designed).toHaveLength(384);
+  for (const r of designed)
+    for (const kind of ["exact", "compact", "last"])
+      expect(r[kind]).toBe(r.relation === kind ? "1" : "0");
+  const selected = rows.filter((r) => r.sample === "selected");
+  const original = rows.filter((r) => r.sample === "original");
+  const ids = (r: Record<string, string>) => [r.index, r.start];
+  expect(selected.map(ids)).toEqual(
+    records("review-public")
+      .filter((r) => r.technical === "1" && r.side === "positive")
+      .map(ids),
+  );
+  expect([
+    selected.length,
+    original.length,
+    sum(selected, "other"),
+    sum(original, "other"),
+  ]).toEqual([103, 152, 12, 28]);
+  expect(
+    [...selected, ...original].every(
+      (r) => !r.tokens && r.exact === "0" && r.compact === "0" && r.last === "0",
+    ),
+  ).toBe(true);
+});
+
 it("preserves both intended source ranges in each of the 16 incident views", () => {
   const cases = panel();
   expect(cases).toHaveLength(48);

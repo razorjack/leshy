@@ -155,6 +155,24 @@ prior unambiguous sensitive coverage, none lost a position. This agrees
 with the zero losses in [192 desktop deletion trials](../repeat-evidence/README.md#public-incidents-and-joint-deletions)
 on the same panel. Neither test estimates prevalence in user documents.
 
+### Did the benchmark contain this kind of collision?
+
+We [specified](opportunity-plan.md) a retrospective check of the
+[spelling relations](opportunities.csv). All 96 exact, 96 joined
+and 96 last-word technical views in our constructed study matched
+their intended relation on another line. No unrelated reference did.
+On Edition 2, none of 103 technical selections matched an unambiguous
+sensitive mention in its document by any of these relations. Neither
+did any of the 152 complete technical marks across the plain positives.
+Even splitting into maximal runs of Unicode letters and numbers after
+NFC and lowercasing found no shared token in either public group.
+We removed SGR controls before comparing text.
+
+Only 12 selections and 28 complete marks had even one such sensitive
+mention starting on a different line. The benchmark can test other
+failures, but it contains no direct test of the spelling collisions
+we constructed. Zero losses here do not constrain their prevalence.
+
 ## What else became visible?
 
 We [specified](review-plan.md) an exploratory preview for a single

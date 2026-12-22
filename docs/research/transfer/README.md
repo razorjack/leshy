@@ -17,7 +17,7 @@ The [incidents](../../../scripts/studies/transfer/incidents.ts) and
 selectors were fixed at `3127d66`. The [first follow-up](follow-up.md),
 [scope tests](scope-plan.md), [reciprocal intervention](keep-plan.md),
 the [review screen](review-plan.md), [boundary test](boundary-plan.md)
-and [JSON projection](projection-plan.md)
+[JSON projection](projection-plan.md) and [opportunity check](opportunity-plan.md)
 record what we already knew when we chose each subsequent test.
 The terminal display probe was exploratory. No engine changes.
 
@@ -62,6 +62,7 @@ node scripts/studies/budget-application.ts "$work/application.json" capture
 node "$t/scope.ts" "$work" "$work/application.json" "$out"
 node "$t/review.ts" "$work" "$work/application.json" "$out"
 node "$t/boundary.ts" "$work" "$work/application.json" "$out"
+node "$t/opportunities.ts" "$work/application.json" "$out"
 for table in "$out"/*.csv "$out"/reference.json "$out"/record-example.json; do
   cmp "$table" "docs/research/transfer/$(basename "$table")"
 done
