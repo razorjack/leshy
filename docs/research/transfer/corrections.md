@@ -133,6 +133,18 @@ followed the Keep setting. Withholding alone exposed ten of 92 identical
 references. Returning evidence under Keep left all 92 identical references
 visible. These two mechanisms can act on the same input.
 
+### Which line came first?
+
+Counting [requests](keep.csv) by order after seeing the losses,
+eight of the 11 had the technical line first. Three had the personal
+line first. These were reversals of three of the eight. The other
+five reversals included three protected references that stayed
+protected, one already visible and one with no eligible technical
+selection. This leaves eight distinct source and spelling pairs
+across seven source cases. The counts show that a release can occur
+in either direction. They do not measure an order effect on a common
+set of eligible requests.
+
 ## Simulate a single occurrence
 
 For the [scope test](scope-plan.md), suppress only the selected final

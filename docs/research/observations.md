@@ -4576,7 +4576,8 @@ labels, 92 exposed an identical value as expected from the setting.
 Eleven more exposed a different spelling in seven cases. Giving back
 just the evidence from the selected occurrence at repeat discovery
 [restored the entire other line](transfer/exchange.csv) in all eleven
-while leaving the selected value visible. Both desktop controls
+while leaving the selected value visible. In [three of those trials](transfer/corrections.md#which-line-came-first)
+the newly visible reference preceded the selection. Both desktop controls
 reproduced the effect on two examples. A quotes-based automatic
 exception improved 151 technical views but exposed covered characters
 in 152 personal counterparts.
@@ -4595,8 +4596,8 @@ returned identical worker results. Both [Text and Table](transfer/review-control
 listed these values as kept with unchanged output. All 18 lacked an
 exact candidate when the engine first checked Keep. Seventeen had a
 match after merging. [Protecting the selected ranges earlier](transfer/boundary.csv)
-fixed the 18 but still exposed all eleven other spellings in the stress
-test. Removing just the selected final group preserved the other edits
+fixed the 18 but left all eleven losses on different spellings in the
+stress test. Removing just the selected final group preserved the other edits
 on these fixed documents. Test corrections across edits, including
 what should happen to longer matches containing the selected text.
 

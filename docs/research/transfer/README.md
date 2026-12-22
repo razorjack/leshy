@@ -22,6 +22,34 @@ the [review screen](review-plan.md), [boundary test](boundary-plan.md),
 record what we already knew when we chose each subsequent test.
 The terminal display probe was exploratory. No engine changes.
 
+## Check the evidence without running the models
+
+The [terminal manuscript](../drafts/terminal-styling.md) uses the
+32 desktop rows of [invoice.csv](invoice.csv). The [corrections
+manuscript](../drafts/false-positives.md) uses the eleven trials
+in [exchange.csv](exchange.csv) where a different spelling lost
+coverage. These span seven source cases. From the repository root,
+with Node 24.18.0, check both SVGs against the tables or generate
+copies in a new directory. The figure script needs no dependencies.
+
+```sh
+node scripts/studies/transfer/figures.ts
+node scripts/studies/transfer/figures.ts "$(mktemp -d)"
+```
+
+After `npm ci`, run `npm run test -- tests/research-transfer.test.ts`
+to check the trial counts, source positions, mask comparisons,
+interventions, control damage and renderer reports.
+
+On December 22 we repeated inference for the [original styling
+study](../style-order/README.md#reproduction) and [original deletion
+study](../repeat-evidence/README.md#reproduction) on the same host.
+All five styling tables, ten deletion tables and three reference files
+matched byte for byte. We reused the fresh Edition 2 application capture
+below for the public deletion rows. Replaying the follow-up from fresh
+captures also reproduced all 19 CSVs here. Reproducing calculations
+on the same machine adds no independent incidents.
+
 ## Reproduce the tables
 
 Use this revision, Node 24.18.0, `npm ci` and `npm run models:fetch`.

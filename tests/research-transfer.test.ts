@@ -5,6 +5,7 @@ import { project, logRecord } from "../scripts/studies/transfer/programs.ts";
 import { projectRaw } from "../scripts/studies/transfer/raw.ts";
 import { review } from "../scripts/studies/transfer/review.ts";
 import { projection, fidelity } from "../scripts/studies/transfer/projection.ts";
+import { invoiceFigure, keepFigure } from "../scripts/studies/transfer/figures.ts";
 import { digest } from "../scripts/climb/score.ts";
 import { intervene, mask } from "../scripts/studies/repeat-intervention.ts";
 import type { Span } from "../src/core/types.ts";
@@ -343,6 +344,24 @@ describe("independent collision replay", () => {
     expect(same.every((r) => r.supplied === r.after && !r.after!.includes("1"))).toBe(true);
     expect(same.filter((r) => r.withheld === r.after)).toHaveLength(10);
   });
+  it("counts source cases and reversed line orders separately for different spellings", () => {
+    const trials = records("keep").filter((r) => r.relation !== "exact");
+    const losses = trials.filter((r) => Number(r.lost) > 0);
+    expect(new Set(losses.map((r) => r.id)).size).toBe(7);
+    const labelFirst = losses.filter((r) => r.first === "local");
+    expect(labelFirst).toHaveLength(8);
+    const reversed = labelFirst.map((r) =>
+      trials.find((t) => t.first === "remote" && t.id === r.id && t.relation === r.relation),
+    );
+    expect(reversed.filter((r) => !r)).toHaveLength(1);
+    expect(reversed.filter((r) => r && !r.before!.includes("1"))).toHaveLength(1);
+    expect(
+      reversed.filter((r) => r && r.before!.includes("1") && r.before === r.after),
+    ).toHaveLength(3);
+    const preceding = reversed.filter((r) => r && Number(r.lost) > 0);
+    expect(preceding).toHaveLength(3);
+    expect(preceding).toEqual(losses.filter((r) => r.first === "remote"));
+  });
   it("checks remote output literally, including spelling changes, and verifies both salts", () => {
     const keep = records("keep");
     expect(keep).toHaveLength(347);
@@ -363,6 +382,12 @@ describe("independent collision replay", () => {
     expect([sum(publicRows, "trials"), sum(publicRows, "lost")]).toEqual([103, 0]);
   });
 });
+it("rebuilds the draft figures from the recorded masks and replacement types", () => {
+  const saved = (name: string) => readFileSync("docs/research/drafts/" + name + ".svg", "utf8");
+  expect(invoiceFigure(records("invoice"))).toBe(saved("invoice-orders"));
+  expect(keepFigure(records("exchange"))).toBe(saved("keep-evidence"));
+});
+
 it("reconciles original and corrected invoice decodes for every order", () => {
   const invoice = records("invoice");
   const desktop = invoice.filter((r) => r.track === "original");

@@ -192,6 +192,13 @@ coverage during the deletion test. Two other last-word cases lost
 coverage only under deletion. The interventions overlap, but one
 does not stand in for the other.
 
+The exposed text could even come **before** the correction. In eight
+trials the label came first. In three others the personal reference
+came first. Those three were reversals of pairs that failed in both
+orders. There were eight distinct combinations of source case and
+reference spelling across the eleven trials. A preview that showed
+only changes below the selection would miss part of the problem.
+
 ## Giving the evidence back
 
 An overlap between two lists of errors is weak evidence for a shared
@@ -205,12 +212,12 @@ the Keep setting for that run alone.
 
 _Figure 1. The first two rows reproduce desktop behavior. The lower
 rows intervene at the call to repeat detection. Each row describes
-the same eleven selected loss cases. [All 347 trials](../transfer/exchange.csv)._
+the same eleven trials from seven source cases. [All 347 trials](../transfer/exchange.csv)._
 
 Withholding the evidence while still replacing the technical label
 reproduced the exact other line seen after Keep. Giving it back while
 Keep remained active restored the entire earlier scrubbed line, down
-to the same fakes. This worked in both directions for all eleven cases.
+to the same fakes. This worked in both directions for all eleven trials.
 The other 244 different-spelling trials kept the same reference line
 throughout.
 
@@ -327,8 +334,8 @@ checked Keep. In 17 cases a matching range existed after merging.
 
 We tried [two interventions](../transfer/corrections.md#can-the-app-keep-the-selected-text)
 on the same documents. Protecting the selected ranges earlier fixed
-all 18 local failures. It still exposed all eleven different spellings
-in the collision study. Removing only the final replacements whose
+all 18 local failures. All eleven losses on different spellings
+persisted in the collision study. Removing only the final replacements whose
 complete text equaled the selection restored the selected group and
 preserved every other range, type and fake. But that new definition
 leaves a longer replacement alone even if it contains the chosen words.

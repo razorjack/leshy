@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="425" viewBox="0 0 900 425" role="img" aria-labelledby="title desc">
 <title id="title">What decides whether the other spelling is visible?</title>
-<desc id="desc">In 11 cases the technical label was restored whenever Keep was on. The other spelling stayed covered whenever repeat detection received evidence from the technical label, even with Keep on.</desc>
+<desc id="desc">In 11 trials across 7 source cases the technical label was restored whenever Keep was on. The other spelling stayed covered whenever repeat detection received evidence from the technical label, even with Keep on.</desc>
 <rect width="900" height="425" fill="white"/>
 <g font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#16293a">
 <text x="24" y="36" font-size="22" font-weight="bold">What decides whether the other spelling is visible?</text>
-<text x="24" y="64">All 11 cases with a loss on a different spelling behaved the same way.</text>
+<text x="24" y="64">All 11 trials with a loss on a different spelling behaved the same way across 7 source cases.</text>
 <path d="M24 86H876 M24 131H876 M24 237H876 M24 347H876" stroke="#cfdbde"/>
 <text x="24" y="115" font-weight="bold">Run</text>
 <text x="238" y="115" font-weight="bold">Keep</text>
