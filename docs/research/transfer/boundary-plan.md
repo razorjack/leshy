@@ -7,7 +7,7 @@ The [earlier separator experiment](../separator-validation/README.md)
 saw this problem in a rejected prototype. Here the released engine
 produced it.
 
-For all 1,333 selections, count *any* surviving replacement on the
+For all 1,333 selections, count _any_ surviving replacement on the
 source ranges of the old exact group. Include whitespace and punctuation.
 Separate full restoration, partial restoration and no restoration.
 For the original run record whether the selection matches a candidate

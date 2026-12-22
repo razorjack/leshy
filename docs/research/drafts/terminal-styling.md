@@ -106,10 +106,10 @@ Here are the model proposals that touched the name. We rounded scores
 to three decimals. The proposed ranges can include pieces of the
 neighboring commands.
 
-| Input | Desktop proposals touching the name | Final treatment |
-| --- | --- | --- |
-| AAAAA | Organization, 0.428 | Name visible |
-| BAAAA | Address, 0.387 and 0.426 | One fake address |
+| Input | Desktop proposals touching the name | Final treatment  |
+| ----- | ----------------------------------- | ---------------- |
+| AAAAA | Organization, 0.428                 | Name visible     |
+| BAAAA | Address, 0.387 and 0.426            | One fake address |
 
 We replayed the proposal list from each of the 32 inputs on the same
 all-A text. The name's coverage always followed the proposal list.
@@ -155,11 +155,11 @@ We then reordered the parameters on every highlight. We scored 139
 unambiguous sensitive mentions. A clean alarm means that any part of
 a clean example changed.
 
-| Pipeline | Mentions whose masks changed | Incidents affected | Whole misses A → B | New misses / recoveries | Clean alarms A → B |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Desktop GLiNER | 6 | 5 | 85 → 85 | 3 / 3 | 50 → 50 |
-| Alternate GLiNER lookup | 9 | 7 | 3 → 2 | 1 / 2 | 51 → 52 |
-| Experimental Nym | 16 | 13 | 21 → 23 | 2 / 0 | 1 → 1 |
+| Pipeline                | Mentions whose masks changed | Incidents affected | Whole misses A → B | New misses / recoveries | Clean alarms A → B |
+| ----------------------- | ---------------------------: | -----------------: | -----------------: | ----------------------: | -----------------: |
+| Desktop GLiNER          |                            6 |                  5 |            85 → 85 |                   3 / 3 |            50 → 50 |
+| Alternate GLiNER lookup |                            9 |                  7 |              3 → 2 |                   1 / 2 |            51 → 52 |
+| Experimental Nym        |                           16 |                 13 |            21 → 23 |                   2 / 0 |              1 → 1 |
 
 The desktop missed 85 mentions completely in each version. Three
 mentions previously covered at least in part became whole misses. Three went
@@ -201,11 +201,11 @@ with three keys and asked jq and macOS grep to produce colored output.
 Only the three key commands changed between A and B within each program.
 We [specified this test](../transfer-protocol.md) before running it.
 
-| Desktop input | Fully covered, A or B | Whole misses, A or B | Changed masks | Clean alarms A → B |
-| --- | ---: | ---: | ---: | ---: |
-| Plain JSON, one rendering | 137 | 0 | n/a | 74 |
-| jq | 38 | 98 | 0 | 14 → 12 |
-| grep | 50 | 80 | 0 | 47 → 50 |
+| Desktop input             | Fully covered, A or B | Whole misses, A or B | Changed masks | Clean alarms A → B |
+| ------------------------- | --------------------: | -------------------: | ------------: | -----------------: |
+| Plain JSON, one rendering |                   137 |                    0 |           n/a |                 74 |
+| jq                        |                    38 |                   98 |             0 |            14 → 12 |
+| grep                      |                    50 |                   80 |             0 |            47 → 50 |
 
 Adding formatting and reordering its parameters answer different
 questions. Desktop coverage was poor on both colored formats and

@@ -1,0 +1,338 @@
+# When Removing a False Positive Exposes Sensitive Data
+
+_A controlled study of corrections in a local redactor_
+
+_Working draft v0.1 · December 22, 2026 · Unpublished_
+
+## The correction
+
+A developer scrubs a support ticket before sharing it. This is a
+synthetic example of the input.
+
+```text
+vmctl: CPU profile 'Ivy Bridge' rejected for guest ci-08 (missing feature: aes)
+09:12 <Bridge> I can move the guest to the other rack after lunch.
+```
+
+The CPU profile belongs in the bug report. The chat handle belongs
+to a person. Here is what Leshy Desktop returned with our test salt.
+
+```text
+vmctl: CPU profile 'Victor Champlin' rejected for guest damian (missing feature: aes)
+09:12 <Champlin> I can move the guest to the other rack after lunch.
+```
+
+The developer clicks **Keep** on the CPU profile. The profile returns,
+and so does the chat handle.
+
+```text
+vmctl: CPU profile 'Ivy Bridge' rejected for guest damian (missing feature: aes)
+09:12 <Bridge> I can move the guest to the other rack after lunch.
+```
+
+The second line never contained the string `Ivy Bridge`. Why did it
+change?
+
+We reproduced this interaction using both the Text and Table controls
+in Leshy Desktop 0.9.2. Undo restored the previous output. We also
+found it in a ticketing example. Restoring `Will Call` as a pickup
+method exposed `WillCall` in a chat transcript. The missing space
+matters because it rules out a simple explanation. The software could
+not have found that handle by searching the transcript for the selected
+string.
+
+The error had two parts. Leshy mistook a technical term for a name.
+It then used that guess to find something we actually wanted it to
+hide. We could separate the two decisions in replay.
+
+## One prediction can do two jobs
+
+Leshy proposes sensitive ranges using a local model and rules. It
+combines competing proposals, applies exceptions and decides which
+ranges to replace. At this point it also has useful evidence for a
+second pass. If a log contains a full name in a well-labeled field,
+a later reference may use only the surname. Looking for variants
+can protect the second occurrence even if the model missed it.
+
+Consider a button labeled `Max Power` and a person named Max Power.
+If the button is the only convincing match, that match can supply
+the evidence that lets the second pass find the person. The software
+can make a good decision elsewhere for a bad reason.
+
+Now distinguish three interventions.
+
+- An engineer **deletes a model proposal** before the engine combines
+  predictions and rules. Other evidence might survive.
+- A reviewer **keeps a value**. Leshy applies this exception throughout
+  the document. It can affect which matches reach repeat detection.
+- In an experiment we **restore one occurrence** after repeat detection,
+  just before generating the output. This leaves earlier decisions alone.
+
+They can produce the same visible correction on the selected text and
+different results everywhere else. To see which explanation fits, we
+need to vary what the second pass knows independently of what the
+reader sees.
+
+## Does this happen beyond the first generator?
+
+We first built a [stress test](../repeat-evidence/README.md) from 24
+technical labels. It included buttons, logs and CSV headings, with a
+personal reference elsewhere. For each eligible model proposal on the
+technical text we removed that proposal alone. We recorded losses at
+the reference, including partial ones. With GLiNER X-Small, 656 of
+7,612 deletions lost coverage. No loss occurred in 1,927 trials where
+we substituted an unrelated reference.
+
+The result gave us a mechanism worth investigating. The examples also
+reused a small vocabulary, and a phrase like `Payment Gateway` makes
+an unlikely personal name. Thousands of permutations could not tell us
+whether we were depending on a few particular words.
+
+For a second study, three AI agents each wrote 16 cases. They covered
+[interfaces](../../../scripts/studies/independent-ui.json),
+[operations](../../../scripts/studies/independent-ops.json) and
+[data systems](../../../scripts/studies/independent-data.json).
+We asked for collisions, supplied a schema and instructed
+them to avoid detector code and outputs. They used the same model
+family in separate sessions. We [froze the design](../transfer-protocol.md)
+and examples before inference. Each case included a technical use,
+a personal use in a similar setting, a separate reference line and
+an unrelated name.
+
+In the technical condition we varied the reference and the line order.
+A person could appear with the exact spelling, with the space removed,
+with only the last word or with an unrelated name. These choices give
+384 documents from **48 source cases**. The personal counterparts were
+reserved for testing whether an automatic correction would know when
+to leave a replacement alone.
+
+### Deleting one proposal at a time
+
+We excluded documents where a proposal crossed the technical line's
+boundary. We tried every remaining proposal inside that line, even
+when it missed the label itself. The model ran before the experiment.
+We held the other predictions and their order fixed. A loss means
+that a previously replaced letter or number in the reference became
+visible. A trial was at risk only if at least one such character had
+been covered.
+
+| Pipeline               | Deletions | At risk | Trials losing coverage | Source cases affected | Unrelated losses / at risk |
+| ---------------------- | --------: | ------: | ---------------------: | --------------------: | -------------------------: |
+| Desktop GLiNER X-Small |       629 |     582 |                     21 |                     9 |                    0 / 142 |
+| Demo Newmean Small     |       211 |     171 |                     44 |                    18 |                     0 / 44 |
+| Experimental Nym Small |       310 |     286 |                     16 |                     9 |                     0 / 81 |
+
+The systems proposed different edits. A system that never touches
+a caption has no opportunity to fail this test on that caption. The
+three pipelines share code for finding repeats. These counts cannot
+rank their safety.
+
+For desktop GLiNER, 258 trials had a related spelling, some previous
+coverage and a deleted proposal overlapping the technical label.
+All 21 losses came from that subset. In each one the deletion improved
+the label and took the other reference from fully replaced to entirely
+visible. Four interface cases, four operations cases and one data case
+were affected. Five of the 48 new cases reused a label from the earlier
+generator. None of the nine affected cases used one of those labels.
+
+We then kept all proposals and withheld just the overlapping evidence
+from repeat detection. For every loss in this study, the same letters
+became visible as after deletion. This correspondence was less complete
+in the first generator, where [20 Newmean trials](../repeat-evidence/README.md#separating-local-replacement-from-repeat-discovery)
+lost different sets of positions. That distinction is easy to miss if
+the test asks only whether something went wrong.
+
+## What happens when someone clicks Keep?
+
+A developer deleting a proposal and someone clicking Keep can affect
+different parts of the pipeline. We tested the actual setting in a
+[follow-up](../transfer/follow-up.md). We included every technical
+document where a final replacement covered exactly the intended label.
+That gave 347 requests across 47 source cases. We sent the original
+document to the desktop worker, applied Keep and undid it. All 1,041
+worker results matched the [local replay](../transfer/keep-worker.json).
+We tested the two opening examples separately through the interface.
+
+| Reference        | Eligible requests | Some previous coverage | Fully covered → entirely visible |
+| ---------------- | ----------------: | ---------------------: | -------------------------------: |
+| Exact same value |                92 |                     92 |                               92 |
+| Space removed    |                89 |                     86 |                               10 |
+| Last word        |                81 |                     67 |                                1 |
+| Unrelated name   |                85 |                     85 |                                0 |
+
+All 92 exact matches behaved as the value-wide setting specifies.
+If someone keeps `Max Power`, the same text can appear in both the
+button and the transcript. A useful interface should make that scope
+clear.
+
+The other eleven losses are harder to anticipate. They came from
+seven source cases. The selected string was absent from the entire
+reference line in every case. The same eleven documents had lost
+coverage during the deletion test. Two other last-word cases lost
+coverage only under deletion. The interventions overlap, but one
+does not stand in for the other.
+
+## Giving the evidence back
+
+An overlap between two lists of errors is weak evidence for a shared
+cause. We [ran a second experiment](../transfer/keep-plan.md). We
+recorded what Leshy would pass to the code that finds repeats, with
+and without Keep. Then we exchanged just the evidence at the selected
+occurrence. We left the rest of the input, the model predictions and
+the Keep setting for that run alone.
+
+![Four runs isolate the two decisions. Keep controls the local label. Evidence supplied to repeat detection controls the other spelling in all eleven losses.](keep-evidence.svg)
+
+_Figure 1. The first two rows reproduce desktop behavior. The lower
+rows intervene at the call to repeat detection. Each row describes
+the same eleven selected loss cases. [All 347 trials](../transfer/exchange.csv)._
+
+Withholding the evidence while still replacing the technical label
+reproduced the exact other line seen after Keep. Giving it back while
+Keep remained active restored the entire earlier scrubbed line, down
+to the same fakes. This worked in both directions for all eleven cases.
+The other 244 different-spelling trials kept the same reference line
+throughout.
+
+The identical spellings provide a useful check on this explanation.
+Withholding evidence alone exposed ten of those 92 references. Giving
+the evidence back with Keep active left all 92 visible. The instruction
+to keep the identical value still applied. The intervention isolated
+a dependency without overriding the instruction.
+
+## Why an automatic exception is hard
+
+The experiments so far told us which text was technical. A real
+redactor has to decide. Consider two fields from the ticketing case.
+
+```json
+{ "pickupMethod": "Will Call" }
+```
+
+```json
+{ "pickupContact": "Will Call" }
+```
+
+We tried a simple rule after repeat detection. Restore a two-word
+value inside matching quotes if no replacement crosses the boundary.
+This preserved the separate reference, but it improved 151 technical
+views and exposed previously covered letters in 152 personal views
+under desktop GLiNER. Those personal failures span 19 source cases.
+
+A narrower rule required a key from a fixed list including `button`,
+`label` and `service`. It improved eight views and exposed zero private
+values. All eight views came from one example. The rule matched no
+personal counterpart and reached none of the nine source cases with
+a desktop deletion loss. We learned very little about its safety.
+
+There is a different option when a reviewer supplies the boundary.
+We simulated restoring only the selected final occurrence. In all
+347 trials, under each of two salts, every other replacement retained
+its source range, type and fake. We also checked the actual spelling
+on the other line. A local correction revealed no additional reference
+there. This experiment assumes the input has not changed. We have
+not tested how a selection should follow an edited document.
+
+There is a deeper limitation. A visible `Ivy Bridge` can still tell
+a reader something about the handle `Bridge`. In the baseline output
+the fake surname also linked the two. Replacing the right characters
+does not establish that the reader cannot infer the original.
+
+## What could a reviewer see before accepting a correction?
+
+A preview could separate two questions. How often does the selected
+value occur? Which _other_ replacements will disappear or shrink?
+
+We [simulated a preview](../transfer/review-plan.md) using only the two
+sets of source ranges on a fixed document. First group the replacements
+whose text exactly equals the selection. For every other old range, show
+it if any previously covered letter or number is about to become visible.
+The comparison needs no additional inference.
+
+On the collision set the preview would have shown 14 additional ranges
+across the eleven different-spelling losses. It would have listed both
+exact occurrences in each of the 92 identical cases. This checks our
+accounting. A comparison of coverage will, by construction, find lost
+coverage. It cannot tell which changes a reviewer will care about.
+
+We therefore kept a separate result for the [public benchmark](../transfer/corrections.md#what-else-became-visible).
+Its 96 incidents and their clean partners were written for a broader
+evaluation. We replayed each distinct replacement string once per
+document in five renderings.
+
+- Of 103 corrections inside marked technical terms, three would have
+  triggered the additional preview. **None exposed a marked sensitive
+  position.** The earlier desktop study also found no such loss in
+  192 single-proposal deletions on this panel.
+- Of 464 requests on clean documents, twelve would have triggered
+  a preview. They involved seven source cases. Restoring `Retry Queue`
+  brought back eleven instances of `queue` in repeated diagnostic
+  lines in one example. Grouping identical strings would reduce 32
+  additional ranges to twelve entries across the clean requests.
+- We also tried selecting values that already included sensitive text.
+  In two renderings of one incident, a second copy of the same company
+  name became visible under a replacement with different boundaries.
+  The selected string occurred literally in both places. That rules
+  out treating these as further examples of the missing-space effect.
+
+These are possible actions, not a log of what people chose. We have
+no measurement of whether a preview would prevent a mistaken export
+or how much review people would accept.
+
+### Did the selected correction work?
+
+We found a reason to include the selection itself in the preview.
+On 16 of the 1,333 possible benchmark actions, the desktop worker
+returned exactly the same result after Keep. We tried each through
+both [interface controls](../transfer/review-controls.json). The app
+listed the value as kept. The output stayed unchanged.
+
+Checking each selected range revealed two more incomplete corrections.
+One restored only one of two occurrences. The other changed text
+elsewhere while keeping the selected range covered. All 18 came from
+seven benchmark incidents. In every case the range the reviewer saw
+was absent from the candidate list at the point where Leshy first
+checked Keep. In 17 cases a matching range existed after merging.
+
+We tried [two interventions](../transfer/corrections.md#can-the-app-keep-the-selected-text)
+on the same documents. Protecting the selected ranges earlier fixed
+all 18 local failures. It still exposed all eleven different spellings
+in the collision study. Removing only the final replacements whose
+complete text equaled the selection restored the selected group and
+preserved every other range, type and fake. But that new definition
+leaves a longer replacement alone even if it contains the chosen words.
+It would also restore both exact matches in the button example.
+The scope of the correction needs an explicit product decision.
+
+## Implications for evaluation
+
+A false positive can be the only evidence for a correct replacement.
+Before adopting a precision improvement, compare the whole document
+before and after the change. Track the values that became visible
+separately from those newly protected. Include private uses of the
+same text, unrelated controls and examples where the first match
+is also the only clue. Try the actual correction a person can make.
+
+There is precedent for each part of this approach.
+[Neamatullah et al. (2008)](https://link.springer.com/article/10.1186/1472-6947-8-32)
+describe rescanning clinical text using names already identified.
+[Liu et al. (2010)](https://www.vldb.org/pvldb/vol3/R52.pdf) trace
+how extraction decisions depend on earlier rules. [Xie et al. (2021)](https://aclanthology.org/2021.acl-long.515/)
+study individual regressions during model updates. We held the model
+fixed and varied one piece of evidence inside a single document.
+The [Text Anonymization Benchmark](https://aclanthology.org/2022.cl-4.19/)
+also makes the importance of covering all mentions of an entity
+explicit. Our narrower measurements concern newly visible characters
+and literal text on another line.
+
+We can demonstrate the dependency in a shipping application and
+reverse it under controlled conditions. We cannot estimate how often
+it occurs in real debugging sessions. The independent cases were
+deliberately constructed, several names are unusual and every model
+used the same downstream engine. The broader panel produced no loss
+from a correction inside a marked technical term. Both results belong
+in the decision about what to build next.
+
+[Original study](../repeat-evidence/README.md) ·
+[Independent cases, controls and interventions](../transfer/corrections.md) ·
+[Reproduction and worker verification](../transfer/README.md)

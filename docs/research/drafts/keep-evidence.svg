@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="425" viewBox="0 0 900 425" role="img" aria-labelledby="title desc">
+<title id="title">What decides whether the other spelling is visible?</title>
+<desc id="desc">In 11 cases the technical label was restored whenever Keep was on. The other spelling stayed covered whenever repeat detection received evidence from the technical label, even with Keep on.</desc>
+<rect width="900" height="425" fill="white"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#16293a">
+<text x="24" y="36" font-size="22" font-weight="bold">What decides whether the other spelling is visible?</text>
+<text x="24" y="64">All 11 cases with a loss on a different spelling behaved the same way.</text>
+<path d="M24 86H876 M24 131H876 M24 237H876 M24 347H876" stroke="#cfdbde"/>
+<text x="24" y="115" font-weight="bold">Run</text>
+<text x="238" y="115" font-weight="bold">Keep</text>
+<text x="330" y="115" font-weight="bold">Label used for repeats</text>
+<text x="550" y="115" font-weight="bold">Selected label</text>
+<text x="726" y="115" font-weight="bold">Other spelling</text>
+<text x="24" y="162">Desktop baseline</text>
+<text x="238" y="162">Off</text>
+<text x="330" y="162">Yes</text>
+<text x="550" y="162">Replaced</text>
+<rect x="712" y="139" width="149" height="34" fill="#d9eeea" rx="4"/>
+<text x="726" y="162" fill="#005449" font-weight="bold">Covered</text>
+<text x="24" y="212">Desktop correction</text>
+<text x="238" y="212">On</text>
+<text x="330" y="212">No</text>
+<text x="550" y="212">Restored</text>
+<rect x="712" y="189" width="149" height="34" fill="#f7e6df" rx="4"/>
+<text x="726" y="212" fill="#823721" font-weight="bold">Visible</text>
+<text x="24" y="268">Withhold evidence</text>
+<text x="238" y="268">Off</text>
+<text x="330" y="268">No</text>
+<text x="550" y="268">Replaced</text>
+<rect x="712" y="245" width="149" height="34" fill="#f7e6df" rx="4"/>
+<text x="726" y="268" fill="#823721" font-weight="bold">Visible</text>
+<text x="24" y="318">Return evidence</text>
+<text x="238" y="318">On</text>
+<text x="330" y="318">Yes</text>
+<text x="550" y="318">Restored</text>
+<rect x="712" y="295" width="149" height="34" fill="#d9eeea" rx="4"/>
+<text x="726" y="318" fill="#005449" font-weight="bold">Covered</text>
+<text x="24" y="378">Only the last two rows change the information passed to repeat detection. The input and model predictions</text>
+<text x="24" y="400">stay fixed. Keep still decides whether the selected label is restored.</text>
+</g>
+</svg>
