@@ -1,0 +1,190 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import DraftMeta from "../../components/DraftMeta.astro";
+import LookupIllustration from "../../components/LookupIllustration.astro";
+import { ranking, upcoming } from "../../data/research.ts";
+import { LINKS } from "../../data/site.ts";
+---
+
+<Base
+  title="Research – Leshy"
+  description="Experiments in local redaction. See how model choice, terminal formatting and detection rules affect which sensitive details survive in debugging text."
+>
+  <Header />
+  <main class="page">
+    <div class="intro">
+      <div>
+        <h1>Research</h1>
+        <p>What we’re learning about removing sensitive data from debugging logs.</p>
+      </div>
+      <a href={LINKS.repository + "/blob/master/docs/research/observations.md"}>
+        Research notebook <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <article>
+      <div>
+        <DraftMeta />
+        <h2>
+          <a href={ranking.href}>{ranking.title}</a>
+        </h2>
+        <p>{ranking.summary}</p>
+        <a class="read" href={ranking.href}>
+          Read the draft <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <LookupIllustration />
+    </article>
+    <section aria-labelledby="upcoming">
+      <h2 id="upcoming">In preparation</h2>
+      <div class="upcoming">
+        {upcoming.map((item) => (
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <div class="progress">
+              <span>{item.status}</span>
+              <a href={item.notes}>
+                Experiment notes <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    padding: clamp(36px, 5vw, 68px) 0 clamp(28px, 3vw, 42px);
+  }
+  h1 {
+    font-size: clamp(52px, 6vw, 80px);
+  }
+  .intro p {
+    margin-top: 14px;
+    max-width: none;
+    font-size: clamp(18px, 1.65vw, 22px);
+  }
+  .intro a,
+  .progress a,
+  .read {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  a span {
+    transition: transform 150ms;
+  }
+  a:hover span {
+    transform: translate(2px, -2px);
+  }
+  article,
+  .upcoming {
+    display: grid;
+    grid-template-columns: 1.13fr 1fr;
+    gap: clamp(32px, 5vw, 76px);
+  }
+  article {
+    align-items: center;
+    padding-block: clamp(36px, 4vw, 60px);
+    border-block: 1px solid var(--input);
+  }
+  article h2 {
+    font-size: clamp(32px, 3.4vw, 46px);
+    margin: 18px 0;
+    line-height: 1.09;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: none;
+  }
+  article p,
+  .upcoming p {
+    color: var(--muted-foreground);
+  }
+  .read {
+    margin-top: 22px;
+    font-size: 18px;
+  }
+  .read span {
+    font-size: 1.3em;
+    line-height: 1;
+  }
+  .read:hover span {
+    transform: translateX(4px);
+  }
+  section {
+    margin-top: clamp(36px, 4vw, 56px);
+  }
+  section h2 {
+    font-size: clamp(32px, 3vw, 40px);
+    margin-bottom: 30px;
+  }
+  .upcoming {
+    grid-template-columns: 1fr 1fr;
+  }
+  .upcoming > div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  h3 {
+    font-size: clamp(23px, 2.1vw, 30px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .upcoming p {
+    margin: 14px 0 22px;
+  }
+  .progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: center;
+    margin-top: auto;
+  }
+  .progress,
+  .progress a {
+    font-size: 15px;
+  }
+  .progress > span {
+    color: var(--muted-foreground);
+  }
+  @media (max-width: 820px) {
+    .intro {
+      align-items: start;
+      flex-direction: column;
+      gap: 12px;
+    }
+    article,
+    .upcoming {
+      grid-template-columns: 1fr;
+    }
+    article :global(figure) {
+      width: min(100%, 520px);
+    }
+    .upcoming > div + div {
+      border-top: 1px solid var(--border);
+      padding-top: 30px;
+    }
+  }
+</style>

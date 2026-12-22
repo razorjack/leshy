@@ -9,6 +9,7 @@ export const LINKS = {
   releases: `${REPOSITORY}/releases/latest`,
   source: `${REPOSITORY}#run-locally`,
   evaluation: "/benchmarks/",
+  research: "/research/",
   methodology: `${FILES}/docs/evaluation/v1/README.md`,
   networkBlock: `${FILES}/docs/adr/0007-desktop-shell.md#network-and-permissions`,
   configuration: `${FILES}/docs/detectors.md#rules-in-settings`,

@@ -84,6 +84,28 @@ model download. Review the size shown in the hero when changing the bundle.
   [watcher.svg](../assets/brand/watcher.svg) to animate the eye. Update both
   copies if the mark changes.
 
+## Research articles
+
+The [Research index](../website/src/pages/research/index.astro) lists the
+working draft and two articles in preparation. Keep the titles, previews,
+status, reading time and evidence revision in
+[research.ts](../website/src/data/research.ts). Upcoming articles link to
+experiment notes. Give them a reading page only when the text is ready.
+
+The [article page](../website/src/pages/research/model-ranking.astro)
+uses Astro to render the [Markdown draft](research/drafts/model-ranking.md)
+and its local figures. The website replaces the manuscript header and
+links relative references to the pinned Git revision. When revising the
+article, update its version, date, revision history and evidence revision
+together. Keep links to previous versions. Verify that the pinned commit
+contains the exact manuscript and figures and is public before deploying.
+A new website build includes the current Markdown. Review article changes
+before any deployment, including unrelated site updates.
+
+After a build, run `npm --prefix website run test:research` to check
+navigation, section links, figures, themes and narrow layouts offline.
+Publishing articles or previews requires separate approval.
+
 ## Refresh screenshots and examples
 
 Capture requires macOS, the [root setup](../README.md#run-locally), the site

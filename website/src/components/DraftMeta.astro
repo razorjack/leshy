@@ -1,0 +1,40 @@
+---
+import { ranking } from "../data/research.ts";
+---
+
+<div class="meta">
+  <strong>Draft v{ranking.version}</strong>
+  <time datetime={ranking.date}>{ranking.revised}</time>
+  <span>{ranking.minutes} min read</span>
+</div>
+
+<style>
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+  }
+  strong {
+    color: var(--primary);
+    background: var(--secondary);
+    font-weight: 650;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  span::before {
+    content: "·";
+    margin-right: 12px;
+  }
+  @media (max-width: 420px) {
+    .meta {
+      font-size: 13px;
+      column-gap: 8px;
+    }
+    span::before {
+      margin-right: 8px;
+    }
+  }
+</style>

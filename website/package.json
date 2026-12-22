@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "prebuild": "node screenshots/check.ts && npm --prefix .. run demo:build",
     "build": "astro build",
+    "test:research": "node test-research.ts",
     "test:demo": "node test-demo.ts",
     "preview": "astro preview",
     "check": "astro check && prettier --check \"src/**/*.astro\"",
