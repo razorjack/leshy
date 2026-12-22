@@ -1,0 +1,322 @@
+{
+  "dictionary": "d3fa2cf82fa8605ed3ac296305e9a3d2414972075e8d0c3eed96e108a93b45eb",
+  "counts": [
+    {
+      "program": "rg",
+      "lines": 1026,
+      "hits": 142,
+      "selected": 6
+    },
+    {
+      "program": "fd",
+      "lines": 212,
+      "hits": 10,
+      "selected": 3
+    },
+    {
+      "program": "jq",
+      "lines": 43,
+      "hits": 1,
+      "selected": 1
+    },
+    {
+      "program": "bat",
+      "lines": 164,
+      "hits": 10,
+      "selected": 4
+    },
+    {
+      "program": "tar",
+      "lines": 21,
+      "hits": 1,
+      "selected": 1
+    },
+    {
+      "program": "xz",
+      "lines": 24,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "bzip2",
+      "lines": 23,
+      "hits": 2,
+      "selected": 2
+    },
+    {
+      "program": "sort",
+      "lines": 0,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "cut",
+      "lines": 4,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "diff",
+      "lines": 18,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "ffmpeg",
+      "lines": 54,
+      "hits": 1,
+      "selected": 1
+    },
+    {
+      "program": "sqlite3",
+      "lines": 54,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "zip",
+      "lines": 20,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "rsync",
+      "lines": 186,
+      "hits": 3,
+      "selected": 2
+    },
+    {
+      "program": "zstd",
+      "lines": 83,
+      "hits": 2,
+      "selected": 2
+    },
+    {
+      "program": "cmake",
+      "lines": 126,
+      "hits": 2,
+      "selected": 2
+    },
+    {
+      "program": "perl",
+      "lines": 30,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "vim",
+      "lines": 5,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "nano",
+      "lines": 1,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "clang",
+      "lines": 1705,
+      "hits": 44,
+      "selected": 8
+    },
+    {
+      "program": "grep",
+      "lines": 4,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "find",
+      "lines": 3,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "xargs",
+      "lines": 4,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "strings",
+      "lines": 2,
+      "hits": 0,
+      "selected": 0
+    },
+    {
+      "program": "file",
+      "lines": 52,
+      "hits": 1,
+      "selected": 1
+    }
+  ],
+  "messages": [
+    {
+      "program": "rg",
+      "name": "Will",
+      "line": "When enabled, ripgrep will always use line buffering. That is, whenever"
+    },
+    {
+      "program": "rg",
+      "name": "Will",
+      "line": "have no effect when --json is set. However, enabling JSON output will"
+    },
+    {
+      "program": "rg",
+      "name": "Block",
+      "line": "otherwise use block buffering. This is typically useful in shell"
+    },
+    {
+      "program": "rg",
+      "name": "Block",
+      "line": "This overrides the --block-buffered flag."
+    },
+    {
+      "program": "rg",
+      "name": "Man",
+      "line": "man: Generates a manual page for ripgrep in the roff format."
+    },
+    {
+      "program": "rg",
+      "name": "Fish",
+      "line": "complete-fish: Generates a completion script for the fish shell."
+    },
+    {
+      "program": "fd",
+      "name": "Will",
+      "line": "Do not require a git repository to respect gitignores. By default, fd will only respect"
+    },
+    {
+      "program": "fd",
+      "name": "Will",
+      "line": "your pattern starts with a dash (-), make sure to pass '--' first, or it will be"
+    },
+    {
+      "program": "fd",
+      "name": "Block",
+      "line": "'b' or 'block-device': block device"
+    },
+    {
+      "program": "jq",
+      "name": "Man",
+      "line": "the jq(1) manpage (\"man jq\") and/or https://jqlang.org/."
+    },
+    {
+      "program": "bat",
+      "name": "Will",
+      "line": "Determine which pager is used. This option will override the PAGER and BAT_PAGER"
+    },
+    {
+      "program": "bat",
+      "name": "Will",
+      "line": "prefixed with '+' or '-', the value will be treated as an offset to the actual terminal"
+    },
+    {
+      "program": "bat",
+      "name": "Hand",
+      "line": "-m '.myignore:Git Ignore'. Note that the right-hand side is the *name* of the syntax, not"
+    },
+    {
+      "program": "bat",
+      "name": "Fish",
+      "line": "Show shell completion for a certain shell. [possible values: bash, fish, zsh, ps1]"
+    },
+    {
+      "program": "tar",
+      "name": "Block",
+      "line": "-b #  Use # 512-byte records per I/O block"
+    },
+    {
+      "program": "bzip2",
+      "name": "Block",
+      "line": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019."
+    },
+    {
+      "program": "bzip2",
+      "name": "Block",
+      "line": "-1 .. -9            set block size to 100k .. 900k"
+    },
+    {
+      "program": "ffmpeg",
+      "name": "Man",
+      "line": "See man ffmpeg for detailed description of the options."
+    },
+    {
+      "program": "rsync",
+      "name": "Block",
+      "line": "--block-size=SIZE, -B    force a fixed checksum block-size"
+    },
+    {
+      "program": "rsync",
+      "name": "Block",
+      "line": "--checksum-seed=NUM      set block/file checksum seed (advanced)"
+    },
+    {
+      "program": "zstd",
+      "name": "Will",
+      "line": "output to terminal will mix with progress counter text."
+    },
+    {
+      "program": "zstd",
+      "name": "Block",
+      "line": "--target-compressed-block-size=#"
+    },
+    {
+      "program": "cmake",
+      "name": "Man",
+      "line": "--help-manual <man> [<file>] = Print one help manual and exit."
+    },
+    {
+      "program": "cmake",
+      "name": "Marks",
+      "line": "The following generators are available on this platform (* marks default):"
+    },
+    {
+      "program": "clang",
+      "name": "Swift",
+      "line": "-fapinotes-swift-version=<version>"
+    },
+    {
+      "program": "clang",
+      "name": "Swift",
+      "line": "-fno-swift-version-independent-apinotes"
+    },
+    {
+      "program": "clang",
+      "name": "Block",
+      "line": "-fdisable-block-signature-string"
+    },
+    {
+      "program": "clang",
+      "name": "Block",
+      "line": "-fcommon                Place uninitialized global variables in a common block"
+    },
+    {
+      "program": "clang",
+      "name": "Will",
+      "line": "-mtocdata               All suitable variables will have the TOC data transformation applied"
+    },
+    {
+      "program": "clang",
+      "name": "Will",
+      "line": "Specify the interval (in seconds) after which a module file will be considered unused"
+    },
+    {
+      "program": "clang",
+      "name": "Lam",
+      "line": "-mno-lam-bh             Disable amswap[_db].{b/h} and amadd[_db].{b/h}"
+    },
+    {
+      "program": "clang",
+      "name": "Asan",
+      "line": "-static-libsan          Statically link the sanitizer runtime (Not supported for ASan, TSan or UBSan on darwin)"
+    },
+    {
+      "program": "file",
+      "name": "Block",
+      "line": "-s, --special-files        treat special (block/char devices) files as"
+    }
+  ]
+}
