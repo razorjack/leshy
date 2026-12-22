@@ -53,7 +53,11 @@ const groups = [
 ---
 
 <section class="page detection" id="detection">
-  <h2>How Leshy spots sensitive data</h2>
+  <h2>How Leshy detects PII and secrets</h2>
+  <p>
+    Leshy combines rules with a local language model to find personally identifiable information
+    (PII) and secrets, even when they appear in the same log line.
+  </p>
   <dl class="methods">
     {methods.map(({ title, text, example, model }) => (
       <div>
@@ -91,6 +95,9 @@ const groups = [
 <style>
   .detection {
     margin-top: var(--section);
+  }
+  .detection > p {
+    margin-top: 16px;
   }
   .methods {
     margin-top: clamp(28px, 3.4vw, 52px);
