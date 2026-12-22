@@ -1,11 +1,12 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { _electron, expect, test, type Page } from "@playwright/test";
-import { versionLabel } from "../src/lib/version.ts";
+import { withWindowsApp } from "./windows.ts";
+import { appVersion, versionLabel } from "../src/lib/version.ts";
 
 const executable = process.env["LESHY_EXECUTABLE"];
 
-const checkTitleBar = async (page: Page, version: string): Promise<void> => {
+const checkTitleBar = async (page: Page, label: string): Promise<void> => {
   const header = page.getByRole("banner", { includeHidden: true });
   await expect(header).toHaveCSS("app-region", "drag");
   const settings = header.getByRole("button", { name: "Settings" });
@@ -13,7 +14,7 @@ const checkTitleBar = async (page: Page, version: string): Promise<void> => {
   await expect(header.getByRole("group", { name: "Theme" })).toHaveCSS("app-region", "no-drag");
   await settings.click();
   const dialog = page.getByRole("dialog", { name: "Settings" });
-  await expect(dialog.getByText(`Leshy ${versionLabel(version)}`, { exact: true })).toBeVisible();
+  await expect(dialog.getByText(`Leshy ${label}`, { exact: true })).toBeVisible();
   await expect(header).toHaveCSS("app-region", "no-drag");
   await page.keyboard.press("Escape");
   await expect(header).toHaveCSS("app-region", "drag");
@@ -132,6 +133,17 @@ if (executable) {
     const profile = testInfo.outputPath("profile");
     // A covered runner window may never paint the first frame that Chromium waits for before input.
     const args = [`--user-data-dir=${profile}`, "--use-mock-keychain", "--allow-pre-commit-input"];
+    const check = async (page: Page, label: string) => {
+      await expect(page).toHaveURL("app://leshy/");
+      expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
+      await checkTitleBar(page, label);
+      await reviewSelection(page);
+      await checkScrub(page);
+      await checkFileSwitch(page);
+    };
+    if (process.platform === "win32" && executable !== "local") {
+      return withWindowsApp(path.resolve(executable), args, (page) => check(page, appVersion));
+    }
     if (executable === "local") args.unshift(".");
     const app = await _electron.launch({
       executablePath:
@@ -143,12 +155,7 @@ if (executable) {
     });
     try {
       const page = await app.firstWindow({ timeout: 15_000 });
-      await expect(page).toHaveURL("app://leshy/");
-      expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
-      await checkTitleBar(page, await app.evaluate(({ app }) => app.getVersion()));
-      await reviewSelection(page);
-      await checkScrub(page);
-      await checkFileSwitch(page);
+      await check(page, versionLabel(await app.evaluate(({ app }) => app.getVersion())));
     } finally {
       await app.close();
     }
