@@ -137,6 +137,13 @@ campaign's independent final holdout out of the optimization loop.
 
 ## Optional research worker and benchmark refresh
 
+Use the [optional CUDA presets](cuda.md) for exploratory Nym or paired
+inference on a requested NVIDIA worker. Confirm selected settings on
+CPU. [Batch peer sensitivity](observations.md#another-document-in-the-batch-can-change-a-redaction)
+replicated on two CPU architectures. Check whether per-example
+quantization removes it before using batched GLiNER predictions.
+Keep development throughput measurements separate from desktop latency.
+
 Use the [worker protocol](worker.md) only on explicit request. The
 [worker pilot](worker-pilot/README.md) found different model ranges and
 outputs on the two machines. Keep caches local. The next publication

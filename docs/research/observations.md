@@ -14,6 +14,56 @@ See the [precision comparison](precision.md), [timestamped logs](timestamped-log
 and [services and commands](service-pairs.md) for combined results, split
 history, remaining regressions and reproduction commands.
 
+## Another document in the batch can change a redaction
+
+For each of 139 eligible targets from the 240-document public pilot,
+the [companion probe](../../scripts/cuda/companion.ts) ran the shipped
+GLiNER X-Small graph on two copies of the target. It then replaced
+the second copy with another document of equal token and word lengths.
+Target feeds, slot, tensor dimensions and weights stayed fixed.
+
+On the Ryzen 9 5950X CPU, changing the peer changed 46 ordered span
+lists and eight scrubbed outputs. On the [M1 Pro CPU](cuda/companion-arm64.json),
+127 targets had a prediction difference including scores, 45 had a
+different span list and four had different outputs. No marked offset
+changed coverage on the M1 Pro. On both CPUs, repeating the target
+alone, duplicating it or swapping slots in a fixed pair left target
+predictions unchanged. The effect also appeared on the RTX 3070 Ti
+with TF32 disabled, with 42 changed span lists and six changed outputs.
+
+This dependence on batch contents explains why the [research presets](cuda.md)
+keep GLiNER at batch one. Dynamic quantization across examples is a
+possible explanation. We have not located the first divergent operator.
+The eligible single-window subset and deterministic peer selection
+limit generalization. To test the explanation, compare per-example
+quantization and the floating-point graph with the same peers.
+Reproduce on each CPU using Node 24.18.0, ONNX Runtime 1.27.0 and the
+pinned quantized weights.
+
+```sh
+LESHY_LOAD=shared LESHY_RUN=peer-replay node --import ./scripts/record-timing.ts scripts/cuda/companion.ts cpu
+```
+
+## Matching default outputs can hide threshold differences
+
+The [CUDA pilot](cuda.md#why-these-presets) found matching Nym outputs
+with TF32 disabled across 9,376 synthetic inputs at the default cutoff.
+For each of the 128 largest eligible score differences per suite,
+we placed a cutoff midway between the two scores and replayed the
+affected document. At batch 16, six development probes and 62 stress
+probes changed the scrubbed output. These deliberately selected probes
+can repeat documents. They show that a threshold selected on one
+backend can behave differently on the other. They cannot estimate how
+often users encounter the effect.
+
+To check a specific counterexample, collect a CPU reference and strict
+CUDA Nym predictions on development using the custom commands in the
+[runner guide](cuda.md#custom-runs-and-diagnostics). Use batch 16,
+length ordering and no token cap for CUDA. Replay
+`npm run research:cuda -- verify n-cpu n-strict nym floor=0.5546492854992805`.
+On the original machine this changed one output. A different provider
+or model build may move the scores across that floor.
+
 ## Adding a resolver can move recall in either direction
 
 In the [eleven-model benchmark](../evaluation/v1/README.md), the adapter

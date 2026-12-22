@@ -1,0 +1,192 @@
+{
+  "device": "cpu",
+  "override": null,
+  "corpus": "28b9e3d1c9fd2cef5bea1d21ca11b0f29e057eb7abfae7749410f379ca0532d1",
+  "profile": {
+    "CPUExecutionProvider": {
+      "Equal": 6,
+      "NonZero": 3,
+      "Split": 3,
+      "Transpose": 42,
+      "Reshape": 46,
+      "Gather": 30,
+      "DequantizeLinear": 4,
+      "Pow": 1,
+      "ReduceMean": 1,
+      "Add": 33,
+      "Sqrt": 1,
+      "Div": 3,
+      "Mul": 16,
+      "Shape": 23,
+      "Range": 4,
+      "Unsqueeze": 30,
+      "Sub": 3,
+      "Abs": 1,
+      "Cast": 8,
+      "Log": 1,
+      "ConstantOfShape": 5,
+      "Min": 1,
+      "Less": 3,
+      "Where": 6,
+      "Greater": 2,
+      "DynamicQuantizeLinear": 17,
+      "MatMulIntegerToFloat": 42,
+      "Concat": 31,
+      "MatMul": 16,
+      "Softmax": 8,
+      "DynamicQuantizeMatMul": 23,
+      "SimplifiedLayerNormalization": 16,
+      "FastGelu": 8,
+      "ReduceSum": 2,
+      "ReduceMax": 2,
+      "Expand": 8,
+      "Squeeze": 5,
+      "Flatten": 2,
+      "Slice": 2,
+      "ScatterND": 2,
+      "Relu": 5,
+      "TopK": 1,
+      "DynamicQuantizeLSTM": 1,
+      "ReduceProd": 1,
+      "ScatterElements": 1,
+      "GatherElements": 2,
+      "Einsum": 1
+    }
+  },
+  "pilot": {
+    "feeds": "8f9e73333edcf3723c6ace73226f63eae1aa315f6bc1f0a4c0eb841971547587",
+    "predictions": "b9aa0711c39986b9892d0cb536690fabfc510af2c1b107dbb2f6e4f136b31107",
+    "ranges": "866ec94fcfa8b623636854189ffcc3182ee5544a0183d7cb1596d6831c9b9c19",
+    "resolved": "8313c18c45179d5a84ddd589005ade6fe51453d48a6b19fdba58b642e33819b5",
+    "output": "7f73c3b3e509d59b3b69e7f6d59ff5a5ca7c60adc965b736434516c4303ecbf8",
+    "full": "73106af74537f938dedca05fedcf17fbcd3d7da31ca8ec399c63f2e70a02a178"
+  },
+  "targets": {
+    "feeds": "ab361a66fb58ef01ec784a25b1c405a827f91f069c36fcd878b55daf00925480",
+    "predictions": "0a6fbf937f39936e9f789b2053cf5c0def1969df1a606e1966a14151853d6317",
+    "ranges": "c130d84edb2c2e163c528be374b8009c817f5b84d00dfc9da6bac6ecfa1cbc0f",
+    "resolved": "270d63db8cf05e9f36b853bad6dc5db8addcbbc7dc2b6b66ca5b65cc6f0fe3e9",
+    "output": "3d9603888fe6f97f727bef76d1c91960a97b6c1fe76287c88842af3b85146b67",
+    "full": "60c705bfa65444b17f8a6e453a74ab21b6745718146c46f28561882bba95dff9"
+  },
+  "repeated": {
+    "documents": 139,
+    "changes": {
+      "inputs": 0,
+      "predictions": 0,
+      "ranges": 0,
+      "resolved": 0,
+      "output": 0,
+      "full": 0,
+      "removed": 0,
+      "added": 0
+    },
+    "changedScores": 0,
+    "absoluteDelta": {
+      "n": 384,
+      "median": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "impact": {
+      "floor": 0,
+      "eligible": 0,
+      "outputs": 0,
+      "resolved": 0,
+      "exposed": 0,
+      "recovered": 0,
+      "documentsWithNewGaps": 0
+    }
+  },
+  "duplicated": {
+    "documents": 139,
+    "changes": {
+      "inputs": 0,
+      "predictions": 0,
+      "ranges": 0,
+      "resolved": 0,
+      "output": 0,
+      "full": 0,
+      "removed": 0,
+      "added": 0
+    },
+    "changedScores": 0,
+    "absoluteDelta": {
+      "n": 384,
+      "median": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "impact": {
+      "floor": 0,
+      "eligible": 0,
+      "outputs": 0,
+      "resolved": 0,
+      "exposed": 0,
+      "recovered": 0,
+      "documentsWithNewGaps": 0
+    }
+  },
+  "differentNeighbor": {
+    "documents": 139,
+    "changes": {
+      "inputs": 0,
+      "predictions": 127,
+      "ranges": 45,
+      "resolved": 4,
+      "output": 4,
+      "full": 4,
+      "removed": 48,
+      "added": 51
+    },
+    "changedScores": 336,
+    "absoluteDelta": {
+      "n": 336,
+      "median": 0.014486864920822962,
+      "p95": 0.07264914274699841,
+      "p99": 0.10993068613908286,
+      "max": 0.1635506007130998
+    },
+    "impact": {
+      "floor": 0,
+      "eligible": 45,
+      "outputs": 4,
+      "resolved": 4,
+      "exposed": 0,
+      "recovered": 0,
+      "documentsWithNewGaps": 0
+    }
+  },
+  "switchedSlots": {
+    "documents": 139,
+    "changes": {
+      "inputs": 0,
+      "predictions": 0,
+      "ranges": 0,
+      "resolved": 0,
+      "output": 0,
+      "full": 0,
+      "removed": 0,
+      "added": 0
+    },
+    "changedScores": 0,
+    "absoluteDelta": {
+      "n": 387,
+      "median": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "impact": {
+      "floor": 0,
+      "eligible": 0,
+      "outputs": 0,
+      "resolved": 0,
+      "exposed": 0,
+      "recovered": 0,
+      "documentsWithNewGaps": 0
+    }
+  }
+}

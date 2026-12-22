@@ -6,6 +6,11 @@ failover. All commands below run on the host where you invoke them.
 If a requested machine is unavailable, preserve the job and report the
 blocker. A different machine can produce different answers.
 
+For offline Nym Small or paired GLiNER and Nym studies, see the
+[optional CUDA runner](cuda.md). It has separate caches, an explicit
+CPU reference and a replay check for all four race tracks. The commands
+below still use CPU inference even with a GPU installed.
+
 ## Local commands
 
 Use the repository Node version and lockfile. On a new installation

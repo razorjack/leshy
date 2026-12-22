@@ -43,6 +43,7 @@ export const sourceHash = () =>
     "scripts/record-timing.ts",
     "scripts/race",
     "scripts/climb",
+    "scripts/cuda",
     "scripts/benchmark",
     "scripts/spike",
     "src/core",

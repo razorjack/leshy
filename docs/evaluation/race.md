@@ -5,6 +5,11 @@ Use `npm run race` to compare changes that work on decoded predictions. Use
 Both commands use the [same score and regression checks](climbing.md#what-counts-as-an-improvement).
 The desktop and browser defaults stay unchanged.
 
+The [optional CUDA runner](../research/cuda.md) can compare proposed
+settings on synthetic development inputs using the same four tracks.
+It keeps GPU predictions separate. Prepare and verify campaigns here
+on CPU because small score differences can change threshold decisions.
+
 ## Before the session
 
 Use the repository's Node version and local dependencies. Both pinned models
