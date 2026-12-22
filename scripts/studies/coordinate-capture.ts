@@ -85,7 +85,7 @@ const remap = (
 };
 
 const tensor: MakeTensor = (kind, data, dims) => new ort.Tensor(kind, data as bigint[], dims);
-export const loadPaired = async () => {
+export const loadPaired = async (onInput?: (shape: number[], ids: number[]) => void) => {
   await verifyWeights(id);
   ort.env.wasm.numThreads = 6;
   const session = await ort.InferenceSession.create(read(spec.files.weights), {
@@ -98,6 +98,8 @@ export const loadPaired = async () => {
       const hash = createHash("sha256");
       for (const [name, value] of Object.entries(feeds)) {
         const t = value as ort.Tensor;
+        if (name === "input_ids")
+          onInput?.([...t.dims], Array.from(t.data as BigInt64Array, Number));
         hash.update(JSON.stringify([name, t.dims, t.type]));
         hash.update(t.data as BigInt64Array | Uint8Array);
       }

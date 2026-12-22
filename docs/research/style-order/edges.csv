@@ -1,0 +1,9 @@
+panel,track,source,mentions,different,afterClip,removed,newDifferences,stableBeforeLoss,stableBeforeGain,hasRepeat,repeatResolved,repeatLoss,repeatGain
+dev,aligned,A,464,2,0,2,0,0,0,2,2,10,0
+dev,aligned,B,464,1,0,1,0,0,0,1,1,7,0
+dev,original,A,464,2,0,2,0,0,10,2,2,1,0
+dev,original,B,464,13,0,13,0,0,9,13,13,2,0
+public,aligned,A,139,1,0,1,0,0,1,1,1,2,0
+public,aligned,B,139,1,0,1,0,0,1,1,1,1,0
+public,original,A,139,0,0,0,0,0,1,0,0,1,0
+public,original,B,139,0,0,0,0,0,4,0,0,0,0
