@@ -28,14 +28,15 @@ Keep GLiNER X-Small as the desktop default. The [boundary study](boundaries/READ
 recovered all 14 known coordinate regressions in replay, but added
 collateral replacements. Neither panel is blind.
 
-1. **Separate what users see from what Keep matches.** The
+1. **Define the scope of Keep.** The [desktop checks](transfer/corrections.md)
+   found both ignored corrections and newly exposed references.
+   Compare keeping one occurrence with keeping every exact match.
+   Show which selected and unrelated ranges would change before export.
+   Verify both controls after edits and undo, including repeated text
+   under different punctuation and longer matches containing the value.
+   Keep highlight ranges separate from replacement ranges. The
    [independent validation](separator-validation/README.md) rejected
-   separator restoration. Preserve the original match for generation
-   and corrections. Test a separate highlight range with repeated
-   names under different punctuation. Require independent evidence
-   of a field boundary before releasing punctuation. Verify edits,
-   both Keep controls and private labels on fresh layouts. Keep
-   automatic name completion experimental.
+   automatic separator restoration.
 2. **Reduce false positives without silent releases.** Treat disagreements
    about captions and terminal locations as possible review cues.
    Compare review load and silent exposures at a fixed budget against
@@ -62,7 +63,9 @@ collateral replacements. Neither panel is blind.
    through decoding, filtering and replacement. Test whether a repair
    preserves the gains on styled names without losing marked positions
    or swallowing adjacent technical text. Check replacement consistency
-   and Keep behavior. Freeze the candidate before independent validation
+   and Keep behavior. Include the [program outputs](transfer/terminal.md)
+   and verify erase commands, parsed keys and replacement types.
+   Freeze the candidate before independent validation
    on fresh layouts and verify the exported text in Electron.
 
 ### Further desktop work
@@ -198,11 +201,12 @@ pipeline from input through exported text. Consult the [citation guide](literatu
 and [evidence register](literature/evidence.csv) before designing a study.
 These are open questions, not claims of novelty.
 
-- **Can removing one benign prediction expose a separate identity?** Follow
-  the [single-deletion protocol](literature/README.md#can-removing-one-harmless-prediction-expose-a-different-identity).
-  Count all independently confirmed benign deletions in the ordinary sample,
-  including ones with no effect. Report hand-built stress cases separately.
-  If all losses are local overlap effects, narrow the claim accordingly.
+- **How often is a false positive the only evidence for a reference?**
+  The [controlled study](transfer/corrections.md) establishes the mechanism.
+  Follow the [single-deletion protocol](literature/README.md#can-removing-one-harmless-prediction-expose-a-different-identity)
+  on another sample. Count benign deletions, actual spelling collisions
+  and prior coverage separately. Keep deliberately constructed collisions
+  separate from ordinary cases.
 
 - **Can a better detector make the final output worse?** Replicate the
   [disjoint prediction experiment](observations.md#removing-only-predictions-outside-the-annotations-can-expose-a-name)
@@ -228,21 +232,36 @@ These are open questions, not claims of novelty.
 
 ## Completed studies and follow-up questions
 
+### December 22 · Two unpublished manuscripts and desktop replication
+
+- [Identical Terminal Styling, Different Protection](drafts/terminal-styling.md).
+  The [formatter study](transfer/terminal.md) separated the effects of
+  adding color, swapping parameters and mapping plain predictions back
+  to colored text. Test diverse formatter output in fresh incidents,
+  including controls that move the cursor and nested escaped values.
+- [When Removing a False Positive Exposes Sensitive Data](drafts/false-positives.md).
+  [Independent cases and Keep](transfer/corrections.md) isolated the
+  contribution of repeat evidence. The public benchmark had no matching
+  spelling collisions among technical selections. Test whether reviewers
+  understand the scope and collateral effects of a correction.
+- [Protocol, evidence and reproduction](transfer/README.md). Both
+  manuscripts need editorial review and a separate publication decision.
+
 ### December 22 · Model choice, repeat evidence and reproducibility
 
 - [Alarm budgets](budgets/README.md) reversed the development ranking.
   The per-label choice failed to retain its advantage on Edition 2.
   Recheck on independently authored cases after fixing application costs.
 - [Equivalent commands](style-order/README.md) changed coverage even
-  when the sensitive text was untouched. Test unannotated program logs
-  and command boundaries before considering a projection repair.
+  when the sensitive text was untouched. The [program follow-up](transfer/terminal.md)
+  found that plain-input projection still damaged records.
 - [Runtime differences](runtime-flow/README.md) reached the export
   through lone-score thresholds and distant repeats. Compare the same
   540 inputs on another host only when explicitly requested.
 - [Repeat discovery](repeat-evidence/README.md) and local masking could
-  be separated using an oracle. Test a boundary detector with genuine
-  references in the same positions. Single and pair deletions produced
-  no public-panel losses. Keep the synthetic stress cases separate.
+  be separated using an oracle. A [quotes-based selector](transfer/corrections.md)
+  exposed personal uses in the same positions. Single and pair deletions
+  produced no public-panel losses. Keep the stress cases separate.
 - [Program wording and ownership](help-observer/README.md) distinguished
   propagation from an effect carried by the proposal list itself.
   Test previously unseen templates, candidate priors and missing arguments.

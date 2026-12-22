@@ -16,7 +16,7 @@ The [protocol](../transfer-protocol.md) at `76e2d98` precedes scoring.
 The [incidents](../../../scripts/studies/transfer/incidents.ts) and
 selectors were fixed at `3127d66`. The [first follow-up](follow-up.md),
 [scope tests](scope-plan.md), [reciprocal intervention](keep-plan.md),
-the [review screen](review-plan.md), [boundary test](boundary-plan.md)
+the [review screen](review-plan.md), [boundary test](boundary-plan.md),
 [JSON projection](projection-plan.md) and [opportunity check](opportunity-plan.md)
 record what we already knew when we chose each subsequent test.
 The terminal display probe was exploratory. No engine changes.

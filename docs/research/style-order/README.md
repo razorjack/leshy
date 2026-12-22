@@ -131,6 +131,7 @@ for table in order roles crossed edges blocks; do
 done
 ```
 
-A next test could sample unannotated colored logs emitted by software
-and vary harmless style settings independently of the values.
-The current examples do not establish which command forms users paste.
+The [software follow-up](../transfer/terminal.md) varied the commands
+emitted by jq and grep without using the annotations to choose what to
+color. It also checked the display in tmux and parsed the output as JSON.
+Neither study establishes which command forms users paste.

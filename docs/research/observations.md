@@ -4529,3 +4529,76 @@ in the original question form but Nym across all five forms.
 Deleting overlapping predictions restored many links while exposing
 other people. Test authors and languages outside these short synthetic
 English sentences before drawing a product conclusion.
+
+## December 22 · Full coverage can come from the wrong kind of replacement
+
+We [enumerated 32 orders](transfer/invoice.csv) of equivalent styling
+parameters in one synthetic invoice selected after seeing the results.
+Changing only the first event's command could turn a visible name on
+the second line into a postal address. All twelve orders that covered
+the name did so with an address or a combination of organization and
+address. None used a person replacement. The name's coverage followed
+the proposals touching it when we held the input fixed. An alternate
+word lookup on the same scores gave 32 person replacements. It was
+less stable on the [larger panel](style-order/README.md). Check types
+as well as coverage when evaluating a coordinate repair.
+
+## December 22 · Identical coverage can conceal damaged output
+
+In [compact JSON emitted by jq and grep](transfer/terminal.md), swapping
+the style parameters on the three keys changed no desktop GLiNER masks
+among 139 mentions per program. It did change which outputs parsed.
+For jq, eleven records started parsing and two stopped. Passing plain
+JSON to the model and mapping proposals back to jq's colored text
+recovered some coverage on all 98 whole misses in order A. It also
+introduced 61 clean alarms, cleared one and left three invalid records.
+Two more parsed with a key renamed from `retry` to `bridget`.
+[Withholding the match on Retry Queue](transfer/record-example.json)
+from repeat discovery restored that key without changing the message.
+These records reuse the same 96 incidents and 96 controls. Compare
+parsed keys and values separately on other serializers.
+
+The [desktop worker](transfer/worker.json) preserved the style commands
+in the colored grep records but damaged erase commands in 32 of 192
+outputs in one order and 33 in the other. In a [private tmux pane](transfer/display.json)
+the first letter of a fake could complete an unfinished command and
+scroll the preceding line. This requires a terminal interpreting the
+result. We tested one emulator, starting state and salt. Check intact
+commands and what they do, including movement, when testing a repair.
+
+## December 22 · The same evidence can protect a different spelling
+
+On [48 deliberately constructed collisions](transfer/corrections.md),
+deleting one proposal inside a technical line exposed a reference on
+another line in 21 desktop trials across nine cases. No unrelated
+control lost coverage. Of 347 possible Keep actions on exact technical
+labels, 92 exposed an identical value as expected from the setting.
+Eleven more exposed a different spelling in seven cases. Giving back
+just the evidence from the selected occurrence at repeat discovery
+[restored the entire other line](transfer/exchange.csv) in all eleven
+while leaving the selected value visible. Both desktop controls
+reproduced the effect on two examples. A quotes-based automatic
+exception improved 151 technical views but exposed covered characters
+in 152 personal counterparts.
+
+The [public benchmark](transfer/opportunities.csv) showed zero losses
+in 103 technical Keep actions. None shared even one word or number
+with a scored sensitive mention in the same document. Count opportunities
+before interpreting a zero. Neither sample estimates the frequency of
+collisions in user input.
+
+## December 22 · A correction can be recorded without changing the selection
+
+Of [1,333 possible Keep actions](transfer/review-public.csv) across
+five renderings, 18 left at least one selected range covered. Sixteen
+returned identical worker results. Both [Text and Table](transfer/review-controls.json)
+listed these values as kept with unchanged output. All 18 lacked an
+exact candidate when the engine first checked Keep. Seventeen had a
+match after merging. [Protecting the selected ranges earlier](transfer/boundary.csv)
+fixed the 18 but still exposed all eleven other spellings in the stress
+test. Removing just the selected final group preserved the other edits
+on these fixed documents. Test corrections across edits, including
+what should happen to longer matches containing the selected text.
+
+The [reproduction guide](transfer/README.md) covers the Node replays,
+Electron, terminal checks and limits of these synthetic studies.

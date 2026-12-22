@@ -151,7 +151,9 @@ npm run test -- tests/repeat-factorial.test.ts
 
 Compare the generated CSVs and reference JSON files with this directory.
 The empty reference CSV can be ignored. The checks reconcile the
-unmodified execution with both intervention scripts. A useful next test
-would identify technical ranges without annotations and include genuine
-references in the same positions. Score both the new exposures and
-the consistency of surviving pseudonyms.
+unmodified execution with both intervention scripts.
+
+The [independent follow-up](../transfer/corrections.md) tested two
+selectors without annotations against genuine references in the same
+positions. It also compared deleting predictions with Keep and checked
+the consistency of surviving pseudonyms under local corrections.
