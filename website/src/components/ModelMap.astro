@@ -331,7 +331,7 @@ const first = points[0]!;
   }
   figure figcaption select {
     width: 100%;
-    background: var(--deep);
+    background-color: var(--deep);
     border-color: #ffffff50;
     color: var(--on-deep);
     color-scheme: dark;
@@ -380,10 +380,6 @@ const first = points[0]!;
       grid-template-columns: 1fr;
       gap: 8px;
     }
-    label {
-      grid-template-columns: 35% minmax(0, 1fr);
-      align-items: center;
-    }
     output {
       grid-template-columns: auto 1fr;
       align-items: center;
@@ -393,6 +389,12 @@ const first = points[0]!;
     output strong {
       grid-row: span 2;
       font-size: 28px;
+    }
+  }
+  @media (390px <= width <= 600px) {
+    label {
+      grid-template-columns: 105px minmax(0, 1fr);
+      align-items: center;
     }
   }
   @media (scripting: none) {

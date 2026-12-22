@@ -90,6 +90,29 @@ a:hover {
   color: var(--primary-foreground);
 }
 
+select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  background-color: var(--card);
+  color: var(--foreground);
+  font: 500 16px var(--sans);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+@media (forced-colors: none) {
+  select {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("../assets/chevron-down.svg");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+  }
+}
+
 img,
 svg {
   display: block;
