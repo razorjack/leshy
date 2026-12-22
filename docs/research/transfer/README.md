@@ -3,9 +3,10 @@
 December 22, 2026 · Leshy Desktop 0.9.2 · voidray, macOS arm64
 
 - [Terminal styling](terminal.md). The same visible invoice produced
-  three kinds of output for one name. Changing how two programs styled
-  the keys of a JSON record had **no** effect on which sensitive letters
-  desktop GLiNER covered. A separate check found damage to erase commands.
+  three kinds of output for one name in the shipping pipeline. Swapping
+  the order of two style parameters on JSON keys in jq and grep had
+  **no** effect on which sensitive letters desktop GLiNER covered.
+  A separate check found damage to erase commands.
 - [False positives and Keep](corrections.md). Removing a technical
   prediction exposed a name on another line in nine independently
   authored cases on desktop. We reproduced the effect with Keep on

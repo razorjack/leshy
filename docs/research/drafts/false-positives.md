@@ -4,6 +4,23 @@ _A controlled study of corrections in a local redactor_
 
 _Working draft v0.1 · December 22, 2026 · Unpublished_
 
+## Abstract
+
+We tested what happens when a redactor mistakes a technical term
+for a name and a reviewer corrects it. In 48 synthetic cases designed
+to put technical labels and personal references in conflict, removing
+one model prediction exposed a name on another line in nine cases.
+In seven cases, applying Keep in the Leshy Desktop worker exposed a
+**different spelling** on the other line. Supplying the original match
+only to the code that finds repeats restored the other line's protection
+while honoring the correction.
+
+We found no such losses in 103 technical corrections on a broader
+benchmark. None of those selections shared even one word or number
+with a scored sensitive mention. We also checked whether Keep restored
+the selection itself. In 16 of 1,333 possible actions on that benchmark,
+the interface listed the value as kept but the output did not change.
+
 ## The correction
 
 A developer scrubs a support ticket before sharing it. This is a
@@ -80,8 +97,11 @@ technical labels. It included buttons, logs and CSV headings, with a
 personal reference elsewhere. For each eligible model proposal on the
 technical text we removed that proposal alone. We recorded losses at
 the reference, including partial ones. With GLiNER X-Small, 656 of
-7,612 deletions lost coverage. No loss occurred in 1,927 trials where
-we substituted an unrelated reference.
+7,612 deletions lost coverage. No loss occurred in the 1,927 trials
+with an unrelated reference. This first study counted every position
+in the annotated name, including spaces. In the new study we counted
+only letters and numbers so a change to whitespace alone could not
+qualify as a loss.
 
 The result gave us a mechanism worth investigating. The examples also
 reused a small vocabulary, and a phrase like `Payment Gateway` makes

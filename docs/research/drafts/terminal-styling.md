@@ -4,6 +4,24 @@ _How the formatting of an event on one line changed what a local redactor did to
 
 _Working draft v0.1 · December 22, 2026 · Unpublished_
 
+## Abstract
+
+We swapped the order of two terminal formatting parameters while
+keeping the displayed text, attributes and source offsets fixed.
+When we highlighted individual fields in 96 synthetic incidents,
+Leshy Desktop left 85 of 139 sensitive mentions completely visible
+in each version. The totals hid three new misses and three recoveries.
+Even changing only the formatting on technical terms affected two
+sensitive mentions elsewhere.
+
+The same swap on JSON keys colored by jq or grep changed **no**
+sensitive coverage in the desktop pipeline. Yet it changed which
+records parsed as JSON. In a separate check, a replacement completed
+a terminal command that scrolled a preceding line. We trace these
+effects through model predictions, source offsets and the programs
+that interpret the output. How often these failures occur in real
+logs remains unknown.
+
 ## A name becomes a street address
 
 Here is a synthetic invoice log. Imagine the two event names, both
@@ -18,7 +36,7 @@ We gave that log to Leshy Desktop, a tool that replaces sensitive
 information in debugging text with invented values. It returned the
 log unchanged. We swapped the order of two formatting parameters on
 `invoice.created`. The terminal showed the same log. The second line
-was still identical down to the last byte.
+of the input was still identical down to the last byte.
 
 This time Leshy returned the following text, shown here without color.
 
@@ -97,10 +115,10 @@ We checked all 32 results against the actual Electron worker.
 
 ### Which stage changed the answer?
 
-Both examples fit in a single model call with 90 input IDs. Only IDs
-10 and 13 differed, counting from zero. The same number of IDs rules
-out a longer sequence as the explanation for this pair. It leaves
-plenty of room for the model to react to the different input.
+Each example fit in a single model call with 90 input tokens. Only
+the token IDs at positions 10 and 13 differed, counting from zero.
+This rules out a longer sequence or a different window boundary as
+the explanation for this pair.
 
 Here are the model proposals that touched the name. We rounded scores
 to three decimals. The proposed ranges can include pieces of the
@@ -162,8 +180,9 @@ a clean example changed.
 | Experimental Nym        |                           16 |                 13 |            21 → 23 |                   2 / 0 |              1 → 1 |
 
 The desktop missed 85 mentions completely in each version. Three
-mentions previously covered at least in part became whole misses. Three went
-the other way. Six clean examples acquired an alarm and six lost one.
+mentions previously covered at least in part became whole misses.
+Three went the other way. Six clean examples acquired an alarm and
+six lost one.
 Counting whole misses and alarms alone would have suggested that
 nothing happened.
 
@@ -184,12 +203,13 @@ separate that path from changes to the proposal list.
 
 ## Letting programs choose the highlights
 
-Our benchmark generator knew where the sensitive values were. Most
-log formatters have no such knowledge. We tried three ways to remove
-that advantage.
+Our benchmark generator used the annotations to choose what to
+highlight. We tried three ways to choose the highlights without
+those annotations.
 
 **Color the whole block.** Swapping the opening command on the entire
-incident changed zero of 139 sensitive masks for each default pipeline.
+incident changed none of the 139 masks in any of the three pipelines
+at their default thresholds.
 We also placed a second styling instruction after the last visible
 character, just before the reset. Reordering only that trailing command
 again changed no sensitive mask at the defaults. Yet desktop GLiNER
