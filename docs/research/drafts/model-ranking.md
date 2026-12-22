@@ -2,32 +2,35 @@
 
 _A paired study of GLiNER X-Small and Nym Small in Leshy Desktop_
 
-_Unpublished draft · Revised December 22, 2026_
+_Working draft v0.2 · Revised December 22, 2026_
 
 ## Abstract
 
-We compared two local detectors on synthetic debugging logs by following
-the same names from model proposals to exported text. On terminal-styled
-blocks, GLiNER X-Small initially missed 69 fewer name occurrences in
-their entirety than Nym Small. After Leshy processed the proposals,
-it missed two more.
-We predicted that the gap would move toward Nym on a second panel.
-GLiNER's lead fell from 66 to ten of 447 rendered mentions. The narrowing
-replicated. The change of winner did not.
+We compared two local detectors on synthetic debugging logs. We
+followed each name from the text ranges the detector proposed to
+the ranges Leshy replaced. A whole miss means every letter and
+digit in the name fell outside those ranges. When a terminal color
+command wrapped an entire incident, GLiNER X-Small started with
+69 fewer whole misses than Nym Small and finished with two more
+across 687 name occurrences.
 
-We found an error in how the GLiNER adapter mapped model scores to
-words. Correcting the lookup while keeping the scores
-fixed changed GLiNER's final margin from a deficit of two to a lead
-of 112 on the first panel, and from a lead of ten to 66 on the second.
-The gap still narrowed in both cases. Most of the remaining shift on
-the second panel came from Nym recovering names, whereas the original
-shift came mainly from GLiNER losing fragments.
+Before opening a second panel, we predicted that processing the
+proposals would again narrow GLiNER's lead. It fell from 66 to ten
+across 447 occurrences. GLiNER stayed ahead on this panel. We traced
+most of its losses to a word lookup error that could shift predictions
+one word early after a terminal escape character. **Leshy Desktop
+v0.9.1 uses this original lookup.** The correction remains experimental.
 
-GLiNER also changed many more clean examples. When we limited those
-edits during calibration, the ordering depended on whether we set one
-threshold or allowed a different threshold for each label. The evidence
-supports a comparison of specific integrations under specified costs.
-It does not establish a general ranking of the model weights.
+In a retrospective replay with identical GLiNER scores, correcting
+the lookup left GLiNER ahead on both panels. Its lead fell from 136
+to 112 on the first and from 87 to 66 on the second. On the second
+panel, Nym's downstream processing accounted for 19 of the 21
+mentions by which the gap narrowed. The shift was similar on plain text.
+
+GLiNER also changed more clean examples. Which system missed fewer
+names depended on how we limited those edits and which formats we
+tested. These results compare two integrations. Even the first
+measurement includes model-specific processing.
 
 ## From detection to replacement
 
@@ -42,28 +45,24 @@ I hear the second one only if Benji Cairn is also in the call.
 Can we mute Benji Cairn from the mixer and try again?
 ```
 
-In the recorded test, a terminal color command preceded the first
-character and a reset followed the last. The table shows the original
-text inside each range, including any surrounding words that the
-detector picked up. An empty set means that no final replacement
-touched the name.
+A terminal command set the text color before the first character
+and a reset followed the last. Each cell shows the source text a
+detector selected or Leshy replaced. The symbol ∅ means that no
+replacement touched the name. The last column shows where two
+systems agreed, both at proposal time and in the final export.
 
-| Mention          | GLiNER proposal | GLiNER final | Nym proposal and final |
-| ---------------- | --------------- | ------------ | ---------------------- |
-| Speaker          | `> Lina O'`     | ∅            | `Lina O'Rell`          |
-| First reference  | `if Benji`      | `if Benji`   | `Benji Cairn`          |
-| Second reference | `mute Benji`    | `mute Benji` | `Benji Cairn`          |
+| Mention          | Original GLiNER proposal | Original GLiNER final | Corrected GLiNER and Nym, proposal and final |
+| ---------------- | ------------------------ | --------------------- | -------------------------------------------- |
+| Speaker          | `> Lina O'`              | ∅                     | `Lina O'Rell`                                |
+| First reference  | `if Benji`               | `if Benji`            | `Benji Cairn`                                |
+| Second reference | `mute Benji`             | `mute Benji`          | `Benji Cairn`                                |
 
-GLiNER proposed a range for every mention. The exported text still
-contained the speaker's full name and both copies of the other person's
-surname. Two ordinary words, `if` and `mute`, went into replacements.
-The latter matters in a bug report about how to reproduce an audio
-problem. Nym covered all three occurrences exactly here.
-
-We later replayed exactly the same GLiNER scores with a corrected
-word lookup. The three proposals became `Lina O'Rell`, `Benji Cairn`
-and `Benji Cairn`. The engine replaced exactly those strings. The
-first table describes what the original implementation did.
+The original GLiNER worker proposed a range for every mention. The
+export still contained the speaker's full name and both copies of
+the other person's surname. It also lost `if` and `mute`. The latter
+matters in a bug report about how to reproduce an audio problem.
+Nym covered all three occurrences exactly. GLiNER did too when we
+later replayed the same scores with the corrected word lookup.
 
 This example, `chat/hush/alone/positive/block`, illustrates three
 questions we can ask of any candidate. Did it find any part of the
@@ -141,12 +140,16 @@ to other text separately.
 
 Each panel contained 96 synthetic incidents. Each incident had a
 positive version with names and a matched control with technical
-values that should survive. A separate agent in the same model
-family wrote the [first panel](../desktop-transfer.md#transfer) in a
-fresh context under instructions to avoid the detector code, earlier
-examples and results. We froze the workers before opening the panel.
-We developed the stage comparison after seeing the initial results,
-so we treat that comparison as exploratory.
+values that should survive.
+
+Under the project maintainer's direction, Codex agents designed and
+ran the studies locally and drafted this article. GPT Pro and Claude
+provided feedback on drafts. A separate Codex agent wrote the
+[first panel](../desktop-transfer.md#transfer) in a fresh context
+under instructions to avoid the detector code, earlier examples and
+results. We froze the workers before opening the panel. We developed
+the stage comparison after seeing the initial results, so we treat
+that comparison as exploratory.
 
 For the replication, a separate GPT Pro run produced twelve families of
 eight pairs. The project maintainer withheld the file. We had the
@@ -182,6 +185,11 @@ to start above zero and finish below it.
 
 ## Results
 
+These results include the original GLiNER adapter error. In the
+[fixed-score replay](#what-changed-when-we-corrected-the-word-lookup),
+correcting the lookup restored full coverage to 41 of the 43 mentions
+that lost their last covered character on the second panel's blocks.
+
 ### The gap narrowed twice
 
 On the first panel, GLiNER's initial lead was 10.04 percentage
@@ -197,7 +205,7 @@ at 12.53 points, but GLiNER started 14.77 points ahead.
 ![Whole-miss gaps from adapter to final replacement. Exploration moved from +10.04 to −0.29 percentage points and replication from +14.77 to +2.24. Within replication, only the standalone group crossed zero.](model-ranking.svg)
 
 _Figure 1. Each line connects two measurements on the same mentions.
-These are the original worker results.
+The GLiNER results here include the word lookup error.
 The three placement rows divide the replication into groups of 149.
 They reuse the same 149 authored mentions. Values are rounded after
 computing each difference._
@@ -274,7 +282,8 @@ opening both panels. We specified the [replay](../coordinate-protocol.md)
 before running the following comparison. It is a retrospective test
 of a mechanism on known examples.
 
-GLiNER's adapter splits a document into words. An isolated escape
+GLiNER's [adapter](../../../src/core/detect/semantic/gliner/processor.ts)
+splits a document into words. An isolated escape
 character can produce no tokens. The model's word indices skipped the
 empty word, but the lookup table used to reconstruct source positions
 retained it. After one such character the same prediction could land
@@ -311,7 +320,11 @@ the gap was −4.70 percentage points after alignment, close to the
 plain-text change of −5.37 points. The shift on aligned blocks remained
 negative when weighting incidents equally (−3.65 points) or families
 equally (−4.88). Eight incidents moved toward Nym, one toward GLiNER
-and 87 tied.
+and 87 tied. The similar shift on plain text gives us little reason
+to attribute the remaining change to styling. Its size also depends
+on where we start counting. Nym already joins tokens and completes
+some surnames before we record its first proposals. Its contextual
+detectors run afterward.
 
 ![Of 447 replication mentions on whole blocks, the original GLiNER worker covered 30 in full, the corrected replay covered 435 and Nym covered 339.](lookup-coverage.svg)
 
@@ -364,11 +377,22 @@ during processing, from 287 to 234 mentions, compared with 149 to 108
 before alignment. The effect of correcting the lookup depended on
 where the terminal inserted its commands.
 
-The correction also introduced new failures. On second-panel blocks
-it cleared 59 whole misses and introduced three in one incident.
-The number of altered controls fell from 123 to 122, with 14 newly
-altered and 15 restored. The [first panel](../coordinates/README.md#what-still-fails)
-also had three new block misses. We kept the correction experimental.
+### Why the corrected lookup is still experimental
+
+On second-panel blocks, alignment [cleared 59 whole misses](../coordinates/README.md#what-still-fails)
+and introduced three, all placements of one organization. The number
+of altered controls fell from 123 to 122, with 14 newly altered and
+15 restored. The first panel added three new whole misses on blocks
+and eight on individually highlighted values.
+
+Across the two panels, the correction left **14 previously protected
+occurrences entirely exposed**. Six had been fully covered and eight
+partially covered. A [follow-up repair](../boundaries/README.md#boundary-repairs)
+covered all 14 in full, but replaced additional text in 119 controls
+that already had an alarm. Counting only the number of altered
+documents would have hidden that cost. We want a repair that preserves
+existing protection and passes an independent check for damage to
+technical text before changing the desktop lookup.
 
 ## Which mistakes would a switch introduce?
 
@@ -458,26 +482,57 @@ We did not survey users about acceptable review costs.
 
 For each of 192 development pairs we tested plain text, whole-block
 color and individual highlighting. We tried 25 choices for pruning
-decoded spans before downstream processing, including no extra pruning
-and discarding them all. Among feasible settings we minimized whole
-misses, then partial misses, then alarms. Each of 16 folds omitted
-both the test layouts and the test identity groups from calibration.
-Each pair contributed one out-of-fold result per presentation.
+decoded spans before downstream processing. The [grid](../budget-protocol.md)
+stepped by 0.05 from zero to 0.95, then tested 0.975, 0.99, 0.995,
+0.999 and discarding every proposal. Zero kept the defaults. Raising
+the cutoff could remove proposals but could never restore one the
+adapter had discarded.
 
-Aligned GLiNER went from 43 to 379 whole misses out of 1,392 rendered
-mentions. Control alarms fell from 281 to 53 of 576. Nym stayed at
-145 whole misses and 16 alarms. Of the 336 new GLiNER misses, 279
-occurred under individual highlighting. Even on plain text, the
-ordering changed from three versus 11 to 33 versus 11.
+Among settings within the cap we minimized whole misses, then partial
+misses, then alarms, preferring less pruning in a tie. Each of 16 folds
+omitted both the test layouts and the test identity groups from
+calibration. Each pair contributed one out-of-fold result per presentation.
+
+**The same ceiling produced different alarm counts.** On the omitted
+examples, aligned GLiNER went from 281 to 53 altered controls out of
+the 576 tested. Its whole misses rose from 43 to 379 of 1,392 mentions.
+The [paired counts](../budgets/held.csv) show 336 new whole misses
+and none recovered. Individual highlighting accounted for 279 of
+the new misses. Nym stayed at 16 alarms and 145 whole misses. Even
+on plain text, the ordering changed from three versus 11 whole misses
+to 33 versus 11.
+
+### What happens at the same number of alarms?
+
+We found one exact match **after inspecting the full development
+data**. With a single extra cutoff of 0.85, aligned GLiNER changed
+16 controls, as did Nym at its defaults. GLiNER missed 591 mentions
+entirely and Nym missed 145. This comparison matches the count alone.
+The systems could change different controls or remove different amounts
+of text. We selected this point on the same examples we scored, so it
+cannot tell us whether the match would hold on new incidents.
+
+![Whole misses against changed controls on the pooled development set. At 16 changed controls, aligned GLiNER missed 591 mentions and Nym missed 145.](alarm-tradeoff.svg)
+
+_Figure 3. Each point shows one fixed cutoff applied to all 576
+controls and 1,392 mentions. The right panel enlarges the low-alarm
+region. Some cutoffs produced identical counts. The [generator](../../../scripts/studies/budget-figure.ts)
+reads the [full sweep](../budgets/curve.csv). The out-of-fold results
+above combine cutoffs chosen separately in each fold._
 
 ### Does the choice of thresholds transfer?
 
-As a sensitivity check, we allowed separate floors for people,
-organizations and addresses. We fitted both versions on the full
-development set and [froze the choices](../budgets/sensitivity.csv)
-before replaying them on the two familiar panels. Neither panel
-participated in fitting. We already knew their original outcomes.
-The development set contained no marked addresses.
+Allowing separate cutoffs for people, organizations and addresses
+expanded the search from 25 to 15,625 combinations per system. On
+the omitted examples, aligned GLiNER now had 220 whole misses and
+76 alarms out of 576 controls, exceeding the 10% cap. A finer grid
+could change which cutoffs win. The development set contained no
+marked addresses, so we cannot assess address protection.
+
+For the transfer test we fitted both policies on the full development
+set and [froze the choices](../budgets/sensitivity.csv) before
+replaying them on the two familiar panels. Neither panel participated
+in fitting. We already knew their original outcomes.
 
 | Integration and additional cutoff    | Exploration whole / 2,061 | Alarms / 864 | Replication whole / 1,341 | Alarms / 864 |
 | ------------------------------------ | ------------------------: | -----------: | ------------------------: | -----------: |
@@ -512,7 +567,7 @@ to either change alone.
 
 ![Of 139 individually highlighted values in the public panel, 68 were fully covered by both systems. Switching to Nym introduced 12 whole misses and restored some coverage on 35.](paired-coverage.svg)
 
-_Figure 3. Read across a row to see where each GLiNER outcome ended
+_Figure 4. Read across a row to see where each GLiNER outcome ended
 up under Nym. Of the 93 fully covered values, 14 became partial misses
 and 11 became whole misses. The [generator](../../../scripts/studies/paired-figure.ts)
 checks both margins against the archived results._
@@ -578,10 +633,23 @@ scores and attached them to the wrong text. In Nym's case, a downstream
 filter looking only at winning identity labels had no proposal over
 the missing letters to reconsider.
 
+### Does a standalone surname refer to the same person?
+
+A later [surname experiment](../help-observer/README.md#is-the-same-person-recognized-in-a-different-sentence)
+helps explain why repeated names deserve their own controls. We paired
+a declared full name with a standalone surname. When both referred to
+one person, GLiNER and Nym missed the surname entirely in two and
+three of 640 cases, respectively. When the surname belonged to someone
+else, GLiNER missed 117 and Nym missed 420. In 407 of those 420 cases,
+Nym proposed nothing over the surname. Testing only repeated identities
+would have concealed that difference. These five short English
+constructions are a stress test. We do not know their frequency in
+real logs.
+
 ## How this relates to earlier work
 
 The [Text Anonymization Benchmark](https://aclanthology.org/2022.cl-4.19/)
-of Pilán et al. (2022, §6) requires masking all mentions of an entity
+of Pilán et al. (2022, §§6.2 and 6.3) requires masking all mentions of an entity
 for entity-level recall and separately evaluates the utility of retained
 text. Our mention counts deliberately keep repeated occurrences separate
 so that we can see which occurrence gained or lost coverage. They do
@@ -608,21 +676,13 @@ test even when both workers still report a miss somewhere in the document.
 Before the comparison we [prioritized whole misses](../desktop-choice.md#decision-protocol--december-20-before-the-comparison)
 and required comparable protection before switching. We kept GLiNER
 X-Small as the default and Nym Small as an experimental candidate.
-The plain-text regressions were decisive. A team that reviews every
-output by hand might reasonably put more weight on the number of
+The plain-text results were decisive. On the second panel, switching
+would have raised whole misses from ten to 66 of 447 occurrences.
+The [lookup error](#why-the-corrected-lookup-is-still-experimental)
+remains in the released application. A team that reviews every output
+by hand might reasonably put more weight on the number of
 documents requiring edits or on retaining technical labels. We did
 not measure human review time.
-
-A later [surname experiment](../help-observer/README.md#is-the-same-person-recognized-in-a-different-sentence)
-helps explain why repeated names deserve their own controls. We paired
-a declared full name with a standalone surname. When both referred to
-one person, GLiNER and Nym missed the surname entirely in two and
-three of 640 cases, respectively. When the surname belonged to someone
-else, GLiNER missed 117 and Nym missed 420. In 407 of those 420 cases,
-Nym proposed nothing over the surname. Testing only repeated identities
-would have concealed that difference. These five short English
-constructions are a stress test. We do not know their frequency in
-real logs.
 
 Both panels were generated, each in a single authoring run. They
 shared a renderer, and the same names appeared in multiple contexts.
@@ -679,7 +739,7 @@ An independent rerun needs the original file. The
 give the commands, checks and digests. The aggregate arithmetic can be
 checked from the repository alone. Run this from the repository root
 with Python 3 to recover the gap changes, paired losses and gains,
-illustrative cost thresholds and transfer comparison.
+illustrative cost thresholds, matched alarm counts and transfer comparison.
 
 ```python
 import csv
@@ -709,6 +769,13 @@ for group in ("all", "block"):
 def table(name):
     with (Path("docs/research") / name).open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+for r in table("budgets/curve.csv"):
+    if r["format"] == "all" and (r["track"], r["floor"]) in {
+        ("aligned", "0.85"), ("nym", "0")
+    }:
+        assert int(r["alarms"]) == 16
+        print(r["track"], r["alarms"], r["whole"])
 
 for panel in ("independent", "sealed"):
     arms = table(f"coordinates/{panel}-arms.csv")

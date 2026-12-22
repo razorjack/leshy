@@ -44,11 +44,24 @@ collateral replacements. Neither panel is blind.
    fully covered by GLiNER and wholly missed by Nym. Separate missing
    adapter proposals from downstream speaker rejection. Include new
    languages, multiple owners, no declaration and clean technical matches.
-4. **Before a switch**, define an acceptable range of realized
-   clean-control alarm rates before evaluating the frozen cutoffs.
-   Calibration on prior layouts did not transfer. Test new authors,
-   layouts and terminal formats with both roles represented. Keep the
-   evaluation independent of tuning.
+4. **Compare coverage at matched alarm rates.** The [coarse sweep](budgets/README.md)
+   matched 16 alarms only after we inspected the pooled results. Search
+   distinct score thresholds near the target on calibration data, both
+   across labels and per label. Freeze the target, acceptable deviation
+   from it and maximum difference between systems before opening new
+   authors' incidents and controls. Include addresses and new terminal
+   formats. Report actual rates, paired whole and partial misses and
+   damaged control positions. If the rates fall outside tolerance,
+   report the mismatch and leave the comparison open.
+5. **Correct GLiNER's word lookup without exposing previously covered text.**
+   Replay identical scores against the v0.9.1 lookup. Trace the
+   [14 new whole misses](coordinates/README.md#what-still-fails) and
+   [extra edits in 119 controls](boundaries/README.md#boundary-repairs)
+   through decoding, filtering and replacement. Test whether a repair
+   preserves the gains on styled names without losing marked positions
+   or swallowing adjacent technical text. Check replacement consistency
+   and Keep behavior. Freeze the candidate before independent validation
+   on fresh layouts and verify the exported text in Electron.
 
 ### Further desktop work
 
