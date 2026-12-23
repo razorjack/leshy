@@ -1,0 +1,1794 @@
+[
+  {
+    "index": 18,
+    "input": "ticket_sheet.restore { \"pickupMethod\": \"Will Call\", \"focused\": false }\nBox office chat | WillCall: I can pick up both tickets if that helps.",
+    "local": {
+      "start": 40,
+      "end": 49
+    },
+    "remote": {
+      "start": 89,
+      "end": 97
+    },
+    "entries": [
+      {
+        "start": 40,
+        "end": 49,
+        "score": 0.8032578139095046,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 71,
+        "end": 81,
+        "score": 0.6281323118647127,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 89,
+        "end": 97,
+        "score": 0.5656765324847256,
+        "type": "org",
+        "detector": "org"
+      }
+    ],
+    "off": {
+      "hash": "036d525543c8237254c70607a2bc1a43331677c805d6f9374d750b12ec6f1a4f",
+      "output": "ticket_sheet.restore { \"pickupMethod\": \"Turcotte - Herman\", \"focused\": false }\nNienow, Kris and Zieme chat | Schaden, Swift and Cummings: I can pick up both tickets if that helps.",
+      "line": "ab9afb6c697e96b7ef010644348ce89139eb893d67392e85d6f4e7097c508e60",
+      "remote": "11111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 49,
+          "score": 0.8032578139095046,
+          "type": "org",
+          "detector": "org",
+          "text": "Will Call",
+          "source": "semantic"
+        },
+        {
+          "start": 71,
+          "end": 81,
+          "score": 0.6281323118647127,
+          "type": "org",
+          "detector": "org",
+          "text": "Box office",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 49,
+          "score": 0.8032578139095046,
+          "type": "org",
+          "detector": "org",
+          "text": "Will Call",
+          "source": "semantic"
+        }
+      ]
+    },
+    "on": {
+      "hash": "c7ea0f21189d3425b4615a73474b342216c60a7d8dde1a1f1750af935d207d04",
+      "output": "ticket_sheet.restore { \"pickupMethod\": \"Will Call\", \"focused\": false }\nNienow, Kris and Zieme chat | WillCall: I can pick up both tickets if that helps.",
+      "line": "beba07f073c7b99db605f7f22092473819668bc09bdf4bb549a5cfd2f5399d29",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 71,
+          "end": 81,
+          "score": 0.6281323118647127,
+          "type": "org",
+          "detector": "org",
+          "text": "Box office",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "13124e92199fcbab31e6de721a230e01e42d92c55894272465ffe1252ee460ff",
+      "output": "ticket_sheet.restore { \"pickupMethod\": \"Turcotte - Herman\", \"focused\": false }\nNienow, Kris and Zieme chat | WillCall: I can pick up both tickets if that helps.",
+      "line": "beba07f073c7b99db605f7f22092473819668bc09bdf4bb549a5cfd2f5399d29",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 40,
+          "end": 49,
+          "score": 0.8032578139095046,
+          "type": "org",
+          "detector": "org",
+          "text": "Will Call",
+          "source": "semantic"
+        },
+        {
+          "start": 71,
+          "end": 81,
+          "score": 0.6281323118647127,
+          "type": "org",
+          "detector": "org",
+          "text": "Box office",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 49,
+          "score": 0.8032578139095046,
+          "type": "org",
+          "detector": "org",
+          "text": "Will Call",
+          "source": "semantic"
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "9c30bc68990cf7e87a7977a708b66d4c334993bb2d8b54a8c2a3e4f73e257d46",
+      "output": "ticket_sheet.restore { \"pickupMethod\": \"Will Call\", \"focused\": false }\nNienow, Kris and Zieme chat | Schaden, Swift and Cummings: I can pick up both tickets if that helps.",
+      "line": "ab9afb6c697e96b7ef010644348ce89139eb893d67392e85d6f4e7097c508e60",
+      "remote": "11111111",
+      "observed": [
+        {
+          "start": 71,
+          "end": 81,
+          "score": 0.6281323118647127,
+          "type": "org",
+          "detector": "org",
+          "text": "Box office",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "036d525543c8237254c70607a2bc1a43331677c805d6f9374d750b12ec6f1a4f",
+      "output": "ticket_sheet.restore { \"pickupMethod\": \"Turcotte - Herman\", \"focused\": false }\nNienow, Kris and Zieme chat | Schaden, Swift and Cummings: I can pick up both tickets if that helps.",
+      "line": "ab9afb6c697e96b7ef010644348ce89139eb893d67392e85d6f4e7097c508e60",
+      "remote": "11111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 49,
+          "score": 0.8032578139095046,
+          "type": "org",
+          "detector": "org",
+          "text": "Will Call",
+          "source": "semantic"
+        },
+        {
+          "start": 71,
+          "end": 81,
+          "score": 0.6281323118647127,
+          "type": "org",
+          "detector": "org",
+          "text": "Box office",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 49,
+          "score": 0.8032578139095046,
+          "type": "org",
+          "detector": "org",
+          "text": "Will Call",
+          "source": "semantic"
+        }
+      ]
+    }
+  },
+  {
+    "index": 260,
+    "input": "vmctl: CPU profile 'Ivy Bridge' rejected for guest ci-08 (missing feature: aes)\n09:12 <Bridge> I can move the guest to the other rack after lunch.",
+    "local": {
+      "start": 20,
+      "end": 30
+    },
+    "remote": {
+      "start": 87,
+      "end": 93
+    },
+    "entries": [
+      {
+        "start": 0,
+        "end": 5,
+        "score": 0.47087724329206215,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 20,
+        "end": 30,
+        "score": 0.8294939222465183,
+        "type": "person",
+        "detector": "person"
+      },
+      {
+        "start": 51,
+        "end": 56,
+        "score": 0.43328938628923636,
+        "type": "person",
+        "detector": "person"
+      },
+      {
+        "start": 87,
+        "end": 93,
+        "score": 0.5732360643445598,
+        "type": "person",
+        "detector": "person"
+      },
+      {
+        "start": 129,
+        "end": 133,
+        "score": 0.38777057368612106,
+        "type": "address",
+        "detector": "address"
+      }
+    ],
+    "off": {
+      "hash": "9a54a2426f9652cb408885526a1f59da0b428e51f4f9905a754b39c7c816d1ce",
+      "output": "vmctl: CPU profile 'Victor Champlin' rejected for guest damian (missing feature: aes)\n09:12 <Champlin> I can move the guest to the other rack after lunch.",
+      "line": "3728f619d4320cced16681e56399a4ec568ccfbcbf4c901b6351046f8b1accb3",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 20,
+          "end": 30,
+          "score": 0.8294939222465183,
+          "type": "person",
+          "detector": "person",
+          "text": "Ivy Bridge",
+          "source": "semantic"
+        },
+        {
+          "start": 51,
+          "end": 56,
+          "score": 0.43328938628923636,
+          "type": "person",
+          "detector": "person",
+          "text": "ci-08",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 20,
+          "end": 30,
+          "score": 0.8294939222465183,
+          "type": "person",
+          "detector": "person",
+          "text": "Ivy Bridge",
+          "source": "semantic"
+        }
+      ]
+    },
+    "on": {
+      "hash": "48e62891f2ea7f022ce17855e8fd01e6c6c0ec8c770e5c0abb2f524a3b9fbc39",
+      "output": "vmctl: CPU profile 'Ivy Bridge' rejected for guest damian (missing feature: aes)\n09:12 <Bridge> I can move the guest to the other rack after lunch.",
+      "line": "52acf1153b9552dc019f4e776fcf75de47a7495bf5a8f42866207f4cf78be76a",
+      "remote": "000000",
+      "observed": [
+        {
+          "start": 51,
+          "end": 56,
+          "score": 0.43328938628923636,
+          "type": "person",
+          "detector": "person",
+          "text": "ci-08",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "a302cfe5d3fe60448e936dfba1bdf419d31f54466f5c0267c9f586e338170a81",
+      "output": "vmctl: CPU profile 'Victor Champlin' rejected for guest damian (missing feature: aes)\n09:12 <Bridge> I can move the guest to the other rack after lunch.",
+      "line": "52acf1153b9552dc019f4e776fcf75de47a7495bf5a8f42866207f4cf78be76a",
+      "remote": "000000",
+      "observed": [
+        {
+          "start": 20,
+          "end": 30,
+          "score": 0.8294939222465183,
+          "type": "person",
+          "detector": "person",
+          "text": "Ivy Bridge",
+          "source": "semantic"
+        },
+        {
+          "start": 51,
+          "end": 56,
+          "score": 0.43328938628923636,
+          "type": "person",
+          "detector": "person",
+          "text": "ci-08",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 20,
+          "end": 30,
+          "score": 0.8294939222465183,
+          "type": "person",
+          "detector": "person",
+          "text": "Ivy Bridge",
+          "source": "semantic"
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "5ba7097418e29b0cf0acc03d51e0013c71f55a3c6edc5f2f50ef310b5fa950db",
+      "output": "vmctl: CPU profile 'Ivy Bridge' rejected for guest damian (missing feature: aes)\n09:12 <Champlin> I can move the guest to the other rack after lunch.",
+      "line": "3728f619d4320cced16681e56399a4ec568ccfbcbf4c901b6351046f8b1accb3",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 51,
+          "end": 56,
+          "score": 0.43328938628923636,
+          "type": "person",
+          "detector": "person",
+          "text": "ci-08",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "9a54a2426f9652cb408885526a1f59da0b428e51f4f9905a754b39c7c816d1ce",
+      "output": "vmctl: CPU profile 'Victor Champlin' rejected for guest damian (missing feature: aes)\n09:12 <Champlin> I can move the guest to the other rack after lunch.",
+      "line": "3728f619d4320cced16681e56399a4ec568ccfbcbf4c901b6351046f8b1accb3",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 20,
+          "end": 30,
+          "score": 0.8294939222465183,
+          "type": "person",
+          "detector": "person",
+          "text": "Ivy Bridge",
+          "source": "semantic"
+        },
+        {
+          "start": 51,
+          "end": 56,
+          "score": 0.43328938628923636,
+          "type": "person",
+          "detector": "person",
+          "text": "ci-08",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 20,
+          "end": 30,
+          "score": 0.8294939222465183,
+          "type": "person",
+          "detector": "person",
+          "text": "Ivy Bridge",
+          "source": "semantic"
+        }
+      ]
+    }
+  },
+  {
+    "index": 610,
+    "input": "Schichtplan: Tabellenblatt »August Freitag« fehlt im Export für Filiale 18.\n07:42 | AugustFreitag hat den Dienst am Freitag übernommen.",
+    "local": {
+      "start": 28,
+      "end": 42
+    },
+    "remote": {
+      "start": 84,
+      "end": 97
+    },
+    "entries": [
+      {
+        "start": 28,
+        "end": 42,
+        "score": 0.7086557070683472,
+        "type": "person",
+        "detector": "person"
+      },
+      {
+        "start": 53,
+        "end": 59,
+        "score": 0.4938945033280718,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 64,
+        "end": 71,
+        "score": 0.5999502286243422,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 72,
+        "end": 81,
+        "score": 0.3731262077180856,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 84,
+        "end": 97,
+        "score": 0.6233922115287027,
+        "type": "person",
+        "detector": "person"
+      }
+    ],
+    "off": {
+      "hash": "c53423b9c0a2369689afc6941ba02fb4f68d66a1fc10f16a4dc928eb671fccae",
+      "output": "Schichtplan: Tabellenblatt »Sydnie Pfeffer« fehlt im 1223 Heaney Path, Westfield, CO 50596-8278 für 8827 Leannon Forge, Ankeny, ID 24113\n07:42 | Myra hat den Dienst am Pfeffer übernommen.",
+      "line": "556e1daaacb989e311d76697ce7050e75c6034d5e9020dbe475d7eef8f9a57e5",
+      "remote": "1111111111111",
+      "observed": [
+        {
+          "start": 28,
+          "end": 42,
+          "score": 0.7086557070683472,
+          "type": "person",
+          "detector": "person",
+          "text": "August Freitag",
+          "source": "semantic"
+        },
+        {
+          "start": 53,
+          "end": 59,
+          "score": 0.4938945033280718,
+          "type": "address",
+          "detector": "address",
+          "text": "Export",
+          "source": "semantic"
+        },
+        {
+          "start": 64,
+          "end": 75,
+          "text": "Filiale 18.",
+          "type": "address",
+          "detector": "address",
+          "source": "semantic",
+          "score": 0.5999502286243422
+        },
+        {
+          "start": 84,
+          "end": 97,
+          "score": 0.6233922115287027,
+          "type": "person",
+          "detector": "person",
+          "text": "AugustFreitag",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 28,
+          "end": 42,
+          "score": 0.7086557070683472,
+          "type": "person",
+          "detector": "person",
+          "text": "August Freitag",
+          "source": "semantic"
+        }
+      ]
+    },
+    "on": {
+      "hash": "326a7b4da8ae48f3e4bf3ee3a1bfa53372e4be35ce0e810c002fee1a7f4e921a",
+      "output": "Schichtplan: Tabellenblatt »August Freitag« fehlt im 1223 Heaney Path, Westfield, CO 50596-8278 für 8827 Leannon Forge, Ankeny, ID 24113\n07:42 | Myra hat den Dienst am Mayer übernommen.",
+      "line": "4754b61a958c0ac0d6b790c1a1f08d229b2cb65d8eeb4b27e5d8c1f3bf93e234",
+      "remote": "1111111111111",
+      "observed": [
+        {
+          "start": 53,
+          "end": 59,
+          "score": 0.4938945033280718,
+          "type": "address",
+          "detector": "address",
+          "text": "Export",
+          "source": "semantic"
+        },
+        {
+          "start": 64,
+          "end": 75,
+          "text": "Filiale 18.",
+          "type": "address",
+          "detector": "address",
+          "source": "semantic",
+          "score": 0.5999502286243422
+        },
+        {
+          "start": 84,
+          "end": 97,
+          "score": 0.6233922115287027,
+          "type": "person",
+          "detector": "person",
+          "text": "AugustFreitag",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "20e82e1cfaaf4f787f295077c1f1a0ba0812a408a52194647cc57d31f29b9f33",
+      "output": "Schichtplan: Tabellenblatt »Sydnie Pfeffer« fehlt im 1223 Heaney Path, Westfield, CO 50596-8278 für 8827 Leannon Forge, Ankeny, ID 24113\n07:42 | Myra hat den Dienst am Mayer übernommen.",
+      "line": "4754b61a958c0ac0d6b790c1a1f08d229b2cb65d8eeb4b27e5d8c1f3bf93e234",
+      "remote": "1111111111111",
+      "observed": [
+        {
+          "start": 28,
+          "end": 42,
+          "score": 0.7086557070683472,
+          "type": "person",
+          "detector": "person",
+          "text": "August Freitag",
+          "source": "semantic"
+        },
+        {
+          "start": 53,
+          "end": 59,
+          "score": 0.4938945033280718,
+          "type": "address",
+          "detector": "address",
+          "text": "Export",
+          "source": "semantic"
+        },
+        {
+          "start": 64,
+          "end": 75,
+          "text": "Filiale 18.",
+          "type": "address",
+          "detector": "address",
+          "source": "semantic",
+          "score": 0.5999502286243422
+        },
+        {
+          "start": 84,
+          "end": 97,
+          "score": 0.6233922115287027,
+          "type": "person",
+          "detector": "person",
+          "text": "AugustFreitag",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 28,
+          "end": 42,
+          "score": 0.7086557070683472,
+          "type": "person",
+          "detector": "person",
+          "text": "August Freitag",
+          "source": "semantic"
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "97b7dd40e631e47f66d913abf9e43eca59d15da24c3380adccafb632cd7991a4",
+      "output": "Schichtplan: Tabellenblatt »August Freitag« fehlt im 1223 Heaney Path, Westfield, CO 50596-8278 für 8827 Leannon Forge, Ankeny, ID 24113\n07:42 | Myra hat den Dienst am Pfeffer übernommen.",
+      "line": "556e1daaacb989e311d76697ce7050e75c6034d5e9020dbe475d7eef8f9a57e5",
+      "remote": "1111111111111",
+      "observed": [
+        {
+          "start": 53,
+          "end": 59,
+          "score": 0.4938945033280718,
+          "type": "address",
+          "detector": "address",
+          "text": "Export",
+          "source": "semantic"
+        },
+        {
+          "start": 64,
+          "end": 75,
+          "text": "Filiale 18.",
+          "type": "address",
+          "detector": "address",
+          "source": "semantic",
+          "score": 0.5999502286243422
+        },
+        {
+          "start": 84,
+          "end": 97,
+          "score": 0.6233922115287027,
+          "type": "person",
+          "detector": "person",
+          "text": "AugustFreitag",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "c53423b9c0a2369689afc6941ba02fb4f68d66a1fc10f16a4dc928eb671fccae",
+      "output": "Schichtplan: Tabellenblatt »Sydnie Pfeffer« fehlt im 1223 Heaney Path, Westfield, CO 50596-8278 für 8827 Leannon Forge, Ankeny, ID 24113\n07:42 | Myra hat den Dienst am Pfeffer übernommen.",
+      "line": "556e1daaacb989e311d76697ce7050e75c6034d5e9020dbe475d7eef8f9a57e5",
+      "remote": "1111111111111",
+      "observed": [
+        {
+          "start": 28,
+          "end": 42,
+          "score": 0.7086557070683472,
+          "type": "person",
+          "detector": "person",
+          "text": "August Freitag",
+          "source": "semantic"
+        },
+        {
+          "start": 53,
+          "end": 59,
+          "score": 0.4938945033280718,
+          "type": "address",
+          "detector": "address",
+          "text": "Export",
+          "source": "semantic"
+        },
+        {
+          "start": 64,
+          "end": 75,
+          "text": "Filiale 18.",
+          "type": "address",
+          "detector": "address",
+          "source": "semantic",
+          "score": 0.5999502286243422
+        },
+        {
+          "start": 84,
+          "end": 97,
+          "score": 0.6233922115287027,
+          "type": "person",
+          "detector": "person",
+          "text": "AugustFreitag",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 28,
+          "end": 42,
+          "score": 0.7086557070683472,
+          "type": "person",
+          "detector": "person",
+          "text": "August Freitag",
+          "source": "semantic"
+        }
+      ]
+    }
+  },
+  {
+    "index": 640,
+    "input": "dispatch.lookup(stop=12, street='Summer Lane') returned 2 matches in zone 4\nRoute 4 / Summer Lane: “I already scanned both crates at stop 12.”",
+    "local": {
+      "start": 33,
+      "end": 44
+    },
+    "remote": {
+      "start": 86,
+      "end": 97
+    },
+    "entries": [
+      {
+        "start": 16,
+        "end": 23,
+        "score": 0.2967458828448383,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 33,
+        "end": 44,
+        "score": 0.8042771048599242,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 74,
+        "end": 75,
+        "score": 0.30282548997027164,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 76,
+        "end": 83,
+        "score": 0.43318412057417405,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 86,
+        "end": 97,
+        "score": 0.5914990829700253,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 133,
+        "end": 140,
+        "score": 0.2935337542983982,
+        "type": "address",
+        "detector": "address"
+      }
+    ],
+    "off": {
+      "hash": "c70473150cbea7101bfb1a7e64351db49d284c428f357042fa16d98801a5c2b9",
+      "output": "dispatch.lookup(stop=12, street='29613 Osinski Canyon') returned 2 matches in zone 4\n92830 April Flats, North Port, NM 66953-2700 / 29613 Osinski Canyon: “I already scanned both crates at stop 12.”",
+      "line": "ba71b77997c56ec0343e8e44cb2344a2ab06a0b272f293cb002af0a05fc8244f",
+      "remote": "1111111111",
+      "observed": [
+        {
+          "start": 33,
+          "end": 44,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        },
+        {
+          "start": 76,
+          "end": 83,
+          "score": 0.43318412057417405,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 44,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        }
+      ]
+    },
+    "on": {
+      "hash": "33e78f3e4b60a635ddc9eddcdb0dd37780f4ce6381e3dbcb67758f98ecdfb0ce",
+      "output": "dispatch.lookup(stop=12, street='Summer Lane') returned 2 matches in zone 4\n92830 April Flats, North Port, NM 66953-2700 / Summer Lane: “I already scanned both crates at stop 12.”",
+      "line": "ec3ee79428ddea5a366991d6f5c77aa8779b61fe8b64e49e288b6bebe0970513",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 76,
+          "end": 83,
+          "score": 0.43318412057417405,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "cebedab86f16c1e7dfd2538ee4f589bd899fcad547b54ec7fbe5e3c80b37d32b",
+      "output": "dispatch.lookup(stop=12, street='29613 Osinski Canyon') returned 2 matches in zone 4\n92830 April Flats, North Port, NM 66953-2700 / Summer Lane: “I already scanned both crates at stop 12.”",
+      "line": "ec3ee79428ddea5a366991d6f5c77aa8779b61fe8b64e49e288b6bebe0970513",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 33,
+          "end": 44,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        },
+        {
+          "start": 76,
+          "end": 83,
+          "score": 0.43318412057417405,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 44,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "33e78f3e4b60a635ddc9eddcdb0dd37780f4ce6381e3dbcb67758f98ecdfb0ce",
+      "output": "dispatch.lookup(stop=12, street='Summer Lane') returned 2 matches in zone 4\n92830 April Flats, North Port, NM 66953-2700 / Summer Lane: “I already scanned both crates at stop 12.”",
+      "line": "ec3ee79428ddea5a366991d6f5c77aa8779b61fe8b64e49e288b6bebe0970513",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 76,
+          "end": 83,
+          "score": 0.43318412057417405,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "c70473150cbea7101bfb1a7e64351db49d284c428f357042fa16d98801a5c2b9",
+      "output": "dispatch.lookup(stop=12, street='29613 Osinski Canyon') returned 2 matches in zone 4\n92830 April Flats, North Port, NM 66953-2700 / 29613 Osinski Canyon: “I already scanned both crates at stop 12.”",
+      "line": "ba71b77997c56ec0343e8e44cb2344a2ab06a0b272f293cb002af0a05fc8244f",
+      "remote": "1111111111",
+      "observed": [
+        {
+          "start": 33,
+          "end": 44,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        },
+        {
+          "start": 76,
+          "end": 83,
+          "score": 0.43318412057417405,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 44,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 641,
+    "input": "Route 4 / Summer Lane: “I already scanned both crates at stop 12.”\ndispatch.lookup(stop=12, street='Summer Lane') returned 2 matches in zone 4",
+    "local": {
+      "start": 100,
+      "end": 111
+    },
+    "remote": {
+      "start": 10,
+      "end": 21
+    },
+    "entries": [
+      {
+        "start": 0,
+        "end": 7,
+        "score": 0.47894069502145303,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 10,
+        "end": 21,
+        "score": 0.661809156755608,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 57,
+        "end": 90,
+        "score": 0.2561694041161807,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 100,
+        "end": 111,
+        "score": 0.635721463339958,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 136,
+        "end": 142,
+        "score": 0.5443461058932683,
+        "type": "address",
+        "detector": "address"
+      }
+    ],
+    "off": {
+      "hash": "9d079e3fb082a706cfaf19c70cc4c7b7281279ec53e5f7bf9cba97982d8b92a1",
+      "output": "92830 April Flats, North Port, NM 66953-2700 / 29613 Osinski Canyon: “I already scanned both crates at stop 12.”\ndispatch.lookup(stop=12, street='29613 Osinski Canyon') returned 2 matches in 845 Price Course, Alekworth, TN 06665",
+      "line": "ba71b77997c56ec0343e8e44cb2344a2ab06a0b272f293cb002af0a05fc8244f",
+      "remote": "1111111111",
+      "observed": [
+        {
+          "start": 0,
+          "end": 7,
+          "score": 0.47894069502145303,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        },
+        {
+          "start": 100,
+          "end": 111,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        },
+        {
+          "start": 136,
+          "end": 142,
+          "score": 0.5443461058932683,
+          "type": "address",
+          "detector": "address",
+          "text": "zone 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 100,
+          "end": 111,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        }
+      ]
+    },
+    "on": {
+      "hash": "7bc5675f83ff79d31a3ae7be82506c9fdde58104ae301164806c9e0ed1cbc675",
+      "output": "92830 April Flats, North Port, NM 66953-2700 / Summer Lane: “I already scanned both crates at stop 12.”\ndispatch.lookup(stop=12, street='Summer Lane') returned 2 matches in 845 Price Course, Alekworth, TN 06665",
+      "line": "ec3ee79428ddea5a366991d6f5c77aa8779b61fe8b64e49e288b6bebe0970513",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 0,
+          "end": 7,
+          "score": 0.47894069502145303,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        },
+        {
+          "start": 136,
+          "end": 142,
+          "score": 0.5443461058932683,
+          "type": "address",
+          "detector": "address",
+          "text": "zone 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "26795780bce83adabdf094bb1441f38e2bebd2c6821f04143cb20e154e36fc59",
+      "output": "92830 April Flats, North Port, NM 66953-2700 / Summer Lane: “I already scanned both crates at stop 12.”\ndispatch.lookup(stop=12, street='29613 Osinski Canyon') returned 2 matches in 845 Price Course, Alekworth, TN 06665",
+      "line": "ec3ee79428ddea5a366991d6f5c77aa8779b61fe8b64e49e288b6bebe0970513",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 0,
+          "end": 7,
+          "score": 0.47894069502145303,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        },
+        {
+          "start": 100,
+          "end": 111,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        },
+        {
+          "start": 136,
+          "end": 142,
+          "score": 0.5443461058932683,
+          "type": "address",
+          "detector": "address",
+          "text": "zone 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 100,
+          "end": 111,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "7bc5675f83ff79d31a3ae7be82506c9fdde58104ae301164806c9e0ed1cbc675",
+      "output": "92830 April Flats, North Port, NM 66953-2700 / Summer Lane: “I already scanned both crates at stop 12.”\ndispatch.lookup(stop=12, street='Summer Lane') returned 2 matches in 845 Price Course, Alekworth, TN 06665",
+      "line": "ec3ee79428ddea5a366991d6f5c77aa8779b61fe8b64e49e288b6bebe0970513",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 0,
+          "end": 7,
+          "score": 0.47894069502145303,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        },
+        {
+          "start": 136,
+          "end": 142,
+          "score": 0.5443461058932683,
+          "type": "address",
+          "detector": "address",
+          "text": "zone 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "9d079e3fb082a706cfaf19c70cc4c7b7281279ec53e5f7bf9cba97982d8b92a1",
+      "output": "92830 April Flats, North Port, NM 66953-2700 / 29613 Osinski Canyon: “I already scanned both crates at stop 12.”\ndispatch.lookup(stop=12, street='29613 Osinski Canyon') returned 2 matches in 845 Price Course, Alekworth, TN 06665",
+      "line": "ba71b77997c56ec0343e8e44cb2344a2ab06a0b272f293cb002af0a05fc8244f",
+      "remote": "1111111111",
+      "observed": [
+        {
+          "start": 0,
+          "end": 7,
+          "score": 0.47894069502145303,
+          "type": "address",
+          "detector": "address",
+          "text": "Route 4",
+          "source": "semantic"
+        },
+        {
+          "start": 100,
+          "end": 111,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        },
+        {
+          "start": 136,
+          "end": 142,
+          "score": 0.5443461058932683,
+          "type": "address",
+          "detector": "address",
+          "text": "zone 4",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 100,
+          "end": 111,
+          "text": "Summer Lane",
+          "type": "street",
+          "detector": "street",
+          "source": "key-context",
+          "score": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 688,
+    "input": "WARN theme_cache: no preview for theme \"Jade Forest\" on storefront 62\nParticipants in the storefront 62 screen share: Jade Forest (guest), support desk.",
+    "local": {
+      "start": 40,
+      "end": 51
+    },
+    "remote": {
+      "start": 118,
+      "end": 129
+    },
+    "entries": [
+      {
+        "start": 40,
+        "end": 51,
+        "score": 0.821235529170282,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 56,
+        "end": 69,
+        "score": 0.5038439493458217,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 90,
+        "end": 103,
+        "score": 0.37022366932799394,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 118,
+        "end": 129,
+        "score": 0.8932141814692681,
+        "type": "person",
+        "detector": "person"
+      }
+    ],
+    "off": {
+      "hash": "5555949c60bc03ba3575a73db348e032b24e22251259517161384ad1c49b8402",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Avis Muller (guest), support desk.",
+      "line": "a35826bc906ba5e95b7e85c8f6c344b5172780dbcad3e8db2bd80a8f2e1c1178",
+      "remote": "1111111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.821235529170282,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5038439493458217,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 129,
+          "score": 0.8932141814692681,
+          "type": "person",
+          "detector": "person",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.821235529170282,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    },
+    "on": {
+      "hash": "65d16868982f42055f7cfad01b1806de5171fbb789c8702bc9a5c784c3d90d92",
+      "output": "WARN theme_cache: no preview for theme \"Jade Forest\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Jade Forest (guest), support desk.",
+      "line": "1160696cdb3d97d6afa5d47f9b96fbd524315f5c923766acd6b9e69c180cb439",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5038439493458217,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "5555949c60bc03ba3575a73db348e032b24e22251259517161384ad1c49b8402",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Avis Muller (guest), support desk.",
+      "line": "a35826bc906ba5e95b7e85c8f6c344b5172780dbcad3e8db2bd80a8f2e1c1178",
+      "remote": "1111111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.821235529170282,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5038439493458217,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 129,
+          "score": 0.8932141814692681,
+          "type": "person",
+          "detector": "person",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.821235529170282,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "65d16868982f42055f7cfad01b1806de5171fbb789c8702bc9a5c784c3d90d92",
+      "output": "WARN theme_cache: no preview for theme \"Jade Forest\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Jade Forest (guest), support desk.",
+      "line": "1160696cdb3d97d6afa5d47f9b96fbd524315f5c923766acd6b9e69c180cb439",
+      "remote": "0000000000",
+      "observed": [
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5038439493458217,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "3a83a19b8e43703917ccc8a731b7f5ad0f1aa242be19ba14c79fc988aafab8f3",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the storefront 62 screen share: Avis Muller (guest), support desk.",
+      "line": "130b9c8a8af442f41611084f876ca5a379dd00b5e4ad70d324bd7b6cc2fb33d3",
+      "remote": "1111111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.821235529170282,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5038439493458217,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 129,
+          "score": 0.8932141814692681,
+          "type": "person",
+          "detector": "person",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.821235529170282,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    }
+  },
+  {
+    "index": 692,
+    "input": "WARN theme_cache: no preview for theme \"Jade Forest\" on storefront 62\nParticipants in the storefront 62 screen share: Forest (guest), support desk.",
+    "local": {
+      "start": 40,
+      "end": 51
+    },
+    "remote": {
+      "start": 118,
+      "end": 124
+    },
+    "entries": [
+      {
+        "start": 40,
+        "end": 51,
+        "score": 0.8327315564151248,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 56,
+        "end": 69,
+        "score": 0.5034210811605794,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 90,
+        "end": 103,
+        "score": 0.35984857479066235,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 118,
+        "end": 124,
+        "score": 0.7302585818566294,
+        "type": "person",
+        "detector": "person"
+      }
+    ],
+    "off": {
+      "hash": "376b6d243cb42dc7dea01b906acd904fefee05908f9ee233e0246bd5f14a8b93",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Paula (guest), support desk.",
+      "line": "74d19037ca6af1096f0cb15839a456ab739d7feedb7ce8b7f2a5af67c7acbadb",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.8327315564151248,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5034210811605794,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 124,
+          "score": 0.7302585818566294,
+          "type": "person",
+          "detector": "person",
+          "text": "Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.8327315564151248,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    },
+    "on": {
+      "hash": "70b9234170523755daf3cdf58f8fe6dfbfd246e63117823f196ea566aa371e47",
+      "output": "WARN theme_cache: no preview for theme \"Jade Forest\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Paula (guest), support desk.",
+      "line": "74d19037ca6af1096f0cb15839a456ab739d7feedb7ce8b7f2a5af67c7acbadb",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5034210811605794,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 124,
+          "score": 0.7302585818566294,
+          "type": "person",
+          "detector": "person",
+          "text": "Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "376b6d243cb42dc7dea01b906acd904fefee05908f9ee233e0246bd5f14a8b93",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Paula (guest), support desk.",
+      "line": "74d19037ca6af1096f0cb15839a456ab739d7feedb7ce8b7f2a5af67c7acbadb",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.8327315564151248,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5034210811605794,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 124,
+          "score": 0.7302585818566294,
+          "type": "person",
+          "detector": "person",
+          "text": "Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.8327315564151248,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "70b9234170523755daf3cdf58f8fe6dfbfd246e63117823f196ea566aa371e47",
+      "output": "WARN theme_cache: no preview for theme \"Jade Forest\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Paula (guest), support desk.",
+      "line": "74d19037ca6af1096f0cb15839a456ab739d7feedb7ce8b7f2a5af67c7acbadb",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5034210811605794,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 124,
+          "score": 0.7302585818566294,
+          "type": "person",
+          "detector": "person",
+          "text": "Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "bf8eda1f2e1c7823e8e72dde5480099e3393d0f0e9596deb8985268203f85ffc",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the storefront 62 screen share: Paula (guest), support desk.",
+      "line": "d05841c0d0052e88a2f7bd48f4f888ed4a98483dc5a2068de22affee41463e17",
+      "remote": "111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.8327315564151248,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5034210811605794,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 124,
+          "score": 0.7302585818566294,
+          "type": "person",
+          "detector": "person",
+          "text": "Forest",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.8327315564151248,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    }
+  },
+  {
+    "index": 694,
+    "input": "WARN theme_cache: no preview for theme \"Jade Forest\" on storefront 62\nParticipants in the storefront 62 screen share: Nolan Brooks (guest), support desk.",
+    "local": {
+      "start": 40,
+      "end": 51
+    },
+    "remote": {
+      "start": 118,
+      "end": 130
+    },
+    "entries": [
+      {
+        "start": 40,
+        "end": 51,
+        "score": 0.7881275936902352,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 56,
+        "end": 69,
+        "score": 0.5299672192115789,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 90,
+        "end": 103,
+        "score": 0.3907447979365874,
+        "type": "address",
+        "detector": "address"
+      },
+      {
+        "start": 118,
+        "end": 130,
+        "score": 0.9602217911107879,
+        "type": "person",
+        "detector": "person"
+      }
+    ],
+    "off": {
+      "hash": "e787ea0dcbfe3f470ee3fc13675510f83d852ec153c1f8a5fa4cbc92cfaf44b5",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Hilbert Collier (guest), support desk.",
+      "line": "b614e9792b1b28efb7483e9ef902c9b747a0e9d5d223e7bfd77224467e1c7de8",
+      "remote": "11111111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.7881275936902352,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5299672192115789,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 130,
+          "score": 0.9602217911107879,
+          "type": "person",
+          "detector": "person",
+          "text": "Nolan Brooks",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.7881275936902352,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    },
+    "on": {
+      "hash": "641cd177bc4fba81a007d15e7ffae97fb0e4d69f7dd40dd40ae4b703bbb0e5b5",
+      "output": "WARN theme_cache: no preview for theme \"Jade Forest\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Hilbert Collier (guest), support desk.",
+      "line": "b614e9792b1b28efb7483e9ef902c9b747a0e9d5d223e7bfd77224467e1c7de8",
+      "remote": "11111111111",
+      "observed": [
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5299672192115789,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 130,
+          "score": 0.9602217911107879,
+          "type": "person",
+          "detector": "person",
+          "text": "Nolan Brooks",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "withheld": {
+      "hash": "e787ea0dcbfe3f470ee3fc13675510f83d852ec153c1f8a5fa4cbc92cfaf44b5",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Hilbert Collier (guest), support desk.",
+      "line": "b614e9792b1b28efb7483e9ef902c9b747a0e9d5d223e7bfd77224467e1c7de8",
+      "remote": "11111111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.7881275936902352,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5299672192115789,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 130,
+          "score": 0.9602217911107879,
+          "type": "person",
+          "detector": "person",
+          "text": "Nolan Brooks",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.7881275936902352,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    },
+    "supplied": {
+      "hash": "641cd177bc4fba81a007d15e7ffae97fb0e4d69f7dd40dd40ae4b703bbb0e5b5",
+      "output": "WARN theme_cache: no preview for theme \"Jade Forest\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the 83428 W Chestnut Street, Carlaville, NC 26615-5910 screen share: Hilbert Collier (guest), support desk.",
+      "line": "b614e9792b1b28efb7483e9ef902c9b747a0e9d5d223e7bfd77224467e1c7de8",
+      "remote": "11111111111",
+      "observed": [
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5299672192115789,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 130,
+          "score": 0.9602217911107879,
+          "type": "person",
+          "detector": "person",
+          "text": "Nolan Brooks",
+          "source": "semantic"
+        }
+      ],
+      "selected": []
+    },
+    "placebo": {
+      "hash": "a4a1d0328b2d8654d8de508d192f7bf7cf18d6498bba38d141393b190ef3c770",
+      "output": "WARN theme_cache: no preview for theme \"Hickle\" on 83428 W Chestnut Street, Carlaville, NC 26615-5910\nParticipants in the storefront 62 screen share: Hilbert Collier (guest), support desk.",
+      "line": "ac3cfe82f73d8c82a9a808f43ee95211a40e7abafea8f4eb452493a93cf9cc03",
+      "remote": "11111111111",
+      "observed": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.7881275936902352,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "score": 0.5299672192115789,
+          "type": "address",
+          "detector": "address",
+          "text": "storefront 62",
+          "source": "semantic"
+        },
+        {
+          "start": 118,
+          "end": 130,
+          "score": 0.9602217911107879,
+          "type": "person",
+          "detector": "person",
+          "text": "Nolan Brooks",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 40,
+          "end": 51,
+          "score": 0.7881275936902352,
+          "type": "org",
+          "detector": "org",
+          "text": "Jade Forest",
+          "source": "semantic"
+        }
+      ]
+    }
+  }
+]

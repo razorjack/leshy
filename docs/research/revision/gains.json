@@ -1,0 +1,646 @@
+[
+  {
+    "index": 112,
+    "input": "Calendar grid regression on iPad: holiday “May Day” spans two cells in week view.\nRSVP history • May Day changed Maybe to Going.",
+    "entries": [
+      {
+        "start": 45,
+        "end": 46,
+        "score": 0.40223521974707827,
+        "type": "person",
+        "detector": "person"
+      },
+      {
+        "start": 47,
+        "end": 50,
+        "score": 0.39881321751812715,
+        "type": "person",
+        "detector": "person"
+      }
+    ],
+    "pos": 0,
+    "before": {
+      "hash": "ae215107c8f37b25fd636ed903574dce62b5b9045dc62353329ba7cf2b84ae59",
+      "output": "Calendar grid regression on iPad: holiday “Mamattie Braun” spans two cells in week view.\nRSVP history • May Day changed Maybe to Going.",
+      "line": "57e67fea4385f9e7fbfa116e84063d490feb420ac24570419cbdf3cdc067e7f7",
+      "remote": "000000",
+      "observed": [
+        {
+          "start": 45,
+          "end": 50,
+          "text": "y Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.40223521974707827
+        }
+      ],
+      "selected": [
+        {
+          "start": 45,
+          "end": 50,
+          "text": "y Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.40223521974707827
+        }
+      ]
+    },
+    "after": {
+      "hash": "4cb7b2392bd5c92400be910f1a3db3cb77c1bf56be977467499637bc76dda0a6",
+      "output": "Calendar grid regression on iPad: holiday “May Mattie” spans two cells in week view.\nRSVP history • May Mattie changed Maybe to Going.",
+      "line": "c72fb31e662d70ca72bc4955150c7e2c8b254baeb2270f460c1d7113a97cdd77",
+      "remote": "000111",
+      "observed": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.39881321751812715,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.39881321751812715,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ]
+    },
+    "omitted": {
+      "hash": "ae215107c8f37b25fd636ed903574dce62b5b9045dc62353329ba7cf2b84ae59",
+      "output": "Calendar grid regression on iPad: holiday “Mamattie Braun” spans two cells in week view.\nRSVP history • May Day changed Maybe to Going.",
+      "line": "57e67fea4385f9e7fbfa116e84063d490feb420ac24570419cbdf3cdc067e7f7",
+      "remote": "000000",
+      "observed": [
+        {
+          "start": 45,
+          "end": 50,
+          "text": "y Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.40223521974707827
+        }
+      ],
+      "selected": [
+        {
+          "start": 45,
+          "end": 50,
+          "text": "y Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.40223521974707827
+        }
+      ]
+    },
+    "originalSeed": {
+      "hash": "9759ad50d81c6b2cbca5c3b92dcee27a5f528bfdef3b525e190d7df182d034ca",
+      "output": "Calendar grid regression on iPad: holiday “May Mattie” spans two cells in week view.\nRSVP history • May Day changed Maybe to Going.",
+      "line": "57e67fea4385f9e7fbfa116e84063d490feb420ac24570419cbdf3cdc067e7f7",
+      "remote": "000000",
+      "observed": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.39881321751812715,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.39881321751812715,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ]
+    },
+    "shorterSeed": {
+      "hash": "9e885ab8f2615386d82d10f157494fd665d4974f0792d238cff69d0b282d6444",
+      "output": "Calendar grid regression on iPad: holiday “Mamattie Braun” spans two cells in week view.\nRSVP history • May Mattie changed Maybe to Going.",
+      "line": "c72fb31e662d70ca72bc4955150c7e2c8b254baeb2270f460c1d7113a97cdd77",
+      "remote": "000111",
+      "observed": [
+        {
+          "start": 45,
+          "end": 50,
+          "text": "y Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.40223521974707827
+        }
+      ],
+      "selected": [
+        {
+          "start": 45,
+          "end": 50,
+          "text": "y Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.40223521974707827
+        }
+      ]
+    }
+  },
+  {
+    "index": 116,
+    "input": "Calendar grid regression on iPad: holiday “May Day” spans two cells in week view.\nRSVP history • Day changed Maybe to Going.",
+    "entries": [
+      {
+        "start": 43,
+        "end": 46,
+        "score": 0.3720323982104501,
+        "type": "person",
+        "detector": "person"
+      },
+      {
+        "start": 47,
+        "end": 50,
+        "score": 0.3698470892357656,
+        "type": "person",
+        "detector": "person"
+      }
+    ],
+    "pos": 0,
+    "before": {
+      "hash": "86be3d535828cf2db36699b89117e63a946867b52b99e1468462a9b4860d0747",
+      "output": "Calendar grid regression on iPad: holiday “Monica Hirthe” spans two cells in week view.\nRSVP history • Day changed Maybe to Going.",
+      "line": "60984a92242e4ca891348995d270b4942642650a523798723ccc5c92b29af5f4",
+      "remote": "000",
+      "observed": [
+        {
+          "start": 43,
+          "end": 50,
+          "text": "May Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.3720323982104501
+        }
+      ],
+      "selected": [
+        {
+          "start": 43,
+          "end": 50,
+          "text": "May Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.3720323982104501
+        }
+      ]
+    },
+    "after": {
+      "hash": "f4603d2dc83f5814d8c52ce3dba592091707819e156b682eb9289041f9e13cd5",
+      "output": "Calendar grid regression on iPad: holiday “May Mattie” spans two cells in week view.\nRSVP history • Mattie changed Maybe to Going.",
+      "line": "07fb8f47bf7ff7d7ac1391ea885982e0d5da20d9c7d01a61c8af8a3ff8f01ee2",
+      "remote": "111",
+      "observed": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.3698470892357656,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.3698470892357656,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ]
+    },
+    "omitted": {
+      "hash": "86be3d535828cf2db36699b89117e63a946867b52b99e1468462a9b4860d0747",
+      "output": "Calendar grid regression on iPad: holiday “Monica Hirthe” spans two cells in week view.\nRSVP history • Day changed Maybe to Going.",
+      "line": "60984a92242e4ca891348995d270b4942642650a523798723ccc5c92b29af5f4",
+      "remote": "000",
+      "observed": [
+        {
+          "start": 43,
+          "end": 50,
+          "text": "May Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.3720323982104501
+        }
+      ],
+      "selected": [
+        {
+          "start": 43,
+          "end": 50,
+          "text": "May Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.3720323982104501
+        }
+      ]
+    },
+    "originalSeed": {
+      "hash": "1b43fcf15859b75c8f75b11659ddd984605610fba05dbaebc6ccd159dcc8a05d",
+      "output": "Calendar grid regression on iPad: holiday “RhiannaMattie” spans two cells in week view.\nRSVP history • Day changed Maybe to Going.",
+      "line": "60984a92242e4ca891348995d270b4942642650a523798723ccc5c92b29af5f4",
+      "remote": "000",
+      "observed": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.3698470892357656,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 47,
+          "end": 50,
+          "score": 0.3698470892357656,
+          "type": "person",
+          "detector": "person",
+          "text": "Day",
+          "source": "semantic"
+        }
+      ]
+    },
+    "shorterSeed": {
+      "hash": "7fd025aa3820af16dd8229dd452aa0ccf341b63b828555e47d647120a4d6d085",
+      "output": "Calendar grid regression on iPad: holiday “Monica Hirthe” spans two cells in week view.\nRSVP history • Mattie changed Maybe to Going.",
+      "line": "07fb8f47bf7ff7d7ac1391ea885982e0d5da20d9c7d01a61c8af8a3ff8f01ee2",
+      "remote": "111",
+      "observed": [
+        {
+          "start": 43,
+          "end": 50,
+          "text": "May Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.3720323982104501
+        }
+      ],
+      "selected": [
+        {
+          "start": 43,
+          "end": 50,
+          "text": "May Day",
+          "type": "person",
+          "detector": "person",
+          "source": "semantic",
+          "score": 0.3720323982104501
+        }
+      ]
+    }
+  },
+  {
+    "index": 720,
+    "input": "CRM → ERP: no se pudo asignar la etiqueta «Luz Verde» al expediente 829.\nExpediente 829 | Luz Verde solicitó acceso desde su cuenta de ventas.",
+    "entries": [
+      {
+        "start": 33,
+        "end": 43,
+        "score": 0.5248719071800544,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 43,
+        "end": 53,
+        "score": 0.5472500431096592,
+        "type": "org",
+        "detector": "org"
+      }
+    ],
+    "pos": 0,
+    "before": {
+      "hash": "c605866445d2835ba635fbddcf94dd58fdd235b203dc94826a4e134cb0390569",
+      "output": "CRM → ERP: no se pudo asignar la Hermann al expediente 829.\nExpediente 829 | Luz Verde solicitó acceso desde su cuenta de ventas.",
+      "line": "33e7ec8ceeafcefc3454071ee9406afb33424f9aea9b082dfdafe8854b876d8f",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.5472500431096592
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.5472500431096592
+        }
+      ]
+    },
+    "after": {
+      "hash": "cb97183daf4c7dc76215a5553d95912f0025866e7a3ce2824a5b068ae6d0c618",
+      "output": "CRM → ERP: no se pudo asignar la etiqueta «Denesik, Renner and Wisoky al expediente 829.\nExpediente 829 | Gorczany solicitó acceso desde su cuenta de ventas.",
+      "line": "a502eb6009359c66e5c3062047039807c3d2356217ffffff1450d8593234b020",
+      "remote": "11111111",
+      "observed": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5472500431096592,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5472500431096592,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ]
+    },
+    "omitted": {
+      "hash": "c605866445d2835ba635fbddcf94dd58fdd235b203dc94826a4e134cb0390569",
+      "output": "CRM → ERP: no se pudo asignar la Hermann al expediente 829.\nExpediente 829 | Luz Verde solicitó acceso desde su cuenta de ventas.",
+      "line": "33e7ec8ceeafcefc3454071ee9406afb33424f9aea9b082dfdafe8854b876d8f",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.5472500431096592
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.5472500431096592
+        }
+      ]
+    },
+    "originalSeed": {
+      "hash": "71b772ad2175fc3f66a30900c1a81f3f64e9be6af03e1e201c917cdfac18afd4",
+      "output": "CRM → ERP: no se pudo asignar la Predovic - WizaDenesik, Renner and Wisoky al expediente 829.\nExpediente 829 | Luz Verde solicitó acceso desde su cuenta de ventas.",
+      "line": "33e7ec8ceeafcefc3454071ee9406afb33424f9aea9b082dfdafe8854b876d8f",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5472500431096592,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5472500431096592,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ]
+    },
+    "shorterSeed": {
+      "hash": "001b7dfcee48e8669079c3a0d7441e65e6040d7d7ba3f89d7858f069a6b2a865",
+      "output": "CRM → ERP: no se pudo asignar la Hermann al expediente 829.\nExpediente 829 | Gorczany solicitó acceso desde su cuenta de ventas.",
+      "line": "a502eb6009359c66e5c3062047039807c3d2356217ffffff1450d8593234b020",
+      "remote": "11111111",
+      "observed": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.5472500431096592
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.5472500431096592
+        }
+      ]
+    }
+  },
+  {
+    "index": 722,
+    "input": "CRM → ERP: no se pudo asignar la etiqueta «Luz Verde» al expediente 829.\nExpediente 829 | LuzVerde solicitó acceso desde su cuenta de ventas.",
+    "entries": [
+      {
+        "start": 33,
+        "end": 43,
+        "score": 0.520509450998271,
+        "type": "org",
+        "detector": "org"
+      },
+      {
+        "start": 43,
+        "end": 53,
+        "score": 0.5024243888774711,
+        "type": "org",
+        "detector": "org"
+      }
+    ],
+    "pos": 0,
+    "before": {
+      "hash": "de58567faae464958d7f41aa7c94880014fbc1d793664d54570c18e38fc82929",
+      "output": "CRM → ERP: no se pudo asignar la Hermann al expediente 829.\nExpediente 829 | LuzVerde solicitó acceso desde su cuenta de ventas.",
+      "line": "73824a8a2b3291c875608232d36ca19fc691073417481a512b0d181cbfcddad3",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.520509450998271
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.520509450998271
+        }
+      ]
+    },
+    "after": {
+      "hash": "333f4d0effeb8f48b8a3c99460a2c136f9123fcb43cb7569dc91a238b7eaa93f",
+      "output": "CRM → ERP: no se pudo asignar la etiqueta «Denesik, Renner and Wisoky al expediente 829.\nExpediente 829 | Ryan solicitó acceso desde su cuenta de ventas.",
+      "line": "f358bbbcfb6947cade0f483d65ca0bb9bcabe4b06da857b354c645e288719095",
+      "remote": "11111111",
+      "observed": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5024243888774711,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5024243888774711,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ]
+    },
+    "omitted": {
+      "hash": "de58567faae464958d7f41aa7c94880014fbc1d793664d54570c18e38fc82929",
+      "output": "CRM → ERP: no se pudo asignar la Hermann al expediente 829.\nExpediente 829 | LuzVerde solicitó acceso desde su cuenta de ventas.",
+      "line": "73824a8a2b3291c875608232d36ca19fc691073417481a512b0d181cbfcddad3",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.520509450998271
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.520509450998271
+        }
+      ]
+    },
+    "originalSeed": {
+      "hash": "7e73e24cb9fc024ed67f61b7ec7b4b2629457e7f9aa222fbe8f67701d752bb98",
+      "output": "CRM → ERP: no se pudo asignar la Predovic - WizaDenesik, Renner and Wisoky al expediente 829.\nExpediente 829 | LuzVerde solicitó acceso desde su cuenta de ventas.",
+      "line": "73824a8a2b3291c875608232d36ca19fc691073417481a512b0d181cbfcddad3",
+      "remote": "00000000",
+      "observed": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5024243888774711,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ],
+      "selected": [
+        {
+          "start": 43,
+          "end": 53,
+          "score": 0.5024243888774711,
+          "type": "org",
+          "detector": "org",
+          "text": "Luz Verde»",
+          "source": "semantic"
+        }
+      ]
+    },
+    "shorterSeed": {
+      "hash": "d19028b35675f4311b5128e7d93cc56a9f914e50efb4ca13f2dd2d0e2efb2c0b",
+      "output": "CRM → ERP: no se pudo asignar la Hermann al expediente 829.\nExpediente 829 | Ryan solicitó acceso desde su cuenta de ventas.",
+      "line": "f358bbbcfb6947cade0f483d65ca0bb9bcabe4b06da857b354c645e288719095",
+      "remote": "11111111",
+      "observed": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.520509450998271
+        }
+      ],
+      "selected": [
+        {
+          "start": 33,
+          "end": 53,
+          "text": "etiqueta «Luz Verde»",
+          "type": "org",
+          "detector": "org",
+          "source": "semantic",
+          "score": 0.520509450998271
+        }
+      ]
+    }
+  }
+]
