@@ -10,10 +10,11 @@ import { panel, expand } from "../scripts/studies/transfer/incidents.ts";
 import { open, readPanel, render } from "../scripts/edition2/panel/input.ts";
 import { verifyEdits } from "../scripts/edition2/application.ts";
 import { digest } from "../scripts/climb/score.ts";
+import { revisionSuites } from "../scripts/studies/revision/worker-inputs.ts";
 
 const [dir, mode] = process.argv.slice(2);
 assert(dir);
-assert(!mode || mode === "raw");
+assert(!mode || mode === "raw" || mode === "revision" || mode === "substitutions");
 const files = readdirSync("dist/assets").filter((f) => /^detect\.worker-.*\.js$/.test(f));
 assert.equal(files.length, 1);
 const worker = "assets/" + files[0]!;
@@ -24,13 +25,16 @@ const inputs = Array.from({ length: 32 }, (_, index) => {
   const input = invoice.input.replaceAll(open, () => (index & (1 << bit--) ? "\x1b[35;1m" : open));
   return { input };
 });
-const suites = mode
-  ? [{ name: "raw", rows: raw().flat() }]
-  : [
-      { name: "invoice", rows: inputs },
-      ...programs.map((name) => ({ name, rows: emissions(name).flat() })),
-      { name: "gliner", rows: panel().flatMap(expand) },
-    ];
+const suites =
+  mode === "revision" || mode === "substitutions"
+    ? revisionSuites().filter((s) => mode === "revision" || s.name === mode)
+    : mode
+      ? [{ name: "raw", rows: raw().flat() }]
+      : [
+          { name: "invoice", rows: inputs },
+          ...programs.map((name) => ({ name, rows: emissions(name).flat() })),
+          { name: "gliner", rows: panel().flatMap(expand) },
+        ];
 const scratch = mkdtempDisposableSync(join(tmpdir(), "leshy-transfer-"));
 try {
   const app = await _electron.launch({

@@ -1,0 +1,848 @@
+[
+  {
+    "id": "a11-punctuation",
+    "track": "aligned",
+    "j": 0,
+    "input": "Import z arkusza, komórka \u001b[1;35mC17\u001b[0m zawiera „\u001b[1;35mŁucja Wrzosiecka\u001b[0m”. Po \u001b[1;35mbulk_create\u001b[0m w kolumnie nazwiska jest NULL.",
+    "marks": [
+      {
+        "id": "a11/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 57,
+        "end": 73
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "address",
+          "type": "address",
+          "score": 0.27299310054003356
+        },
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5694755914962721
+        },
+        {
+          "start": 87,
+          "end": 101,
+          "detector": "address",
+          "type": "address",
+          "score": 0.25014430452697006
+        }
+      ],
+      [
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6065082348951704
+        },
+        {
+          "start": 88,
+          "end": 101,
+          "detector": "address",
+          "type": "address",
+          "score": 0.27735180466541925
+        }
+      ],
+      [
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5728899300479501
+        }
+      ],
+      [
+        {
+          "start": 55,
+          "end": 62,
+          "detector": "address",
+          "type": "address",
+          "score": 0.27148250278835917
+        },
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5511265719658968
+        },
+        {
+          "start": 88,
+          "end": 101,
+          "detector": "address",
+          "type": "address",
+          "score": 0.27895706362603523
+        }
+      ]
+    ]
+  },
+  {
+    "id": "b10-name",
+    "track": "original",
+    "j": 0,
+    "input": "Beim Speichern der Kundin \u001b[1;35mMira Westfeld\u001b[0m wirft \u001b[1;35mEntityManager.flush()\u001b[0m eine \u001b[1;35mOptimisticLockException\u001b[0m. Version ist noch 0.",
+    "marks": [
+      {
+        "id": "b10/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 33,
+        "end": 46
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "person",
+          "type": "person",
+          "score": 0.45093374785851276
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5090070335849857
+        },
+        {
+          "start": 90,
+          "end": 94,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4373976682782564
+        },
+        {
+          "start": 139,
+          "end": 149,
+          "detector": "org",
+          "type": "org",
+          "score": 0.390563773972779
+        }
+      ],
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4422978818783146
+        },
+        {
+          "start": 29,
+          "end": 37,
+          "detector": "address",
+          "type": "address",
+          "score": 0.3783282441522297
+        },
+        {
+          "start": 58,
+          "end": 59,
+          "detector": "org",
+          "type": "org",
+          "score": 0.37280047550791906
+        },
+        {
+          "start": 90,
+          "end": 94,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5474315166859611
+        },
+        {
+          "start": 143,
+          "end": 149,
+          "detector": "address",
+          "type": "address",
+          "score": 0.3816268404217695
+        }
+      ],
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "person",
+          "type": "person",
+          "score": 0.47183362795998235
+        },
+        {
+          "start": 30,
+          "end": 37,
+          "detector": "org",
+          "type": "org",
+          "score": 0.3838837351980888
+        },
+        {
+          "start": 90,
+          "end": 94,
+          "detector": "org",
+          "type": "org",
+          "score": 0.3549614098169003
+        },
+        {
+          "start": 139,
+          "end": 149,
+          "detector": "org",
+          "type": "org",
+          "score": 0.39623627237367925
+        }
+      ],
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "address",
+          "type": "address",
+          "score": 0.45860477157225976
+        },
+        {
+          "start": 30,
+          "end": 37,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6283703707712724
+        },
+        {
+          "start": 58,
+          "end": 59,
+          "detector": "org",
+          "type": "org",
+          "score": 0.46304361457702314
+        },
+        {
+          "start": 90,
+          "end": 94,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5893260000573849
+        },
+        {
+          "start": 139,
+          "end": 149,
+          "detector": "org",
+          "type": "org",
+          "score": 0.3865838668671775
+        }
+      ]
+    ]
+  },
+  {
+    "id": "b10-name",
+    "track": "aligned",
+    "j": 0,
+    "input": "Beim Speichern der Kundin \u001b[1;35mMira Westfeld\u001b[0m wirft \u001b[1;35mEntityManager.flush()\u001b[0m eine \u001b[1;35mOptimisticLockException\u001b[0m. Version ist noch 0.",
+    "marks": [
+      {
+        "id": "b10/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 33,
+        "end": 46
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "person",
+          "type": "person",
+          "score": 0.45093374785851276
+        },
+        {
+          "start": 30,
+          "end": 46,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5090070335849857
+        },
+        {
+          "start": 99,
+          "end": 125,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4373976682782564
+        }
+      ],
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4422978818783146
+        },
+        {
+          "start": 30,
+          "end": 46,
+          "detector": "address",
+          "type": "address",
+          "score": 0.3783282441522297
+        },
+        {
+          "start": 62,
+          "end": 77,
+          "detector": "org",
+          "type": "org",
+          "score": 0.37280047550791906
+        },
+        {
+          "start": 100,
+          "end": 125,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5474315166859611
+        }
+      ],
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "person",
+          "type": "person",
+          "score": 0.47183362795998235
+        },
+        {
+          "start": 31,
+          "end": 46,
+          "detector": "org",
+          "type": "org",
+          "score": 0.3838837351980888
+        },
+        {
+          "start": 99,
+          "end": 125,
+          "detector": "org",
+          "type": "org",
+          "score": 0.3549614098169003
+        }
+      ],
+      [
+        {
+          "start": 19,
+          "end": 25,
+          "detector": "address",
+          "type": "address",
+          "score": 0.45860477157225976
+        },
+        {
+          "start": 31,
+          "end": 46,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6283703707712724
+        },
+        {
+          "start": 62,
+          "end": 77,
+          "detector": "org",
+          "type": "org",
+          "score": 0.46304361457702314
+        },
+        {
+          "start": 100,
+          "end": 125,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5893260000573849
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a31-name",
+    "track": "original",
+    "j": 0,
+    "input": "Kurier odrzuca zlecenie do \u001b[1;35mWikliny Serwis\u001b[0m, \u001b[1;35mul. Szumiących Łąk 42, 87-162 Lnianogród\u001b[0m. API zwraca \u001b[1;35mINVALID_DISTRICT\u001b[0m.",
+    "marks": [
+      {
+        "id": "a31/positive/0",
+        "role": "org",
+        "group": "o1",
+        "ambiguous": false,
+        "start": 34,
+        "end": 48
+      },
+      {
+        "id": "a31/positive/1",
+        "role": "address",
+        "group": "a1",
+        "ambiguous": false,
+        "start": 61,
+        "end": 101
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4464859728441244
+        },
+        {
+          "start": 30,
+          "end": 41,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4304273924242295
+        },
+        {
+          "start": 57,
+          "end": 58,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5991196819161237
+        },
+        {
+          "start": 76,
+          "end": 79,
+          "detector": "address",
+          "type": "address",
+          "score": 0.26575449468618323
+        },
+        {
+          "start": 80,
+          "end": 82,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5830247530597376
+        },
+        {
+          "start": 101,
+          "end": 102,
+          "detector": "org",
+          "type": "org",
+          "score": 0.549739886004655
+        },
+        {
+          "start": 111,
+          "end": 117,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2545215212881064
+        },
+        {
+          "start": 122,
+          "end": 145,
+          "detector": "address",
+          "type": "address",
+          "score": 0.47410538060458324
+        }
+      ],
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4364978586942366
+        },
+        {
+          "start": 30,
+          "end": 41,
+          "detector": "address",
+          "type": "address",
+          "score": 0.47031319521339066
+        },
+        {
+          "start": 57,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6226986862989558
+        },
+        {
+          "start": 80,
+          "end": 82,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5720876580229983
+        },
+        {
+          "start": 101,
+          "end": 102,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5622382710495046
+        },
+        {
+          "start": 111,
+          "end": 117,
+          "detector": "address",
+          "type": "address",
+          "score": 0.25162074138304535
+        },
+        {
+          "start": 123,
+          "end": 145,
+          "detector": "address",
+          "type": "address",
+          "score": 0.4656559564561744
+        }
+      ],
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4424842063496691
+        },
+        {
+          "start": 31,
+          "end": 41,
+          "detector": "address",
+          "type": "address",
+          "score": 0.42814506183893053
+        },
+        {
+          "start": 58,
+          "end": 59,
+          "detector": "address",
+          "type": "address",
+          "score": 0.6400029726519162
+        },
+        {
+          "start": 76,
+          "end": 79,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2738554637272964
+        },
+        {
+          "start": 80,
+          "end": 82,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5879903167118752
+        },
+        {
+          "start": 101,
+          "end": 102,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5915404164825795
+        },
+        {
+          "start": 122,
+          "end": 141,
+          "detector": "address",
+          "type": "address",
+          "score": 0.3539270643751043
+        },
+        {
+          "start": 142,
+          "end": 145,
+          "detector": "address",
+          "type": "address",
+          "score": 0.43078028676291585
+        }
+      ],
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4001075392136425
+        },
+        {
+          "start": 31,
+          "end": 41,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4114718309386526
+        },
+        {
+          "start": 58,
+          "end": 59,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5891888492464105
+        },
+        {
+          "start": 80,
+          "end": 82,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5626954172333598
+        },
+        {
+          "start": 101,
+          "end": 102,
+          "detector": "org",
+          "type": "org",
+          "score": 0.566802071190591
+        },
+        {
+          "start": 111,
+          "end": 117,
+          "detector": "address",
+          "type": "address",
+          "score": 0.27962061549832534
+        },
+        {
+          "start": 123,
+          "end": 143,
+          "detector": "address",
+          "type": "address",
+          "score": 0.4348688037866087
+        },
+        {
+          "start": 145,
+          "end": 146,
+          "detector": "address",
+          "type": "address",
+          "score": 0.33084573991867156
+        }
+      ]
+    ]
+  },
+  {
+    "id": "a31-name",
+    "track": "aligned",
+    "j": 0,
+    "input": "Kurier odrzuca zlecenie do \u001b[1;35mWikliny Serwis\u001b[0m, \u001b[1;35mul. Szumiących Łąk 42, 87-162 Lnianogród\u001b[0m. API zwraca \u001b[1;35mINVALID_DISTRICT\u001b[0m.",
+    "marks": [
+      {
+        "id": "a31/positive/0",
+        "role": "org",
+        "group": "o1",
+        "ambiguous": false,
+        "start": 34,
+        "end": 48
+      },
+      {
+        "id": "a31/positive/1",
+        "role": "address",
+        "group": "a1",
+        "ambiguous": false,
+        "start": 61,
+        "end": 101
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4464859728441244
+        },
+        {
+          "start": 31,
+          "end": 48,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4304273924242295
+        },
+        {
+          "start": 65,
+          "end": 75,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5991196819161237
+        },
+        {
+          "start": 76,
+          "end": 79,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5765591892713556
+        },
+        {
+          "start": 84,
+          "end": 90,
+          "detector": "address",
+          "type": "address",
+          "score": 0.26575449468618323
+        },
+        {
+          "start": 91,
+          "end": 101,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5830247530597376
+        },
+        {
+          "start": 107,
+          "end": 110,
+          "detector": "org",
+          "type": "org",
+          "score": 0.549739886004655
+        },
+        {
+          "start": 122,
+          "end": 141,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2545215212881064
+        }
+      ],
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4364978586942366
+        },
+        {
+          "start": 31,
+          "end": 48,
+          "detector": "address",
+          "type": "address",
+          "score": 0.47031319521339066
+        },
+        {
+          "start": 65,
+          "end": 79,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6226986862989558
+        },
+        {
+          "start": 91,
+          "end": 101,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5720876580229983
+        },
+        {
+          "start": 107,
+          "end": 110,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5622382710495046
+        },
+        {
+          "start": 123,
+          "end": 141,
+          "detector": "address",
+          "type": "address",
+          "score": 0.25162074138304535
+        }
+      ],
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4424842063496691
+        },
+        {
+          "start": 32,
+          "end": 48,
+          "detector": "address",
+          "type": "address",
+          "score": 0.42814506183893053
+        },
+        {
+          "start": 65,
+          "end": 75,
+          "detector": "address",
+          "type": "address",
+          "score": 0.6400029726519162
+        },
+        {
+          "start": 76,
+          "end": 79,
+          "detector": "address",
+          "type": "address",
+          "score": 0.6059913356465565
+        },
+        {
+          "start": 84,
+          "end": 90,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2738554637272964
+        },
+        {
+          "start": 91,
+          "end": 101,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5879903167118752
+        },
+        {
+          "start": 107,
+          "end": 110,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5915404164825795
+        }
+      ],
+      [
+        {
+          "start": 0,
+          "end": 6,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4001075392136425
+        },
+        {
+          "start": 32,
+          "end": 48,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4114718309386526
+        },
+        {
+          "start": 65,
+          "end": 75,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5891888492464105
+        },
+        {
+          "start": 76,
+          "end": 79,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5621740325331679
+        },
+        {
+          "start": 91,
+          "end": 101,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5626954172333598
+        },
+        {
+          "start": 107,
+          "end": 110,
+          "detector": "org",
+          "type": "org",
+          "score": 0.566802071190591
+        },
+        {
+          "start": 123,
+          "end": 141,
+          "detector": "address",
+          "type": "address",
+          "score": 0.27962061549832534
+        }
+      ]
+    ]
+  }
+]

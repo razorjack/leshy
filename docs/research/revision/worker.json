@@ -1,0 +1,67 @@
+[
+  {
+    "name": "public",
+    "version": "0.9.2",
+    "inputs": "a7f0071b2fe8cedfbabd6f6394a70f48f9c0e8a32661742d065753d3dee0b8db",
+    "outputs": "04bf80482d20813aed41906ab47045b4f0aa5747f19e584f61dc8e31c862e228",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 960,
+    "differences": []
+  },
+  {
+    "name": "reset",
+    "version": "0.9.2",
+    "inputs": "e848cb6e0a27a00af066abaa55b89db8459c5a74180492f4169dcaafbe5d297a",
+    "outputs": "066474c739425a70fa4f60ac73cb5cddced7bb38e2cde5be6d52ef0bf4276068",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 960,
+    "differences": []
+  },
+  {
+    "name": "old",
+    "version": "0.9.2",
+    "inputs": "711231a059608ed722ac8a71c222c0c308e0e5822fe06859b26b272e93f4ce3a",
+    "outputs": "3db99f96583e042be17511c5656ae877ad5dc25b38e719083b6f966b1585699a",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 384,
+    "differences": []
+  },
+  {
+    "name": "new",
+    "version": "0.9.2",
+    "inputs": "2536c2244dcc82289576032281d84c2a042826d13af90f387f106386e8d2c4b4",
+    "outputs": "31a48489e5c37252b2af465bb3ab6edfb8a8f89d5c80abf81a0c131653353a8d",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 3072,
+    "differences": []
+  },
+  {
+    "name": "substitutions",
+    "version": "0.9.2",
+    "inputs": "060edc1cc2170468f15136f03ee9d3af5dea3236a38d6d14ab28f80d91519c1a",
+    "outputs": "6e023fbf2fd320d881fee11be31fd49be29033d804185b366275d84fa8653c16",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 96,
+    "differences": []
+  }
+]
