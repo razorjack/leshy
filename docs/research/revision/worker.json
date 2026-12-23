@@ -63,5 +63,18 @@
     },
     "count": 96,
     "differences": []
+  },
+  {
+    "name": "sites",
+    "version": "0.9.2",
+    "inputs": "d0a50243d1586220cce74d35ed297d38de7cc3228940abdc6e817c56aad68b72",
+    "outputs": "d2afa9c285a6bc262618240d675d4806515684291b9adcb8911f30d0d4f189f9",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    },
+    "count": 262,
+    "differences": []
   }
 ]

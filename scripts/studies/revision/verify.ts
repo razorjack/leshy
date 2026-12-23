@@ -8,7 +8,7 @@ import { mask } from "../transfer/incidents.ts";
 import { resolveBudget, save } from "../budget-replay.ts";
 import { capture } from "./capture.ts";
 import { application } from "./public.ts";
-import { revisionSuites } from "./worker-inputs.ts";
+import { multisite, revisionSuites } from "./worker-inputs.ts";
 import { json } from "./tables.ts";
 
 const [dir, file, out] = process.argv.slice(2);
@@ -33,10 +33,14 @@ for (const { name, rows } of revisionSuites()) {
   assert.equal(worker.outputs, digest(results));
   assert.equal(results.length, rows.length);
   if (name === "reset") assert.equal(altered.corpus, digest(rows));
+  const load = (suite: string) => capture(dir + "/" + suite + ".json", suite);
   const crossed =
-    name === "old" || name === "new" || name === "substitutions"
-      ? capture(dir + "/" + name + ".json", name).flatMap((group) => group.slice(0, 4))
-      : null;
+    name === "sites"
+      ? multisite.flatMap((suite) => load(suite).flatMap((group) => group.slice(4)))
+      : name === "public" || name === "reset"
+        ? null
+        : load(name).flatMap((group) => group.slice(0, 4));
+  if (crossed) assert.equal(crossed.length, rows.length);
   const differences = [];
   for (const [index, row] of rows.entries()) {
     const value = results[index]!;

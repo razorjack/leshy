@@ -75,15 +75,20 @@ for (const suite of ["old", "new", "substitutions"]) {
   const fresh = scenarios(suite);
   for (let i = 0; i < fresh.length; i += 96) {
     const cases = fresh.slice(i, i + 96);
-    const requests = cases.flatMap(({ row }) => settings(row).cells);
+    const groups = cases.map(({ row }) => {
+      const { cells, singles } = settings(row);
+      return [...cells, ...singles.flat()];
+    });
+    const requests = groups.flat();
     const result = display(requests);
     let position = 0;
-    for (const { row } of cases) {
+    for (const [j, { row }] of cases.entries()) {
       const n = row.input.split("\n").length;
       const a = result.slice(position, position + n);
-      for (let k = 1; k < 4; k++)
+      const count = groups[j]!.length;
+      for (let k = 1; k < count; k++)
         assert.deepEqual(a, result.slice(position + k * n, position + (k + 1) * n));
-      position += 4 * n;
+      position += count * n;
     }
     assert.equal(position, result.length);
     screens.push({ suite, offset: i, documents: requests.length, screen: digest(result) });

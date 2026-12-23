@@ -1144,8 +1144,8 @@
     {
       "suite": "old",
       "offset": 0,
-      "documents": 384,
-      "screen": "48bb6ccc2cc9aa7e73bc8377f465c9bf6e9a73179ec51dfd12fc38405192d719"
+      "documents": 598,
+      "screen": "f518ee86ae59f669fffbe153e21161fe40e1573c0c852673ac5a174f60d1ed90"
     },
     {
       "suite": "new",
@@ -1198,8 +1198,8 @@
     {
       "suite": "substitutions",
       "offset": 0,
-      "documents": 96,
-      "screen": "7b19da70f5c1dcf6e0e63f85dce6e4dde0e1914abbfaca8f2147b3269985d682"
+      "documents": 144,
+      "screen": "07c438fbce3b3938431a1d419ad59a80042f71afc4711cad279af58d0b3162ad"
     }
   ]
 }

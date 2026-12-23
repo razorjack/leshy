@@ -14,7 +14,7 @@ import { revisionSuites } from "../scripts/studies/revision/worker-inputs.ts";
 
 const [dir, mode] = process.argv.slice(2);
 assert(dir);
-assert(!mode || mode === "raw" || mode === "revision" || mode === "substitutions");
+assert(!mode || mode === "raw" || mode === "revision" || mode === "sites");
 const files = readdirSync("dist/assets").filter((f) => /^detect\.worker-.*\.js$/.test(f));
 assert.equal(files.length, 1);
 const worker = "assets/" + files[0]!;
@@ -26,7 +26,7 @@ const inputs = Array.from({ length: 32 }, (_, index) => {
   return { input };
 });
 const suites =
-  mode === "revision" || mode === "substitutions"
+  mode === "revision" || mode === "sites"
     ? revisionSuites().filter((s) => mode === "revision" || s.name === mode)
     : mode
       ? [{ name: "raw", rows: raw().flat() }]
