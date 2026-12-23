@@ -52,3 +52,17 @@ The [previous reproduction guide](../transfer/README.md) defines the
 input captures. Reuse them only for identical inputs after verifying
 hashes. New inputs get new inference. Preserve nulls and document
 deviations here or alongside the results.
+
+## Extension after the first terminal checks
+
+The original 51 detached prefixes exclude two cases where the fake
+starts with K. The erase instruction then looks intact even though an
+edit consumed its last byte. Count source intersections independently
+of the output. Repeat the 384 grep records with salts
+`revision-grep-01` through `revision-grep-32`, plus `leshy-v1` for
+reproduction. Hold detections fixed and check all final ranges and
+types. Report distinct generated strings, how many start with K or S,
+and how often the command comparison overlooks a split. Group by the
+replaced text and replacement type. Do not execute arbitrary generated
+sequences. The existing display probe tests specific archived strings
+only. This extension tests the spelling dependency, not emulator support.
