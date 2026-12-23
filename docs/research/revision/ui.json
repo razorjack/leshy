@@ -1,0 +1,16 @@
+[
+  {
+    "control": "text",
+    "changed": true,
+    "duplicate": true,
+    "copied": true,
+    "undo": true
+  },
+  {
+    "control": "table",
+    "changed": true,
+    "duplicate": true,
+    "copied": true,
+    "undo": true
+  }
+]

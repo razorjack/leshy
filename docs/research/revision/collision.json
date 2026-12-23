@@ -1,0 +1,42 @@
+[
+  {
+    "salt": "leshy-v1",
+    "input": "first_name=River\nfirst_name=Chadrick",
+    "target": "Chadrick",
+    "forced": true,
+    "before": "first_name=Bruce\nfirst_name=Kristi",
+    "kept": "first_name=Chadrick\nfirst_name=Chadrick",
+    "late": "first_name=Chadrick\nfirst_name=Chadrick",
+    "overlay": "first_name=Bruce\nfirst_name=Chadrick"
+  },
+  {
+    "salt": "leshy-v1",
+    "input": "first_name=River\nfirst_name=Meadow",
+    "target": "Chadrick",
+    "forced": false,
+    "before": "first_name=Chadrick\nfirst_name=Virgil",
+    "kept": "first_name=Chadrick\nfirst_name=Meadow",
+    "late": "first_name=Chadrick\nfirst_name=Meadow",
+    "overlay": "first_name=Chadrick\nfirst_name=Meadow"
+  },
+  {
+    "salt": "independent-transfer-second-seed",
+    "input": "first_name=River\nfirst_name=Jasmin",
+    "target": "Jasmin",
+    "forced": true,
+    "before": "first_name=Ebba\nfirst_name=Harriet",
+    "kept": "first_name=Jasmin\nfirst_name=Jasmin",
+    "late": "first_name=Jasmin\nfirst_name=Jasmin",
+    "overlay": "first_name=Ebba\nfirst_name=Jasmin"
+  },
+  {
+    "salt": "independent-transfer-second-seed",
+    "input": "first_name=River\nfirst_name=Meadow",
+    "target": "Jasmin",
+    "forced": false,
+    "before": "first_name=Jasmin\nfirst_name=Kendrick",
+    "kept": "first_name=Jasmin\nfirst_name=Meadow",
+    "late": "first_name=Jasmin\nfirst_name=Meadow",
+    "overlay": "first_name=Jasmin\nfirst_name=Meadow"
+  }
+]
