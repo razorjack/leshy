@@ -2,7 +2,7 @@
 
 _A controlled study of corrections in a local redactor_
 
-_Working draft v0.2 · December 22, 2026 · Unpublished_
+_Working draft v0.3 · December 23, 2026 · Unpublished_
 
 ## Abstract
 
@@ -11,15 +11,17 @@ for a name and a reviewer corrects it. In 48 synthetic cases designed
 to put technical labels and personal references in conflict, removing
 one model prediction exposed a name on another line in nine cases.
 In seven cases, applying Keep in the Leshy Desktop worker exposed a
-**different spelling** on the other line. Supplying the original match
-only to the code that finds repeats restored the other line's protection
-while honoring the correction.
+**different spelling** on the other line. In all eleven affected
+documents, supplying the original match only to the code that finds
+repeats restored the entire scrubbed line while honoring the correction.
 
 We found no such losses in 103 technical corrections on a broader
 benchmark. None of those selections shared even one word or number
 with a scored sensitive mention. We also checked whether Keep restored
 the selection itself. In 16 of 1,333 possible actions on that benchmark,
 the interface listed the value as kept but the output did not change.
+Even a correction that preserves every other replacement range can
+change which people appear to share a name.
 
 ## The correction
 
@@ -162,6 +164,25 @@ in the first generator, where [20 Newmean trials](../repeat-evidence/README.md#s
 lost different sets of positions. That distinction is easy to miss if
 the test asks only whether something went wrong.
 
+### Can removing evidence improve protection?
+
+Yes. The distinction matters because a loss after deletion is consistent
+with a simple rule that more evidence always helps. To disprove that
+rule we need a **gain** after deletion.
+
+We found [four such gains](../revision/gains.json) with Newmean, from
+two source cases. In one, a calendar showed the holiday `May Day`.
+A separate line said `Day changed Maybe to Going.` Leshy left the
+person's name visible. Deleting the prediction on `May` shortened
+the match passed to repeat detection from `May Day` to `Day`. That
+was enough to hide the name on the second line.
+
+Simply withholding the old match did nothing in all four trials.
+Supplying the shorter match without deleting the prediction reproduced
+each gain. Returning the old match after deletion erased each gain.
+Two cases are enough to show why neither direction of change can be
+assumed. They tell us little about how often either one occurs.
+
 ## What happens when someone clicks Keep?
 
 A developer deleting a proposal and someone clicking Keep can affect
@@ -232,8 +253,17 @@ Withholding the evidence while still replacing the technical label
 reproduced the exact other line seen after Keep. Giving it back while
 Keep remained active restored the entire earlier scrubbed line, down
 to the same fakes. This worked in both directions for all eleven trials.
-The other 244 different-spelling trials kept the same reference line
-throughout.
+In the other 244 different-spelling trials, the annotated reference
+kept the same coverage. **One of those lines still changed.** The
+person `AugustFreitag` remained `Myra`. A separate occurrence of
+`Freitag`, German for Friday, changed from `Pfeffer` to `Mayer`.
+A test of the person's name alone would miss the change to the day.
+
+We checked [all four line hashes](../revision/lines.csv) per request.
+Passing each run its own evidence again left every output unchanged.
+In 124 trials we could also withhold a match outside both the selection
+and the reference. None changed the reference's coverage. Three changed
+other text on its line.
 
 The identical spellings provide a useful check on this explanation.
 Withholding evidence alone exposed ten of those 92 references. Giving
@@ -277,7 +307,7 @@ on the other line. A local correction revealed no additional reference
 there. This experiment assumes the input has not changed. We have
 not tested how a selection should follow an edited document.
 
-There is a deeper limitation. A visible `Ivy Bridge` can still tell
+There is a further limitation. A visible `Ivy Bridge` can still tell
 a reader something about the handle `Bridge`. In the baseline output
 the fake surname also linked the two. Replacing the right characters
 does not establish that the reader cannot infer the original.
@@ -357,7 +387,51 @@ complete text equaled the selection restored the selected group and
 preserved every other range, type and fake. But that new definition
 leaves a longer replacement alone even if it contains the chosen words.
 It would also restore both exact matches in the button example.
-The scope of the correction needs an explicit product decision.
+These results depend on the input. Two further checks changed how
+we would design the correction.
+
+### A formatting command can decide whether Keep works
+
+On a clean log, Leshy replaced `sn HEAD` in `git shortlog -sn HEAD`.
+Keep left the fake in place. We appended a terminal style reset after
+the last character and replayed the same predictions. This time the
+selected text came back.
+
+The [styled path](../../../src/core/detect/terminal.ts) checks for an
+exact match against Keep again after it maps the replacements back to
+the source. The plain path skips this last check. On the original
+inputs, forcing that check on restored all 18 incomplete selections.
+It left both losses outside the selected groups on the benchmark and
+all eleven losses on different spellings in the collision study.
+We [repeated the comparison](../revision/corrections.md#the-trailing-reset)
+with fresh inference. In six of the 18 cases the starting ranges
+changed, so those comparisons could no longer isolate the final check.
+
+### A stable range can acquire the wrong name
+
+Leshy tries to avoid generating a fake equal to a value it is replacing.
+Removing a replacement before generation changes that list. We built a
+[deliberate collision](../revision/collision.json) by taking the fake
+for `River` in isolation and using it as a second person's name.
+With a fixed test salt, the rules alone produced the following results.
+
+| Input                 | Before Keep         | Keep the second name  | Restore only its output text |
+| --------------------- | ------------------- | --------------------- | ---------------------------- |
+| `first_name=River`    | `first_name=Bruce`  | `first_name=Chadrick` | `first_name=Bruce`           |
+| `first_name=Chadrick` | `first_name=Kristi` | `first_name=Chadrick` | `first_name=Chadrick`        |
+
+Once we kept the second name, `Chadrick` became available as a fake
+for the first. Even removing just the final selected replacement before
+generation produced the duplicate. Restoring the second name in a copy
+of the **already generated** output left `Bruce` alone. The three
+corrections covered exactly the same source positions.
+
+We repeated the construction through [both desktop controls](../revision/ui.json)
+using the app's own generated name. The duplicate reached the text
+passed to Copy. Undo restored the previous output. This is a constructed
+example of a false link, with no estimate of its frequency. An interface
+that previews only newly visible positions would have nothing to say
+about the first person.
 
 ## Implications for evaluation
 
@@ -376,6 +450,10 @@ consider how removing false positives can also remove correct extractions.
 Here a reviewer can trigger that dependency by correcting one label.
 We can reverse the effect on a differently spelled reference while
 leaving the correction in place.
+[Peterson (2026)](https://knowledge.uchicago.edu/records/mss0n-a4g37)
+studies how researchers review redactions in unstructured text. Our
+experiments test what the software changes. We have no evidence here
+about what reviewers notice.
 [Xie et al. (2021)](https://aclanthology.org/2021.acl-long.515/)
 study individual regressions during model updates. We held the model
 fixed and varied one piece of evidence inside a single document.
@@ -395,4 +473,5 @@ all need to be present for this particular regression to show up.
 
 [Original study](../repeat-evidence/README.md) ·
 [Independent cases, controls and interventions](../transfer/corrections.md) ·
-[Reproduction and worker verification](../transfer/README.md)
+[Reproduction and worker verification](../transfer/README.md) ·
+[Follow-up experiments and limitations](../revision/corrections.md)

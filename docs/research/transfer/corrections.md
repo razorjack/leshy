@@ -148,8 +148,10 @@ the earlier hashes.
 
 In the 11 different-spelling losses, withholding this evidence alone
 reproduced the exact other line seen with Keep. Supplying it while
-Keep stayed active restored the entire original scrubbed line. For
-the other 244 nonidentical requests the line stayed the same throughout.
+Keep stayed active restored the entire original scrubbed line. In
+the other 244 nonidentical requests the **target mask** stayed the same.
+We initially reported that the whole line was unchanged. [Line hashes](../revision/lines.csv)
+show one exception at index 610, where the fake for Friday changed.
 Across all 347 [exchanges](exchange.csv), the selected label's coverage
 followed the Keep setting. Withholding alone exposed ten of 92 identical
 references. Returning evidence under Keep left all 92 identical references

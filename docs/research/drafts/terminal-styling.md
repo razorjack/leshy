@@ -2,7 +2,7 @@
 
 _How the formatting of an event on one line changed what a local redactor did to a name on the next_
 
-_Working draft v0.2 · December 22, 2026 · Unpublished_
+_Working draft v0.3 · December 23, 2026 · Unpublished_
 
 ## Abstract
 
@@ -16,12 +16,14 @@ only the formatting on technical terms improved coverage on two
 sensitive mentions elsewhere.
 
 The same swap on JSON keys colored by jq or grep changed **no**
-sensitive coverage in the desktop pipeline. Yet it changed which
-records parsed as JSON. In a separate check, a replacement completed
-a terminal command that scrolled a preceding line. We trace these
-effects through model predictions, source offsets and the programs
-that interpret the output. How often these failures occur in real
-logs remains unknown.
+sensitive coverage in the desktop pipeline. Yet thirteen jq records
+changed from valid JSON to invalid or vice versa. A separate failure
+in grep output let the first letter of a fake company name complete
+a terminal instruction that scrolled a preceding line. The particular
+instruction depended on the generated name. We test three properties
+separately throughout this study. Do the inputs display alike? Does
+the redactor cover the same characters? Can a program still use the
+result?
 
 ## A name becomes a street address
 
@@ -130,6 +132,14 @@ neighboring commands.
 | AAAAA | Organization, 0.428                 | Name visible     |
 | BAAAA | Address, 0.387 and 0.426            | One fake address |
 
+Why did the organization disappear while the addresses survived?
+The [recorded stages](../revision/terminal.md#inside-the-invoice)
+show the organization reached the filter for weak guesses without a
+strong neighbor. It needed 0.50. The two adjacent address proposals merged first.
+The merged span retained the higher score, 0.426, enough to clear
+the address threshold of 0.40. The application can therefore accept
+the lower of two scores for different types.
+
 We replayed the proposal list from each of the 32 inputs on the same
 all-A text. The name's coverage always followed the proposal list.
 Then we returned to each input and kept only the proposals touching
@@ -160,10 +170,12 @@ invoice.created payer=Renner
 invoice.voided payer=Renner by=Trevor Swift
 ```
 
-All 32 orders now yielded a person replacement. This explains why
-relying on a single striking example would be risky. The alternate
-lookup stabilized this invoice. On the full panel, more mentions
-changed coverage under that lookup than under the original one.
+All 32 orders now gave `Trevor Swift`. Only 26 gave the entire output
+above. In two, the second `Ridgepetal Labs` remained visible even
+though the first became `Renner`. In four, both event names changed
+to `klein.created` and `klein.voided`. The alternate lookup stabilized
+the person's name. The [complete outputs](../revision/invoices.json)
+show what a test of that name alone would miss.
 
 ## The totals hid changes in both directions
 
@@ -190,6 +202,17 @@ six lost one.
 Counting whole misses and alarms alone would have suggested that
 nothing happened.
 
+Even a large difference in whole misses can conceal something stable.
+We compared one highlight around the whole log with highlights around
+individual fields, using order A. Of 65 two-word person mentions,
+**one** was entirely visible with block styling and **53** were
+entirely visible with individual styling. Yet the very same 60 final
+words were completely visible in both versions. All 52 additional
+whole misses lost the protection they still had on the first word.
+We checked this against the [actual desktop ranges](../revision/components.csv).
+The last word is easy to score. Its meaning varies across naming
+conventions.
+
 We then changed just the commands on **technical terms**, leaving
 the sensitive values and their styling untouched. Two desktop masks
 changed. The invoice gained eleven covered letters and a company in
@@ -204,6 +227,47 @@ For the alternate lookup, even fixed proposals produced a different
 mask on a repeated value. The same range could supply different text
 to the code that looks for repeats. The [boundary experiments](../style-order/README.md#why-some-differences-survive-fixed-predictions)
 separate that path from changes to the proposal list.
+
+### When changing both commands hides the effect
+
+Take the name `Łucja Wrzosiecka` in a spreadsheet import. Under the
+alternate lookup, switching the technical highlights alone exposed
+`Łucja`. Switching just the sensitive highlight did the same.
+Switching both hid it again. A test that changed every highlight at
+once would have counted this as a stable result.
+
+We tested all four combinations. We counted a reversal only if
+changing the technical order gained coverage on a position in one
+condition and lost coverage on **that same position** in the other.
+
+| Technical order | Sensitive A             | Sensitive B             |
+| --------------- | ----------------------- | ----------------------- |
+| A               | Both words covered      | Only Wrzosiecka covered |
+| B               | Only Wrzosiecka covered | Both words covered      |
+
+When we switched all technical highlights together, we found this
+reversal in three of the original 139 mentions with the alternate
+lookup and none with Desktop. We then wrote eight new layouts
+and varied the name, language of the keys, punctuation and line order.
+The result repeated in 34 of 768 combinations with the alternate
+lookup, concentrated in four layouts. Desktop had none.
+
+Two smaller tests show how easily we could miss the effect on Desktop.
+In an original German log, `Alva Dornklee` appeared alongside
+`EntityManager.flush()` and `OptimisticLockException`. We tried
+all eight ways to style these three fields. Switching either technical
+highlight on its own reversed the effect on `Alva`. Switching both
+together concealed the reversal. `Dornklee` stayed visible throughout.
+
+In a [targeted follow-up](../revision/terminal.md#changing-both-orders)
+we substituted names of the same length in eight selected incidents.
+Two produced reversals on Desktop. With `Mira Westfeld` only the first
+word was protected when the orders agreed. With `Wikliny Serwis` only
+the first word was protected when they differed. Neither pattern
+survived an additional punctuation change. Holding either prediction
+list fixed across the technical change removed the effect in both
+cases. We would keep both examples as regression tests. We would
+not use them to estimate the frequency of reversals in logs.
 
 ## Letting programs choose the highlights
 
@@ -222,7 +286,11 @@ after stripping the styling, adding five clean alarms and clearing one.
 
 **Style JSON keys.** We put each message into one compact JSON record
 with three keys and asked jq and macOS grep to produce colored output.
-Only the three key commands changed between A and B within each program.
+We configured both programs' colors. Only the three key commands changed
+between A and B within each program. The [jq manual](https://jqlang.org/manual/v1.8/#colors)
+describes the attribute first and the color second. We deliberately
+reversed that convention in B. Neither rendering represents a survey
+of default configurations.
 We [specified this test](../transfer-protocol.md) before running it.
 
 | Desktop input             | Fully covered, A or B | Whole misses, A or B | Changed masks | Clean alarms A → B |
@@ -252,11 +320,11 @@ none, the alternate lookup changed one and Nym changed two. The
 groups. These screens differ in layout, escaping, selection and
 proximity. We cannot use them to infer a distance threshold.
 
-## An output check we almost missed
+## When a fake name becomes a terminal command
 
-The style commands survived every desktop grep test. When we checked
-all terminal instructions, 32 of 192 outputs in A and 33 in B had
-damaged commands. macOS grep also emits `ESC[K`, which erases the rest
+The style commands survived every desktop grep test. When we compared
+complete instruction sequences, 32 of 192 outputs in A and 33 in B
+failed the comparison. macOS grep also emits `ESC[K`, which erases the rest
 of the line. Leshy's [style parser](../../../src/core/detect/terminalStyle.ts)
 deliberately recognizes only styling instructions.
 
@@ -269,11 +337,29 @@ pane, with a known line above it. For comparison, we removed just
 the detached command prefix from a second copy. In five A cases and
 seven B cases the preceding line changed. This happened when we
 interpreted the result in a terminal. The Leshy preview displays text.
-The particular fakes depend on the salt.
+All twelve used the **same** generated company name. A report from
+[mise](https://github.com/jdx/mise/discussions/7789) also describes
+redaction interfering with terminal styling. Here the replacement
+helped form a different instruction.
+
+We [repeated the 384 records with 32 more salts](../revision/terminal.md#the-first-letter-of-a-fake).
+The replacement ranges and types never changed. None of the new fakes
+at a detached prefix began with `S`. We therefore have one concrete
+scroll example repeated across records. We did not interpret the new
+sequences in a terminal.
+
+A more reliable test checks the **source boundary**. Replacements
+touched instructions in 67 records. Two had passed our command
+comparison. In both, Leshy replaced `K` with `KATHLYN`. A parser could
+still read `ESC[K`, leaving `ATHLYN` in the record. Five of the new
+salts also produced fakes beginning with `K` at a split. Even an exact
+match between input and output instructions can miss the edit.
 
 We also tried replacing the erases with carefully placed resets of
-the same length. On these fresh single lines the input displays still
-agreed. Control damage disappeared, even with the original predictions.
+the same length. The 384 input display pairs agreed on fresh lines.
+On lines already filled with dots **all 384 differed**. A reset
+changes styling and leaves the old text to the right in place.
+On the fresh lines control damage disappeared, even with the original predictions.
 But a previously covered mention became a whole miss, and another
 recovered nine positions. Preserving command boundaries and preserving
 sensitive coverage require separate tests.
@@ -301,6 +387,14 @@ Even without changing which letters Leshy covered, swapping A for B
 in the original desktop pipeline made eleven jq records start parsing
 and two stop parsing. A test of coverage alone would have missed all
 thirteen changes.
+
+We also [parsed the results a second way](../revision/parse.csv),
+retaining duplicate keys. We found none. We did find a record in
+order B that passed both parsers with the expected keys and value
+types. A replacement had consumed the backslash in `\n` but left the
+`n` behind. Where a new line beginning `A;` should have started, the
+message now read `…5954nA;`. Checking that a program can read the
+record says little about whether it can still interpret the message.
 
 The plain-input experiment recovered at least some coverage on
 all 98 whole misses in the first row. It also introduced 61 clean
@@ -345,6 +439,10 @@ The method follows the behavioral testing approach of
 showed the value of context across sentences for named entity recognition.
 [Lin et al. (2021)](https://aclanthology.org/2021.emnlp-main.302/)
 tested robustness by changing entities and surrounding language.
+[Yu et al. (2023)](https://arxiv.org/abs/2308.07937) tested whether
+recognizers treat the same entities consistently in similar contexts.
+[Boucher et al. (2022)](https://arxiv.org/abs/2106.09898) showed that
+visually imperceptible encoding changes can affect language models.
 Here the formatting changes leave the displayed words themselves fixed.
 We follow the result through source coordinates, repeat detection and
 replacement, all the way to a terminal interpreting the output.
@@ -357,4 +455,5 @@ and located several paths through the software. We do not know how
 often users paste these sequences or encounter the resulting mistakes.
 
 [Original paired results and reproduction](../style-order/README.md) ·
-[Program runs, interventions and desktop verification](../transfer/README.md)
+[Program runs, interventions and desktop verification](../transfer/README.md) ·
+[Traces, replications and consumer checks](../revision/terminal.md)

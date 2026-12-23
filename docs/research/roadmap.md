@@ -30,7 +30,11 @@ collateral replacements. Neither panel is blind.
 
 1. **Define the scope of Keep.** The [desktop checks](transfer/corrections.md)
    found both ignored corrections and newly exposed references.
-   Compare keeping one occurrence with keeping every exact match.
+   The [fixed-revision comparison](revision/corrections.md) separated
+   keeping one occurrence from keeping every exact match. Removing
+   a final match before generation can change another person's fake.
+   Test an explicit occurrence action with a fixed revision and
+   collision checks against all original values. Invalidate it on edit.
    Show which selected and unrelated ranges would change before export.
    Verify both controls after edits and undo, including repeated text
    under different punctuation and longer matches containing the value.
@@ -119,6 +123,11 @@ abstentions and broken genuine links at the same coverage. Include
 chance collisions, repeated keys and a baseline using context alone.
 If the output adds no information beyond context, report that result.
 This is a research question, with no publication commitment.
+
+The [December 23 collision](revision/corrections.md#what-the-two-panels-missed)
+provides a positive control for a false link. It deliberately chooses
+one name after seeing the other person's fake. Keep such constructed
+collisions separate from unseen pairs sampled before generation.
 
 Use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
 to guide the next longer session. Try spending 40% of the time finding
@@ -246,6 +255,22 @@ These are open questions, not claims of novelty.
   the limits of synthetic data.
 
 ## Completed studies and follow-up questions
+
+### December 23 · Manuscript revisions and output checks
+
+- [Corrections](revision/corrections.md). Eleven reversible losses held.
+  One other line changed despite stable coverage. A final equality check
+  restored all 18 incomplete requests but preserved the collateral
+  losses. Before proposing it for Desktop, test sequential corrections,
+  changed input and export state with both controls.
+- [Terminal styling](revision/terminal.md). Individual highlights
+  revealed a desktop reversal hidden by changing them together. The
+  example that scrolled a preceding line depended on one fake. Next
+  compare a second emulator and wrapped lines on a fixed set of
+  synthetic formatter outputs. Check command intersections in source
+  coordinates even when the parsed output commands look right.
+- [Reproduction and scope](revision/README.md). Both manuscripts are
+  revised working drafts. Decide on each publication separately.
 
 ### December 22 · Two unpublished manuscripts and desktop replication
 

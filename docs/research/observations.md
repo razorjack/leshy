@@ -14,6 +14,44 @@ See the [precision comparison](precision.md), [timestamped logs](timestamped-log
 and [services and commands](service-pairs.md) for combined results, split
 history, remaining regressions and reproduction commands.
 
+## A correction can preserve ranges and still merge two apparent identities
+
+December 23, 2026. Suppressing a final replacement before generating
+fakes agreed with restoring the selected original in a copy of the
+finished output on all 1,333 public and 347 collision actions. But
+Leshy excludes the values it is **still replacing** from the pool of
+possible fakes. A selection can put an original name back in that pool.
+Choose the first person's isolated fake as the second person's original.
+After Keep, both displayed names coincide. We reproduced the effect
+with two research salts and both desktop controls. The construction
+is adaptive. It cannot estimate a rate or prove a reader inferred
+anything. [Traces and reproduction](revision/corrections.md#what-the-two-panels-missed).
+
+On the same panel, appending a terminal reset after the text repaired
+17 of 17 comparable incomplete selections with proposals fixed.
+The styled path enforces exact equality again. On the original
+inputs, forcing that check restored all 18 incomplete selections but
+left every different-spelling loss in the collision study. Test the
+selection, the other edits and the generated names separately.
+[Matched comparisons and exclusions](revision/corrections.md#the-trailing-reset).
+
+## Aggregate styling tests can hide three different failures
+
+December 23, 2026. In the [worker traces](revision/terminal.md),
+changing two technical highlights together hid a reversal visible when
+either changed alone. Changing from block to individual highlights
+increased whole person misses from one to 53, yet the same 60 of 65
+final words were visible. These are paired synthetic examples.
+
+On colored JSON, edits intersected terminal commands in 67 grep
+records even though only 65 failed a comparison of command sequences.
+A fake starting with `K` can complete the very erase command the edit
+cut through. With 32 new salts the same discrepancy occurred for five
+salts. None reproduced the original `S` prefix behind twelve scroll
+examples. We interpreted only the original allowlisted examples in
+tmux. Check the original spans as well as the consuming program, and
+record the initial state. [Controls and reproduction](revision/terminal.md#the-first-letter-of-a-fake).
+
 ## Another document in the batch can change a redaction
 
 For each of 139 eligible targets from the 240-document public pilot,

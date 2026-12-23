@@ -21,6 +21,15 @@ versions and proposed corrections before citing them. The
 [article review](../article-review.md) records which experiments could
 strengthen each claim.
 
+The [December 22 review register](peer-review-sources.csv) adds 64
+records for the [two revised drafts](../revision/README.md), including
+overlaps with the other registers. Its A and B identifiers belong only
+to this review. Verification status is the reviewer's assessment.
+For the revisions we checked the relevant passages or abstracts for
+the added citations on imperceptible changes, entity recognition,
+terminal styling, jq configuration and human review. Treat the other
+entries as leads. The register includes issue reports as well as papers.
+
 ## Can removing one harmless prediction expose a different identity?
 
 This is the most useful question to test first. Three mechanisms could
