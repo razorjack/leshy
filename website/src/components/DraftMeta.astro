@@ -1,11 +1,16 @@
 ---
-import { ranking } from "../data/research.ts";
+import type { Article } from "../data/research.ts";
+
+interface Props {
+  article: Article;
+}
+const { current, minutes } = Astro.props.article;
 ---
 
 <div class="meta">
-  <strong>Draft v{ranking.version}</strong>
-  <time datetime={ranking.date}>{ranking.revised}</time>
-  <span>{ranking.minutes} min read</span>
+  <strong>Draft v{current.version}</strong>
+  <time datetime={current.date}>{current.revised}</time>
+  <span>{minutes} min read</span>
 </div>
 
 <style>

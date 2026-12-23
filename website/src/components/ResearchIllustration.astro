@@ -1,0 +1,168 @@
+---
+import type { Article } from "../data/research.ts";
+interface Props {
+  slug: Article["slug"];
+}
+const { slug } = Astro.props;
+---
+
+<figure>
+  {slug === "false-positives" && (
+    <div class="comparison">
+      <div>
+        <p>Before Keep</p>
+        <code>
+          CPU profile '<mark>Victor Champlin</mark>'
+        </code>
+        <code>
+          09:12 &lt;<mark>Champlin</mark>&gt; I can move …
+        </code>
+      </div>
+      <div>
+        <p>After Keep on the CPU profile</p>
+        <code>CPU profile 'Ivy Bridge'</code>
+        <code>
+          09:12 &lt;<mark class="exposed">Bridge</mark>&gt; I can move …
+        </code>
+      </div>
+    </div>
+  )}
+  {slug === "terminal-styling" && (
+    <div class="comparison">
+      <div>
+        <p>Bold, then magenta</p>
+        <code>
+          <span>ESC[1;35m</span>
+          <b>invoice.created</b>
+        </code>
+        <code>
+          … by=<mark class="exposed">Una Lakewell</mark>
+        </code>
+      </div>
+      <div>
+        <p>Magenta, then bold</p>
+        <code>
+          <span>ESC[35;1m</span>
+          <b>invoice.created</b>
+        </code>
+        <code>
+          … by=<mark>23635 Schaden-Bradtke …</mark>
+        </code>
+      </div>
+    </div>
+  )}
+  {slug === "model-ranking" && (
+    <svg viewBox="0 0 510 310" role="img" aria-labelledby="lookup-title lookup-desc">
+      <title id="lookup-title">Which words did GLiNER select?</title>
+      <desc id="lookup-desc">
+        In “Can we mute Benji Cairn”, the lookup in Leshy Desktop v0.9.1 selected “mute Benji”. An
+        experimental replay with the same scores selected “Benji Cairn”.
+      </desc>
+      <g class="label">
+        <text x="39" y="58">
+          Desktop v0.9.1 · Original lookup
+        </text>
+        <text x="39" y="260">
+          Experimental replay · Corrected lookup
+        </text>
+      </g>
+      <path
+        d="M137 122 C137 152 212 154 212 186 M301 122 C301 152 391 154 391 186"
+        fill="none"
+        stroke="#adcdbe"
+        stroke-width="1.5"
+        stroke-dasharray="4 5"
+      />
+      <rect
+        x="137"
+        y="74"
+        width="164"
+        height="48"
+        rx="6"
+        fill="#ffca91"
+        fill-opacity=".16"
+        stroke="#ffca91"
+      />
+      <rect
+        x="212"
+        y="186"
+        width="179"
+        height="48"
+        rx="6"
+        fill="#63e6b4"
+        fill-opacity=".2"
+        stroke="#63e6b4"
+      />
+      <g class="sample">
+        <text x="39" y="106" textLength="375" lengthAdjust="spacingAndGlyphs">
+          Can we <tspan fill="#ffdaac">mute Benji</tspan> Cairn …
+        </text>
+        <text x="39" y="218" textLength="375" lengthAdjust="spacingAndGlyphs">
+          Can we mute <tspan fill="#88f8cb">Benji Cairn</tspan> …
+        </text>
+      </g>
+    </svg>
+  )}
+</figure>
+
+<style>
+  figure {
+    container-type: inline-size;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+      linear-gradient(110deg, #082e29ed, #0b3129a6),
+      url("../assets/forest-dark.webp") center / cover;
+    color: var(--on-deep);
+  }
+  .comparison {
+    padding: 6% 7.5%;
+    font-size: 4.35cqw;
+  }
+  .comparison div + div {
+    border-top: 1px solid #adcdbe55;
+    padding-top: 4%;
+    margin-top: 5%;
+  }
+  p {
+    color: var(--on-deep-muted);
+    font-size: max(13px, 3.45cqw);
+    font-weight: 550;
+    margin-bottom: 2%;
+  }
+  code {
+    display: block;
+    line-height: 1.7;
+  }
+  code:has(b) {
+    display: flex;
+  }
+  mark {
+    padding: 1px 2px;
+    color: #88f8cb;
+    background: #63e6b42b;
+    outline: 1px solid #63e6b480;
+    border-radius: 3px;
+  }
+  mark.exposed {
+    color: #ffdaac;
+    background: #ffca9126;
+    outline-color: #ffca9199;
+  }
+  span {
+    color: var(--on-deep-muted);
+  }
+  b {
+    color: #ffaff2;
+  }
+  svg {
+    width: 100%;
+    fill: currentColor;
+  }
+  .label {
+    font: 550 17px var(--sans);
+  }
+  .sample {
+    font: 24px var(--mono);
+  }
+</style>

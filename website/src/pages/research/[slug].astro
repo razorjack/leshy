@@ -3,13 +3,39 @@ import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import DraftMeta from "../../components/DraftMeta.astro";
-import { ranking, evidence } from "../../data/research.ts";
+import { studies, type Article } from "../../data/research.ts";
 import { LINKS } from "../../data/site.ts";
-import { compiledContent, getHeadings } from "../../../../docs/research/drafts/model-ranking.md";
+import * as corrections from "../../../../docs/research/drafts/false-positives.md";
+import * as styling from "../../../../docs/research/drafts/terminal-styling.md";
+import * as ranking from "../../../../docs/research/drafts/model-ranking.md";
 
+export const getStaticPaths = () =>
+  studies.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const { current } = article;
+const drafts = {
+  "false-positives": corrections,
+  "terminal-styling": styling,
+  "model-ranking": ranking,
+};
+const { getHeadings, compiledContent, rawContent } = drafts[article.slug];
 const headings = getHeadings();
 const sections = headings.filter((heading) => heading.depth === 2);
 const labels: Record<string, string> = {
+  "One prediction can do two jobs": "One prediction, two jobs",
+  "Does this happen beyond the first generator?": "Independent cases",
+  "What happens when someone clicks Keep?": "Clicking Keep",
+  "Why an automatic exception is hard": "Automatic exceptions",
+  "What could a reviewer see before accepting a correction?": "Reviewing a correction",
+  "A name becomes a street address": "A name becomes an address",
+  "The totals hid changes in both directions": "What the totals hid",
+  "Letting programs choose the highlights": "Highlights from jq and grep",
+  "When a fake name becomes a terminal command": "A fake becomes a command",
+  "Why not give the model plain text?": "Giving the model plain text",
   "From detection to replacement": "A worked example",
   "What changed when we corrected the word lookup?": "Correcting the lookup",
   "Which mistakes would a switch introduce?": "Risks of switching",
@@ -26,19 +52,26 @@ const contents = [
 // Keep the paper in Markdown. The site supplies its own title, status and navigation.
 const compiled = await compiledContent();
 const start = compiled.indexOf("<h2");
-if (headings[0]?.text !== ranking.title || sections[0]?.text !== "Abstract" || start < 0)
+const subtitle = rawContent().match(/^_(.+)_$/m)?.[1];
+if (
+  !subtitle ||
+  !rawContent().includes("Working draft v" + current.version) ||
+  headings[0]?.text !== article.title ||
+  sections[0]?.text !== "Abstract" ||
+  start < 0
+)
   throw Error("Check the draft title and opening section before rendering the paper");
 const paper = compiled
   .slice(start)
   .replaceAll(
     /href="(\.\.\/[^"]+)"/g,
-    (_, path: string) => 'href="' + new URL(path, ranking.source).href + '"',
+    (_, path: string) => 'href="' + new URL(path, current.source).href + '"',
   )
   .replaceAll("<table>", '<div class="scroll"><table>')
   .replaceAll("</table>", "</table></div>");
 ---
 
-<Base title={ranking.title + " – Leshy Research"} description={ranking.summary}>
+<Base title={article.title + " – Leshy Research"} description={article.summary}>
   <Header />
   <main class="page" id="top">
     <article>
@@ -46,9 +79,9 @@ const paper = compiled
         <a class="back" href={LINKS.research}>
           <span aria-hidden="true">←</span> Research
         </a>
-        <h1>{ranking.title}</h1>
-        <p>A paired study of GLiNER X-Small and Nym Small in Leshy Desktop</p>
-        <DraftMeta />
+        <h1>{article.title}</h1>
+        <p>{subtitle}</p>
+        <DraftMeta article={article} />
       </div>
       <div class="layout">
         <aside>
@@ -66,9 +99,9 @@ const paper = compiled
               the <a href="#revisions">revision history</a> for updates.
             </p>
             <div>
-              <a href={evidence + "coordinates/README.md"}>Experimental data</a>
-              <a href="#reproducibility">Reproduce the study</a>
-              <a href={ranking.source}>Markdown source</a>
+              <a href={article.data}>Experimental data</a>
+              <a href={article.reproduction}>Reproduce the study</a>
+              <a href={current.source}>Markdown source</a>
             </div>
           </div>
           <details class="mobile">
@@ -80,21 +113,15 @@ const paper = compiled
           <div class="paper" set:html={paper} />
           <section id="revisions">
             <h2>Revision history</h2>
-            <p>
-              <a href={ranking.source}>Draft v{ranking.version}</a> ·{" "}
-              <time datetime={ranking.date}>{ranking.revised}</time>
-            </p>
-            <p>
-              Identifies the lookup used in Desktop v0.9.1, separates the original prediction from
-              the later replay and adds a figure comparing missed names at different alarm counts.
-            </p>
-            <p>
-              <a href={ranking.firstDraft}>Draft v0.1</a> · 22 Dec 2026
-            </p>
-            <p>
-              First draft covering the two incident panels, the corrected word lookup and the effect
-              of limiting false alarms.
-            </p>
+            {article.history.map((item) => (
+              <div>
+                <p>
+                  <a href={item.source}>Draft v{item.version}</a> ·{" "}
+                  <time datetime={item.date}>{item.revised}</time>
+                </p>
+                <p>{item.change}</p>
+              </div>
+            ))}
           </section>
           <div class="end">
             <a href={LINKS.research}>← All research</a>
@@ -122,6 +149,17 @@ const paper = compiled
   };
   markSection();
   window.addEventListener("scroll", markSection, { passive: true });
+
+  for (const image of document.querySelectorAll<HTMLImageElement>(".paper p > img")) {
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.textContent = "Enlarge figure";
+    zoom.addEventListener("click", () => {
+      const enlarged = image.classList.toggle("enlarged");
+      zoom.textContent = enlarged ? "Fit figure to screen" : "Enlarge figure";
+    });
+    image.before(zoom);
+  }
 </script>
 
 <style>
@@ -249,6 +287,13 @@ const paper = compiled
   .paper :global(li) {
     margin-top: 0.65em;
   }
+  #revisions p + p {
+    margin-top: 4px;
+  }
+  .paper :global(ul) {
+    list-style: disc;
+  }
+  .paper :global(ul),
   .paper :global(ol) {
     padding-left: 1.5em;
   }
@@ -299,6 +344,9 @@ const paper = compiled
     width: 100%;
     min-width: 690px;
     border-radius: 6px;
+  }
+  .paper :global(button) {
+    display: none;
   }
   .paper :global(p:has(> img) + p) {
     color: var(--muted-foreground);
@@ -362,6 +410,21 @@ const paper = compiled
     }
     .paper :global(p:has(> img)) {
       border-radius: 6px;
+    }
+    .paper :global(button) {
+      display: block;
+      position: sticky;
+      left: 0;
+      padding: 0 4px;
+      min-height: 44px;
+      border: 0;
+      background: var(--background);
+      color: var(--primary);
+      font: 600 15px var(--sans);
+      cursor: pointer;
+    }
+    .paper :global(button + img:not(.enlarged)) {
+      min-width: 0;
     }
   }
   @media print {

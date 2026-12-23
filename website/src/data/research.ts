@@ -1,37 +1,147 @@
 import { LINKS } from "./site.ts";
 
-const revision = "6d7c4724416d39fae763c4ea3837a9c114f70c6e";
-const repository = LINKS.repository + "/blob/" + revision + "/";
-export const evidence = repository + "docs/research/";
+const first = "1cfea3ae2ba2a4ffcde96f1b1779c6f7268e3dfe";
+const matched = "2554a0e8d02a4486f0e02a0757dff10cf12a7808";
+const followUp = "445250db956046a49556c7fc57c58d52c26ef0dc";
+const reviewed = "17048c9b4f30849cf43189ab71c4b129bfe7f9fa";
 
-export const ranking = {
-  title: "Does the Best Model Stay the Best After Engineering the Pipeline?",
-  href: LINKS.research + "model-ranking/",
-  source: evidence + "drafts/model-ranking.md",
-  firstDraft:
-    LINKS.repository +
-    "/blob/d0a5c1a69281405527441b503dadb34edfc4ced7/docs/research/drafts/model-ranking.md",
-  summary:
-    "Leshy replaced “mute Benji” and left the surname “Cairn” exposed. We replayed the same GLiNER scores with a corrected word lookup and checked how often GLiNER and Nym missed names or changed technical text.",
-  version: "0.2",
-  date: "2026-12-22",
-  revised: "22 Dec 2026",
-  minutes: 25,
+const revision = (commit: string, version: string, date: string, change: string) => ({
+  commit,
+  version,
+  date,
+  revised: new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date)),
+  change,
+});
+
+type Revision = ReturnType<typeof revision>;
+
+interface Study {
+  slug: string;
+  title: string;
+  summary: string;
+  minutes: number;
+  data: string;
+  reproduction: string;
+  history: [Revision, ...Revision[]];
+}
+
+const study = <const Slug extends string>(info: Study & { slug: Slug }) => {
+  const history = info.history.map((item) => {
+    const evidence = `${LINKS.repository}/blob/${item.commit}/docs/research/`;
+    return { ...item, evidence, source: `${evidence}drafts/${info.slug}.md` };
+  });
+  const current = history[0]!;
+  return {
+    ...info,
+    history,
+    current,
+    href: LINKS.research + info.slug + "/",
+    data: current.evidence + info.data,
+    reproduction: info.reproduction.startsWith("#")
+      ? info.reproduction
+      : current.evidence + info.reproduction,
+  };
 };
 
-export const upcoming = [
-  {
-    title: "Identical Terminal Styling, Different Protection",
-    description:
-      "A terminal can apply bold and magenta in either order. The text looks identical, yet the order of those commands on a technical term can change how much of a nearby name Leshy hides.",
-    status: "Experiments complete",
-    notes: evidence + "style-order/README.md",
-  },
-  {
+export const studies = [
+  study({
+    slug: "false-positives",
     title: "When Removing a False Positive Exposes Sensitive Data",
-    description:
-      "A log mentions a “Max Power” button and a person named Max Power. Why can removing a false match on the button leave a name exposed on another line?",
-    status: "Independent replication planned",
-    notes: evidence + "repeat-evidence/README.md",
-  },
+    summary:
+      "A developer clicks Keep to restore “Ivy Bridge”, the name of a CPU profile. On another line, a chat handle reappears. We traced the connection and tested whether we could keep the correction while protecting the handle.",
+    minutes: 16,
+    data: "transfer/corrections.md",
+    reproduction: "transfer/README.md#reproduce-the-tables",
+    history: [
+      revision(
+        reviewed,
+        "0.4",
+        "2026-12-23",
+        "Clarifies which interventions changed the evidence used to find repeated names and distinguishes the selected text from changes elsewhere.",
+      ),
+      revision(
+        followUp,
+        "0.3",
+        "2026-12-23",
+        "Checks Keep in Desktop, compares entire output lines and examines when two people can acquire the same displayed name.",
+      ),
+      revision(
+        matched,
+        "0.2",
+        "2026-12-22",
+        "Compares deleting a prediction and clicking Keep on the same eligible examples.",
+      ),
+      revision(
+        first,
+        "0.1",
+        "2026-12-22",
+        "First draft describing the correction, independent cases and the experiment that restored the original evidence.",
+      ),
+    ],
+  }),
+  study({
+    slug: "terminal-styling",
+    title: "Identical Terminal Styling, Different Protection",
+    summary:
+      "Two invoice logs look identical in a terminal. Swapping the order of bold and magenta on the first line made Leshy replace a name on the next line with a street address. We followed the changes through to the programs reading the output.",
+    minutes: 15,
+    data: "transfer/terminal.md",
+    reproduction: "transfer/README.md#reproduce-the-tables",
+    history: [
+      revision(
+        reviewed,
+        "0.4",
+        "2026-12-23",
+        "Tracks which JSON records became readable and which stopped parsing when the model received plain text.",
+      ),
+      revision(
+        followUp,
+        "0.3",
+        "2026-12-23",
+        "Tests individual highlights, checks the invoice in Desktop and examines how the replacement salt affects terminal commands.",
+      ),
+      revision(
+        matched,
+        "0.2",
+        "2026-12-22",
+        "Separates newly exposed names from names that gained coverage and examines the last word of each name.",
+      ),
+      revision(
+        first,
+        "0.1",
+        "2026-12-22",
+        "First draft covering the invoice, terminal formatting and what happens when other programs read the scrubbed output.",
+      ),
+    ],
+  }),
+  study({
+    slug: "model-ranking",
+    title: "Does the Best Model Stay the Best After Engineering the Pipeline?",
+    summary:
+      "Leshy replaced “mute Benji” and left the surname “Cairn” exposed. We replayed the same GLiNER scores with a corrected word lookup and checked how often GLiNER and Nym missed names or changed technical text.",
+    minutes: 25,
+    data: "coordinates/README.md",
+    reproduction: "#reproducibility",
+    history: [
+      revision(
+        "6d7c4724416d39fae763c4ea3837a9c114f70c6e",
+        "0.2",
+        "2026-12-22",
+        "Identifies the lookup used in Desktop v0.9.1, separates the original prediction from the later replay and adds a figure comparing missed names at different alarm counts.",
+      ),
+      revision(
+        "d0a5c1a69281405527441b503dadb34edfc4ced7",
+        "0.1",
+        "2026-12-22",
+        "First draft covering the two incident panels, the corrected word lookup and the effect of limiting false alarms.",
+      ),
+    ],
+  }),
 ];
+
+export type Article = (typeof studies)[number];

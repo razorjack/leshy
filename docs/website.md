@@ -87,17 +87,19 @@ model download. Review the size shown in the hero when changing the bundle.
 ## Research articles
 
 The [Research index](../website/src/pages/research/index.astro) lists the
-working draft and two articles in preparation. Keep the titles, previews,
-status, reading time and evidence revision in
-[research.ts](../website/src/data/research.ts). Upcoming articles link to
-experiment notes. Give them a reading page only when the text is ready.
+working drafts in the order defined in [research.ts](../website/src/data/research.ts).
+Each entry supplies the title, summary, reading time, evidence links and
+revision history, newest first. The first revision in the list sets the
+version, date and source commit shown on both pages.
 
-The [article page](../website/src/pages/research/model-ranking.astro)
-uses Astro to render the [Markdown draft](research/drafts/model-ranking.md)
-and its local figures. The website replaces the manuscript header and
-links relative references to the pinned Git revision. When revising the
-article, update its version, date, revision history and evidence revision
-together. Keep links to previous versions. Verify that the pinned commit
+The [article route](../website/src/pages/research/%5Bslug%5D.astro) renders
+the selected [Markdown drafts](research/drafts/) and their local figures.
+To add a paper, import it in the route, register its slug and add its
+[illustration](../website/src/components/ResearchIllustration.astro).
+The site uses the manuscript subtitle, replaces its status line and
+resolves relative references against that paper’s pinned Git revision.
+When revising an article, prepend its new revision and keep the previous
+versions. Verify that the pinned commit
 contains the exact manuscript and figures and is public before deploying.
 A new website build includes the current Markdown. Review article changes
 before any deployment, including unrelated site updates.

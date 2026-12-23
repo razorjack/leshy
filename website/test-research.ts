@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
-import { evidence, ranking, upcoming } from "./src/data/research.ts";
+import { studies, type Article } from "./src/data/research.ts";
 import { LINKS } from "./src/data/site.ts";
 
 const origin = "https://leshy.test";
@@ -33,71 +33,118 @@ try {
   await page.locator("header .sections").getByRole("link", { name: "Research" }).click();
   await page.waitForURL(origin + LINKS.research);
   await widths();
-  assert.equal(await page.locator("main h3").count(), 2);
   assert.deepEqual(
-    await page
-      .locator(".upcoming a")
-      .evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
-    upcoming.map((item) => item.notes),
+    await page.locator("article h2 a").allTextContents(),
+    studies.map((article) => article.title),
   );
-  await page.getByRole("link", { name: "Read the draft" }).click();
-  await page.waitForURL(origin + ranking.href);
-  await widths();
-  assert.equal(await page.locator("h1").innerText(), ranking.title);
-  assert.equal(await page.locator("main h1").count(), 1);
-  assert.equal(await page.locator(".paper table").count(), 9);
-  assert.equal(await page.locator(".paper pre").count(), 2);
-  const images = await page.locator(".paper img").all();
-  assert.equal(images.length, 4);
-  assert.match(
-    await page.locator(".paper").innerText(),
-    /Desktop\s+v0\.9\.1 uses this original lookup/,
-  );
-  assert.match((await images[2]!.getAttribute("alt")) ?? "", /16 changed controls.*591.*145/);
-  assert.deepEqual(
-    await page
-      .locator("#revisions a")
-      .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href"))),
-    [ranking.source, ranking.firstDraft],
-  );
-  for (const image of images) {
-    await image.scrollIntoViewIfNeeded();
-    await image.evaluate((img: HTMLImageElement) => img.decode());
-    assert.ok(await image.getAttribute("alt"));
-  }
-  const repo = new URL(evidence).pathname.split("/docs/")[0] + "/";
-  const links = await page
-    .locator("article a")
-    .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href")));
-  for (const link of links) {
-    assert.ok(link);
-    if (link.startsWith("#")) {
-      assert.equal(await page.locator(link).count(), 1, link);
-    } else if (link !== LINKS.research) {
-      const url = new URL(link);
-      assert.equal(url.protocol, "https:");
-      if (link.startsWith(LINKS.repository) && link !== ranking.firstDraft) {
-        assert.ok(url.pathname.startsWith(repo), link);
-        await readFile("../" + url.pathname.slice(repo.length));
+  assert.equal(await page.locator("article figure").count(), studies.length);
+
+  const references = async (article: Article) => {
+    const versions = article.history.map((item) => item.source);
+    assert.deepEqual(
+      await page
+        .locator("#revisions a")
+        .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href"))),
+      versions,
+    );
+    const repo = LINKS.repository + "/blob/" + article.current.commit + "/";
+    const links = await page
+      .locator("article a")
+      .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href")));
+    for (const link of links) {
+      assert.ok(link);
+      if (link.startsWith("#")) {
+        assert.equal(await page.locator(link).count(), 1, link);
+      } else if (link !== LINKS.research) {
+        const url = new URL(link);
+        assert.equal(url.protocol, "https:");
+        if (!link.startsWith(LINKS.repository) || versions.slice(1).includes(link)) continue;
+        assert.ok(link.startsWith(repo), link);
+        await readFile("../" + link.slice(repo.length).split("#")[0]);
       }
     }
+  };
+
+  const expected = {
+    "false-positives": {
+      section: "giving-the-evidence-back",
+      tables: 3,
+      blocks: 5,
+      figures: 1,
+      alt: /all eleven losses/,
+    },
+    "terminal-styling": {
+      section: "one-invoice-all-32-orders",
+      tables: 5,
+      blocks: 4,
+      figures: 1,
+      alt: /sixteen A-first invoices/,
+    },
+    "model-ranking": {
+      section: "results",
+      tables: 9,
+      blocks: 2,
+      figures: 4,
+      alt: /16 changed controls.*591.*145/,
+    },
+  };
+  for (const article of studies) {
+    const { section, tables, blocks, figures, alt } = expected[article.slug];
+    await page.getByRole("link", { name: "Read the draft: " + article.title }).click();
+    await page.waitForURL(origin + article.href);
+    await widths();
+    assert.equal(await page.locator("h1").innerText(), article.title);
+    assert.equal(await page.locator("main h1").count(), 1);
+    assert.equal(
+      await page.locator(".meta strong").innerText(),
+      "Draft v" + article.current.version,
+    );
+    assert.doesNotMatch(await page.locator("main").innerText(), /Unpublished/);
+    assert.equal(await page.locator(".paper table").count(), tables);
+    assert.equal(await page.locator(".paper pre").count(), blocks);
+    if (article.slug === "model-ranking") {
+      assert.match(
+        await page.locator(".paper").innerText(),
+        /Desktop\s+v0\.9\.1 uses this original lookup/,
+      );
+    }
+    const images = page.locator(".paper img");
+    assert.equal(await images.count(), figures);
+    assert.equal(await images.and(page.getByAltText(alt)).count(), 1);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((img: HTMLImageElement) => img.decode());
+      assert.ok(await image.getAttribute("alt"));
+    }
+    await references(article);
+    await page.locator(`aside a[href="#${section}"]`).click();
+    await page.waitForSelector(`aside a[aria-current][href="#${section}"]`);
+    await page.getByRole("button", { name: "Dark theme" }).click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    const firstFigure = images.first();
+    const fits = () =>
+      firstFigure.evaluate((image) => image.clientWidth <= image.parentElement!.clientWidth);
+    assert.ok(await fits());
+    await page.getByRole("button", { name: "Enlarge figure" }).first().click();
+    assert.ok(!(await fits()));
+    await page.getByRole("button", { name: "Fit figure to screen" }).click();
+    assert.ok(await fits());
+    await page.locator("summary").click();
+    await page.locator('details a[href="#revisions"]').click();
+    await page.waitForURL(origin + article.href + "#revisions");
+    assert.ok(
+      await page
+        .locator("#revisions")
+        .evaluate((el) => el.getBoundingClientRect().top < innerHeight),
+    );
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.locator("#navigation").getByRole("link", { name: "Research" }).click();
+    await page.waitForURL(origin + LINKS.research);
+    assert.equal(await page.locator("html.dark").count(), 1);
+    await page.getByRole("button", { name: "Light theme" }).click();
   }
-  await page.locator('aside a[href="#results"]').click();
-  await page.waitForSelector('aside a[aria-current][href="#results"]');
-  await page.getByRole("button", { name: "Dark theme" }).click();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("summary").click();
-  await page.locator('details a[href="#revisions"]').click();
-  await page.waitForURL(origin + ranking.href + "#revisions");
-  assert.ok(
-    await page.locator("#revisions").evaluate((el) => el.getBoundingClientRect().top < innerHeight),
-  );
-  await page.getByRole("button", { name: "Menu" }).click();
-  await page.locator("#navigation").getByRole("link", { name: "Research" }).click();
-  await page.waitForURL(origin + LINKS.research);
-  assert.equal(await page.locator("html.dark").count(), 1);
   assert.deepEqual(errors, []);
-  console.log("Research navigation, article, references, figures and responsive layouts passed");
+  console.log("Research navigation, articles, references, figures and responsive layouts passed");
 } finally {
   await browser.close();
 }
