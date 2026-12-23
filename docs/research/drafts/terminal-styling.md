@@ -2,28 +2,29 @@
 
 _How the formatting of an event on one line changed what a local redactor did to a name on the next_
 
-_Working draft v0.3 · December 23, 2026 · Unpublished_
+_Working draft v0.4 · December 23, 2026 · Unpublished · [Revision history](../revision/README.md#manuscript-history)_
 
 ## Abstract
 
-We swapped the order of two terminal formatting parameters while
-keeping the displayed text, attributes and source offsets fixed.
-When we highlighted individual fields in 96 synthetic incidents,
-Leshy Desktop left 85 of 139 sensitive mentions completely visible
-in each version. Three partially covered mentions became fully
-visible. Three previously visible mentions gained coverage. Changing
-only the formatting on technical terms improved coverage on two
-sensitive mentions elsewhere.
+We gave Leshy Desktop 0.9.2 two copies of each log with the terminal
+commands still in the text. We swapped the parameters for bold and
+magenta. The visible characters kept their source offsets, and tmux
+captured the same text and attributes on fresh lines. With individual
+fields highlighted in 96 synthetic incidents, Desktop left 85 of 139
+sensitive mentions completely visible in each version. Three partial
+misses became whole misses. Three whole misses gained coverage.
 
 The same swap on JSON keys colored by jq or grep changed **no**
-sensitive coverage in the desktop pipeline. Yet thirteen jq records
-changed from valid JSON to invalid or vice versa. A separate failure
-in grep output let the first letter of a fake company name complete
-a terminal instruction that scrolled a preceding line. The particular
-instruction depended on the generated name. We test three properties
-separately throughout this study. Do the inputs display alike? Does
-the redactor cover the same characters? Can a program still use the
-result?
+sensitive coverage on Desktop. We removed intact formatter commands
+and tried to parse each output. Of 192 paired jq records, eleven began
+to parse after the swap and two stopped. In a separate grep test,
+a replacement cut through an erase command. With our test salt, the
+first letter of a fake company name completed an instruction that
+scrolled a preceding line.
+
+We test three properties separately. Do the inputs display alike?
+Does the redactor cover the same characters? Can a program still
+use the result?
 
 ## A name becomes a street address
 
@@ -70,12 +71,12 @@ A    ESC[1;35minvoice.createdESC[0m
 B    ESC[35;1minvoice.createdESC[0m
 ```
 
-The `1` requests bold and `35` selects magenta. A and B have equal
-length. Every visible character occupies the same source position.
-We compared the text and attributes captured from [tmux panes](../transfer/display.json)
-and verified that all 32 ways of styling the five invoice fields gave
-the same display. That check covers one emulator with room for the
-whole line. It need not hold for arbitrary terminal commands.
+Here `1` requests bold or increased intensity and `35` selects magenta.
+A and B have equal length. All 32 combinations of the five invoice
+highlights gave the same [captured text and attributes](../transfer/display.json)
+in tmux, starting on blank lines in a 640-column pane without wrapping.
+Other commands can depend on parameter order. Adding commands to plain
+text also changes input length and the positions of later characters.
 
 This distinction matters when a log reaches a redactor. Copying
 rendered text can leave the color commands behind. Capturing a
@@ -114,7 +115,8 @@ event. The top left cells are the two examples above. The
 For this invoice, starting with B was necessary for the desktop pipeline
 to cover the name. It was insufficient in four of the sixteen cases.
 **None of the twelve successful masks came from a person replacement.**
-We checked all 32 results against the actual Electron worker.
+For all 32 inputs we verified the Electron worker's edits and
+compared its output after removing styling with the corresponding replay.
 
 ### Which stage changed the answer?
 
@@ -123,9 +125,9 @@ the token IDs at positions 10 and 13 differed, counting from zero.
 This rules out a longer sequence or a different window boundary as
 the explanation for this pair.
 
-Here are the model proposals that touched the name. We rounded scores
-to three decimals. The proposed ranges can include pieces of the
-neighboring commands.
+The table uses Leshy's proposal types. Both address proposals started
+as model predictions labeled `location`. Scores are rounded to three
+decimals. The proposed ranges can include pieces of neighboring commands.
 
 | Input | Desktop proposals touching the name | Final treatment  |
 | ----- | ----------------------------------- | ---------------- |
@@ -135,10 +137,9 @@ neighboring commands.
 Why did the organization disappear while the addresses survived?
 The [recorded stages](../revision/terminal.md#inside-the-invoice)
 show the organization reached the filter for weak guesses without a
-strong neighbor. It needed 0.50. The two adjacent address proposals merged first.
-The merged span retained the higher score, 0.426, enough to clear
-the address threshold of 0.40. The application can therefore accept
-the lower of two scores for different types.
+strong neighbor. It needed 0.50. The second address fragment already
+cleared its own threshold of 0.40. Merging extended the range over the
+first word and kept the higher address score, 0.426.
 
 We replayed the proposal list from each of the 32 inputs on the same
 all-A text. The name's coverage always followed the proposal list.
@@ -157,13 +158,16 @@ complete list, it can read the wrong part of the source. We described
 the [word lookup and its regressions](../coordinates/README.md) in a
 separate experiment.
 
-We decoded each input a second time, indexing only words that emitted
-tokens. For this comparison we reused the **same scores within each
-input**. A and B still had their own scores. The revised lookup produced
-a person proposal with score 0.759 on AAAAA and 0.762 on BAAAA.
-Even these proposals started three characters early, on the `35m`
-at the end of the opening command. Leshy preserved the styling in
-the final output. Both versions now gave the same text.
+Both inputs had a strong person score at the same model position,
+0.759 on AAAAA and 0.762 on BAAAA. Desktop placed that prediction
+on the `0m` of a reset after the payer.
+
+We decoded the **same scores within each input** again, indexing only
+words that emitted tokens. A and B went through the model separately.
+This lookup moved the person prediction onto `35mUna Lakewell`. It
+still started three characters early. Some other predictions no longer
+had a corresponding end word. Leshy preserved the styling in the
+final output. Both versions now gave the same text.
 
 ```text
 invoice.created payer=Renner
@@ -213,19 +217,19 @@ We checked this against the [actual desktop ranges](../revision/components.csv).
 The last word is easy to score. Its meaning varies across naming
 conventions.
 
-We then changed just the commands on **technical terms**, leaving
-the sensitive values and their styling untouched. Two desktop masks
+We then switched all **technical highlights** together, keeping all
+sensitive highlights in order A. Two desktop masks
 changed. The invoice gained eleven covered letters and a company in
 another incident gained seven. There were eleven mask changes with
 the alternate lookup and seven with Nym. Under each pipeline, fixing
 either proposal list across the two inputs eliminated every one of
-these changes.
+these changes. For Nym we held predictions fixed before the policy
+that selects which ones to pass on.
 
-That last result depends on the intervention. When we changed all
-commands, some proposals themselves contained the changed bytes.
-For the alternate lookup, even fixed proposals produced a different
-mask on a repeated value. The same range could supply different text
-to the code that looks for repeats. The [boundary experiments](../style-order/README.md#why-some-differences-survive-fixed-predictions)
+When we changed the sensitive highlights too, some proposals themselves
+contained the changed bytes. Under the alternate lookup, even freezing
+the proposal strings could leave a difference on a repeated value.
+The engine can read the underlying text again. The [boundary experiments](../style-order/README.md#why-some-differences-survive-fixed-predictions)
 separate that path from changes to the proposal list.
 
 ### When changing both commands hides the effect
@@ -236,7 +240,9 @@ alternate lookup, switching the technical highlights alone exposed
 Switching both hid it again. A test that changed every highlight at
 once would have counted this as a stable result.
 
-We tested all four combinations. We counted a reversal only if
+We tested all four combinations. Equal results when both orders
+switch can hide a change in just one intermediate setting.
+We counted a reversal only if
 changing the technical order gained coverage on a position in one
 condition and lost coverage on **that same position** in the other.
 
@@ -247,26 +253,30 @@ condition and lost coverage on **that same position** in the other.
 
 When we switched all technical highlights together, we found this
 reversal in three of the original 139 mentions with the alternate
-lookup and none with Desktop. We then wrote eight new layouts
-and varied the name, language of the keys, punctuation and line order.
-The result repeated in 34 of 768 combinations with the alternate
-lookup, concentrated in four layouts. Desktop had none.
+lookup and none with Desktop. We then crossed eight new layouts with
+twelve names, English or Polish keys, two separators and two line
+orders. The alternate lookup showed reversals in 34 of 768 combinations
+across seven names and four layouts. Desktop had none when we switched
+the technical highlights as a group.
 
 Two smaller tests show how easily we could miss the effect on Desktop.
 In an original German log, `Alva Dornklee` appeared alongside
 `EntityManager.flush()` and `OptimisticLockException`. We tried
-all eight ways to style these three fields. Switching either technical
-highlight on its own reversed the effect on `Alva`. Switching both
-together concealed the reversal. `Dornklee` stayed visible throughout.
+all eight ways to style these three fields. With both technical sites
+at A, Desktop covered `Alva` only when the name was at A. Switching
+either technical site to B while leaving the other at A reversed that
+result. Switching both to B covered `Alva` under either name setting.
+`Dornklee` stayed visible throughout.
 
 In a [targeted follow-up](../revision/terminal.md#changing-both-orders)
-we substituted names of the same length in eight selected incidents.
+we selected eight incidents after inspecting the earlier results
+and substituted names of the same length.
 Two produced reversals on Desktop. With `Mira Westfeld` only the first
 word was protected when the orders agreed. With `Wikliny Serwis` only
 the first word was protected when they differed. Neither pattern
 survived an additional punctuation change. Holding either prediction
-list fixed across the technical change removed the effect in both
-cases. We would keep both examples as regression tests. We would
+list fixed while switching all technical highlights together removed
+the effect in both cases. We would keep both examples as regression tests. We would
 not use them to estimate the frequency of reversals in logs.
 
 ## Letting programs choose the highlights
@@ -302,14 +312,17 @@ We [specified this test](../transfer-protocol.md) before running it.
 Adding formatting and reordering its parameters answer different
 questions. Desktop coverage was poor on both colored formats and
 perfectly stable under this particular swap. The alternate lookup
-fully covered 137 mentions for each program in both orders. Nym
+fully covered 137 mentions for each program in both orders. Of the
+other two, one was partially covered and one was entirely visible.
+In plain JSON both were partially covered. Nym
 changed one mask per program, gaining nine positions with jq and
 losing four with grep.
 
 **Style keys in the original logs.** This exploratory test used grep
-to highlight words followed by `=` or `:`. Some matches overlapped
-sensitive text. We set these aside along with inputs that had no
-matches. In 46 remaining positive logs, one of 70 mentions changed
+to highlight ASCII text resembling a field name, including the `=`
+or `:` that followed it. Of 96 positive inputs, 47 had no match and
+three had a match touching sensitive text. We excluded both groups.
+In the remaining 46 logs, one of 70 mentions changed
 under desktop GLiNER. The surname in the second `Cora Vennlake` became
 visible. The first occurrence already showed the full name. A newly
 exposed mention need not expose a new identity.
@@ -322,45 +335,51 @@ proximity. We cannot use them to infer a distance threshold.
 
 ## When a fake name becomes a terminal command
 
-The style commands survived every desktop grep test. When we compared
-complete instruction sequences, 32 of 192 outputs in A and 33 in B
-failed the comparison. macOS grep also emits `ESC[K`, which erases the rest
-of the line. Leshy's [style parser](../../../src/core/detect/terminalStyle.ts)
-deliberately recognizes only styling instructions.
+All the style commands survived. But macOS grep also emits `ESC[K`,
+which erases the rest of the line. Leshy's [style parser](../../../src/core/detect/terminalStyle.ts)
+recognizes only styling instructions.
+
+We compared the ordered formatter commands and checked for escape
+bytes left over after removing intact commands. That flagged 32 of
+192 grep records in A and 33 in B. Checking where the edits fell
+found two more. In 53 of the 67 records with an edit touching a
+command, the replacement began at the `K` of `ESC[K`.
+
+Twice, the fake itself supplied another `K`. Leshy replaced `K` with
+`KATHLYN`, so a parser could still read `ESC[K`, leaving `ATHLYN` in
+the record. Those two edits passed the command comparison.
 
 In one clean record the worker replaced just the `K` with the company
 name `Schamberger, Yost and Rohan`. The remaining `ESC[` and the first
 letter of the fake formed `ESC[S`, a [scroll instruction](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html).
 
-We checked each output with an incomplete command in a fresh tmux
-pane, with a known line above it. For comparison, we removed just
-the detached command prefix from a second copy. In five A cases and
-seven B cases the preceding line changed. This happened when we
-interpreted the result in a terminal. The Leshy preview displays text.
-All twelve used the **same** generated company name. A report from
+For the remaining 51 records with a detached prefix, we compared
+each output with a copy missing just the detached `ESC[`. We used
+separate tmux panes with a known line above the record. In five
+A cases and seven B cases the preceding line changed. The same
+twelve changed with the current line prefilled. All twelve used
+the **same** generated company name. This happened when a terminal
+interpreted the result. The Leshy preview displays text.
+
+A report from
 [mise](https://github.com/jdx/mise/discussions/7789) also describes
 redaction interfering with terminal styling. Here the replacement
 helped form a different instruction.
 
 We [repeated the 384 records with 32 more salts](../revision/terminal.md#the-first-letter-of-a-fake).
-The replacement ranges and types never changed. None of the new fakes
-at a detached prefix began with `S`. We therefore have one concrete
-scroll example repeated across records. We did not interpret the new
-sequences in a terminal.
+The ranges and types stayed fixed. Five salts produced a fake
+starting with `K` at a split. None produced an initial `S` there.
+We did not render the new sequences.
 
-A more reliable test checks the **source boundary**. Replacements
-touched instructions in 67 records. Two had passed our command
-comparison. In both, Leshy replaced `K` with `KATHLYN`. A parser could
-still read `ESC[K`, leaving `ATHLYN` in the record. Five of the new
-salts also produced fakes beginning with `K` at a split. Even an exact
-match between input and output instructions can miss the edit.
+In a separate test, we replaced each opening-plus-erase with a reset
+followed by the opening, and each reset-plus-erase with two resets.
+That kept visible characters at the same offsets. The 384 input display
+pairs agreed on fresh lines. On lines already filled with dots **all
+384 differed**. A reset changes styling and leaves the old text to
+the right in place.
 
-We also tried replacing the erases with carefully placed resets of
-the same length. The 384 input display pairs agreed on fresh lines.
-On lines already filled with dots **all 384 differed**. A reset
-changes styling and leaves the old text to the right in place.
-On the fresh lines control damage disappeared, even with the original predictions.
-But a previously covered mention became a whole miss, and another
+No edit damaged the new controls, even in replay with the original
+predictions. But a previously covered mention became a whole miss, and another
 recovered nine positions. Preserving command boundaries and preserving
 sensitive coverage require separate tests.
 
@@ -370,7 +389,9 @@ We tried it. First we captured predictions on the uncolored JSON.
 Then we mapped them back to the original colored record and let Leshy
 finish the job there. We also tried the reverse, mapping predictions
 from the colored text to the plain record. A proposal that covered
-only command bytes disappeared in that direction.
+only command bytes disappeared in that direction. On jq A, that
+discarded 990 of 1,762 desktop proposals. The experiment measures
+the effects of the mapping as well as the two input choices.
 
 On these records, every sensitive coverage mask followed the input
 the model had seen. The rest of the output told a different story.
@@ -402,10 +423,12 @@ alarms and cleared one. It left the conjunction `i` visible in the
 company name `Luneta i Kłos`. Our metric counts that letter even
 though it tells a reader little on its own.
 
-Three projected jq records still failed to parse. In one, a replacement
-consumed the `n` in an escaped newline, leaving a backslash in front
-of a fake name. Two more records parsed successfully but had a new
-key called `bridget` in place of `retry`.
+Using plain-input predictions fixed **all thirteen** original parse
+failures in jq A and **all four** in B. It broke three previously
+valid records in each order, the same three both times. In one, a
+replacement consumed the `n` in an escaped newline, leaving a backslash
+in front of a fake name. Two other records still parsed but acquired
+a key called `bridget` in place of `retry`.
 
 The message in both mentioned `Retry Queue`, which became `Bridget Hintz`.
 We [withheld that one match](../transfer/record-example.json) from
@@ -432,6 +455,9 @@ includes both orders, programs and other pipelines.
    mapping back to raw offsets, the exact commands that survived and
    the final replacements. Removing every escape can change both
    context and input length.
+5. **Check the source and the consumer.** Flag edits that cut through
+   commands even if a fake recreates the missing byte. Parse the result
+   and check that the decoded message retains its intended structure.
 
 The method follows the behavioral testing approach of
 [Ribeiro et al. (2020)](https://aclanthology.org/2020.acl-main.442/).

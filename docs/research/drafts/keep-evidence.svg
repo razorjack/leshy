@@ -35,7 +35,7 @@
 <text x="550" y="318">Restored</text>
 <rect x="712" y="295" width="149" height="34" fill="#d9eeea" rx="4"/>
 <text x="726" y="318" fill="#005449" font-weight="bold">Covered</text>
-<text x="24" y="378">Only the last two rows change the information passed to repeat detection. The input and model predictions</text>
-<text x="24" y="400">stay fixed. Keep still decides whether the selected label is restored.</text>
+<text x="24" y="378">The lower two rows override the evidence in replay. Compare the two runs with Keep off,</text>
+<text x="24" y="400">then the two with Keep on. The input and model predictions stay fixed.</text>
 </g>
 </svg>

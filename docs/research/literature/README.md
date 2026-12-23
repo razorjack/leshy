@@ -30,6 +30,12 @@ the added citations on imperceptible changes, entity recognition,
 terminal styling, jq configuration and human review. Treat the other
 entries as leads. The register includes issue reports as well as papers.
 
+The [December 23 final review](final-review-sources.csv) lists 34
+sources for the two articles and the proposed consistency study.
+The L identifiers, access notes and placement suggestions come from
+that review. They include previously listed works. Check the original
+sources before making any new claims based on this register.
+
 ## Can removing one harmless prediction expose a different identity?
 
 This is the most useful question to test first. Three mechanisms could

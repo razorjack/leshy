@@ -124,6 +124,17 @@ chance collisions, repeated keys and a baseline using context alone.
 If the output adds no information beyond context, report that result.
 This is a research question, with no publication commitment.
 
+Start with matched synthetic ticket pairs. A public duty roster
+identifies an engineer in the first ticket. In the second, vary
+whether the actor is that engineer or a different person while
+holding the surrounding text fixed. Use known spans and entity IDs
+first. Compare assignments across releases, per incident, per
+document and per occurrence. Include masking and opaque identifiers
+to separate repeated values from the cues in realistic names. Score
+both linkage across tickets and the ability to follow a genuine
+reference inside an incident. Freeze the observer's information,
+abstention criteria and denominators before opening the test cases.
+
 The [December 23 collision](revision/corrections.md#what-the-two-panels-missed)
 provides a positive control for a false link. It deliberately chooses
 one name after seeing the other person's fake. Keep such constructed

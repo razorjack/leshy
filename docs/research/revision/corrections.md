@@ -54,6 +54,12 @@ reference mask. Simply dropping the old evidence did not recover any
 letters. Reinserting the proposal at its original index restored each
 full result hash.
 
+All four gains occurred outside the 171 Newmean trials with at least
+one previously covered position. Of 211 deletions, 47 could gain
+coverage. Seven of those could also lose it. Count gains and losses
+separately in the [deletion rows](../transfer/deletions.csv). Filtering
+for possible losses first would exclude every observed gain.
+
 | Row | Removed proposal text | Old match              | New match    | Other line, letters covered |
 | --: | --------------------- | ---------------------- | ------------ | --------------------------: |
 | 112 | `y`                   | `y Day`                | `Day`        |                  0 → 3 of 6 |
@@ -104,7 +110,10 @@ group, including partially overlapping edits. The group consists of
 original replacements whose exact source text equals the selection.
 For a single occurrence we took the recorded representative of each
 group, not every possible occurrence. Four requests account for the
-82 extra directly restored positions. The 20 outside positions are
+82 extra directly restored positions when the final equality check
+is forced on. They all fall inside the exact-value groups. A more
+complete correction can therefore release more sensitive text even
+when the count of losses elsewhere stays unchanged. The 20 outside positions are
 two views of `c22`. Neither was a correction confined to a technical term.
 
 On collision inputs Keep, early protection and the final equality

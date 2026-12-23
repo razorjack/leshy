@@ -14,6 +14,31 @@ See the [precision comparison](precision.md), [timestamped logs](timestamped-log
 and [services and commands](service-pairs.md) for combined results, split
 history, remaining regressions and reproduction commands.
 
+## Paired checks change the interpretation of a smaller error count
+
+December 23, 2026. We rechecked the archived synthetic results from
+`445250d` after editorial review. With jq in order A, mapping plain
+predictions to colored text reduced parse failures from thirteen to
+three. **None of the original failures remained.** The three new
+failures were the same records in both orders. Even identical
+coverage, parser and command checks did not guarantee the same
+effect on the preceding terminal line in grep case `a14`.
+[Paired records and conditions](revision/terminal.md#can-software-read-the-message).
+
+On the [field-order pairs](revision/terminal.md#changing-both-orders),
+putting the person first in 384 matched pairs recovered only the
+first word in 336 names and changed no final-word mask. These are
+variants of eight layouts, with both highlights at A. We cannot
+separate position from context in this comparison.
+
+Report opportunities for gains as well as losses. Restricting the
+Newmean deletions to references with prior coverage excludes all
+four gains. And fixing a failed correction can expose more of the
+selected text. The final equality check released 82 additional marked
+positions in four requests without changing the outside losses.
+The [correction study](revision/corrections.md) and [tests](../../tests/research-revision.test.ts)
+show how to reproduce these comparisons from the archived tables.
+
 ## A correction can preserve ranges and still merge two apparent identities
 
 December 23, 2026. Suppressing a final replacement before generating

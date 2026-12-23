@@ -1,27 +1,30 @@
 # When Removing a False Positive Exposes Sensitive Data
 
-_A controlled study of corrections in a local redactor_
+_How keeping a CPU profile uncovered a chat handle_
 
-_Working draft v0.3 · December 23, 2026 · Unpublished_
+_Working draft v0.4 · December 23, 2026 · Unpublished · [Revision history](../revision/README.md#manuscript-history)_
 
 ## Abstract
 
-We tested what happens when a redactor mistakes a technical term
-for a name and a reviewer corrects it. In 48 synthetic cases designed
-to put technical labels and personal references in conflict, removing
-one model prediction exposed a name on another line in nine cases.
-In seven cases, applying Keep in the Leshy Desktop worker exposed a
-**different spelling** on the other line. In all eleven affected
-documents, supplying the original match only to the code that finds
-repeats restored the entire scrubbed line while honoring the correction.
+Can correcting a false alarm expose a name elsewhere in the same
+document? We tested the GLiNER X-Small pipeline in Leshy Desktop
+0.9.2 on 48 synthetic cases. In replay, 582 of 629 single-prediction
+deletions could reduce protection on another line. Twenty-one did,
+across nine cases.
 
-We found no such losses in 103 technical corrections on a broader
-benchmark. None of those selections shared even one word or number
-with a scored sensitive mention. We also checked whether Keep restored
-the selection itself. In 16 of 1,333 possible actions on that benchmark,
-the interface listed the value as kept but the output did not change.
-Even a correction that preserves every other replacement range can
-change which people appear to share a name.
+We then tested the document-wide **Keep** setting in the desktop
+worker. In 153 trials, the other line contained a previously protected
+reference spelled without the space or using only the last word.
+Eleven references became entirely visible, across seven of the 44
+cases represented. In replay we returned the original match to repeat
+detection alone. That restored the entire scrubbed line in all eleven
+trials while leaving the correction in place.
+
+A broader benchmark offered 103 possible technical corrections but
+no opportunities to test these spelling collisions. Of 1,333 possible
+actions overall, 18 left some selected text covered, including 16 with
+unchanged worker results. In a deliberately constructed case, a
+correction gave two different people the same displayed name.
 
 ## The correction
 
@@ -78,19 +81,21 @@ If the button is the only convincing match, that match can supply
 the evidence that lets the second pass find the person. The software
 can make a good decision elsewhere for a bad reason.
 
-Now distinguish three interventions.
+Only the first operation below is available to a reviewer in Desktop
+0.9.2. The others let us isolate what happens inside Leshy.
 
-- An engineer **deletes a model proposal** before the engine combines
-  predictions and rules. Other evidence might survive.
-- A reviewer **keeps a value**. Leshy applies this exception throughout
-  the document. It can affect which matches reach repeat detection.
-- In an experiment we **restore one occurrence** after repeat detection,
-  just before generating the output. This leaves earlier decisions alone.
+- **Keep a value.** Click the replacement in Text or choose Keep in
+  the Table. The exception applies to that value throughout the document.
+- **Delete a prediction.** In replay we remove one model proposal.
+  Other proposals and rules can still protect the same text.
+- **Exchange evidence.** With Keep on or off, we change only which
+  matches at the selected occurrence reach repeat detection.
+- **Suppress a final replacement.** With Keep off, we remove one match
+  or all exact matches after repeat detection, before generating fakes.
 
-They can produce the same visible correction on the selected text and
-different results everywhere else. To see which explanation fits, we
-need to vary what the second pass knows independently of what the
-reader sees.
+We also compare that last operation with restoring the selected text
+in a copy of the already generated output. The distinction matters
+when generating one fake depends on which other values need replacing.
 
 ## Does this happen beyond the first generator?
 
@@ -133,7 +138,9 @@ to leave a replacement alone.
 We excluded documents where a proposal crossed the technical line's
 boundary. We tried every remaining proposal inside that line, even
 when it missed the label itself. The model ran before the experiment.
-We held the other predictions and their order fixed. A loss means
+We held the other decoded predictions and their order fixed. For Nym
+the deletion came before the policy that selects which predictions
+to pass to the engine. A loss means
 that a previously replaced letter or number in the reference became
 visible. A trial was at risk only if at least one such character had
 been covered.
@@ -153,7 +160,8 @@ For desktop GLiNER, 258 trials had a related spelling, some previous
 coverage and a deleted proposal overlapping the technical label.
 All 21 losses came from that subset. In each one the deletion improved
 the label and took the other reference from fully replaced to entirely
-visible. Four interface cases, four operations cases and one data case
+visible. Fourteen of the 21 restored the whole technical line.
+Four interface cases, four operations cases and one data case
 were affected. Five of the 48 new cases reused a label from the earlier
 generator. None of the nine affected cases used one of those labels.
 
@@ -166,9 +174,10 @@ the test asks only whether something went wrong.
 
 ### Can removing evidence improve protection?
 
-Yes. The distinction matters because a loss after deletion is consistent
-with a simple rule that more evidence always helps. To disprove that
-rule we need a **gain** after deletion.
+Suppose we add one prediction without changing the text or the order
+of any other predictions. Can a letter that was protected elsewhere
+become visible? If so, deleting that prediction should bring the
+protection back.
 
 We found [four such gains](../revision/gains.json) with Newmean, from
 two source cases. In one, a calendar showed the holiday `May Day`.
@@ -176,6 +185,10 @@ A separate line said `Day changed Maybe to Going.` Leshy left the
 person's name visible. Deleting the prediction on `May` shortened
 the match passed to repeat detection from `May Day` to `Day`. That
 was enough to hide the name on the second line.
+
+All four gains occurred outside the 171 Newmean trials at risk of
+losing coverage. Each reference was entirely visible to begin with.
+Counting only trials with something to lose would miss every gain.
 
 Simply withholding the old match did nothing in all four trials.
 Supplying the shorter match without deleting the prediction reproduced
@@ -189,10 +202,10 @@ A developer deleting a proposal and someone clicking Keep can affect
 different parts of the pipeline. We tested the actual setting in a
 [follow-up](../transfer/follow-up.md). We included every technical
 document where a final replacement covered exactly the intended label.
-That gave 347 requests across 47 source cases. We sent the original
-document to the desktop worker, applied Keep and undid it. All 1,041
+That gave 347 requests across 47 source cases. For each request we ran the
+desktop worker without the exception, with it and with it removed again. All 1,041
 worker results matched the [local replay](../transfer/keep-worker.json).
-We tested the two opening examples separately through the interface.
+We tested the two opening examples separately through both interface controls.
 
 | Reference        | Eligible requests | Some previous coverage | Fully covered → entirely visible |
 | ---------------- | ----------------: | ---------------------: | -------------------------------: |
@@ -224,8 +237,9 @@ where both actions targeted exactly the same technical range.
 Of the 153 opportunities above, 152 qualified. Both actions lost
 coverage on the same eleven references and neither lost coverage on
 the other 141. The result was different for identical spellings.
-Of 91 comparable references, Keep exposed all 91 as instructed,
-while deleting the prediction exposed eight.
+Keep exposed all 91 comparable references within its value-wide scope.
+Deleting the prediction exposed eight. We do not know which occurrences
+a reviewer would have wanted to release.
 
 The exposed text could even come **before** the correction. In eight
 trials the label came first. In three others the personal reference
@@ -249,12 +263,15 @@ _Figure 1. The first two rows reproduce desktop behavior. The lower
 rows intervene at the call to repeat detection. Each row describes
 the same eleven trials from seven source cases. [All 347 trials](../transfer/exchange.csv)._
 
-Withholding the evidence while still replacing the technical label
-reproduced the exact other line seen after Keep. Giving it back while
-Keep remained active restored the entire earlier scrubbed line, down
-to the same fakes. This worked in both directions for all eleven trials.
-In the other 244 different-spelling trials, the annotated reference
-kept the same coverage. **One of those lines still changed.** The
+In all 255 trials with nonidentical references, each exchange
+reproduced the opposite run's other line. In all eleven losses,
+withholding the local evidence while still replacing the technical
+label exposed the other spelling. Giving the evidence back while Keep
+remained active restored the entire earlier scrubbed line, down to
+the same fakes.
+
+Of the remaining 244 lines, 243 stayed identical.
+**One line changed even though the reference stayed protected.** The
 person `AugustFreitag` remained `Myra`. A separate occurrence of
 `Freitag`, German for Friday, changed from `Pfeffer` to `Mayer`.
 A test of the person's name alone would miss the change to the day.
@@ -284,6 +301,7 @@ redactor has to decide. Consider two fields from the ticketing case.
 { "pickupContact": "Will Call" }
 ```
 
+We tested the technical and personal readings in separate inputs.
 We tried a simple rule after repeat detection. Restore a two-word
 value inside matching quotes if no replacement crosses the boundary.
 Under desktop GLiNER it improved 151 technical views. **Every one**
@@ -291,7 +309,8 @@ had a personal counterpart where the rule exposed previously covered
 letters. One further personal view lost coverage, for 152 across
 19 source cases. The same pairing held for all 103 Newmean and 138
 Nym repairs. These were deliberately conflicting uses of the same
-label. The separate reference lost no coverage.
+label. The separate reference lost no coverage. Quotation marks alone
+could not distinguish these uses.
 
 A narrower rule required a key from a fixed list including `button`,
 `label` and `service`. It improved eight views and exposed zero private
@@ -321,7 +340,11 @@ We [simulated a preview](../transfer/review-plan.md) using only the two
 sets of source ranges on a fixed document. First group the replacements
 whose text exactly equals the selection. For every other old range, show
 it if any previously covered letter or number is about to become visible.
-The comparison needs no additional inference.
+Once both results exist for the same revision, this comparison needs
+no further model call. We count newly visible positions inside the
+original exact-value group separately from those elsewhere. Those
+boundaries describe the software's behavior. They tell us nothing
+about the reviewer's intent.
 
 On the collision set the preview would have shown 14 additional ranges
 across the eleven different-spelling losses. It would have listed both
@@ -370,11 +393,12 @@ We found a reason to include the selection itself in the preview.
 On 16 of the 1,333 possible benchmark actions, the desktop worker
 returned exactly the same result after Keep. We tried each through
 both [interface controls](../transfer/review-controls.json). The app
-listed the value as kept. The output stayed unchanged.
+listed the value as kept. The displayed result was unchanged when checked.
 
-Checking each selected range revealed two more incomplete corrections.
-One restored only one of two occurrences. The other changed text
-elsewhere while keeping the selected range covered. All 18 came from
+Two more actions changed the output without fully restoring the
+selection. In one, 29 of 58 UTF-16 code units across two equal occurrences
+remained covered. In the other, the entire selection stayed covered
+while text elsewhere changed. All 18 came from
 seven benchmark incidents. In every case the range the reviewer saw
 was absent from the candidate list at the point where Leshy first
 checked Keep. In 17 cases a matching range existed after merging.
@@ -401,11 +425,23 @@ The [styled path](../../../src/core/detect/terminal.ts) checks for an
 exact match against Keep again after it maps the replacements back to
 the source. The plain path skips this last check. On the original
 inputs, forcing that check on restored all 18 incomplete selections.
-It left both losses outside the selected groups on the benchmark and
-all eleven losses on different spellings in the collision study.
-We [repeated the comparison](../revision/corrections.md#the-trailing-reset)
-with fresh inference. In six of the 18 cases the starting ranges
-changed, so those comparisons could no longer isolate the final check.
+Four actions [released 82 more marked characters](../revision/corrections.md#what-exactly-did-the-reviewer-authorize)
+inside the selected groups.
+The check left both losses outside the selected groups on the benchmark
+and all eleven losses on different spellings in the collision study.
+
+The reset let us test that path in isolation. We [compared only
+actions](../revision/corrections.md#the-trailing-reset) where all
+starting replacement ranges and selected ranges stayed the same.
+With the original predictions, 17 of 18 failures qualified. All 17
+worked after the reset and failed again when we disabled the final
+check in replay.
+
+With fresh predictions, twelve qualified. All twelve worked, and
+eleven failed again with the check disabled. Even our opening
+`sn HEAD` example no longer qualified. Leshy now left `sn` visible
+and replaced `HEAD`. The reviewer could no longer select the same
+text. We would not recommend appending a reset as a workaround.
 
 ### A stable range can acquire the wrong name
 
@@ -426,12 +462,13 @@ generation produced the duplicate. Restoring the second name in a copy
 of the **already generated** output left `Bruce` alone. The three
 corrections covered exactly the same source positions.
 
-We repeated the construction through [both desktop controls](../revision/ui.json)
-using the app's own generated name. The duplicate reached the text
-passed to Copy. Undo restored the previous output. This is a constructed
-example of a false link, with no estimate of its frequency. An interface
-that previews only newly visible positions would have nothing to say
-about the first person.
+In two temporary profiles, we built a separate pair using the app's
+own generated name. With [both desktop controls](../revision/ui.json),
+the duplicate reached Copy. Our test intercepted the clipboard write.
+Undo restored the earlier output. A reader might take the two names
+to refer to one person. We measured neither that inference nor the
+frequency of such collisions. A preview of newly visible positions
+alone would tell us nothing about the change to the first person.
 
 ## Implications for evaluation
 

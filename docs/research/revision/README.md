@@ -20,6 +20,28 @@ was fixed in `719786a`. None of these panels is a blind test.
 The [review bibliography](../literature/peer-review-sources.csv)
 is a list of leads, with verification notes supplied by the reviewer.
 
+## Manuscript history
+
+Both manuscripts report Leshy Desktop 0.9.2 on synthetic text.
+The manuscript version tracks revisions to the articles, independently
+of the software version.
+
+- **v0.4 · December 23, 2026.** Editorial review of v0.3. We clarified
+  the replay interventions in the Keep figure and compared the same
+  JSON records before and after projection. We rechecked the archived
+  results without rerunning the models, Desktop or tmux.
+- **v0.3 · December 23.** The evidence snapshot is Git commit
+  `445250db956046a49556c7fc57c58d52c26ef0dc`. The experiments below
+  separate new captures, replay and checks through the application.
+- **v0.2 · December 22.** `2554a0e` corrected the matched comparison
+  of deletion and Keep and described the individual styling transitions.
+- **v0.1 · December 22.** `1cfea3a` contains the initial review copies
+  of both articles and their two generated figures.
+
+The review package contains selected sources and evidence. Its offline
+checker verifies file hashes and selected calculations. Full reproduction
+requires the project checkout and the model files.
+
 ## What was rerun
 
 The previous [transfer study](../transfer/README.md) provides the

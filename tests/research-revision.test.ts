@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vite-plus/test";
 import { table } from "../scripts/studies/revision/tables.ts";
+import { scenarios } from "../scripts/studies/revision/fixtures.ts";
 import { digest } from "../scripts/climb/score.ts";
 
 const directory = "docs/research/revision";
@@ -116,6 +117,24 @@ it("checks direct, outside and incomplete corrections separately", () => {
   ).toEqual(["text", "table"]);
 });
 
+it("locates the additional disclosures from enforcing the final equality check", () => {
+  const all = rows("scopes").filter((r) => r.name === "review-public");
+  const key = (r: Row) => r.index + "/" + r.start;
+  const prior = new Map(all.filter((r) => r.arm === "keep").map((r) => [key(r), r]));
+  const changes = all
+    .filter((r) => r.arm === "equality")
+    .map((r) => {
+      const before = prior.get(key(r))!;
+      return {
+        direct: Number(r.direct) - Number(before.direct),
+        other: r.outside !== before.outside,
+      };
+    });
+  expect(changes.every((r) => !r.other && r.direct >= 0)).toBe(true);
+  expect(changes.filter((r) => r.direct > 0)).toHaveLength(4);
+  expect(changes.reduce((total, r) => total + r.direct, 0)).toBe(82);
+});
+
 it("conditions the trailing reset comparison on original ranges", () => {
   const all = rows("filter");
   const key = (r: Row) => r.index + "/" + r.start;
@@ -228,6 +247,65 @@ it("reconciles all invoice texts with the archived hashes", () => {
   expect(alternate.filter((r) => r.text.startsWith("klein.created"))).toHaveLength(4);
 });
 
+it("pairs projection outcomes by incident and side within each jq order", () => {
+  const jq = rows("parse").filter((r) => r.program === "jq");
+  const key = (r: Row) => r.id + "/" + r.side;
+  for (const order of ["A", "B"]) {
+    const group = jq.filter((r) => r.order === order);
+    const before = new Map(group.filter((r) => r.arm === "ee").map((r) => [key(r), r]));
+    const after = group.filter((r) => r.arm === "pe");
+    expect(before.size).toBe(192);
+    expect(new Set(after.map(key))).toEqual(new Set(before.keys()));
+    const broken = after.filter((r) => r.invalid === "1");
+    expect(broken.map(key).sort()).toEqual(["a19/positive", "c21/clean", "c21/positive"]);
+    expect(broken.every((r) => before.get(key(r))!.invalid === "0")).toBe(true);
+    expect(
+      after.filter((r) => r.invalid === "0" && before.get(key(r))!.invalid === "1"),
+    ).toHaveLength(order === "A" ? 13 : 4);
+    expect(
+      after
+        .filter((r) => r.invalid === "0" && r.altered === "1")
+        .map(key)
+        .sort(),
+    ).toEqual(["c17/clean", "c17/positive"]);
+  }
+});
+
+it("checks which word gained coverage when the person moved to the first line", () => {
+  const baseline = new Map(
+    rows("new-masks")
+      .filter((r) => r.track === "original")
+      .map((r) => [r.id, r.base!]),
+  );
+  const pairs = scenarios("new").filter((r) => r.id.endsWith("-tech"));
+  expect(pairs).toHaveLength(384);
+  let gains = 0;
+  for (const { id, row } of pairs) {
+    const person = row.marks.find((m) => m.role === "person")!;
+    const [first, last] = row.input.slice(person.start, person.end).split(" ");
+    const before = baseline.get(id)!;
+    const after = baseline.get(id.replace(/-tech$/, "-person"))!;
+    const full = "1".repeat(first!.length + last!.length);
+    if (before === full) expect(after).toBe(full);
+    else {
+      expect(before).toBe("0".repeat(full.length));
+      expect(after).toBe("1".repeat(first!.length) + "0".repeat(last!.length));
+      gains++;
+    }
+  }
+  expect(gains).toBe(336);
+});
+
+it("distinguishes opportunities to gain coverage from opportunities to lose it", () => {
+  const demo = table("deletions").filter((r) => r.model === "demo");
+  const gains = demo.filter((r) => Number(r.gained) > 0);
+  expect(demo).toHaveLength(211);
+  expect(sum(demo, "atRisk")).toBe(171);
+  expect(demo.filter((r) => r.before!.includes("0"))).toHaveLength(47);
+  expect(gains).toHaveLength(4);
+  expect(sum(gains, "atRisk")).toBe(0);
+});
+
 it("separates consumer errors from changed commands", () => {
   const parses = rows("parse");
   expect(parses).toHaveLength(3072);
@@ -239,13 +317,28 @@ it("separates consumer errors from changed commands", () => {
   ).toEqual(["234"]);
   const state = read<{
     conditions: { different: number }[];
-    fragments: { earlier: boolean; current: boolean; occupied: boolean }[];
+    fragments: { index: number; earlier: boolean; current: boolean; occupied: boolean }[];
     screens: { documents: number }[];
   }>("state");
   expect(state.screens.reduce((n, r) => n + r.documents, 0)).toBe(3814);
   expect(state.conditions.map((r) => r.different)).toEqual([0, 384]);
+  const pair = table("projection").filter(
+    (r) =>
+      r.program === "grep" &&
+      r.track === "original" &&
+      r.arm === "ee" &&
+      r.id === "a14" &&
+      r.side === "positive",
+  );
+  expect(pair.map((r) => [r.order, r.mask, r.invalid, r.damaged])).toEqual(
+    ["A", "B"].map((order) => [order, "1".repeat(26), "1", "1"]),
+  );
   for (const flag of [false, true]) {
     const group = state.fragments.filter((r) => r.occupied === flag);
+    expect([26, 218].map((index) => group.find((r) => r.index === index)!.earlier)).toEqual([
+      false,
+      true,
+    ]);
     expect(group.filter((r) => r.current)).toHaveLength(51);
     expect(group.filter((r) => r.earlier)).toHaveLength(12);
   }

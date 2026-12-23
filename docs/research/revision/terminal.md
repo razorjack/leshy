@@ -116,6 +116,15 @@ Neither the layouts nor the names represent a random sample. The
 author knew the original three examples. These are structured
 replications, with no inference about language or population frequency.
 
+Field order had a separate effect. In a retrospective comparison
+using Desktop with both highlights at A, we matched each technical-first
+input to the person-first version with the same layout, name, key
+language and separator. Of 384 pairs, 336 went from a whole miss to
+covering only the first word. The other 48 retained full coverage.
+Every final-word mask stayed identical. Moving a field also changes
+its position and surrounding text. These pairs do not separate those
+causes or establish that a particular ordering is generally safer.
+
 The other traced cases help distinguish these patterns. Both `a01`
 mentions stayed fully covered in all four alternate cells. In `a31`
 the company gained coverage when the technical order changed on
@@ -195,6 +204,13 @@ none on occupied lines. This comparison includes attributes. We also
 checked the input display of all 3,814 order variants in grouped
 captures on blank lines, including the single-site tests.
 
+One pair illustrates why we checked the actual display. On the positive
+`a14` grep record, both orders covered all 26 marked positions, failed
+JSON parsing and failed the command check. Yet only B changed the
+preceding line relative to its own prefix-removed control. The suffix
+following the detached prefix was `975 K` in A and `S` in B. See
+indices 26 and 218 in the [pane records](state.json).
+
 ## Can software read the message?
 
 [parse.csv](parse.csv) checks Node and Python after stripping the
@@ -218,6 +234,19 @@ the resolver. The plain reference is repeated across orders.
 | grep pe         |       0 |                            0 |                         0 |
 
 Both programs had zeros on all three measures for pp and ep.
+Pairing jq records by incident, side and order gives the following
+transitions from ee to pe under Desktop.
+
+| Order | Both parse | Fixed | Newly invalid | Both invalid |
+| ----- | ---------: | ----: | ------------: | -----------: |
+| A     |        176 |    13 |             3 |            0 |
+| B     |        185 |     4 |             3 |            0 |
+
+The new failures are the positive `a19` and both sides of `c21` in
+each order. Both `c17` records still parsed with an altered key.
+This comparison holds styling order fixed and changes what the
+model reads. The separate A-to-B comparison keeps the pipeline fixed.
+
 All six invalid projected jq records split an escape. Of the five
 splits with jq throughout, four failed parsing. Order B of `a22`,
 index 234, passed both structure checks. Its first newline lost the

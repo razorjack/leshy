@@ -106,8 +106,8 @@ export const keepFigure = (rows: Row[]) => {
     );
   }
   lines.push(
-    '<text x="24" y="378">Only the last two rows change the information passed to repeat detection. The input and model predictions</text>',
-    '<text x="24" y="400">stay fixed. Keep still decides whether the selected label is restored.</text>',
+    '<text x="24" y="378">The lower two rows override the evidence in replay. Compare the two runs with Keep off,</text>',
+    '<text x="24" y="400">then the two with Keep on. The input and model predictions stay fixed.</text>',
   );
   return figure(lines);
 };

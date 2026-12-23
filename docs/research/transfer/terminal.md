@@ -198,7 +198,10 @@ stop parsing while eleven started parsing. For grep the respective
 counts were ten and nine. Across the same pairs no sensitive mask
 changed. This is a separate reason to compare results per document.
 
-Two failure modes survived projection. In `a19` the replacement took
+Projection fixed all thirteen original jq parse failures in A and
+all four in B. It introduced three new failures in each order, on
+the positive example of `a19` and both sides of `c21`. Two other
+records parsed with a changed key in each order. In `a19` the replacement took
 the `n` of an escaped newline, leaving a backslash before a fake
 name. In `c17` the parsed JSON had a key named `bridget` instead
 of `retry`. In a post hoc [replay](record-example.json) we withheld
