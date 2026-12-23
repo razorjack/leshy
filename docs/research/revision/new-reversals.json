@@ -1,0 +1,2804 @@
+[
+  {
+    "id": "new-2-9-pl-eq-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "kontakt=\u001b[1;35mAnsel Riverly\u001b[0m\ntrasa=\u001b[1;35m/catalog/reload\u001b[0m",
+    "marks": [
+      {
+        "id": "new-2-9-pl-eq-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 15,
+        "end": 28
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 12,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5283347189268148
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5786801806515393
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 28,
+          "detector": "address",
+          "type": "address",
+          "score": 0.4988071037737969
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6416497537281601
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 28,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5762823973191652
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.684206395322098
+        }
+      ],
+      [
+        {
+          "start": 13,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5843841124847882
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6114938590885058
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-2-9-pl-colon-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "kontakt:\u001b[1;35mAnsel Riverly\u001b[0m\ntrasa:\u001b[1;35m/catalog/reload\u001b[0m",
+    "marks": [
+      {
+        "id": "new-2-9-pl-colon-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 15,
+        "end": 28
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 12,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6244474025740209
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5930686907926698
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 28,
+          "detector": "address",
+          "type": "address",
+          "score": 0.47786791693716074
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.619633675579511
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 28,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5111674615268552
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5893038638428659
+        }
+      ],
+      [
+        {
+          "start": 13,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.7236892417122038
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5615323695509848
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-2-pl-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "przycisk=\u001b[1;35mExport CSV\u001b[0m\nkliknięty przez=\u001b[1;35mZofia Bursztyn\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-2-pl-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 54,
+        "end": 68
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5850760277089859
+        },
+        {
+          "start": 51,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5478281040303946
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5838453832231573
+        },
+        {
+          "start": 60,
+          "end": 68,
+          "detector": "person",
+          "type": "person",
+          "score": 0.47601799297301134
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5562853005452814
+        },
+        {
+          "start": 60,
+          "end": 68,
+          "detector": "person",
+          "type": "person",
+          "score": 0.45748528824048196
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.575788107354371
+        },
+        {
+          "start": 52,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.578122241140603
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-3-en-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "button=\u001b[1;35mExport CSV\u001b[0m\nclicked by=\u001b[1;35mCallum Reedwell\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-3-en-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 47,
+        "end": 62
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 11,
+          "end": 20,
+          "detector": "org",
+          "type": "org",
+          "score": 0.363322193380956
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6237138009859398
+        },
+        {
+          "start": 44,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6644215655146717
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6178751211813157
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6155233556120194
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5740644938483772
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.605404992816673
+        }
+      ],
+      [
+        {
+          "start": 12,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6634485091145845
+        },
+        {
+          "start": 45,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7142337638458878
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-3-en-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "button:\u001b[1;35mExport CSV\u001b[0m\nclicked by:\u001b[1;35mCallum Reedwell\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-3-en-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 47,
+        "end": 62
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6119844684529894
+        },
+        {
+          "start": 44,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6026929928637618
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5817413820378892
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.579782015948742
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.644769883610246
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6034740186144568
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6369192360962137
+        },
+        {
+          "start": 45,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6259076710142087
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-3-en-colon-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "clicked by:\u001b[1;35mCallum Reedwell\u001b[0m\nbutton:\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-3-en-colon-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 18,
+        "end": 33
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 15,
+          "end": 33,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6462505332695135
+        },
+        {
+          "start": 59,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6432548345455095
+        }
+      ],
+      [
+        {
+          "start": 25,
+          "end": 33,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5971742645449903
+        },
+        {
+          "start": 59,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6670641511701513
+        }
+      ],
+      [
+        {
+          "start": 25,
+          "end": 33,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5980752854993999
+        },
+        {
+          "start": 59,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6753096543758893
+        }
+      ],
+      [
+        {
+          "start": 16,
+          "end": 33,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6506998158568642
+        },
+        {
+          "start": 50,
+          "end": 62,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6725068165850462
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-3-pl-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "przycisk=\u001b[1;35mExport CSV\u001b[0m\nkliknięty przez=\u001b[1;35mCallum Reedwell\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-3-pl-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 54,
+        "end": 69
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 13,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6539872915349616
+        },
+        {
+          "start": 51,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6746634623287594
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6510901269799461
+        },
+        {
+          "start": 61,
+          "end": 69,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6821545546331432
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.616296210691255
+        },
+        {
+          "start": 61,
+          "end": 69,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6400356287462082
+        }
+      ],
+      [
+        {
+          "start": 14,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6541403757199076
+        },
+        {
+          "start": 52,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6651489628295215
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-3-pl-eq-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "kliknięty przez=\u001b[1;35mCallum Reedwell\u001b[0m\nprzycisk=\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-3-pl-eq-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 23,
+        "end": 38
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 20,
+          "end": 38,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6265673444860935
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.705890197084462
+        }
+      ],
+      [
+        {
+          "start": 30,
+          "end": 38,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6534030779541007
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6671759198100442
+        }
+      ],
+      [
+        {
+          "start": 30,
+          "end": 38,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5734920734473994
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6731791890429971
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 38,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6472803661013025
+        },
+        {
+          "start": 57,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7593575680180061
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-3-pl-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "przycisk:\u001b[1;35mExport CSV\u001b[0m\nkliknięty przez:\u001b[1;35mCallum Reedwell\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-3-pl-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 54,
+        "end": 69
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 13,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6231751873789426
+        },
+        {
+          "start": 51,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6277528148474004
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5667697564413082
+        },
+        {
+          "start": 61,
+          "end": 69,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5985853433165166
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5861210607387811
+        },
+        {
+          "start": 61,
+          "end": 69,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6111986058917214
+        }
+      ],
+      [
+        {
+          "start": 14,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6006501954465984
+        },
+        {
+          "start": 52,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6242690956241428
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-3-pl-colon-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "kliknięty przez:\u001b[1;35mCallum Reedwell\u001b[0m\nprzycisk:\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-3-pl-colon-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 23,
+        "end": 38
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 20,
+          "end": 38,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6029321481997592
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6581118203930554
+        }
+      ],
+      [
+        {
+          "start": 30,
+          "end": 38,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5680321383899407
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6667303880320349
+        }
+      ],
+      [
+        {
+          "start": 30,
+          "end": 38,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5136347733608878
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6676905881659843
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 38,
+          "detector": "org",
+          "type": "org",
+          "score": 0.657550748022867
+        },
+        {
+          "start": 57,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6952874610827409
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-5-pl-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "przycisk:\u001b[1;35mExport CSV\u001b[0m\nkliknięty przez:\u001b[1;35mElliot Rainford\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-5-pl-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 54,
+        "end": 69
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 13,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6166339205433445
+        },
+        {
+          "start": 51,
+          "end": 69,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6728442199196141
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5879715810938803
+        },
+        {
+          "start": 61,
+          "end": 69,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5235777311903426
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.584529943726566
+        },
+        {
+          "start": 61,
+          "end": 69,
+          "detector": "person",
+          "type": "person",
+          "score": 0.47945661187211697
+        }
+      ],
+      [
+        {
+          "start": 14,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6394645648024226
+        },
+        {
+          "start": 52,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6644979774563987
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-5-pl-colon-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "kliknięty przez:\u001b[1;35mElliot Rainford\u001b[0m\nprzycisk:\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-5-pl-colon-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 23,
+        "end": 38
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 20,
+          "end": 38,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7174817199662401
+        },
+        {
+          "start": 56,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6742930450928636
+        }
+      ],
+      [
+        {
+          "start": 30,
+          "end": 38,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5094269936532965
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5910121576198991
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 38,
+          "detector": "org",
+          "type": "org",
+          "score": 0.44370950600781806
+        },
+        {
+          "start": 66,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6266872054776315
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 38,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7036871389925137
+        },
+        {
+          "start": 57,
+          "end": 69,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6845617513538608
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-8-en-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "button=\u001b[1;35mExport CSV\u001b[0m\nclicked by=\u001b[1;35mBartosz Smolny\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-8-en-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 47,
+        "end": 61
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 11,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.641201743840167
+        },
+        {
+          "start": 44,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6786547116814879
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5588354089022104
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5335888263833475
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6046979589243142
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4931670006318759
+        }
+      ],
+      [
+        {
+          "start": 12,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.649630500077539
+        },
+        {
+          "start": 45,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.695353059613837
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-8-en-eq-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "clicked by=\u001b[1;35mBartosz Smolny\u001b[0m\nbutton=\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-8-en-eq-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 18,
+        "end": 32
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 15,
+          "end": 32,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6360651771427667
+        },
+        {
+          "start": 48,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.680224904851163
+        }
+      ],
+      [
+        {
+          "start": 26,
+          "end": 32,
+          "detector": "person",
+          "type": "person",
+          "score": 0.607395480107297
+        },
+        {
+          "start": 58,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7385345018772969
+        }
+      ],
+      [
+        {
+          "start": 26,
+          "end": 32,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6339972815614447
+        },
+        {
+          "start": 58,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6900053378597084
+        }
+      ],
+      [
+        {
+          "start": 16,
+          "end": 32,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7102218927779914
+        },
+        {
+          "start": 49,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7682740979815532
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-8-en-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "button:\u001b[1;35mExport CSV\u001b[0m\nclicked by:\u001b[1;35mBartosz Smolny\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-8-en-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 47,
+        "end": 61
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 11,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5928643446920753
+        },
+        {
+          "start": 44,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6431244866834457
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5823553297509165
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5162939809056595
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5787132191977714
+        },
+        {
+          "start": 55,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.4920633545506335
+        }
+      ],
+      [
+        {
+          "start": 12,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6266739580813607
+        },
+        {
+          "start": 45,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6929109916018383
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-8-en-colon-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "clicked by:\u001b[1;35mBartosz Smolny\u001b[0m\nbutton:\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-8-en-colon-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 18,
+        "end": 32
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 15,
+          "end": 32,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6170367111305729
+        },
+        {
+          "start": 58,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6737336107835301
+        }
+      ],
+      [
+        {
+          "start": 26,
+          "end": 32,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6119615109227095
+        },
+        {
+          "start": 58,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.724345814327683
+        }
+      ],
+      [
+        {
+          "start": 26,
+          "end": 32,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5433172476196263
+        },
+        {
+          "start": 58,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7398811014196084
+        }
+      ],
+      [
+        {
+          "start": 16,
+          "end": 32,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6402901315441144
+        },
+        {
+          "start": 49,
+          "end": 61,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6761622619550887
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-8-pl-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "przycisk=\u001b[1;35mExport CSV\u001b[0m\nkliknięty przez=\u001b[1;35mBartosz Smolny\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-8-pl-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 54,
+        "end": 68
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6026813891988833
+        },
+        {
+          "start": 51,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.578751466592685
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6236924956430396
+        },
+        {
+          "start": 62,
+          "end": 68,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5725384728535083
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6041700489010866
+        },
+        {
+          "start": 62,
+          "end": 68,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5049265295327987
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6112701040878957
+        },
+        {
+          "start": 52,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6429250458702997
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-8-pl-eq-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "kliknięty przez=\u001b[1;35mBartosz Smolny\u001b[0m\nprzycisk=\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-8-pl-eq-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 23,
+        "end": 37
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 20,
+          "end": 37,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5441965253435144
+        },
+        {
+          "start": 65,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7457202207290238
+        }
+      ],
+      [
+        {
+          "start": 31,
+          "end": 37,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5463454666221264
+        },
+        {
+          "start": 65,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7111211095339024
+        }
+      ],
+      [
+        {
+          "start": 31,
+          "end": 37,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5338866126333388
+        },
+        {
+          "start": 65,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7467141967805605
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 37,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5473817179739918
+        },
+        {
+          "start": 65,
+          "end": 68,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6916676000997061
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-9-en-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "button=\u001b[1;35mExport CSV\u001b[0m\nclicked by=\u001b[1;35mAnsel Riverly\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-9-en-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 47,
+        "end": 60
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 11,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5461820892166545
+        },
+        {
+          "start": 44,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6182751852929874
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.48743774673339724
+        },
+        {
+          "start": 53,
+          "end": 60,
+          "detector": "address",
+          "type": "address",
+          "score": 0.5322480647232994
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5018865326536106
+        },
+        {
+          "start": 53,
+          "end": 60,
+          "detector": "address",
+          "type": "address",
+          "score": 0.46321986311943697
+        }
+      ],
+      [
+        {
+          "start": 12,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6072829232697879
+        },
+        {
+          "start": 45,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6496955087129599
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-9-en-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "button:\u001b[1;35mExport CSV\u001b[0m\nclicked by:\u001b[1;35mAnsel Riverly\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-9-en-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 47,
+        "end": 60
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5289049781438676
+        },
+        {
+          "start": 44,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5332148260448422
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5520898554454584
+        },
+        {
+          "start": 53,
+          "end": 60,
+          "detector": "person",
+          "type": "person",
+          "score": 0.44687564125757634
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5446831003246494
+        },
+        {
+          "start": 53,
+          "end": 60,
+          "detector": "address",
+          "type": "address",
+          "score": 0.4495786644577537
+        }
+      ],
+      [
+        {
+          "start": 12,
+          "end": 24,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6698310986389968
+        },
+        {
+          "start": 45,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6659601373998488
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-9-en-colon-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "clicked by:\u001b[1;35mAnsel Riverly\u001b[0m\nbutton:\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-9-en-colon-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 18,
+        "end": 31
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 15,
+          "end": 31,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5652051614242317
+        },
+        {
+          "start": 57,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6962186192460098
+        }
+      ],
+      [
+        {
+          "start": 24,
+          "end": 31,
+          "detector": "address",
+          "type": "address",
+          "score": 0.4299485352303517
+        },
+        {
+          "start": 57,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6867893896707246
+        }
+      ],
+      [
+        {
+          "start": 24,
+          "end": 31,
+          "detector": "address",
+          "type": "address",
+          "score": 0.4165912175053253
+        },
+        {
+          "start": 57,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6770717630619892
+        }
+      ],
+      [
+        {
+          "start": 16,
+          "end": 31,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6040822172571387
+        },
+        {
+          "start": 57,
+          "end": 60,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6260550095720697
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-9-pl-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "przycisk=\u001b[1;35mExport CSV\u001b[0m\nkliknięty przez=\u001b[1;35mAnsel Riverly\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-9-pl-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 54,
+        "end": 67
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5266228626333544
+        },
+        {
+          "start": 51,
+          "end": 67,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6131468795552787
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6084675399924938
+        },
+        {
+          "start": 60,
+          "end": 67,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6529843839199265
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5589649288313454
+        },
+        {
+          "start": 60,
+          "end": 67,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6168278342505241
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6364973202116264
+        },
+        {
+          "start": 52,
+          "end": 67,
+          "detector": "org",
+          "type": "org",
+          "score": 0.600189825303197
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-9-pl-eq-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "kliknięty przez=\u001b[1;35mAnsel Riverly\u001b[0m\nprzycisk=\u001b[1;35mExport CSV\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-9-pl-eq-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 23,
+        "end": 36
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 20,
+          "end": 36,
+          "detector": "org",
+          "type": "org",
+          "score": 0.5792298859063981
+        },
+        {
+          "start": 54,
+          "end": 67,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6422264557737167
+        }
+      ],
+      [
+        {
+          "start": 29,
+          "end": 36,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5606851477765679
+        },
+        {
+          "start": 64,
+          "end": 67,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6702212876679455
+        }
+      ],
+      [
+        {
+          "start": 29,
+          "end": 36,
+          "detector": "address",
+          "type": "address",
+          "score": 0.48275370256773925
+        },
+        {
+          "start": 64,
+          "end": 67,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6860792933884293
+        }
+      ],
+      [
+        {
+          "start": 21,
+          "end": 36,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6108236365949514
+        },
+        {
+          "start": 55,
+          "end": 67,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6522283562322445
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-3-11-pl-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "przycisk=\u001b[1;35mExport CSV\u001b[0m\nkliknięty przez=\u001b[1;35mNora Bellmere\u001b[0m",
+    "marks": [
+      {
+        "id": "new-3-11-pl-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 54,
+        "end": 67
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6365682838536817
+        },
+        {
+          "start": 51,
+          "end": 67,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6387408100705161
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6268328445771555
+        },
+        {
+          "start": 59,
+          "end": 67,
+          "detector": "person",
+          "type": "person",
+          "score": 0.580684036639752
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6172910280045281
+        },
+        {
+          "start": 59,
+          "end": 67,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5422965597655819
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 26,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6526015474983426
+        },
+        {
+          "start": 52,
+          "end": 67,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6668981445612766
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-5-3-pl-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "stan:\u001b[1;35mPending Upload\u001b[0m\nprzypisano:\u001b[1;35mCallum Reedwell\u001b[0m",
+    "marks": [
+      {
+        "id": "new-5-3-pl-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 49,
+        "end": 64
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 9,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6195666850010276
+        },
+        {
+          "start": 46,
+          "end": 64,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5526835036910441
+        }
+      ],
+      [
+        {
+          "start": 10,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4842578530481123
+        },
+        {
+          "start": 56,
+          "end": 64,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6022555205889504
+        }
+      ],
+      [
+        {
+          "start": 9,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.47570091070811654
+        },
+        {
+          "start": 56,
+          "end": 64,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5131769414039306
+        }
+      ],
+      [
+        {
+          "start": 10,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5643672058401186
+        },
+        {
+          "start": 47,
+          "end": 64,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5930702947056641
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-5-4-pl-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "stan=\u001b[1;35mPending Upload\u001b[0m\nprzypisano=\u001b[1;35mAnita Wrzośnik\u001b[0m",
+    "marks": [
+      {
+        "id": "new-5-4-pl-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 49,
+        "end": 63
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 9,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5551914030816314
+        },
+        {
+          "start": 46,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6822181734370739
+        }
+      ],
+      [
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.604702446970976
+        }
+      ],
+      [
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5358127526657603
+        }
+      ],
+      [
+        {
+          "start": 10,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5539699636559248
+        },
+        {
+          "start": 47,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6001227001487521
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-5-4-pl-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "stan:\u001b[1;35mPending Upload\u001b[0m\nprzypisano:\u001b[1;35mAnita Wrzośnik\u001b[0m",
+    "marks": [
+      {
+        "id": "new-5-4-pl-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 49,
+        "end": 63
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 9,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5427413973973476
+        },
+        {
+          "start": 46,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5993853639152646
+        }
+      ],
+      [
+        {
+          "start": 20,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.37077874603780114
+        },
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5153693123372529
+        }
+      ],
+      [
+        {
+          "start": 9,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4096052364197945
+        },
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.48764162624499563
+        }
+      ],
+      [
+        {
+          "start": 10,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4780175271690494
+        },
+        {
+          "start": 47,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6063663812736728
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-5-9-pl-eq-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "przypisano=\u001b[1;35mAnsel Riverly\u001b[0m\nstan=\u001b[1;35mPending Upload\u001b[0m",
+    "marks": [
+      {
+        "id": "new-5-9-pl-eq-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 18,
+        "end": 31
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 15,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.626559813433465
+        },
+        {
+          "start": 45,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5592211751367288
+        }
+      ],
+      [
+        {
+          "start": 24,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5194741608211183
+        },
+        {
+          "start": 56,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5154798965471052
+        }
+      ],
+      [
+        {
+          "start": 24,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4823543800046232
+        },
+        {
+          "start": 56,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4375775448812422
+        }
+      ],
+      [
+        {
+          "start": 16,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5671410271047204
+        },
+        {
+          "start": 46,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4857520274333602
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-5-9-pl-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "stan:\u001b[1;35mPending Upload\u001b[0m\nprzypisano:\u001b[1;35mAnsel Riverly\u001b[0m",
+    "marks": [
+      {
+        "id": "new-5-9-pl-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 49,
+        "end": 62
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 9,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5354742546198392
+        },
+        {
+          "start": 46,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.564959173227484
+        }
+      ],
+      [
+        {
+          "start": 20,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.455407016854728
+        },
+        {
+          "start": 55,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5658917219063694
+        }
+      ],
+      [
+        {
+          "start": 20,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.39326886011824885
+        },
+        {
+          "start": 55,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5522289437086181
+        }
+      ],
+      [
+        {
+          "start": 10,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.502087526234018
+        },
+        {
+          "start": 47,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6314635657001825
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-5-9-pl-colon-person",
+    "track": "aligned",
+    "j": 0,
+    "input": "przypisano:\u001b[1;35mAnsel Riverly\u001b[0m\nstan:\u001b[1;35mPending Upload\u001b[0m",
+    "marks": [
+      {
+        "id": "new-5-9-pl-colon-person/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 18,
+        "end": 31
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 15,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6129253971380733
+        },
+        {
+          "start": 45,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4903892932105156
+        }
+      ],
+      [
+        {
+          "start": 24,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5051741690095803
+        },
+        {
+          "start": 56,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.41995266539546416
+        }
+      ],
+      [
+        {
+          "start": 24,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4957419862315274
+        },
+        {
+          "start": 56,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4259124207850536
+        }
+      ],
+      [
+        {
+          "start": 16,
+          "end": 31,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5893338042670464
+        },
+        {
+          "start": 46,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.543013739940981
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-5-11-pl-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "stan=\u001b[1;35mPending Upload\u001b[0m\nprzypisano=\u001b[1;35mNora Bellmere\u001b[0m",
+    "marks": [
+      {
+        "id": "new-5-11-pl-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 49,
+        "end": 62
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 9,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5661481581129878
+        },
+        {
+          "start": 46,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6739928087438252
+        }
+      ],
+      [
+        {
+          "start": 20,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5149666627164353
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5852936288580111
+        }
+      ],
+      [
+        {
+          "start": 20,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.523385688567786
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5541603976397412
+        }
+      ],
+      [
+        {
+          "start": 10,
+          "end": 26,
+          "detector": "person",
+          "type": "person",
+          "score": 0.582403480414492
+        },
+        {
+          "start": 47,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6728949153781297
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-6-3-en-eq-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "service=\u001b[1;35mAccount Queue\u001b[0m\non call=\u001b[1;35mCallum Reedwell\u001b[0m",
+    "marks": [
+      {
+        "id": "new-6-3-en-eq-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 48,
+        "end": 63
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 12,
+          "end": 28,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7660198385944242
+        },
+        {
+          "start": 45,
+          "end": 63,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7398458140427349
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6940312045139074
+        },
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6759474111617257
+        }
+      ],
+      [
+        {
+          "start": 12,
+          "end": 22,
+          "detector": "address",
+          "type": "address",
+          "score": 0.25007134982712875
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.7007272044402091
+        },
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5851756412026593
+        }
+      ],
+      [
+        {
+          "start": 13,
+          "end": 28,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7949308078551767
+        },
+        {
+          "start": 46,
+          "end": 63,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7838797120553721
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-6-3-en-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "service:\u001b[1;35mAccount Queue\u001b[0m\non call:\u001b[1;35mCallum Reedwell\u001b[0m",
+    "marks": [
+      {
+        "id": "new-6-3-en-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 48,
+        "end": 63
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 12,
+          "end": 28,
+          "detector": "org",
+          "type": "org",
+          "score": 0.726565479870645
+        },
+        {
+          "start": 45,
+          "end": 63,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6618015525830503
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6793844780967327
+        },
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6443983815801456
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6613132833141563
+        },
+        {
+          "start": 55,
+          "end": 63,
+          "detector": "person",
+          "type": "person",
+          "score": 0.592514920393211
+        }
+      ],
+      [
+        {
+          "start": 9,
+          "end": 12,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2613064418474157
+        },
+        {
+          "start": 13,
+          "end": 28,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7358561908666585
+        },
+        {
+          "start": 46,
+          "end": 63,
+          "detector": "org",
+          "type": "org",
+          "score": 0.7207281194734014
+        }
+      ]
+    ]
+  },
+  {
+    "id": "new-6-8-en-colon-tech",
+    "track": "aligned",
+    "j": 0,
+    "input": "service:\u001b[1;35mAccount Queue\u001b[0m\non call:\u001b[1;35mBartosz Smolny\u001b[0m",
+    "marks": [
+      {
+        "id": "new-6-8-en-colon-tech/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 48,
+        "end": 62
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 12,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6672854597091596
+        },
+        {
+          "start": 45,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.7357949687196661
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6509415324730459
+        },
+        {
+          "start": 56,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5942963235957206
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6686305252705881
+        },
+        {
+          "start": 56,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5786802751106701
+        }
+      ],
+      [
+        {
+          "start": 9,
+          "end": 12,
+          "detector": "address",
+          "type": "address",
+          "score": 0.281269126870572
+        },
+        {
+          "start": 13,
+          "end": 28,
+          "detector": "person",
+          "type": "person",
+          "score": 0.7032440043436509
+        },
+        {
+          "start": 46,
+          "end": 62,
+          "detector": "person",
+          "type": "person",
+          "score": 0.7329324428134676
+        }
+      ]
+    ]
+  }
+]

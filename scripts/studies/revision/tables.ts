@@ -13,5 +13,7 @@ export const table = (name: string, dir = "docs/research/transfer") => {
     return Object.fromEntries(keys.map((k, i) => [k, values[i]!]));
   });
 };
-export const json = (out: string, name: string, value: unknown) =>
-  writeFileSync(out + "/" + name + ".json", JSON.stringify(value, null, 2) + "\n", { flag: "wx" });
+export const json = (out: string, name: string, value: unknown, compact = false) =>
+  writeFileSync(out + "/" + name + ".json", JSON.stringify(value, null, compact ? 0 : 2) + "\n", {
+    flag: "wx",
+  });

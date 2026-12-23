@@ -85,7 +85,17 @@ const remap = (
 };
 
 const tensor: MakeTensor = (kind, data, dims) => new ort.Tensor(kind, data as bigint[], dims);
-export const loadPaired = async (onInput?: (shape: number[], ids: number[]) => void) => {
+export const loadPaired = async (
+  onInput?: (shape: number[], ids: number[]) => void,
+  inspect?: (call: {
+    text: string;
+    labels: readonly string[];
+    threshold: number;
+    logits: Float32Array;
+    raw: GlinerEntity[];
+    aligned: GlinerEntity[];
+  }) => void,
+) => {
   await verifyWeights(id);
   ort.env.wasm.numThreads = 6;
   const session = await ort.InferenceSession.create(read(spec.files.weights), {
@@ -132,6 +142,7 @@ export const loadPaired = async (onInput?: (shape: number[], ids: number[]) => v
       assert(logits);
       const { raw, aligned, skipped, words } = remap(text, labels, options.threshold!, logits);
       assert.deepEqual(raw, reference);
+      inspect?.({ text, labels, threshold: options.threshold!, logits, raw, aligned });
       windows.push({
         inputs,
         scores: createHash("sha256")

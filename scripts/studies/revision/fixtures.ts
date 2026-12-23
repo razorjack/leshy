@@ -52,7 +52,36 @@ const fresh = () => {
           }
   return cases;
 };
+const substitutions = () => {
+  const examples = [
+    ["a11", "Łucja Wrzosiecka", "Marta Brzezinska", "arkusza:", "arkusza,"],
+    ["b20", "Róża Płomnicka", "Lena Jabłonska", "dyżur?", "dyżur!"],
+    ["c16", "Rumiankowe Żagle SA", "Kasztanowe Drogi SA", "kolumnę:", "kolumnę,"],
+    ["b10", "Alva Dornklee", "Mira Westfeld", "0.", "0!"],
+    ["b21", "Una Lakewell", "Eva Sandmere", "by=", "by:"],
+    ["a31", "Rdestal Serwis", "Wikliny Serwis", ". API", "! API"],
+    ["a01", "Nola Wexgrove", "Evan Moonvale", "commits?", "commits!"],
+    ["b25", "Kit Reedwater", "Leo Brookhill", ". Tenant", "! Tenant"],
+  ] as const;
+  const panel = readPanel().incidents;
+  return examples.flatMap(([id, name, other, punctuation, change]) => {
+    const row = render(panel.find((item) => item.id === id)!, "positive", "target");
+    const swap = (input: string, a: string, b: string) => {
+      assert.equal(a.length, b.length);
+      assert.equal(input.split(a).length, 2);
+      return input.replace(a, b);
+    };
+    const renamed = swap(row.input, name, other);
+    return [renamed, swap(row.input, punctuation, change), swap(renamed, punctuation, change)].map(
+      (input, i) => ({
+        id: id + "-" + ["name", "punctuation", "both"][i],
+        row: { ...row, input },
+      }),
+    );
+  });
+};
 export const scenarios = (suite: string) => {
+  if (suite === "substitutions") return substitutions();
   assert(["old", "new"].includes(suite));
   const incidents = suite === "old" ? readPanel().incidents : fresh();
   return incidents.map((incident) => ({

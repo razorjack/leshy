@@ -1,0 +1,269 @@
+[
+  {
+    "id": "a11",
+    "track": "aligned",
+    "j": 0,
+    "input": "Import z arkusza: komórka \u001b[1;35mC17\u001b[0m zawiera „\u001b[1;35mŁucja Wrzosiecka\u001b[0m”. Po \u001b[1;35mbulk_create\u001b[0m w kolumnie nazwiska jest NULL.",
+    "marks": [
+      {
+        "id": "a11/positive/1",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 57,
+        "end": 73
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 54,
+          "end": 62,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2501861654183345
+        },
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.49571526574306496
+        },
+        {
+          "start": 87,
+          "end": 101,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2530211784863748
+        }
+      ],
+      [
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5548382704692997
+        },
+        {
+          "start": 88,
+          "end": 101,
+          "detector": "address",
+          "type": "address",
+          "score": 0.2702039102790498
+        },
+        {
+          "start": 131,
+          "end": 135,
+          "detector": "org",
+          "type": "org",
+          "score": 0.3652301078955806
+        }
+      ],
+      [
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.561904886636951
+        },
+        {
+          "start": 131,
+          "end": 135,
+          "detector": "org",
+          "type": "org",
+          "score": 0.38079495442160205
+        }
+      ],
+      [
+        {
+          "start": 55,
+          "end": 62,
+          "detector": "address",
+          "type": "address",
+          "score": 0.26591605173923694
+        },
+        {
+          "start": 63,
+          "end": 73,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5315977279399344
+        },
+        {
+          "start": 88,
+          "end": 101,
+          "detector": "address",
+          "type": "address",
+          "score": 0.29537291983045866
+        },
+        {
+          "start": 131,
+          "end": 135,
+          "detector": "org",
+          "type": "org",
+          "score": 0.364400137930228
+        }
+      ]
+    ]
+  },
+  {
+    "id": "b20",
+    "track": "aligned",
+    "j": 0,
+    "input": "Przejmiesz dyżur? \u001b[1;35mRóża Płomnicka\u001b[0m zgłasza, że po \u001b[1;35mCtrl+Enter\u001b[0m znika szkic. U mnie działa.",
+    "marks": [
+      {
+        "id": "b20/positive/0",
+        "role": "person",
+        "group": "p1",
+        "ambiguous": false,
+        "start": 25,
+        "end": 39
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 22,
+          "end": 39,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5669442025048015
+        },
+        {
+          "start": 71,
+          "end": 76,
+          "detector": "person",
+          "type": "person",
+          "score": 0.5476215397485921
+        }
+      ],
+      [
+        {
+          "start": 30,
+          "end": 39,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4876376686814069
+        },
+        {
+          "start": 71,
+          "end": 76,
+          "detector": "person",
+          "type": "person",
+          "score": 0.49826807092184827
+        }
+      ],
+      [
+        {
+          "start": 30,
+          "end": 39,
+          "detector": "person",
+          "type": "person",
+          "score": 0.45871417165668105
+        },
+        {
+          "start": 71,
+          "end": 76,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4959266015950982
+        }
+      ],
+      [
+        {
+          "start": 23,
+          "end": 39,
+          "detector": "person",
+          "type": "person",
+          "score": 0.6334082568320354
+        },
+        {
+          "start": 71,
+          "end": 76,
+          "detector": "person",
+          "type": "person",
+          "score": 0.4914931370877295
+        }
+      ]
+    ]
+  },
+  {
+    "id": "c16",
+    "track": "aligned",
+    "j": 0,
+    "input": "\u001b[1;35mcsv.reader\u001b[0m zwraca jedną kolumnę: 22;\"Nie można wystawić korekty dla spółki \"\"\u001b[1;35mRumiankowe Żagle SA\u001b[0m\"\"\"",
+    "marks": [
+      {
+        "id": "c16/positive/1",
+        "role": "org",
+        "group": "o1",
+        "ambiguous": false,
+        "start": 95,
+        "end": 114
+      }
+    ],
+    "proposals": [
+      [
+        {
+          "start": 4,
+          "end": 10,
+          "detector": "address",
+          "type": "address",
+          "score": 0.31258518259985235
+        },
+        {
+          "start": 92,
+          "end": 114,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6968819433956793
+        }
+      ],
+      [
+        {
+          "start": 106,
+          "end": 114,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6355652241422965
+        }
+      ],
+      [
+        {
+          "start": 106,
+          "end": 114,
+          "detector": "org",
+          "type": "org",
+          "score": 0.601922297902671
+        }
+      ],
+      [
+        {
+          "start": 5,
+          "end": 10,
+          "detector": "address",
+          "type": "address",
+          "score": 0.33067804427611597
+        },
+        {
+          "start": 79,
+          "end": 85,
+          "detector": "org",
+          "type": "org",
+          "score": 0.36444318360156
+        },
+        {
+          "start": 93,
+          "end": 114,
+          "detector": "org",
+          "type": "org",
+          "score": 0.6921876382468979
+        }
+      ]
+    ]
+  }
+]

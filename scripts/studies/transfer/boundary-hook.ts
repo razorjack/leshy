@@ -9,6 +9,7 @@ interface Trace {
   early: Range[];
   late: Range[];
   candidates: Span[];
+  adjacent: Span[];
   merged: Span[];
   settled: Span[];
 }
@@ -22,7 +23,15 @@ export const trace = async <T>(
   late: Range[] = [],
 ) => {
   assert(!active);
-  const state: Trace = { input, early, late, candidates: [], merged: [], settled: [] };
+  const state: Trace = {
+    input,
+    early,
+    late,
+    candidates: [],
+    adjacent: [],
+    merged: [],
+    settled: [],
+  };
   active = state;
   try {
     return { result: await run(), state };
@@ -30,9 +39,16 @@ export const trace = async <T>(
     active = undefined;
   }
 };
-export const capture = (input: string, candidates: Span[], merged: Span[], settled: Span[]) => {
+export const capture = (
+  input: string,
+  candidates: Span[],
+  adjacent: Span[],
+  merged: Span[],
+  settled: Span[],
+) => {
   if (active?.input !== input) return;
   active.candidates.push(...candidates);
+  active.adjacent.push(...adjacent);
   active.merged.push(...merged);
   active.settled.push(...settled);
 };
@@ -59,8 +75,12 @@ export const install = () => {
           "const protectedRanges = protect(input,inferredRanges); const visibleCandidates =",
         ],
         [
+          "const mergedSpans = dropWeakGuesses(mergeAdjacent(visibleCandidates, input), input, detectors);",
+          "const adjacent = mergeAdjacent(visibleCandidates, input); const mergedSpans = dropWeakGuesses(adjacent, input, detectors);",
+        ],
+        [
           "const { roles, processEnds } = serviceRoles",
-          "capture(input,candidates,mergedSpans,settledSpans); const { roles, processEnds } = serviceRoles",
+          "capture(input,candidates,adjacent,mergedSpans,settledSpans); const { roles, processEnds } = serviceRoles",
         ],
       ],
     ],
