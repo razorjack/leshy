@@ -105,6 +105,21 @@ collateral replacements. Neither panel is blind.
 
 ## Queued experiments
 
+### Paper 4 candidate · When Consistency Becomes a Privacy Liability
+
+After the two pending articles, test whether using the same pseudonym
+across roles helps a recipient infer private values or incorrectly link
+unrelated people. Start with the [dictionary observer](help-observer/README.md)
+and [corrections](transfer/corrections.md). Cross a known technical
+phrase with a matching person, a different owner and unrelated decoys.
+Compare current behavior, masking and separate scopes under multiple
+salts, before and after a correction. Give a blinded observer the public
+context and scrubbed output only. Count correct recoveries, wrong links,
+abstentions and broken genuine links at the same coverage. Include
+chance collisions, repeated keys and a baseline using context alone.
+If the output adds no information beyond context, report that result.
+This is a research question, with no publication commitment.
+
 Use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
 to guide the next longer session. Try spending 40% of the time finding
 failures in independently authored incidents and real program output
