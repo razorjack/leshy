@@ -1,0 +1,544 @@
+[
+  {
+    "order": "AAAAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AAAAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "AAAAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AAAAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "AAABA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AAABA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "AAABB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AAABB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "AABAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AABAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "AABAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AABAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "AABBA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AABBA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "AABBB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "AABBB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABAAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABAAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABAAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABAAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABABA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABABA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABABB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABABB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABBAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABBAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABBAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABBAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Ridgepetal Labs by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABBBA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABBBA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "ABBBB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "ABBBB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BAAAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157",
+    "edits": [[129, 141, "address", "23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157"]]
+  },
+  {
+    "order": "BAAAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BAAAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BAAAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BAABA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BAABA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Ridgepetal Labs by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BAABB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "BAABB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BABAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157",
+    "edits": [[129, 141, "address", "23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157"]]
+  },
+  {
+    "order": "BABAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BABAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "BABAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BABBA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "BABBA",
+    "track": "aligned",
+    "text": "klein.created payer=Renner\nklein.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [7, 14, "org", "klein"],
+      [40, 55, "org", "Renner"],
+      [67, 74, "org", "klein"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BABBB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BABBB",
+    "track": "aligned",
+    "text": "klein.created payer=Renner\nklein.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [7, 14, "org", "klein"],
+      [40, 55, "org", "Renner"],
+      [67, 74, "org", "klein"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBAAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157",
+    "edits": [[129, 141, "address", "23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157"]]
+  },
+  {
+    "order": "BBAAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBAAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BBAAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBABA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BBABA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBABB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Una Lakewell",
+    "edits": []
+  },
+  {
+    "order": "BBABB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBBAA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157",
+    "edits": [[129, 141, "address", "23635 Schaden-Bradtke Avenue, Fort Tinaland, SD 95157"]]
+  },
+  {
+    "order": "BBBAA",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBBAB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BBBAB",
+    "track": "aligned",
+    "text": "invoice.created payer=Renner\ninvoice.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [40, 55, "org", "Renner"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBBBA",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BBBBA",
+    "track": "aligned",
+    "text": "klein.created payer=Renner\nklein.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [7, 14, "org", "klein"],
+      [40, 55, "org", "Renner"],
+      [67, 74, "org", "klein"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  },
+  {
+    "order": "BBBBB",
+    "track": "original",
+    "text": "invoice.created payer=Ridgepetal Labs\ninvoice.voided payer=Ridgepetal Labs by=Lemke 699 Anne Landing, Lake Gerardcester, MI 32868",
+    "edits": [
+      [129, 132, "org", "Lemke"],
+      [133, 141, "address", "699 Anne Landing, Lake Gerardcester, MI 32868"]
+    ]
+  },
+  {
+    "order": "BBBBB",
+    "track": "aligned",
+    "text": "klein.created payer=Renner\nklein.voided payer=Renner by=Trevor Swift",
+    "edits": [
+      [7, 14, "org", "klein"],
+      [40, 55, "org", "Renner"],
+      [67, 74, "org", "klein"],
+      [99, 114, "org", "Renner"],
+      [129, 141, "person", "Trevor Swift"]
+    ]
+  }
+]

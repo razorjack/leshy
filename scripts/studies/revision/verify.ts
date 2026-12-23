@@ -19,6 +19,7 @@ const altered = read("reset") as { data: Prediction[][]; hash: string; corpus: s
 assert.equal(digest(altered.data), altered.hash);
 const reports = [],
   components = [];
+const load = (suite: string) => capture(dir + "/" + suite + ".json", suite);
 for (const { name, rows } of revisionSuites()) {
   const worker = read("worker-" + name) as {
     name: string;
@@ -33,7 +34,6 @@ for (const { name, rows } of revisionSuites()) {
   assert.equal(worker.outputs, digest(results));
   assert.equal(results.length, rows.length);
   if (name === "reset") assert.equal(altered.corpus, digest(rows));
-  const load = (suite: string) => capture(dir + "/" + suite + ".json", suite);
   const crossed =
     name === "sites"
       ? multisite.flatMap((suite) => load(suite).flatMap((group) => group.slice(4)))
