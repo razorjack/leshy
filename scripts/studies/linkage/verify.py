@@ -3,7 +3,7 @@ import csv
 import json
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from math import comb
 from pathlib import Path
 
@@ -27,10 +27,21 @@ def reports():
     for study in ("roster", "joint", "transfer"):
         tasks.append((study, study+"-summary", ()))
     for script, name, args in tasks:
-        cmd = [sys.executable, "-B", str(HERE / (script+".py")), str(DATA), *args]
-        calculated = subprocess.check_output(cmd)
-        assert calculated == (DATA / (name+".csv")).read_bytes(), name
-        print(name, "matches regenerated CSV")
+        compare(script, name, DATA, DATA, *args)
+    demo = DATA / "demo"
+    compare("report", "summary", demo, demo)
+    compare("bigrams", "bigrams-summary", demo, DATA, demo)
+    compare("transfer", "transfer-summary", demo, demo)
+    compare("pipelines", "pipelines", demo, DATA, demo)
+    compare("rotation", "rotation-summary", demo, DATA, demo)
+
+
+def compare(script, name, root, *args):
+    cmd = [sys.executable, "-B", str(HERE / (script+".py")), *map(str, args)]
+    calculated = subprocess.check_output(cmd)
+    file = root / (name+".csv")
+    assert calculated == file.read_bytes(), name
+    print(file.relative_to(DATA), "matches regenerated CSV")
 
 
 def primary():
@@ -126,6 +137,104 @@ def directories():
     print("Directory changes: +136 right, +137 wrong from one pair, four selected indirect changes")
 
 
+def transfer():
+    audit = read("transfer-audit")
+    reserved = [r for r in audit if not r["others"]]
+    assert len(audit) == 61 and len(reserved) == 7
+    for r in reserved:
+        assert r["blocked"] >= 0 and r["value"] != r["pair"]
+        assert r["alone"] == r["value"] == r["neighbor"] == r["kept"]
+        assert r["pair"] == r["opposite"] == r["forward"] == r["reverse"]
+    for s in map(str, range(8)):
+        cells = [r for r in rows("transfer-summary") if r["salt"] == s and r["style"] == "last"
+                 and r["format"] != "parsed" and r["present"] == "1" and r["subset"] == "covered"]
+        assert len(cells) == 5 and sum(int(r["n"]) for r in cells) == 5093
+        assert all(sum(int(r[k]) for r in cells) for k in ("new_right", "new_wrong"))
+    print("Transfer: new right and wrong answers on every salt, seven original-word exclusions")
+
+
+def readers():
+    predicted = {"Template": (251, 346, 21, 116), "Search": (253, 215, 47, 9),
+                 "Distinct": (356, 355, 16, 15)}
+    counts = defaultdict(Counter)
+    for r in rows("demo/bigrams"):
+        if r["style"] != "full" or r["policy"] != "persistent":
+            continue
+        for i in range(8):
+            part = slice(3*i, 3*i+3)
+            if r["desktop"][part] != "111" or r["demo"][part] != "111":
+                continue
+            for method in predicted:
+                counts[r["salt"], method][r["desktop"+method][i] + r["demo"+method][i]] += 1
+    for s in map(str, range(8)):
+        for method, (a, b, only_a, only_b) in predicted.items():
+            t = counts[s, method]
+            assert sum(t.values()) == 407 and set(t) <= {"cc", "--", "c-", "-c"}
+            assert (t["cc"]+t["c-"], t["cc"]+t["-c"]) == (a, b)
+            if s == "0":
+                assert (t["c-"], t["-c"]) == (only_a, only_b)
+    print("Reader choices: 251/346, 253/215 and 356/355 on the same 407 queries")
+
+
+def paired_releases():
+    for name in ("worker", "transfer"):
+        a, b = read(name), read("demo/"+name)
+        assert len(a) == len(b) == (24 if name == "worker" else 8)
+        for left, right in zip(a, b, strict=True):
+            for field in ("version", "salt", "count", "inputs"):
+                assert left[field] == right[field]
+    a, b = read("transfer-batches"), read("demo/transfer-batches")
+    assert a["uniqueInputs"] == b["uniqueInputs"] == 12416
+    assert [(r["inputs"], r["count"]) for r in a["chunks"]] == [
+        (r["inputs"], r["count"]) for r in b["chunks"]]
+    assert sum(r["count"] for r in a["chunks"]) == 99328
+    areas = Counter()
+    for r in rows("demo/release-pairs"):
+        assert r["sameOutput"] == r["sameEdits"]
+        area = "public" if r["format"] in ("card", "list") else r["style"]
+        areas[area, r["sameOutput"]] += 1
+    assert areas == {("public", "1"): 17408, ("full", "0"): 19384, ("last", "0"): 28608,
+                     ("full", "1"): 21576, ("last", "1"): 12352}
+    exact = Counter()
+    for r in rows("demo/pipelines"):
+        if r["panel"] == "transfer" and r["subset"] == "exact":
+            assert r["changed"] == "0"
+            if r["arm"] == "single" and r["task"] == "present" and r["format"] != "parsed":
+                exact[r["style"]] += int(r["n"])
+    assert exact == {"full": 23720, "last": 12416}
+    print("Paired releases: identical public outputs, 47,992 private differences")
+
+
+def turnover():
+    def raw(name):
+        return (r for r in rows(name+"transfer-queries") if r["format"] != "parsed")
+
+    def calls(record, column):
+        # Use the absolute group here instead of the relative offset used in rotation.py.
+        ids = [] if record[column] == "-" else [int(v) for v in record[column].split(".")]
+        return {v//32: v for v in ids if v//32 != int(record["group"])
+                and sum(other//32 == v//32 for other in ids) == 1}
+
+    pairs, counts = defaultdict(set), defaultdict(Counter)
+    stream = zip(rows("demo/rotations"), raw(""), raw("demo/"), strict=True)
+    for r, a, b in stream:
+        if r["style"] != "last" or any(q["state"] not in ("e", "1") for q in (a, b)):
+            continue
+        actor = 32 * int(r["group"]) + int(r["actor"])
+        for side in ("desktop", "demo"):
+            x, y = calls(r, side), calls(r, side+"Other")
+            counts[side].update(n=1, same=len(x), other=len(y), common=len(x.keys() & y.keys()),
+                                identical=len(x.items() & y.items()))
+            for i, chosen in enumerate((x, y)):
+                pairs[side, i].update(tuple(sorted((actor, v))) for v in chosen.values())
+    assert counts["desktop"] == dict(n=29616, same=6557, other=6537, common=113, identical=5)
+    assert counts["demo"] == dict(n=29616, same=12533, other=12504, common=210, identical=5)
+    for side, expected in (("desktop", (2476, 4050, 25)), ("demo", (1744, 3433, 15))):
+        x, y = pairs[side, 0], pairs[side, 1]
+        assert (len(x), len(y), len(x & y)) == expected
+    print("Rotated short-form directories: only five identical wrong calls per pipeline")
+
+
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("Run with Python assertions enabled")
@@ -133,5 +242,9 @@ if __name__ == "__main__":
     collisions()
     order()
     directories()
+    transfer()
+    readers()
+    paired_releases()
+    turnover()
     reports()
     print("PASS: archived results only. Worker outputs and model inference were not regenerated.")

@@ -1,14 +1,13 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import type { ScrubResult } from "../../../src/core/types.ts";
-import { digest } from "../../climb/score.ts";
-import { verifyEdits } from "../../edition2/application.ts";
 import { mask } from "../transfer/incidents.ts";
 import { json } from "../revision/tables.ts";
 import { salts, type Ticket } from "./panel.ts";
 import { search } from "./search.ts";
 import { view } from "./score.ts";
-import { transferPanel, transferBatch } from "./transfer.ts";
+import { transferCapture } from "./transfer-capture.ts";
+import { transferPanel } from "./transfer.ts";
 
 const directory = (t: Ticket, result: ScrubResult) => {
   const { values, coverage } = view(t, result);
@@ -31,25 +30,7 @@ const state = (input: string, mark: { start: number; end: number }, result: Scru
     : "1";
 };
 const score = (dir: string, salt: string, cards: string[], queries: string[]) => {
-  const batch = transferBatch(salt);
-  const { results, ...receipt } = JSON.parse(
-    readFileSync(dir + "/transfer-" + salt + ".json", "utf8"),
-  ) as {
-    inputs: string;
-    outputs: string;
-    version: string;
-    results: ScrubResult[];
-  };
-  assert.equal(receipt.version, "0.9.2");
-  assert.equal(receipt.inputs, digest(batch));
-  assert.equal(receipt.outputs, digest(results));
-  assert.equal(batch.length, results.length);
-  const index = new Map(
-    batch.map(({ input }, i) => {
-      verifyEdits(input, results[i]!);
-      return [input, results[i]!] as const;
-    }),
-  );
+  const { receipt, index } = transferCapture(dir, salt);
   const i = salts.indexOf(salt);
   const sources = transferPanel();
   const ids = new Map<string, number>();
@@ -95,7 +76,7 @@ const score = (dir: string, salt: string, cards: string[], queries: string[]) =>
       }
     }
   }
-  return { salt: salt + "/transfer", ...receipt, count: batch.length, samples };
+  return { salt: salt + "/transfer", ...receipt, count: index.size, samples };
 };
 if (import.meta.main) {
   const [dir, out] = process.argv.slice(2);

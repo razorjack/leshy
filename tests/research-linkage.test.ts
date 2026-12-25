@@ -530,3 +530,40 @@ test("the reader comparison holds both sets of 407 releases fixed across all eig
     expect(counts).toEqual(row.pipeline === "desktop" ? [407, 251, 356, 0] : [407, 346, 355, 0]);
   }
 });
+
+test("the two workers agree about exact person edits even when decoding changes the answer", () => {
+  const cases = table("pipelines", "docs/research/linkage/demo").filter(
+    (r) => r.panel === "transfer" && r.subset === "exact",
+  );
+  expect(cases).toHaveLength(8 * 2 * 6 * 3 * 2);
+  expect(cases.every((r) => r.changed === "0")).toBe(true);
+  const primary = cases.filter(
+    (r) => r.style === "full" && r.salt === "0" && r.arm === "single" && r.task === "present",
+  );
+  for (const [format, answers] of [
+    ["form", "0"],
+    ["parsed", "266"],
+  ]) {
+    expect(primary.find((r) => r.format === format)).toMatchObject({
+      n: "266",
+      desktop: answers,
+      demo: answers,
+    });
+  }
+});
+
+test("only seven absent directory offsets produce a false full-name match", () => {
+  const data = table("rotation-summary", "docs/research/linkage/demo").filter(
+    (r) => r.subset === "both" && r.salt === "all" && r.style === "full" && r.mode === "Same",
+  );
+  for (const pipeline of ["desktop", "demo"]) {
+    const offsets = data.filter((r) => r.pipeline === pipeline && Number(r.offset) > 0);
+    expect(offsets).toHaveLength(31);
+    expect(offsets.filter((r) => Number(r.wrong) > 0)).toHaveLength(7);
+    expect(
+      offsets.every((r) => r.right === "0" && Number(r.wrong) + Number(r.skip) === 37752),
+    ).toBe(true);
+    const all = data.find((r) => r.pipeline === pipeline && r.offset === "absent");
+    expect(all).toMatchObject({ pairs: "6", wrong: pipeline === "desktop" ? "31" : "38" });
+  }
+});

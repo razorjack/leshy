@@ -1,0 +1,161 @@
+[
+  {
+    "salt": 3,
+    "style": "full",
+    "actor": 547,
+    "candidate": 591,
+    "format": "json",
+    "card": "full_name=\"Vesta Zuma\"",
+    "other": "full_name=\"Wyman Brown\"",
+    "input": "{\"operator\":\"Vesta Zuma\",\"task\":\"retry\"}",
+    "desktop": {
+      "card": "full_name=\"Allen Barton\"",
+      "other": "full_name=\"Allen Barton\"",
+      "output": "{\"operator\":\"Allen Barton\",\"task\":\"retry\"}",
+      "context": ["{\"operator\":\"", "\",\"task\":\"retry\"}"],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Vesta Zuma",
+          "fake": "Allen Barton"
+        }
+      ]
+    },
+    "demo": {
+      "card": "full_name=\"Allen Barton\"",
+      "other": "full_name=\"Allen Barton\"",
+      "output": "{\"operator\":\"Allen Barton\",\"task\":\"retry\"}",
+      "context": ["{\"operator\":\"", "\",\"task\":\"retry\"}"],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Vesta Zuma",
+          "fake": "Allen Barton"
+        }
+      ]
+    },
+    "nextCard": "full_name=\"Holden Gleichner\""
+  },
+  {
+    "salt": 1,
+    "style": "full",
+    "actor": 653,
+    "candidate": 994,
+    "format": "inspect",
+    "card": "full_name=\"Coralie Koch\"",
+    "other": "full_name=\"Isobel Leffler\"",
+    "input": "{ operator: 'Coralie Koch', task: 'retry' }",
+    "desktop": {
+      "card": "full_name=\"Israel Kozey-MacGyver\"",
+      "other": "full_name=\"Israel Kozey\"",
+      "output": "{ operator: 'Israel Kozey-MacGyver', task: 'retry' }",
+      "context": ["{ operator: '", "', task: 'retry' }"],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Coralie Koch",
+          "fake": "Israel Kozey-MacGyver"
+        }
+      ]
+    },
+    "demo": {
+      "card": "full_name=\"Israel Kozey-MacGyver\"",
+      "other": "full_name=\"Israel Kozey\"",
+      "output": "{ operator: 'Israel Kozey-MacGyver', task: 'retry' }",
+      "context": ["{ operator: '", "', task: 'retry' }"],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Coralie Koch",
+          "fake": "Israel Kozey-MacGyver"
+        }
+      ]
+    },
+    "nextCard": "full_name=\"Fannie Schaefer\""
+  },
+  {
+    "salt": 4,
+    "style": "last",
+    "actor": 45,
+    "candidate": 581,
+    "format": "table",
+    "card": "last_name=\"Ashley\"",
+    "other": "last_name=\"Kalyan\"",
+    "input": "┌─────────┬──────────┬─────────┐\n│ (index) │ operator │ task    │\n├─────────┼──────────┼─────────┤\n│ 0       │ 'Ashley' │ 'retry' │\n└─────────┴──────────┴─────────┘\n",
+    "desktop": {
+      "card": "last_name=\"Michele\"",
+      "other": "last_name=\"Belinda\"",
+      "output": "┌─────────┬──────────┬─────────┐\n│ (index) │ operator │ task    │\n├─────────┼──────────┼─────────┤\n│ 0       │ 'Michele' │ 'belinda' │\n└─────────┴──────────┴─────────┘\n",
+      "context": [
+        "┌─────────┬──────────┬─────────┐\n│ (index) │ operator │ task    │\n├─────────┼──────────┼─────────┤\n│ 0       │ '",
+        "' │ 'belinda' │\n└─────────┴──────────┴─────────┘\n"
+      ],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Ashley",
+          "fake": "Michele"
+        },
+        {
+          "type": "person",
+          "source": "retry",
+          "fake": "belinda"
+        }
+      ]
+    },
+    "demo": {
+      "card": "last_name=\"Michele\"",
+      "other": "last_name=\"Belinda\"",
+      "output": "┌─────────┬──────────┬─────────┐\n│ (index) │ operator │ task    │\n├─────────┼──────────┼─────────┤\n│ 0       │ 'Michele' │ 'retry' │\n└─────────┴──────────┴─────────┘\n",
+      "context": [
+        "┌─────────┬──────────┬─────────┐\n│ (index) │ operator │ task    │\n├─────────┼──────────┼─────────┤\n│ 0       │ '",
+        "' │ 'retry' │\n└─────────┴──────────┴─────────┘\n"
+      ],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Ashley",
+          "fake": "Michele"
+        }
+      ]
+    },
+    "nextCard": "last_name=\"Drake\""
+  },
+  {
+    "salt": 0,
+    "style": "last",
+    "actor": 79,
+    "candidate": 79,
+    "format": "form",
+    "card": "last_name=\"Bahringer\"",
+    "other": "last_name=\"Bahringer\"",
+    "input": "operator=Bahringer&task=retry",
+    "desktop": {
+      "card": "last_name=\"Alma\"",
+      "other": "last_name=\"Alma\"",
+      "output": "operator=Alma&task=retry",
+      "context": ["operator=", "&task=retry"],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Bahringer",
+          "fake": "Alma"
+        }
+      ]
+    },
+    "demo": {
+      "card": "last_name=\"Alma\"",
+      "other": "last_name=\"Alma\"",
+      "output": "operator=Alma&task=retry",
+      "context": ["operator=", "&task=retry"],
+      "edits": [
+        {
+          "type": "person",
+          "source": "Bahringer",
+          "fake": "Alma"
+        }
+      ]
+    },
+    "nextCard": "last_name=\"Alma\""
+  }
+]

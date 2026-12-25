@@ -1,29 +1,17 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import type { ScrubResult } from "../../../src/core/types.ts";
 import { resolveConfig } from "../../../src/core/config.ts";
 import { scrub } from "../../../src/core/engine.ts";
-import { digest } from "../../climb/score.ts";
 import { verifyEdits } from "../../edition2/application.ts";
 import { json } from "../revision/tables.ts";
 import { salts } from "./panel.ts";
-import { transferBatch, transferPanel } from "./transfer.ts";
+import { transferCapture } from "./transfer-capture.ts";
+import { transferPanel } from "./transfer.ts";
 
 const [dir, out] = process.argv.slice(2);
 assert(dir && out);
 const changes = [];
 for (const [i, salt] of salts.entries()) {
-  const batch = transferBatch(salt);
-  const { results, inputs, outputs } = JSON.parse(
-    readFileSync(dir + "/transfer-" + salt + ".json", "utf8"),
-  ) as {
-    inputs: string;
-    outputs: string;
-    results: ScrubResult[];
-  };
-  assert.equal(inputs, digest(batch));
-  assert.equal(outputs, digest(results));
-  const index = new Map(batch.map(({ input }, j) => [input, results[j]!]));
+  const { index } = transferCapture(dir, salt);
   const config = resolveConfig({}, { salt: salt + "/transfer" });
   for (const { group, style, cards, directories } of transferPanel()) {
     const solos = cards.map((t) => index.get(t.input)!.replacements[0]!.fake);
