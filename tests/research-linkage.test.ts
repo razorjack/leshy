@@ -1,3 +1,5 @@
+import { presentations } from "../scripts/studies/linkage/paste.ts";
+import { pasteResult } from "../scripts/studies/linkage/paste-score.ts";
 import { expect, test } from "vite-plus/test";
 import { fixed } from "../scripts/studies/linkage/gold.ts";
 import {
@@ -45,5 +47,24 @@ test("balanced full names separate an unrelated roster from same-incident utilit
       expect(score.across).toBe(linked ? "c" : "-");
       expect(score.bridge).toBe(Number(linked && trial.fail === trial.reply));
     }
+  }
+});
+
+test("joined and reversed references retain owner order in the absence of edits", () => {
+  for (const row of presentations(development)) {
+    const index = new Map(
+      [row.b, row.c, row.joint, row.reverse].map(({ input }) => [
+        input,
+        { output: input, replacements: [], leftovers: [] },
+      ]),
+    );
+    const result = pasteResult(row, index);
+    const ambiguous = row.style === "shared" || row.style === "twins";
+    expect(result.coverage).toBe("000000000000");
+    expect(result.within).toBe(ambiguous ? "---" : "ccc");
+    expect(result.across).toBe(ambiguous ? "---" : "ccc");
+    expect(result.bridge).toBe(ambiguous || row.fail === row.reply ? "111" : "000");
+    expect(result.readable).toBe("111");
+    expect(result.lost + result.gained).toBe(0);
   }
 });

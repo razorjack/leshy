@@ -7,6 +7,7 @@ import { digest } from "../scripts/climb/score.ts";
 import { verifyEdits } from "../scripts/edition2/application.ts";
 import { panel, requests, salts } from "../scripts/studies/linkage/panel.ts";
 import { json } from "../scripts/studies/revision/tables.ts";
+import { pasteBatch } from "../scripts/studies/linkage/paste.ts";
 import { scan } from "./edition2-scan.ts";
 
 const [dir, ...families] = process.argv.slice(2);
@@ -28,8 +29,9 @@ try {
     for (const salt of salts)
       for (const family of families) {
         const name = family + "-" + salt;
+        const paste = family.startsWith("paste-");
         if (existsSync(join(dir, name + ".json"))) continue;
-        const batch = requests(panel(family), salt);
+        const batch = paste ? pasteBatch(family.slice(6), salt) : requests(panel(family), salt);
         const { results, environment } = await scan(host, batch);
         assert.equal(results.length, batch.length);
         for (const [i, result] of results.entries()) verifyEdits(batch[i]!.input, result);
