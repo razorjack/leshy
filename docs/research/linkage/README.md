@@ -10,6 +10,9 @@ to be readable. Whether a link helps debugging depends on the
 particular question being asked.
 
 The [evidence guide](guide.md) maps claims to results and limitations.
+The [demo replication](demo/README.md) compares the same tickets on
+both workers. The [reader](demo/readers.md) and [directory](demo/rotation.md)
+controls test when a recipient can make a wrong attribution.
 The [directory study](roster.md) relaxes the template assumption. Read
 the [order test](order.md), [joint assignment replay](joint.md) and
 [transfer to different names](transfer.md) together for the evidence
@@ -168,6 +171,17 @@ regenerates summaries from archived tables, cross-checks the directory
 calculation and tests selected counts. It cannot verify the original
 model predictions or the correctness of the annotations. Use the
 separate worker commands below for a new capture.
+
+For the primary salt, [synthetic releases](primary.jsonl) let a
+reviewer start from the input and output strings. Each edit gives
+the start and exclusive end in the source followed by the same two
+offsets in the output, in UTF-16 code units. The [Python replay](../../../scripts/studies/linkage/replay.py)
+checks the input digests and untouched text, reconstructs all four
+types of tickets directly from the 72 layouts and checks the worker
+decisions against the archived tables. It also recomputes the two
+alternate word-pair readers and ties. This is a separate implementation
+by the same investigator. Only the complete worker captures can verify
+the original output digests, which include more fields than this file.
 
 [Trials](trials.csv) preserve eight order/failure/reply crossings per
 row, with reply varying fastest. Match and decoy indicate links.

@@ -238,6 +238,7 @@ def turnover():
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("Run with Python assertions enabled")
+    subprocess.run([sys.executable, "-B", str(HERE / "replay.py")], check=True)
     primary()
     collisions()
     order()

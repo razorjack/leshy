@@ -15,7 +15,9 @@ used GLiNER X-Small in Electron 44.12.2. The demo used Newmean Small
 in headless Chromium 153.0.8010.12. We intercepted browser requests
 and served the local build only. Both workers processed the same
 15,552 [ticket requests](worker.json) and 99,328 [transfer requests](transfer-batches.json)
-each with cache clearing and no fallback. The web session normally
+each without fallback. We cleared the cache before each ticket
+request. The transfer runner cleared it between distinct inputs and
+reused it only across salts on identical text. The web session normally
 resets. Matching salts across releases simulates a deliberate choice
 of scope. We changed several things together, including runtime,
 adapter and model. This comparison cannot isolate any one of them.
