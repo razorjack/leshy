@@ -74,13 +74,13 @@ generator branches. The last two test surface features directly.
 We gave two different public records the same line template. The
 private query uses another template and can refer to either actor.
 
-| Second name | Reader | Correct / wrong / abstained, all 144 | Forced correct | Correct / eligible with exact person edits |
-| --- | --- | ---: | ---: | ---: |
-| Unmodified donor | Surname vocabulary | 0 / 0 / 144 | 72 | 0/92 |
-| Polish marker | Surname vocabulary | 76 / 0 / 68 | 110 | 74/84 |
-| German marker | Surname vocabulary | 68 / 0 / 76 | 106 | 67/86 |
-| Third word | Word count | 102 / 0 / 42 | 123 | 96/96 |
-| Uppercase | Casing | 86 / 3 / 55 | 113 | 78/78 |
+| Second name      | Reader             | Correct / wrong / abstained, all 144 | Forced correct | Correct / eligible with exact person edits |
+| ---------------- | ------------------ | -----------------------------------: | -------------: | -----------------------------------------: |
+| Unmodified donor | Surname vocabulary |                          0 / 0 / 144 |             72 |                                       0/92 |
+| Polish marker    | Surname vocabulary |                          76 / 0 / 68 |            110 |                                      74/84 |
+| German marker    | Surname vocabulary |                          68 / 0 / 76 |            106 |                                      67/86 |
+| Third word       | Word count         |                         102 / 0 / 42 |            123 |                                      96/96 |
+| Uppercase        | Casing             |                          86 / 3 / 55 |            113 |                                      78/78 |
 
 These are separate comparisons using automatic locale and different
 salts for public and private records. The last column requires all

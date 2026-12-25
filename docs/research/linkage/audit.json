@@ -226,11 +226,7 @@
       "order": 0,
       "fail": 1,
       "reply": 1,
-      "actions": [
-        "earline dare",
-        "tammy harber",
-        "lora"
-      ],
+      "actions": ["earline dare", "tammy harber", "lora"],
       "b": {
         "value": "lora",
         "readable": true,
@@ -255,11 +251,7 @@
       "order": 0,
       "fail": 0,
       "reply": 0,
-      "actions": [
-        "irvin luettgen",
-        "jonathon frami",
-        "kaci"
-      ],
+      "actions": ["irvin luettgen", "jonathon frami", "kaci"],
       "b": {
         "value": "kaci",
         "readable": true,
@@ -284,11 +276,7 @@
       "order": 0,
       "fail": 0,
       "reply": 1,
-      "actions": [
-        "antone turcotte-hilpert",
-        "clara goldner",
-        "alexandrea"
-      ],
+      "actions": ["antone turcotte-hilpert", "clara goldner", "alexandrea"],
       "b": {
         "value": "alexandrea",
         "readable": true,
@@ -313,11 +301,7 @@
       "order": 0,
       "fail": 0,
       "reply": 0,
-      "actions": [
-        "cathy muller",
-        "lilia wierzbicki",
-        "isabel"
-      ],
+      "actions": ["cathy muller", "lilia wierzbicki", "isabel"],
       "b": {
         "value": "isabel",
         "readable": true,

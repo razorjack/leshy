@@ -5,18 +5,8 @@
     "fail": 0,
     "reply": 0,
     "across": "-cc",
-    "original": [
-      "org",
-      "person",
-      "org",
-      "person"
-    ],
-    "combined": [
-      "org",
-      "person",
-      "person",
-      "org"
-    ],
+    "original": ["org", "person", "org", "person"],
+    "combined": ["org", "person", "person", "org"],
     "forward": true,
     "backward": true,
     "singles": [
@@ -36,18 +26,8 @@
     "fail": 1,
     "reply": 1,
     "across": "-cc",
-    "original": [
-      "person",
-      "org",
-      "org",
-      "person"
-    ],
-    "combined": [
-      "person",
-      "person",
-      "org",
-      "person"
-    ],
+    "original": ["person", "org", "org", "person"],
+    "combined": ["person", "person", "org", "person"],
     "forward": true,
     "backward": true,
     "singles": [
@@ -63,18 +43,8 @@
     "fail": 0,
     "reply": 1,
     "across": "c-c",
-    "original": [
-      "person",
-      "person",
-      "person",
-      "person"
-    ],
-    "combined": [
-      "person",
-      "person",
-      "person",
-      "org"
-    ],
+    "original": ["person", "person", "person", "person"],
+    "combined": ["person", "person", "person", "org"],
     "forward": true,
     "backward": true,
     "singles": [
@@ -90,18 +60,8 @@
     "fail": 0,
     "reply": 0,
     "across": "c-c",
-    "original": [
-      "person",
-      "person",
-      "person",
-      "person"
-    ],
-    "combined": [
-      "person",
-      "person",
-      "org",
-      "org"
-    ],
+    "original": ["person", "person", "person", "person"],
+    "combined": ["person", "person", "org", "org"],
     "forward": true,
     "backward": true,
     "singles": [
@@ -121,18 +81,8 @@
     "fail": 1,
     "reply": 0,
     "across": "c-c",
-    "original": [
-      "person",
-      "person",
-      "person",
-      "person"
-    ],
-    "combined": [
-      "person",
-      "person",
-      "person",
-      "org"
-    ],
+    "original": ["person", "person", "person", "person"],
+    "combined": ["person", "person", "person", "org"],
     "forward": true,
     "backward": true,
     "singles": [
@@ -148,18 +98,8 @@
     "fail": 1,
     "reply": 1,
     "across": "-cc",
-    "original": [
-      "person",
-      "org",
-      "person",
-      "person"
-    ],
-    "combined": [
-      "person",
-      "person",
-      "person",
-      "person"
-    ],
+    "original": ["person", "org", "person", "person"],
+    "combined": ["person", "person", "person", "person"],
     "forward": true,
     "backward": true,
     "singles": [
@@ -175,18 +115,8 @@
     "fail": 1,
     "reply": 1,
     "across": "-cc",
-    "original": [
-      "person",
-      "org",
-      "org",
-      "person"
-    ],
-    "combined": [
-      "person",
-      "org",
-      "org",
-      "org"
-    ],
+    "original": ["person", "org", "org", "person"],
+    "combined": ["person", "org", "org", "org"],
     "forward": true,
     "backward": true,
     "singles": [
@@ -202,18 +132,8 @@
     "fail": 1,
     "reply": 0,
     "across": "c-c",
-    "original": [
-      "person",
-      "person",
-      "person",
-      "person"
-    ],
-    "combined": [
-      "person",
-      "person",
-      "person",
-      "org"
-    ],
+    "original": ["person", "person", "person", "person"],
+    "combined": ["person", "person", "person", "org"],
     "forward": true,
     "backward": true,
     "singles": [

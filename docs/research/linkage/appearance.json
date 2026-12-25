@@ -102,277 +102,128 @@
       "id": "handoff01",
       "style": "natural",
       "arm": "shared",
-      "values": [
-        "",
-        "Tammy Harber",
-        "Earline Dare",
-        "Tammy Harber"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "Tammy Harber", "Earline Dare", "Tammy Harber"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "natural",
       "arm": "rotated",
-      "values": [
-        "",
-        "Tammy Harber",
-        "Magdalena Bashirian",
-        "Janae Satterfield"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "Tammy Harber", "Magdalena Bashirian", "Janae Satterfield"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "natural",
       "arm": "english",
-      "values": [
-        "",
-        "Tammy Harber",
-        "Magdalena Bashirian",
-        "Janae Satterfield"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "Tammy Harber", "Magdalena Bashirian", "Janae Satterfield"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "latin",
       "arm": "shared",
-      "values": [
-        "",
-        "Tammy Harber",
-        "Earline Dare",
-        "Tammy Harber"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "Tammy Harber", "Earline Dare", "Tammy Harber"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "latin",
       "arm": "rotated",
-      "values": [
-        "",
-        "Tammy Harber",
-        "Magdalena Bashirian",
-        "Janae Satterfield"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "Tammy Harber", "Magdalena Bashirian", "Janae Satterfield"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "latin",
       "arm": "english",
-      "values": [
-        "",
-        "Tammy Harber",
-        "Magdalena Bashirian",
-        "Janae Satterfield"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "Tammy Harber", "Magdalena Bashirian", "Janae Satterfield"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "pl",
       "arm": "shared",
-      "values": [
-        "",
-        "",
-        "Earline Dare",
-        "Monika Janiszewski"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Earline Dare", "Monika Janiszewski"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "pl",
       "arm": "rotated",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "Adam Niemczyk"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "Adam Niemczyk"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "pl",
       "arm": "english",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "Barry Erdman"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "Barry Erdman"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "de",
       "arm": "shared",
-      "values": [
-        "",
-        "",
-        "Earline Dare",
-        "Anny Wittich"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Earline Dare", "Anny Wittich"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "de",
       "arm": "rotated",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "Steve Janich"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "Steve Janich"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "de",
       "arm": "english",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "Sheldon Hoppe"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "Sheldon Hoppe"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "length",
       "arm": "shared",
-      "values": [
-        "",
-        "",
-        "Earline Dare",
-        "Kerry Gladys Weimann"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Earline Dare", "Kerry Gladys Weimann"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "length",
       "arm": "rotated",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "Eleazar Georgiana Veum"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "Eleazar Georgiana Veum"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "length",
       "arm": "english",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "Eleazar Georgiana Veum"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "Eleazar Georgiana Veum"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "upper",
       "arm": "shared",
-      "values": [
-        "",
-        "",
-        "Earline Dare",
-        "TAMMY HARBER"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Earline Dare", "TAMMY HARBER"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "upper",
       "arm": "rotated",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "JANAE SATTERFIELD"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "JANAE SATTERFIELD"],
+      "answers": ["----", "----"]
     },
     {
       "id": "handoff01",
       "style": "upper",
       "arm": "english",
-      "values": [
-        "",
-        "",
-        "Magdalena Bashirian",
-        "JANAE SATTERFIELD"
-      ],
-      "answers": [
-        "----",
-        "----"
-      ]
+      "values": ["", "", "Magdalena Bashirian", "JANAE SATTERFIELD"],
+      "answers": ["----", "----"]
     }
   ],
-  "features": [
-    "exact",
-    "dictionary",
-    "length",
-    "upper"
-  ]
+  "features": ["exact", "dictionary", "length", "upper"]
 }

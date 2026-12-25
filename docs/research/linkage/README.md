@@ -41,14 +41,14 @@ change C too (document scope). B is always identical by design.
 The scope labels describe research interventions using salt overrides.
 Desktop does not have a switch that knows which tickets belong together.
 
-| Question, with all required names covered | Persistent | Per incident | Per document |
-| --- | ---: | ---: | ---: |
-| Can a known A be linked to the failure? | 158/273 | 0/273 | 0/273 |
-| Does an unrelated A give a false link? | 0/273 | 0/273 | 0/273 |
-| Which action in B belongs to the failing operator? | 173/268 | 173/268 | 173/268 |
-| Which action in B belongs to C's author? | 313/510 | 313/510 | 0/510 |
-| If C becomes public, does it link back to the same failing operator? | 166/258 | 166/258 | 0/258 |
-| Does C link back to a different failing operator? | 0/258 | 0/258 | 0/258 |
+| Question, with all required names covered                            | Persistent | Per incident | Per document |
+| -------------------------------------------------------------------- | ---------: | -----------: | -----------: |
+| Can a known A be linked to the failure?                              |    158/273 |        0/273 |        0/273 |
+| Does an unrelated A give a false link?                               |      0/273 |        0/273 |        0/273 |
+| Which action in B belongs to the failing operator?                   |    173/268 |      173/268 |      173/268 |
+| Which action in B belongs to C's author?                             |    313/510 |      313/510 |        0/510 |
+| If C becomes public, does it link back to the same failing operator? |    166/258 |      166/258 |        0/258 |
+| Does C link back to a different failing operator?                    |      0/258 |        0/258 |        0/258 |
 
 The first two rows require both alternatives for A and the failure to
 be covered. They omit duplicate trials differing only in C, as does

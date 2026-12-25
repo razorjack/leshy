@@ -65,10 +65,10 @@ primary salt, restricted to fully covered, readable trials in all
 presentations. Different rows include different subsets.
 
 | Failure / reply | Trials | Separate | Appended | Prepended |
-| --- | ---: | ---: | ---: | ---: |
-| Full / full | 262 | 258 | 258 | 261 |
-| Last / last | 233 | 0 | 17 | 4 |
-| Full / last | 224 | 0 | 34 | 5 |
+| --------------- | -----: | -------: | -------: | --------: |
+| Full / full     |    262 |      258 |      258 |       261 |
+| Last / last     |    233 |        0 |       17 |         4 |
+| Full / last     |    224 |        0 |       34 |         5 |
 
 In the last row, appending helped on 13 layouts and prepending on
 two. Appending also linked the reply to the failure on 23/111
