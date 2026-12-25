@@ -9,6 +9,13 @@ additional check requiring every name to be covered and every slot
 to be readable. Whether a link helps debugging depends on the
 particular question being asked.
 
+The [evidence guide](guide.md) maps claims to results and limitations.
+The [directory study](roster.md) relaxes the template assumption. Read
+the [order test](order.md), [joint assignment replay](joint.md) and
+[transfer to different names](transfer.md) together for the evidence
+on wrong attributions. The [Keep study](collisions.md) and
+[reservation replay](reservation.md) cover corrections.
+
 ## The experiment
 
 An earlier public rota (A) identifies an operator. A separate ticket
@@ -149,11 +156,18 @@ Treat the 166 links through a public follow-up as a cost of sharing
 within an incident. The primary comparison holds B and C fixed, so
 retaining their utility under incident scope is a design constraint.
 The reader is deliberately limited. See the [appearance test](appearance.md)
-and [paste and collision protocol](extensions.md). Do not infer human
+and [paired paste results](paired.md). Do not infer human
 accuracy, prevalence, resistance to other observers or a default policy
 from these tasks.
 
 ## Evidence and reproduction
+
+Run `python3 -B scripts/studies/linkage/verify.py` from the repository
+root with Python 3.10 or later for the offline checks. The verifier
+regenerates summaries from archived tables, cross-checks the directory
+calculation and tests selected counts. It cannot verify the original
+model predictions or the correctness of the annotations. Use the
+separate worker commands below for a new capture.
 
 [Trials](trials.csv) preserve eight order/failure/reply crossings per
 row, with reply varying fastest. Match and decoy indicate links.
