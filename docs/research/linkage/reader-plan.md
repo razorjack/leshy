@@ -32,3 +32,17 @@ common coverage stays large, shrinks, or reverses without excluding
 the damaged templates. Other token counts and approximate name
 matching are out of scope. The previous directory search has a
 labeled full card, which this reader does not get.
+
+## Post-hoc diagnostic
+
+On the same 407 primary-salt queries, switching to the two-token
+reader reversed the ordering (253 Desktop versus 215 demo).
+Some failures had repeated template words on both action lines.
+Before measuring the following diagnostic, fix one change. Remove
+token pairs shared by both candidate lines, then apply the same
+decision. A pair matching both actions cannot distinguish them.
+Check how many of the original misses are ties or lack any match,
+how many answers are recovered, errors introduced and whether the
+ordering survives. Retain all original results. Apply the same rule
+to the surrounding-text and rotated controls. This reader is informed
+by the examples and has no independent validation.
