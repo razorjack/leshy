@@ -1,0 +1,378 @@
+{
+  "receipts": [
+    {
+      "version": "0.9.2",
+      "inputs": "a04473cabd5e85309a61f7bef2593a77ee82f158255cf1f25939862f3bfb20ad",
+      "outputs": "835441bf2d8c63b2c82e49a18e145e5598e79d218737f629341b6edc4436e9ec",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-0"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "a4147d2f1ae7e4ff77a293a67ebb333aa62487ac34a9ec22fe964590628cef46",
+      "outputs": "f5efcae1064ddcc5b0a0ce224312f1236275909fee3793e384ef6438224e9316",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-1"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "4d16f5ebad68a455094c93eda7bddf834066743305e3a6c30cd880f7d5c7eef8",
+      "outputs": "2cdcdf6994ada8b130a618cdd974d2fda2597ad762ace35a7e1c68bf794fb6f8",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-2"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "e584e261e79a7c00baee1f2519c2e00c320a417d4eb0253d824a19452782b2ae",
+      "outputs": "9f1d8dc1a2116f6b82230db6bced409e64776d74e5cf1b510fe5583350885f4c",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-3"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "fffecc90be5241148d7b90367c6ab93b5b0c4f5bcfc8ced1262f1a502875ba6d",
+      "outputs": "7f543591195ff1e7c6ee18dd0bd8d5e78d50d34bdcac11a1e89cdad9a4a747c9",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-4"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "f7d27ad9005f97ca823b7061cc5b739f7f806070e5b1543e4a8dfea2b00dd08f",
+      "outputs": "d2434095c5cac5b16a5b6d925c4af44dd9923e93d5d8af71a2c06b92de947c56",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-5"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "1e426500e6ddcf2eb52d790d2fcb6670e7eb5f008e0efcaed093c9b45fd6bb57",
+      "outputs": "f3e54955d035bf0822ab7a9d37a53fbc1c331897d2ff2bee52b010c7866a6ebe",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-6"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "99c7da84e6fa318ae25ab3e61173b191dd1e4e723c8007a91af1d408a958f737",
+      "outputs": "fc2f16fbf4883b4fc72c88728a3710735eb8b58a30096d6e74f8c7a68d7dadf4",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 2810,
+      "salt": "linkage-25-dec-7"
+    }
+  ],
+  "examples": [
+    {
+      "id": "handoff01",
+      "style": "natural",
+      "arm": "shared",
+      "values": [
+        "",
+        "Tammy Harber",
+        "Earline Dare",
+        "Tammy Harber"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "natural",
+      "arm": "rotated",
+      "values": [
+        "",
+        "Tammy Harber",
+        "Magdalena Bashirian",
+        "Janae Satterfield"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "natural",
+      "arm": "english",
+      "values": [
+        "",
+        "Tammy Harber",
+        "Magdalena Bashirian",
+        "Janae Satterfield"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "latin",
+      "arm": "shared",
+      "values": [
+        "",
+        "Tammy Harber",
+        "Earline Dare",
+        "Tammy Harber"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "latin",
+      "arm": "rotated",
+      "values": [
+        "",
+        "Tammy Harber",
+        "Magdalena Bashirian",
+        "Janae Satterfield"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "latin",
+      "arm": "english",
+      "values": [
+        "",
+        "Tammy Harber",
+        "Magdalena Bashirian",
+        "Janae Satterfield"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "pl",
+      "arm": "shared",
+      "values": [
+        "",
+        "",
+        "Earline Dare",
+        "Monika Janiszewski"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "pl",
+      "arm": "rotated",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "Adam Niemczyk"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "pl",
+      "arm": "english",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "Barry Erdman"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "de",
+      "arm": "shared",
+      "values": [
+        "",
+        "",
+        "Earline Dare",
+        "Anny Wittich"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "de",
+      "arm": "rotated",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "Steve Janich"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "de",
+      "arm": "english",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "Sheldon Hoppe"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "length",
+      "arm": "shared",
+      "values": [
+        "",
+        "",
+        "Earline Dare",
+        "Kerry Gladys Weimann"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "length",
+      "arm": "rotated",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "Eleazar Georgiana Veum"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "length",
+      "arm": "english",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "Eleazar Georgiana Veum"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "upper",
+      "arm": "shared",
+      "values": [
+        "",
+        "",
+        "Earline Dare",
+        "TAMMY HARBER"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "upper",
+      "arm": "rotated",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "JANAE SATTERFIELD"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    },
+    {
+      "id": "handoff01",
+      "style": "upper",
+      "arm": "english",
+      "values": [
+        "",
+        "",
+        "Magdalena Bashirian",
+        "JANAE SATTERFIELD"
+      ],
+      "answers": [
+        "----",
+        "----"
+      ]
+    }
+  ],
+  "features": [
+    "exact",
+    "dictionary",
+    "length",
+    "upper"
+  ]
+}

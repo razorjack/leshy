@@ -4722,3 +4722,30 @@ to the recipient matter. A limited reader's abstention does not establish
 privacy. The [trial table](linkage/trials.csv) and [audit](linkage/audit.json)
 separate cases, salts and assignments. Recompute with
 `python3 -B scripts/studies/linkage/report.py docs/research/linkage`.
+
+## December 25 · The same coverage and utility totals can hide a role switch
+
+[Combining four lines](linkage/paired.md) preserved 258/262 correct
+follow-up answers on the fully covered, readable full-name subset.
+It also lost four answers and gained four. Every flip had identical
+boundaries after accounting for the newline. In post-hoc replay,
+exchanging just the final person and organization assignments
+reproduced the other output in both directions in all eight cases.
+In one case the queue agreed with the failure before appending, and
+with the reply afterward. An output can preserve one real relationship
+at the expense of another. These are five layouts, not eight independent
+replications. The replay isolates generation, not the reason for the
+classification changes.
+
+## December 25 · A changed salt can preserve visible differences between people
+
+On [the original two-word cases](linkage/appearance.md), the primary
+vocabulary reader added no forced-choice advantage after rotating the
+salt. Changing a single letter to trigger the Polish generator produced
+74/84 correct decisions on the exact-person subset, ten abstentions
+and no errors. With a fixed English locale it abstained on all 84.
+The analogous German contrast was 67/86 versus zero. Word count and
+uppercase cues survived a fixed locale where the experiment explicitly
+preserved them across records. These are engineered contrasts in
+synthetic text. Vary casing, name length and transliteration independently
+between records before generalizing to how people share logs.

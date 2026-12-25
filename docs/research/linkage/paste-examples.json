@@ -1,0 +1,1135 @@
+[
+  {
+    "id": "handoff01",
+    "order": 0,
+    "fail": 0,
+    "reply": 0,
+    "style": "fullLast",
+    "across": "-c-",
+    "input": "deployctl[421]: actor='Odra Veskell' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Malin Corven'\ndeployctl[531]: publish failed for Odra Veskell (manifest unknown)\ndeployctl[605]: actor='Veskell' action=inspect target=registry/cache",
+    "records": [
+      {
+        "output": "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+        "edits": [
+          [
+            23,
+            35,
+            "person",
+            "Earline Dare"
+          ],
+          [
+            118,
+            130,
+            "person",
+            "Tammy Harber"
+          ],
+          [
+            167,
+            179,
+            "person",
+            "Earline Dare"
+          ]
+        ]
+      },
+      {
+        "output": "deployctl[605]: actor='Randy' action=inspect target=registry/cache",
+        "edits": [
+          [
+            23,
+            30,
+            "person",
+            "Randy"
+          ]
+        ]
+      },
+      {
+        "output": "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)\ndeployctl[605]: actor='Dare' action=inspect target=registry/cache",
+        "edits": [
+          [
+            23,
+            35,
+            "person",
+            "Earline Dare"
+          ],
+          [
+            118,
+            130,
+            "person",
+            "Tammy Harber"
+          ],
+          [
+            167,
+            179,
+            "person",
+            "Earline Dare"
+          ],
+          [
+            222,
+            229,
+            "person",
+            "Dare"
+          ]
+        ]
+      },
+      {
+        "output": "deployctl[605]: actor='Hayes' action=inspect target=registry/cache\ndeployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+        "edits": [
+          [
+            23,
+            30,
+            "org",
+            "Hayes"
+          ],
+          [
+            92,
+            104,
+            "person",
+            "Earline Dare"
+          ],
+          [
+            187,
+            199,
+            "person",
+            "Tammy Harber"
+          ],
+          [
+            236,
+            248,
+            "person",
+            "Earline Dare"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff05",
+    "order": 0,
+    "fail": 0,
+    "reply": 0,
+    "style": "full",
+    "across": "-cc",
+    "input": "queue,8841,linux-arm64,reprioritize,urgent,\"Isen Rowden\"\nrunner,arm-07,remove-label,lowmem,ok,\"Bria Merrithew\"\njob,8841,retry,failed,no eligible runners,\"Isen Rowden\"\naudit,8841,show-required-labels,ok,\"Isen Rowden\"",
+    "records": [
+      {
+        "output": "queue,8841,linux-arm64,reprioritize,urgent,\"Kerluke - Goldner\"\nrunner,arm-07,remove-label,lowmem,ok,\"Katelin Streich\"\njob,8841,retry,failed,no eligible runners,\"Kerluke - Goldner\"",
+        "edits": [
+          [
+            44,
+            55,
+            "org",
+            "Kerluke - Goldner"
+          ],
+          [
+            95,
+            109,
+            "person",
+            "Katelin Streich"
+          ],
+          [
+            154,
+            165,
+            "org",
+            "Kerluke - Goldner"
+          ]
+        ]
+      },
+      {
+        "output": "audit,8841,show-required-labels,ok,\"Alize Huel\"",
+        "edits": [
+          [
+            36,
+            47,
+            "person",
+            "Alize Huel"
+          ]
+        ]
+      },
+      {
+        "output": "queue,8841,linux-arm64,reprioritize,urgent,\"Kerluke - Goldner\"\nrunner,arm-07,remove-label,lowmem,ok,\"Katelin Streich\"\njob,8841,retry,failed,no eligible runners,\"Alize Huel\"\naudit,8841,show-required-labels,ok,\"Kerluke - Goldner\"",
+        "edits": [
+          [
+            44,
+            55,
+            "org",
+            "Kerluke - Goldner"
+          ],
+          [
+            95,
+            109,
+            "person",
+            "Katelin Streich"
+          ],
+          [
+            154,
+            165,
+            "person",
+            "Alize Huel"
+          ],
+          [
+            203,
+            214,
+            "org",
+            "Kerluke - Goldner"
+          ]
+        ]
+      },
+      {
+        "output": "audit,8841,show-required-labels,ok,\"Alize Huel\"\nqueue,8841,linux-arm64,reprioritize,urgent,\"Alize Huel\"\nrunner,arm-07,remove-label,lowmem,ok,\"Katelin Streich\"\njob,8841,retry,failed,no eligible runners,\"Alize Huel\"",
+        "edits": [
+          [
+            36,
+            47,
+            "person",
+            "Alize Huel"
+          ],
+          [
+            93,
+            104,
+            "person",
+            "Alize Huel"
+          ],
+          [
+            144,
+            158,
+            "person",
+            "Katelin Streich"
+          ],
+          [
+            203,
+            214,
+            "person",
+            "Alize Huel"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff05",
+    "order": 1,
+    "fail": 1,
+    "reply": 1,
+    "style": "full",
+    "across": "-cc",
+    "input": "queue,8841,linux-arm64,reprioritize,urgent,\"Bria Merrithew\"\nrunner,arm-07,remove-label,lowmem,ok,\"Isen Rowden\"\njob,8841,retry,failed,no eligible runners,\"Isen Rowden\"\naudit,8841,show-required-labels,ok,\"Isen Rowden\"",
+    "records": [
+      {
+        "output": "queue,8841,linux-arm64,reprioritize,urgent,\"Katelin Streich\"\nrunner,arm-07,remove-label,lowmem,ok,\"Kerluke - Goldner\"\njob,8841,retry,failed,no eligible runners,\"Kerluke - Goldner\"",
+        "edits": [
+          [
+            44,
+            58,
+            "person",
+            "Katelin Streich"
+          ],
+          [
+            98,
+            109,
+            "org",
+            "Kerluke - Goldner"
+          ],
+          [
+            154,
+            165,
+            "org",
+            "Kerluke - Goldner"
+          ]
+        ]
+      },
+      {
+        "output": "audit,8841,show-required-labels,ok,\"Alize Huel\"",
+        "edits": [
+          [
+            36,
+            47,
+            "person",
+            "Alize Huel"
+          ]
+        ]
+      },
+      {
+        "output": "queue,8841,linux-arm64,reprioritize,urgent,\"Katelin Streich\"\nrunner,arm-07,remove-label,lowmem,ok,\"Alize Huel\"\njob,8841,retry,failed,no eligible runners,\"Kerluke - Goldner\"\naudit,8841,show-required-labels,ok,\"Alize Huel\"",
+        "edits": [
+          [
+            44,
+            58,
+            "person",
+            "Katelin Streich"
+          ],
+          [
+            98,
+            109,
+            "person",
+            "Alize Huel"
+          ],
+          [
+            154,
+            165,
+            "org",
+            "Kerluke - Goldner"
+          ],
+          [
+            203,
+            214,
+            "person",
+            "Alize Huel"
+          ]
+        ]
+      },
+      {
+        "output": "audit,8841,show-required-labels,ok,\"Kerluke - Goldner\"\nqueue,8841,linux-arm64,reprioritize,urgent,\"Katelin Streich\"\nrunner,arm-07,remove-label,lowmem,ok,\"Kerluke - Goldner\"\njob,8841,retry,failed,no eligible runners,\"Kerluke - Goldner\"",
+        "edits": [
+          [
+            36,
+            47,
+            "org",
+            "Kerluke - Goldner"
+          ],
+          [
+            93,
+            107,
+            "person",
+            "Katelin Streich"
+          ],
+          [
+            147,
+            158,
+            "org",
+            "Kerluke - Goldner"
+          ],
+          [
+            203,
+            214,
+            "org",
+            "Kerluke - Goldner"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dispatch04",
+    "order": 0,
+    "fail": 0,
+    "reply": 0,
+    "style": "fullLast",
+    "across": "-c-",
+    "input": "{\"cart\":328,\"operator\":\"Simra Dovekett\",\"action\":\"attach_voucher\",\"ok\":true}\n{\"cart\":328,\"operator\":\"Emil Tarnoux\",\"action\":\"split_delivery\",\"parts\":2}\n{\"cart\":328,\"operator\":\"Simra Dovekett\",\"action\":\"reprice\",\"error\":\"tax zone missing\"}\n{\"cart\":328,\"operator\":\"Dovekett\",\"action\":\"save_quote\",\"rev\":6}",
+    "records": [
+      {
+        "output": "{\"cart\":328,\"operator\":\"Cassidy Ratke\",\"action\":\"attach_voucher\",\"ok\":true}\n{\"cart\":328,\"operator\":\"Lance Zulauf\",\"action\":\"split_delivery\",\"parts\":2}\n{\"cart\":328,\"operator\":\"Cassidy Ratke\",\"action\":\"reprice\",\"error\":\"tax zone missing\"}",
+        "edits": [
+          [
+            24,
+            38,
+            "person",
+            "Cassidy Ratke"
+          ],
+          [
+            101,
+            113,
+            "person",
+            "Lance Zulauf"
+          ],
+          [
+            176,
+            190,
+            "person",
+            "Cassidy Ratke"
+          ]
+        ]
+      },
+      {
+        "output": "{\"cart\":328,\"operator\":\"Swift\",\"action\":\"save_quote\",\"rev\":6}",
+        "edits": [
+          [
+            24,
+            32,
+            "org",
+            "Swift"
+          ]
+        ]
+      },
+      {
+        "output": "{\"cart\":328,\"operator\":\"Cassidy Ratke\",\"action\":\"attach_voucher\",\"ok\":true}\n{\"cart\":328,\"operator\":\"Lance Zulauf\",\"action\":\"split_delivery\",\"parts\":2}\n{\"cart\":328,\"operator\":\"Cassidy Ratke\",\"action\":\"reprice\",\"error\":\"tax zone missing\"}\n{\"cart\":328,\"operator\":\"Ratke\",\"action\":\"save_quote\",\"rev\":6}",
+        "edits": [
+          [
+            24,
+            38,
+            "person",
+            "Cassidy Ratke"
+          ],
+          [
+            101,
+            113,
+            "person",
+            "Lance Zulauf"
+          ],
+          [
+            176,
+            190,
+            "person",
+            "Cassidy Ratke"
+          ],
+          [
+            263,
+            271,
+            "person",
+            "Ratke"
+          ]
+        ]
+      },
+      {
+        "output": "{\"cart\":328,\"operator\":\"Swift\",\"action\":\"save_quote\",\"rev\":6}\n{\"cart\":328,\"operator\":\"Cassidy Ratke\",\"action\":\"attach_voucher\",\"ok\":true}\n{\"cart\":328,\"operator\":\"Lance Zulauf\",\"action\":\"split_delivery\",\"parts\":2}\n{\"cart\":328,\"operator\":\"Cassidy Ratke\",\"action\":\"reprice\",\"error\":\"tax zone missing\"}",
+        "edits": [
+          [
+            24,
+            32,
+            "org",
+            "Swift"
+          ],
+          [
+            89,
+            103,
+            "person",
+            "Cassidy Ratke"
+          ],
+          [
+            166,
+            178,
+            "person",
+            "Lance Zulauf"
+          ],
+          [
+            241,
+            255,
+            "person",
+            "Cassidy Ratke"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dispatch09",
+    "order": 0,
+    "fail": 0,
+    "reply": 1,
+    "style": "full",
+    "across": "c-c",
+    "input": "Returns #58: Junia Veldrup scanned both items at the counter. Counts look right.\n#58 update from Kolya Pranick - swapped payment method to store credit\n#58 / Junia Veldrup got 'already redeemed' on finalize even after a refresh\n#58 / reopened by Kolya Pranick with receipt attached",
+    "records": [
+      {
+        "output": "Returns #58: Joel Carter scanned both items at the counter. Counts look right.\n#58 update from Cathryn Watsica - swapped payment method to store credit\n#58 / Joel Carter got 'already redeemed' on finalize even after a refresh",
+        "edits": [
+          [
+            13,
+            26,
+            "person",
+            "Joel Carter"
+          ],
+          [
+            97,
+            110,
+            "person",
+            "Cathryn Watsica"
+          ],
+          [
+            158,
+            171,
+            "person",
+            "Joel Carter"
+          ]
+        ]
+      },
+      {
+        "output": "#58 / reopened by Cathryn Watsica with receipt attached",
+        "edits": [
+          [
+            18,
+            31,
+            "person",
+            "Cathryn Watsica"
+          ]
+        ]
+      },
+      {
+        "output": "Returns #58: Joel Carter scanned both items at the counter. Counts look right.\n#58 update from Cathryn Watsica - swapped payment method to store credit\n#58 / Joel Carter got 'already redeemed' on finalize even after a refresh\n#58 / reopened by Krajcik, Emmerich and Bogisich with receipt attached",
+        "edits": [
+          [
+            13,
+            26,
+            "person",
+            "Joel Carter"
+          ],
+          [
+            97,
+            110,
+            "person",
+            "Cathryn Watsica"
+          ],
+          [
+            158,
+            171,
+            "person",
+            "Joel Carter"
+          ],
+          [
+            246,
+            259,
+            "org",
+            "Krajcik, Emmerich and Bogisich"
+          ]
+        ]
+      },
+      {
+        "output": "#58 / reopened by Cathryn Watsica with receipt attached\nReturns #58: Joel Carter scanned both items at the counter. Counts look right.\n#58 update from Cathryn Watsica - swapped payment method to store credit\n#58 / Joel Carter got 'already redeemed' on finalize even after a refresh",
+        "edits": [
+          [
+            18,
+            31,
+            "person",
+            "Cathryn Watsica"
+          ],
+          [
+            67,
+            80,
+            "person",
+            "Joel Carter"
+          ],
+          [
+            151,
+            164,
+            "person",
+            "Cathryn Watsica"
+          ],
+          [
+            212,
+            225,
+            "person",
+            "Joel Carter"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "order": 1,
+    "fail": 0,
+    "reply": 0,
+    "style": "full",
+    "across": "c-c",
+    "input": "[kasa/test] otwarcie zmiany przez Matylda Wołenna, szuflada=2, stan=OK\n[kasa/test] Leonia Marzewska wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Matylda Wołenna | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Matylda Wołenna): po minucie w kolejce nadal 1 element",
+    "records": [
+      {
+        "output": "[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Lilia Wierzbicki | wydruk próbny przerwany, brak odpowiedzi portu",
+        "edits": [
+          [
+            34,
+            49,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            83,
+            99,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            167,
+            182,
+            "person",
+            "Lilia Wierzbicki"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] notatka (Lilia Wierzbicki): po minucie w kolejce nadal 1 element",
+        "edits": [
+          [
+            21,
+            36,
+            "person",
+            "Lilia Wierzbicki"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Przybysz, Rzepka and Gawron | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Przybysz, Rzepka and Gawron): po minucie w kolejce nadal 1 element",
+        "edits": [
+          [
+            34,
+            49,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            83,
+            99,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            167,
+            182,
+            "org",
+            "Przybysz, Rzepka and Gawron"
+          ],
+          [
+            253,
+            268,
+            "org",
+            "Przybysz, Rzepka and Gawron"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] notatka (Lilia Wierzbicki): po minucie w kolejce nadal 1 element\n[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Lilia Wierzbicki | wydruk próbny przerwany, brak odpowiedzi portu",
+        "edits": [
+          [
+            21,
+            36,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            110,
+            125,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            159,
+            175,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            243,
+            258,
+            "person",
+            "Lilia Wierzbicki"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "order": 1,
+    "fail": 1,
+    "reply": 0,
+    "style": "full",
+    "across": "c-c",
+    "input": "[kasa/test] otwarcie zmiany przez Matylda Wołenna, szuflada=2, stan=OK\n[kasa/test] Leonia Marzewska wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Leonia Marzewska | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Matylda Wołenna): po minucie w kolejce nadal 1 element",
+    "records": [
+      {
+        "output": "[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+        "edits": [
+          [
+            34,
+            49,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            83,
+            99,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            167,
+            183,
+            "person",
+            "Cathy Muller"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] notatka (Lilia Wierzbicki): po minucie w kolejce nadal 1 element",
+        "edits": [
+          [
+            21,
+            36,
+            "person",
+            "Lilia Wierzbicki"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Przybysz, Rzepka and Gawron): po minucie w kolejce nadal 1 element",
+        "edits": [
+          [
+            34,
+            49,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            83,
+            99,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            167,
+            183,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            254,
+            269,
+            "org",
+            "Przybysz, Rzepka and Gawron"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] notatka (Lilia Wierzbicki): po minucie w kolejce nadal 1 element\n[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+        "edits": [
+          [
+            21,
+            36,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            110,
+            125,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            159,
+            175,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            243,
+            259,
+            "person",
+            "Cathy Muller"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "order": 0,
+    "fail": 1,
+    "reply": 1,
+    "style": "fullLast",
+    "across": "-c-",
+    "input": "[kasa/test] otwarcie zmiany przez Leonia Marzewska, szuflada=2, stan=OK\n[kasa/test] Matylda Wołenna wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Matylda Wołenna | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Wołenna): po minucie w kolejce nadal 1 element",
+    "records": [
+      {
+        "output": "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Lilia Wierzbicki | wydruk próbny przerwany, brak odpowiedzi portu",
+        "edits": [
+          [
+            34,
+            50,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            84,
+            99,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            167,
+            182,
+            "person",
+            "Lilia Wierzbicki"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] notatka (Regina): po minucie w kolejce nadal 1 element",
+        "edits": [
+          [
+            21,
+            28,
+            "person",
+            "Regina"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Lilia Wierzbicki | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Wierzbicki): po minucie w kolejce nadal 1 element",
+        "edits": [
+          [
+            34,
+            50,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            84,
+            99,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            167,
+            182,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            253,
+            260,
+            "person",
+            "Wierzbicki"
+          ]
+        ]
+      },
+      {
+        "output": "[kasa/test] notatka (Regina): po minucie w kolejce nadal 1 element\n[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Lilia Wierzbicki | wydruk próbny przerwany, brak odpowiedzi portu",
+        "edits": [
+          [
+            21,
+            28,
+            "person",
+            "Regina"
+          ],
+          [
+            102,
+            118,
+            "person",
+            "Cathy Muller"
+          ],
+          [
+            152,
+            167,
+            "person",
+            "Lilia Wierzbicki"
+          ],
+          [
+            235,
+            250,
+            "person",
+            "Lilia Wierzbicki"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multilingual06",
+    "order": 1,
+    "fail": 1,
+    "reply": 1,
+    "style": "full",
+    "across": "-cc",
+    "input": "Bếp thử • Khánh Vânsơn đã bật chế độ bán theo cân\nBếp thử • nạp bảng giá cuối tuần | thực hiện bởi Tú Uyểnlâm\nKhông tính được tổng giỏ hàng [người thao tác=Tú Uyểnlâm] decimal separator mismatch\nTú Uyểnlâm ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+    "records": [
+      {
+        "output": "Bếp thử • Austyn Metz đã bật chế độ bán theo cân\nBếp thử • nạp bảng giá cuối tuần | thực hiện bởi Kiehn, Smitham and Blick\nKhông tính được tổng giỏ hàng [người thao tác=Julius Swift] decimal separator mismatch",
+        "edits": [
+          [
+            10,
+            22,
+            "person",
+            "Austyn Metz"
+          ],
+          [
+            99,
+            109,
+            "org",
+            "Kiehn, Smitham and Blick"
+          ],
+          [
+            156,
+            166,
+            "person",
+            "Julius Swift"
+          ]
+        ]
+      },
+      {
+        "output": "Julius Swift ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+        "edits": [
+          [
+            0,
+            10,
+            "person",
+            "Julius Swift"
+          ]
+        ]
+      },
+      {
+        "output": "Bếp thử • Austyn Metz đã bật chế độ bán theo cân\nBếp thử • nạp bảng giá cuối tuần | thực hiện bởi Julius Swift\nKhông tính được tổng giỏ hàng [người thao tác=Julius Swift] decimal separator mismatch\nJulius Swift ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+        "edits": [
+          [
+            10,
+            22,
+            "person",
+            "Austyn Metz"
+          ],
+          [
+            99,
+            109,
+            "person",
+            "Julius Swift"
+          ],
+          [
+            156,
+            166,
+            "person",
+            "Julius Swift"
+          ],
+          [
+            195,
+            205,
+            "person",
+            "Julius Swift"
+          ]
+        ]
+      },
+      {
+        "output": "Julius Swift ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.\nBếp thử • Austyn Metz đã bật chế độ bán theo cân\nBếp thử • nạp bảng giá cuối tuần | thực hiện bởi Julius Swift\nKhông tính được tổng giỏ hàng [người thao tác=Julius Swift] decimal separator mismatch",
+        "edits": [
+          [
+            0,
+            10,
+            "person",
+            "Julius Swift"
+          ],
+          [
+            72,
+            84,
+            "person",
+            "Austyn Metz"
+          ],
+          [
+            161,
+            171,
+            "person",
+            "Julius Swift"
+          ],
+          [
+            218,
+            228,
+            "person",
+            "Julius Swift"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multilingual23",
+    "order": 0,
+    "fail": 1,
+    "reply": 1,
+    "style": "full",
+    "across": "-cc",
+    "input": "diag bord tramvai > Răzvan Cernoveanu a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Doinița Mărgelaru [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Doinița Mărgelaru | stop index null\ncompletare (Doinița Mărgelaru): pe afișaj scrie încă «următoarea stație»",
+    "records": [
+      {
+        "output": "diag bord tramvai > Jerad Nikolaus a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Kovacek, Mitchell and Maggio [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Kovacek, Mitchell and Maggio | stop index null",
+        "edits": [
+          [
+            20,
+            37,
+            "person",
+            "Jerad Nikolaus"
+          ],
+          [
+            117,
+            134,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ],
+          [
+            197,
+            214,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ]
+        ]
+      },
+      {
+        "output": "completare (Dasia Boyle): pe afișaj scrie încă «următoarea stație»",
+        "edits": [
+          [
+            12,
+            29,
+            "person",
+            "Dasia Boyle"
+          ]
+        ]
+      },
+      {
+        "output": "diag bord tramvai > Jerad Nikolaus a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Kovacek, Mitchell and Maggio [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Kovacek, Mitchell and Maggio | stop index null\ncompletare (Kovacek, Mitchell and Maggio): pe afișaj scrie încă «următoarea stație»",
+        "edits": [
+          [
+            20,
+            37,
+            "person",
+            "Jerad Nikolaus"
+          ],
+          [
+            117,
+            134,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ],
+          [
+            197,
+            214,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ],
+          [
+            245,
+            262,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ]
+        ]
+      },
+      {
+        "output": "completare (Kovacek, Mitchell and Maggio): pe afișaj scrie încă «următoarea stație»\ndiag bord tramvai > Jerad Nikolaus a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Kovacek, Mitchell and Maggio [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Kovacek, Mitchell and Maggio | stop index null",
+        "edits": [
+          [
+            12,
+            29,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ],
+          [
+            93,
+            110,
+            "person",
+            "Jerad Nikolaus"
+          ],
+          [
+            190,
+            207,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ],
+          [
+            270,
+            287,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multilingual23",
+    "order": 1,
+    "fail": 1,
+    "reply": 0,
+    "style": "full",
+    "across": "c-c",
+    "input": "diag bord tramvai > Doinița Mărgelaru a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Răzvan Cernoveanu [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Răzvan Cernoveanu | stop index null\ncompletare (Doinița Mărgelaru): pe afișaj scrie încă «următoarea stație»",
+    "records": [
+      {
+        "output": "diag bord tramvai > Dasia Boyle a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Jerad Nikolaus [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Jerad Nikolaus | stop index null",
+        "edits": [
+          [
+            20,
+            37,
+            "person",
+            "Dasia Boyle"
+          ],
+          [
+            117,
+            134,
+            "person",
+            "Jerad Nikolaus"
+          ],
+          [
+            197,
+            214,
+            "person",
+            "Jerad Nikolaus"
+          ]
+        ]
+      },
+      {
+        "output": "completare (Dasia Boyle): pe afișaj scrie încă «următoarea stație»",
+        "edits": [
+          [
+            12,
+            29,
+            "person",
+            "Dasia Boyle"
+          ]
+        ]
+      },
+      {
+        "output": "diag bord tramvai > Dasia Boyle a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Jerad Nikolaus [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Jerad Nikolaus | stop index null\ncompletare (Kovacek, Mitchell and Maggio): pe afișaj scrie încă «următoarea stație»",
+        "edits": [
+          [
+            20,
+            37,
+            "person",
+            "Dasia Boyle"
+          ],
+          [
+            117,
+            134,
+            "person",
+            "Jerad Nikolaus"
+          ],
+          [
+            197,
+            214,
+            "person",
+            "Jerad Nikolaus"
+          ],
+          [
+            245,
+            262,
+            "org",
+            "Kovacek, Mitchell and Maggio"
+          ]
+        ]
+      },
+      {
+        "output": "completare (Dasia Boyle): pe afișaj scrie încă «următoarea stație»\ndiag bord tramvai > Dasia Boyle a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Jerad Nikolaus [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Jerad Nikolaus | stop index null",
+        "edits": [
+          [
+            12,
+            29,
+            "person",
+            "Dasia Boyle"
+          ],
+          [
+            93,
+            110,
+            "person",
+            "Dasia Boyle"
+          ],
+          [
+            190,
+            207,
+            "person",
+            "Jerad Nikolaus"
+          ],
+          [
+            270,
+            287,
+            "person",
+            "Jerad Nikolaus"
+          ]
+        ]
+      }
+    ]
+  }
+]

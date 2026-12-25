@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { table } from "../scripts/studies/revision/tables.ts";
 import { classify } from "../scripts/studies/linkage/appearance.ts";
 import { presentations } from "../scripts/studies/linkage/paste.ts";
@@ -137,4 +138,58 @@ test("the archived salts preserve detection and isolate the two changes of scope
     eligible: 135,
     linked: 88,
   });
+});
+
+test("joint submission hides offsetting changes in full-name attribution", () => {
+  const data = table("paste", "docs/research/linkage");
+  expect(data).toHaveLength(72 * 8 * 8 * 8);
+  const primary = data.filter(
+    (r) =>
+      r.salt === "0" && r.style === "full" && r.coverage === "111111111111" && r.readable === "111",
+  );
+  expect(primary).toHaveLength(262);
+  const flips = primary.filter((r) => r.across![0] !== r.across![1]);
+  expect(flips.filter((r) => r.across![0] === "c")).toHaveLength(4);
+  expect(flips.filter((r) => r.across![1] === "c")).toHaveLength(4);
+  expect(new Set(flips.map((r) => r.id)).size).toBe(5);
+  const replay = JSON.parse(readFileSync("docs/research/linkage/types.json", "utf8")) as {
+    id: string;
+    order: number;
+    fail: number;
+    reply: number;
+    forward: boolean;
+    backward: boolean;
+  }[];
+  expect(replay.map((r) => [r.id, r.order, r.fail, r.reply].join("/"))).toEqual(
+    flips.map((r) => [r.id, r.order, r.fail, r.reply].join("/")),
+  );
+  expect(replay.every((r) => r.forward && r.backward)).toBe(true);
+});
+
+test("appearance decisions on readable exact person pairs need no mapping or salt", () => {
+  const data = table("appearance", "docs/research/linkage");
+  const expected: Record<string, [number, number, number]> = {
+    pl: [84, 74, 0],
+    de: [86, 67, 0],
+    length: [96, 96, 96],
+    upper: [78, 78, 78],
+  };
+  for (const [style, counts] of Object.entries(expected)) {
+    const index = { pl: 1, de: 1, length: 2, upper: 3 }[style]!;
+    const subset = data.filter((r) => r.salt === "0" && r.style === style);
+    const bad = new Set(
+      subset
+        .filter((r) => r.person !== "1111" || r.covered !== "1111" || r.parsed !== "1111")
+        .map((r) => r.layout),
+    );
+    const exact = subset.filter((r) => !bad.has(r.layout));
+    const correct = (arm: string) =>
+      exact
+        .filter((r) => r.arm === arm)
+        .reduce(
+          (sum, r) => sum + Number(r.zero![index] === "0") + Number(r.one![index] === "1"),
+          0,
+        );
+    expect([(exact.length * 2) / 3, correct("rotated"), correct("english")]).toEqual(counts);
+  }
 });

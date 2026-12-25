@@ -1,0 +1,226 @@
+[
+  {
+    "id": "handoff05",
+    "order": 0,
+    "fail": 0,
+    "reply": 0,
+    "across": "-cc",
+    "original": [
+      "org",
+      "person",
+      "org",
+      "person"
+    ],
+    "combined": [
+      "org",
+      "person",
+      "person",
+      "org"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 2,
+        "output": "queue,8841,linux-arm64,reprioritize,urgent,\"Kerluke - Goldner\"\nrunner,arm-07,remove-label,lowmem,ok,\"Katelin Streich\"\njob,8841,retry,failed,no eligible runners,\"Alize Huel\"\naudit,8841,show-required-labels,ok,\"Alize Huel\""
+      },
+      {
+        "i": 3,
+        "output": "queue,8841,linux-arm64,reprioritize,urgent,\"Kerluke - Goldner\"\nrunner,arm-07,remove-label,lowmem,ok,\"Katelin Streich\"\njob,8841,retry,failed,no eligible runners,\"Kerluke - Goldner\"\naudit,8841,show-required-labels,ok,\"Kerluke - Goldner\""
+      }
+    ]
+  },
+  {
+    "id": "handoff05",
+    "order": 1,
+    "fail": 1,
+    "reply": 1,
+    "across": "-cc",
+    "original": [
+      "person",
+      "org",
+      "org",
+      "person"
+    ],
+    "combined": [
+      "person",
+      "person",
+      "org",
+      "person"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 1,
+        "output": "queue,8841,linux-arm64,reprioritize,urgent,\"Katelin Streich\"\nrunner,arm-07,remove-label,lowmem,ok,\"Alize Huel\"\njob,8841,retry,failed,no eligible runners,\"Kerluke - Goldner\"\naudit,8841,show-required-labels,ok,\"Alize Huel\""
+      }
+    ]
+  },
+  {
+    "id": "dispatch09",
+    "order": 0,
+    "fail": 0,
+    "reply": 1,
+    "across": "c-c",
+    "original": [
+      "person",
+      "person",
+      "person",
+      "person"
+    ],
+    "combined": [
+      "person",
+      "person",
+      "person",
+      "org"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 3,
+        "output": "Returns #58: Joel Carter scanned both items at the counter. Counts look right.\n#58 update from Cathryn Watsica - swapped payment method to store credit\n#58 / Joel Carter got 'already redeemed' on finalize even after a refresh\n#58 / reopened by Krajcik, Emmerich and Bogisich with receipt attached"
+      }
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "order": 1,
+    "fail": 0,
+    "reply": 0,
+    "across": "c-c",
+    "original": [
+      "person",
+      "person",
+      "person",
+      "person"
+    ],
+    "combined": [
+      "person",
+      "person",
+      "org",
+      "org"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 2,
+        "output": "[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Przybysz, Rzepka and Gawron | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Lilia Wierzbicki): po minucie w kolejce nadal 1 element"
+      },
+      {
+        "i": 3,
+        "output": "[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Lilia Wierzbicki | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Przybysz, Rzepka and Gawron): po minucie w kolejce nadal 1 element"
+      }
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "order": 1,
+    "fail": 1,
+    "reply": 0,
+    "across": "c-c",
+    "original": [
+      "person",
+      "person",
+      "person",
+      "person"
+    ],
+    "combined": [
+      "person",
+      "person",
+      "person",
+      "org"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 3,
+        "output": "[kasa/test] otwarcie zmiany przez Lilia Wierzbicki, szuflada=2, stan=OK\n[kasa/test] Cathy Muller wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu\n[kasa/test] notatka (Przybysz, Rzepka and Gawron): po minucie w kolejce nadal 1 element"
+      }
+    ]
+  },
+  {
+    "id": "multilingual06",
+    "order": 1,
+    "fail": 1,
+    "reply": 1,
+    "across": "-cc",
+    "original": [
+      "person",
+      "org",
+      "person",
+      "person"
+    ],
+    "combined": [
+      "person",
+      "person",
+      "person",
+      "person"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 1,
+        "output": "Bếp thử • Austyn Metz đã bật chế độ bán theo cân\nBếp thử • nạp bảng giá cuối tuần | thực hiện bởi Julius Swift\nKhông tính được tổng giỏ hàng [người thao tác=Julius Swift] decimal separator mismatch\nJulius Swift ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký."
+      }
+    ]
+  },
+  {
+    "id": "multilingual23",
+    "order": 0,
+    "fail": 1,
+    "reply": 1,
+    "across": "-cc",
+    "original": [
+      "person",
+      "org",
+      "org",
+      "person"
+    ],
+    "combined": [
+      "person",
+      "org",
+      "org",
+      "org"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 3,
+        "output": "diag bord tramvai > Jerad Nikolaus a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Kovacek, Mitchell and Maggio [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Kovacek, Mitchell and Maggio | stop index null\ncompletare (Kovacek, Mitchell and Maggio): pe afișaj scrie încă «următoarea stație»"
+      }
+    ]
+  },
+  {
+    "id": "multilingual23",
+    "order": 1,
+    "fail": 1,
+    "reply": 0,
+    "across": "c-c",
+    "original": [
+      "person",
+      "person",
+      "person",
+      "person"
+    ],
+    "combined": [
+      "person",
+      "person",
+      "person",
+      "org"
+    ],
+    "forward": true,
+    "backward": true,
+    "singles": [
+      {
+        "i": 3,
+        "output": "diag bord tramvai > Dasia Boyle a selectat traseul de probă\ndiag bord tramvai > pachet de anunțuri instalat de Jerad Nikolaus [ro]\ndiag bord tramvai > simularea opririi a eșuat | operator Jerad Nikolaus | stop index null\ncompletare (Kovacek, Mitchell and Maggio): pe afișaj scrie încă «următoarea stație»"
+      }
+    ]
+  }
+]
