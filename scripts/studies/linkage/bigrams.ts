@@ -80,7 +80,7 @@ if (import.meta.main) {
   ];
   for (const family of families) {
     for (const [i, salt] of salts.entries()) {
-      const runs = [desktop, demo].map((d) => load(d, family, salt));
+      const runs: ReturnType<typeof load>[] = [desktop, demo].map((d) => load(d, family, salt));
       assert.equal(runs[0]!.receipt.inputs, runs[1]!.receipt.inputs);
       for (const layout of panel(family)) {
         for (const format of ["full", "surname"]) {

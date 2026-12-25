@@ -111,27 +111,44 @@ collateral replacements. Neither panel is blind.
 
 ### Paper 4 candidate · When Consistency Becomes a Privacy Liability
 
-The [paired ticket study](linkage/README.md) measured roster linkage,
-same-incident references and action attribution on 72 separately
-authored layouts. A surname can link a failure to a reply without
-linking either to a full name. Incident scope kept B and C fixed
-by design. An independently public reply could still identify the
-failing actor under that policy. Check [visible shape](linkage/appearance.md),
-[paste boundaries and accidental collisions](linkage/extensions.md)
-before recommending a product change.
+The [December 25 evidence guide](linkage/guide.md) maps the claims
+and controls. The [ticket experiment](linkage/README.md) measured
+which repeated references could be linked, when that helped identify
+an earlier action and what happens if a follow-up becomes public.
+The [paste comparison](linkage/paired.md) and [appearance controls](linkage/appearance.md)
+show limits of moving a boundary or changing a salt. These interventions
+do not establish a preferred default.
 
-Next, test whether an unfamiliar reader can exploit the links under
-partial template knowledge. Compare against context alone. Cross a
-known technical phrase with a matching person, a different owner
-and unrelated decoys. Keep the [dictionary observer](help-observer/README.md)
-and [corrections](transfer/corrections.md) as controls. Separate
-selection-dependent edits from equality of generated names. Measure
-false links as well as recoveries under several plausible base rates.
+The [open roster](linkage/roster.md) includes absent operators, a
+reader without private templates and hypothetical membership priors.
+The [ordering](linkage/order.md) and [joint directory](linkage/joint.md)
+tests traced wrong attributions to local uniqueness. The result
+[transferred to new names](linkage/transfer.md). [Screened Keep pairs](linkage/collisions.md)
+and [edit history](linkage/reservation.md) extend the earlier
+[constructed collision](revision/corrections.md#what-the-two-panels-missed).
+The [reader comparison](linkage/demo/readers.md) shows why the
+recipient's method belongs in any reported result.
 
-The [December 23 collision](revision/corrections.md#what-the-two-panels-missed)
-provides a positive control for a false link. It deliberately chooses
-one name after seeing the other person's fake. Keep such constructed
-collisions separate from unseen pairs sampled before generation.
+Next, prioritize review over more variations of the same fixtures.
+
+1. Check the contribution against prior work on surrogate consistency,
+   cross-release linkage, mistaken attribution and task utility. Review
+   the study's sampling frames and the interpretation of the controls
+   before writing. Retain the null results for full-name grouping.
+2. Test an independently specified debugging task with an unknown
+   number of actors, a possibility that no action matches, and a
+   reader who does not know the field positions. Include shared names,
+   mixed spellings and unrelated public context. Freeze the reader
+   and prompts before opening the cases.
+3. Before proposing a product change, let incident membership be
+   uncertain. Measure which links survive an accidental merge or split
+   and a newly public reply. For Keep, test standalone words inside
+   longer protected values, labels and encoded records. Compare actual
+   displayed text after deletion and undo with a fresh paste.
+4. Keep the [dictionary observer](help-observer/README.md) separate.
+   Test whether an edit to public wording adds useful information
+   beyond a labeled earlier release. Include same-spelling decoys and
+   different owners. Record false associations as well as recoveries.
 
 Use the [assessment of diminishing returns](observations.md#are-returns-diminishing-on-familiar-examples)
 to guide the next longer session. Try spending 40% of the time finding
