@@ -68,6 +68,8 @@ def tickets(desktop, demo):
                 add(totals, first, second, first != second)
                 if left_ok and right_ok:
                     add(groups[key+("both",)], first, second, first != second)
+                if left_ok and right_ok and all(row["lost"][int(i)] == "0" for i in positions for row in (x, y)):
+                    add(groups[key+("slots",)], first, second, first != second)
                 if task in ("across", "bridge") and all(r["coverage"][2:] == "1111" and r["lost"][2:] == "0000" for r in (x, y)):
                     add(groups[key+("readable",)], first, second, first != second)
     yield from summarize(groups)
