@@ -1,6 +1,6 @@
 import { en } from "@faker-js/faker";
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolveConfig } from "../../../src/core/config.ts";
 import { scrub } from "../../../src/core/engine.ts";
 import type { ScrubResult } from "../../../src/core/types.ts";
@@ -91,8 +91,23 @@ const requests = ({ word, visible }: Pair, salt: string) => {
     { input: both, overrides: { salt, keep: [visible] }, forget: true },
   ];
 };
-export const collisionBatch = async (salt: string) => {
-  const { pairs } = await opportunities(salt);
+const candidates = async (dir: string, salt: string) => {
+  const name = "candidates-" + salt;
+  const path = dir + "/" + name + ".json";
+  if (existsSync(path)) {
+    const { hash, data } = JSON.parse(readFileSync(path, "utf8")) as {
+      hash: string;
+      data: Awaited<ReturnType<typeof opportunities>>;
+    };
+    assert.equal(hash, digest(data));
+    return data;
+  }
+  const data = await opportunities(salt);
+  json(dir, name, { hash: digest(data), data }, true);
+  return data;
+};
+export const collisionBatch = async (dir: string, salt: string) => {
+  const { pairs } = await candidates(dir, salt);
   return pairs.flatMap((pair) => requests(pair, salt));
 };
 
@@ -125,15 +140,32 @@ const inspect = (pair: Pair, results: ScrubResult[]) => {
 };
 
 if (import.meta.main) {
-  const [dir, out] = process.argv.slice(2);
+  const [dir, out, mode] = process.argv.slice(2);
   assert(dir && out);
   const summary = [],
     lines = [
       "salt,pool,source,index,hit,mode,alone,eligible,restored,privateCovered,collision,splice",
     ],
     receipts = [];
+  if (mode === "prepare") {
+    for (const salt of salts) await candidates(dir, salt);
+    for (const salt of salts) {
+      const name = "rules-" + salt;
+      if (existsSync(dir + "/" + name + ".json")) continue;
+      const batch = await collisionBatch(dir, salt);
+      const results: ScrubResult[] = [];
+      const base = resolveConfig({}, { salt });
+      for (const { input, overrides } of batch) {
+        const config = overrides.keep ? { ...base, keep: overrides.keep } : base;
+        results.push(await scrub(input, { config }));
+      }
+      json(dir, name, { inputs: digest(batch), outputs: digest(results), results }, true);
+      console.log(name, results.length);
+    }
+    process.exit(0);
+  }
   for (const [i, salt] of salts.entries()) {
-    const data = await opportunities(salt);
+    const data = await candidates(dir, salt);
     summary.push(...data.summary.map((s) => ({ salt: i, ...s })));
     const batch = data.pairs.flatMap((pair) => requests(pair, salt));
     const { results, ...receipt } = JSON.parse(
@@ -143,14 +175,17 @@ if (import.meta.main) {
     assert.equal(receipt.outputs, digest(results));
     assert.equal(results.length, batch.length);
     receipts.push({ ...receipt, count: batch.length, salt });
+    const control = JSON.parse(readFileSync(dir + "/rules-" + salt + ".json", "utf8")) as {
+      inputs: string;
+      outputs: string;
+      results: ScrubResult[];
+    };
+    assert.equal(control.inputs, receipt.inputs);
+    assert.equal(control.outputs, digest(control.results));
+    assert.equal(control.results.length, results.length);
     for (const [j, pair] of data.pairs.entries()) {
-      const rules = await Promise.all(
-        requests(pair, salt).map(({ input, overrides }) =>
-          scrub(input, { config: resolveConfig({}, overrides) }),
-        ),
-      );
       for (const [mode, replies] of [
-        ["rules", rules],
+        ["rules", control.results.slice(3 * j, 3 * j + 3)],
         ["worker", results.slice(3 * j, 3 * j + 3)],
       ] as const) {
         lines.push(

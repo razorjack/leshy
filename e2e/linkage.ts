@@ -13,9 +13,9 @@ import { grouped } from "./linkage-batches.ts";
 import { appearanceBatch } from "../scripts/studies/linkage/appearance.ts";
 import { scan } from "./edition2-scan.ts";
 
-const buildBatch = async (family: string, salt: string) => {
+const buildBatch = async (dir: string, family: string, salt: string) => {
   if (family === "appearance") return appearanceBatch(salt);
-  if (family === "collision") return collisionBatch(salt);
+  if (family === "collision") return collisionBatch(dir, salt);
   if (family.startsWith("paste-")) return pasteBatch(family.slice(6), salt);
   return requests(panel(family), salt);
 };
@@ -39,7 +39,7 @@ try {
       if (family.startsWith("paste-") || family === "collision" || family === "appearance") {
         const groups = [];
         for (const salt of salts) {
-          const rows = await buildBatch(family, salt);
+          const rows = await buildBatch(dir, family, salt);
           groups.push({ name: family + "-" + salt, rows, results: [] });
         }
         await grouped(host, dir, family, groups);
@@ -48,7 +48,7 @@ try {
       for (const salt of salts) {
         const name = family + "-" + salt;
         if (existsSync(join(dir, name + ".json"))) continue;
-        const batch = await buildBatch(family, salt);
+        const batch = await buildBatch(dir, family, salt);
         const { results, environment } = await scan(host, batch);
         assert.equal(results.length, batch.length);
         for (const [i, result] of results.entries()) verifyEdits(batch[i]!.input, result);
