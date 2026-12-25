@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { table } from "../scripts/studies/revision/tables.ts";
+import { duplicateGroups } from "../scripts/studies/linkage/order.ts";
 import { classify } from "../scripts/studies/linkage/appearance.ts";
 import { presentations } from "../scripts/studies/linkage/paste.ts";
 import { pasteResult } from "../scripts/studies/linkage/paste-score.ts";
@@ -283,5 +284,25 @@ test("the Keep screen counts opportunities separately from the corrections actua
       expect(row.splice).toBe("0");
       expect(Number(row.collision)).toBe(Number(row.hit) * opportunities);
     }
+  }
+});
+
+test("the probability of a duplicated display is exact over every size of a small directory", () => {
+  const values = "aaabbcde".split("");
+  for (let k = 1; k <= values.length; k++) {
+    let total = 0,
+      duplicates = 0;
+    for (let mask = 1; mask < 2 ** values.length; mask++) {
+      const group = values.filter((_, i) => mask & (1 << i));
+      if (group.length !== k) continue;
+      total++;
+      if (new Set(group).size !== k) duplicates++;
+    }
+    expect(duplicateGroups([3, 2, 1, 1, 1], k)).toEqual({
+      k,
+      total: String(total),
+      duplicates: String(duplicates),
+      fraction: duplicates / total,
+    });
   }
 });

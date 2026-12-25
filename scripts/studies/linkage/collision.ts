@@ -9,7 +9,7 @@ import { verifyEdits } from "../../edition2/application.ts";
 import { json } from "../revision/tables.ts";
 import { families, panel, salts } from "./panel.ts";
 
-const lists = () => {
+export const lists = () => {
   const full = families.flatMap(panel).flatMap((r) => r.names);
   const given = [...new Set(full.map((n) => n.split(" ")[0]!))];
   const english = [
