@@ -66,3 +66,23 @@ For a fixed list estimate the consequences of allowing one public
 name to coexist with more private names by exact sampling without
 replacement from the list of private sources. This is a projection
 under independent mappings, not observed multi-field behavior.
+
+### Capture and audit
+
+The original panel clears the worker cache before every request.
+For the extensions, batch all overrides for one synthetic document,
+clearing before each new document and letting the normal worker
+reuse its window predictions across salt and Keep changes. Deduplicate
+identical requests and restore logical order for scoring. Preserve
+physical request and output digests separately from the per-salt
+logical digests. Audit the overlap with the original cleared runs.
+Compute no timings. A trial is a score opportunity, not a new inference.
+
+The collision screen uses exact whole-field replacements for both
+eligibility and retained private coverage. For the English list sort
+with the Node English comparator. A control pairs each private input
+with the next public label in list order after the predicted collision,
+wrapping and skipping the private name. Require exact restoration of the
+second line and a changed first fake now equal to the public spelling.
+A noncollision in the selected control does not validate all unscreened
+pairs. The compound control compares with the first line in isolation.
