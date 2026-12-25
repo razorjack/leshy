@@ -35,6 +35,7 @@ def reports():
     compare("pipelines", "pipelines", demo, DATA, demo)
     compare("rotation", "rotation-summary", demo, DATA, demo)
     compare("outsiders", "outsider-summary", demo, demo)
+    compare("weights", "weights", demo, demo)
     figure = subprocess.check_output([sys.executable, "-B", str(HERE / "reader-figure.py"), str(demo)])
     assert figure == (demo / "reader-choices.svg").read_bytes()
     print("Matched reader figure regenerated from the paired answers")
@@ -180,6 +181,39 @@ def readers():
     print("Reader choices: 251/346, 253/215 and 356/355 on the same 407 queries")
 
 
+def reversed_batches():
+    from replay import read_inputs, SALT
+    import hashlib
+
+    def digest(obj):
+        data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode()
+        return hashlib.sha256(data).hexdigest()
+
+    batches = defaultdict(list)
+    for (salt, text), r in read_inputs().items():
+        batches[r["family"]].append(dict(input=text, overrides=dict(salt=salt), forget=True))
+    replies = read("demo/outsider-replies")
+    for group in ("handoff", "dispatch", "multilingual"):
+        first = json.loads((HERE / (group+".json")).read_text(encoding="utf-8"))[0]
+        control = first["follow"].replace("@@", first["names"][0])
+        inputs = [control] + [r["input"] for r in replies if r["layout"][:-2] == group]
+        batches["outsiders"].extend(dict(input=t, forget=True, overrides=dict(salt=SALT)) for t in inputs)
+    for side in ("desktop", "demo"):
+        prefix = "" if side == "desktop" else "demo/"
+        original = {r["family"]: r for r in read(prefix+"worker") if r["salt"] == SALT}
+        original["outsiders"], = [r[side] for r in read("demo/outsider-batches") if r[side]["salt"] == SALT]
+        results = read("replay-"+side)
+        assert [r["family"] for r in results] == list(batches)
+        for r in results:
+            source = original[r["family"]]
+            batch = batches[r["family"]]
+            assert r["salt"] == SALT and r["count"] == len(batch) == source["count"]
+            assert r["inputs"] == digest(batch) == source["inputs"]
+            assert r["reversed"] == digest(batch[::-1])
+            assert r["outputs"] == source["outputs"]
+    print("Reverse-order replay receipts agree on 2,091 results per pipeline")
+
+
 def paired_releases():
     for name in ("worker", "transfer"):
         a, b = read(name), read("demo/"+name)
@@ -243,6 +277,7 @@ if __name__ == "__main__":
     if not __debug__:
         sys.exit("Run with Python assertions enabled")
     subprocess.run([sys.executable, "-B", str(HERE / "replay.py")], check=True)
+    reversed_batches()
     primary()
     collisions()
     order()

@@ -4844,3 +4844,39 @@ abstained on the remaining questions on that subset. They were developed
 sequentially. The last is a post-hoc diagnostic. The same choice of
 reader performed poorly on short references. Treat the recipient,
 format and prior knowledge as part of the task.
+
+## December 25 · A closed choice hides failures that survive removing the names
+
+With the reply author guaranteed to be one of two operators, the
+reader that discarded common word pairs made no wrong choices on
+358 commonly covered full-name queries. It assigned 29 of 179
+[unrelated replies](linkage/demo/outsiders.md) to one operator on
+each pipeline. The same selections survived deleting the operators'
+and reply author's names and every edit touching them. Eight layouts
+accounted for each pipeline's 29 cases. In one synthetic log, moving
+the actor field before the message in the released reply changed which
+wrong operator the reader selected. That intervention tested the
+reader alone. Include a third person and a context-only control when
+scoring whether an export preserves who did what.
+
+Even the direction of a small comparison depends on what gets one
+vote. On the 358 covered questions, the demo answered three more
+correctly than Desktop with this reader. [Weighting the 50 contributing
+layouts equally](linkage/demo/outsiders.md#does-each-layout-tell-the-same-story)
+gave Desktop a lead of one twelfth of a percentage point. The other
+two readers retained their opposite rankings. Treat the third as a
+near tie. These layouts share a prompt and a slot structure.
+
+## December 25 · Similar error totals can point to different people
+
+Desktop and the demo produced identical [public directories](linkage/demo/README.md)
+across five private formats and eight salts. On 29,616 commonly covered
+short forms, giving the Desktop reader each of the 31 absent groups
+produced 6,557 wrong selections. Rotating only the public salt gave
+6,537. Only five selections kept the same query, directory and wrong
+actor. The [rotation analysis](linkage/demo/rotation.md) uses repeated
+comparisons on 1,024 synthetic operators. It matters which person an
+answer points to, even when comparing two policies with similar totals.
+Record actor-level transitions and many absent controls. One adjacent
+group missed both the hyphenated-name example and the example where
+a replacement for `retry` supplied the apparent match.

@@ -78,6 +78,28 @@ both word-pair readers. The reader searched the remaining pieces
 separately. This control establishes that surrounding text sufficed.
 It cannot establish how a person would read these tickets.
 
+## Does each layout tell the same story?
+
+We checked [equal layout weights](weights.csv) after scoring. Some
+layouts supply more covered questions than others. Average the share
+correct within each contributing layout first, then take the mean of
+those shares. For full names on salt 0 the results were as follows.
+
+| Reader               | Original 60 layouts, Desktop / demo | Stricter 50 layouts, Desktop / demo |
+| -------------------- | ----------------------------------: | ----------------------------------: |
+| Known templates      |                     59.93% / 84.51% |                     60.42% / 84.75% |
+| Any adjacent pair    |                     63.54% / 51.88% |                     62.25% / 50.25% |
+| Discard common pairs |                     87.92% / 86.18% |                     87.50% / 87.42% |
+
+The first two readers still favor different pipelines. The third
+illustrates why we would call the result a near tie. On the stricter
+comparison the three-question lead for the demo becomes a margin of
+**one twelfth of a percentage point** for Desktop with equal layout
+weights. Desktop led on seven layouts, the demo on six and the other
+37 tied. On the unrelated replies both had a mean false attribution
+share of 15% with equal layout weights. No weighting restores the
+layouts excluded by the coverage requirement.
+
 ## Sensitivity
 
 - Across all eight salts the full-name table did not change. Omitting
@@ -117,6 +139,7 @@ node e2e/linkage.ts "$d" outsiders
 node e2e/linkage-demo.ts "$w" outsiders
 node "$t/outsider-score.ts" "$d" "$w" "$web"
 python3 -B "$t/outsiders.py" "$web" > "$web/outsider-summary.csv"
+python3 -B "$t/weights.py" "$web" > "$web/weights.csv"
 python3 -B "$t/reader-figure.py" "$web" > "$web/reader-choices.svg"
 ```
 
@@ -129,3 +152,10 @@ control. `extra` counts false choices on which the unfiltered word-pair
 reader abstained. `surviving` requires the same wrong choice without
 names. `omit` excludes one family at a time. The scorer checks the
 original answers against [the earlier records](bigrams.csv).
+
+In the weights table, `original` refers to the first 407 questions
+and `present` to the stricter 358. Both count correct choices.
+For `absent` the count is abstentions on 179 unrelated replies.
+`Mean` gives the exact fraction with equal layout weights. `Higher`
+counts layouts with a higher share on one pipeline. An abstention
+does not tell us whether the reader recognized an unrelated author.

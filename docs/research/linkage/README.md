@@ -163,6 +163,33 @@ and [paired paste results](paired.md). Do not infer human
 accuracy, prevalence, resistance to other observers or a default policy
 from these tasks.
 
+## Short worker replay
+
+Use this check to repeat the primary-salt worker results without
+running the full study. From a checkout at this revision with the
+[local toolchain](../../development.md) and both model assets,
+run the following on the same host when comparing exact hashes.
+
+```sh
+npm run desktop:build
+npm run demo:build
+unset ELECTRON_RUN_AS_NODE
+mkdir -p .benchmark
+check=$(mktemp -d .benchmark/replay.XXXXXX)
+node e2e/linkage.ts "$check" replay
+node e2e/linkage-demo.ts "$check" replay
+```
+
+Each command regenerates synthetic requests, checks the input digests
+and runs the three ticket batches and the [third-author control](demo/outsiders.md).
+The [runner](../../../e2e/linkage-replay.ts) starts a new worker per
+batch, reverses the order within each batch and clears the cache
+before every request. It restores the original result order, verifies
+every edit and checks complete result digests. On voidray, all
+2,091 results per pipeline matched the original captures on [Desktop](replay-desktop.json) and the [demo](replay-demo.json).
+A different worker build, host or numerical runtime can cause a disagreement. Investigate
+any mismatch before using those results.
+
 ## Evidence and reproduction
 
 Run `python3 -B scripts/studies/linkage/verify.py` from the repository
@@ -210,6 +237,7 @@ between requests. No UI, clipboard or user behavior is simulated.
 
 ```sh
 set -eu
+mkdir -p .benchmark
 d=$(mktemp -d .benchmark/linkage.XXXXXX)
 out="$d/results"
 mkdir "$out"

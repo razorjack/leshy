@@ -75,8 +75,8 @@ try {
       }),
     );
     const ui = controls(page);
-    const corrections = [],
-      releases = [];
+    const corrections = [];
+    const releases: { input: string; salt: number; result: string; copied: boolean }[] = [];
     await ui.salt(0);
     for (const [privateWord, publicWord] of [
       ["Tevi", "Salma"],

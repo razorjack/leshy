@@ -1,0 +1,54 @@
+[
+  {
+    "family": "handoff",
+    "salt": "linkage-25-dec-0",
+    "count": 648,
+    "inputs": "3ce002b11a3adf69f8dc4268a2f2f2bff563b6fbe114704270e4945678027885",
+    "reversed": "77a90db4ab238f64fea4daba183c56aa15b4edb87a810afc08bfc380d9ff4a2d",
+    "outputs": "88f651b566419adf2ddffaefa9cb066fd2ab0eeee6c72386806f614d7d69fc38",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    }
+  },
+  {
+    "family": "dispatch",
+    "salt": "linkage-25-dec-0",
+    "count": 648,
+    "inputs": "06c9a21852d22f326dd7bccb346fff45dda11ce429977f37ac6e2bb2b8036406",
+    "reversed": "aedc61819e9ba26b65b979935239d48822dafcc61c24655d7f5e9c22a4bfb1d3",
+    "outputs": "74631a7819b745e69320735b8d3eef5105ce6b531a4950ab7c2c0cd2e58c6b58",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    }
+  },
+  {
+    "family": "multilingual",
+    "salt": "linkage-25-dec-0",
+    "count": 648,
+    "inputs": "cf139c0a89a36cdc5b29648dce7ce628f34936e46e439807db3e253a3963c36e",
+    "reversed": "fbee165a950962ec075235521d020ff9f6c4d49da0b1bc763d35d1aa8add5837",
+    "outputs": "86c035965825343c4ff0b5bf788a5631b05661a4795124e4f4c5b95c9abd515f",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    }
+  },
+  {
+    "family": "outsiders",
+    "salt": "linkage-25-dec-0",
+    "count": 147,
+    "inputs": "4e2bf46e8496a6c64e7696d70117983932bb45c51a2b204117d4b288b69cd6da",
+    "reversed": "45512149bb77b7dcfcb4502bb12609b9e7764339f020f407edf486784fcc3b4f",
+    "outputs": "b73285a187f8135361400687679d9ed7b59aee5c03ba4bc16cb9139e2f8e6515",
+    "environment": {
+      "isolated": true,
+      "cores": 10,
+      "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+    }
+  }
+]

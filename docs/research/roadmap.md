@@ -127,7 +127,13 @@ tests traced wrong attributions to local uniqueness. The result
 and [edit history](linkage/reservation.md) extend the earlier
 [constructed collision](revision/corrections.md#what-the-two-panels-missed).
 The [reader comparison](linkage/demo/readers.md) shows why the
-recipient's method belongs in any reported result.
+recipient's method belongs in any reported result. A [third reply
+author](linkage/demo/outsiders.md) exposed false choices that were
+impossible to observe with a guaranteed match. The [demo replay](linkage/demo/README.md)
+repeated the ticket and directory tasks with another shipping pipeline.
+[Changing the public salt](linkage/demo/rotation.md) preserved nearly
+the same number of wrong short-form answers but almost never the same
+wrong choice on the same query.
 
 Next, prioritize review over more variations of the same fixtures.
 
@@ -136,10 +142,11 @@ Next, prioritize review over more variations of the same fixtures.
    the study's sampling frames and the interpretation of the controls
    before writing. Retain the null results for full-name grouping.
 2. Test an independently specified debugging task with an unknown
-   number of actors, a possibility that no action matches, and a
-   reader who does not know the field positions. Include shared names,
-   mixed spellings and unrelated public context. Freeze the reader
-   and prompts before opening the cases.
+   number of actors and a reader who does not know the field positions.
+   Keep the third-author control. Vary field order independently
+   of the actors so that a reader cannot succeed by matching labels.
+   Include shared names, mixed spellings and unrelated public context.
+   Freeze the reader and prompts before opening the cases.
 3. Before proposing a product change, let incident membership be
    uncertain. Measure which links survive an accidental merge or split
    and a newly public reply. For Keep, test standalone words inside

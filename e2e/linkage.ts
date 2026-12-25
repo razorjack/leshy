@@ -17,6 +17,7 @@ import { jointBatch } from "../scripts/studies/linkage/joint.ts";
 import { orderBatch } from "../scripts/studies/linkage/order.ts";
 import { rosterBatch } from "../scripts/studies/linkage/roster.ts";
 import { outsiderBatch } from "../scripts/studies/linkage/outsiders.ts";
+import { replayWorkers } from "./linkage-replay.ts";
 import { scan } from "./edition2-scan.ts";
 
 const buildBatch = async (dir: string, family: string, salt: string) => {
@@ -48,6 +49,10 @@ try {
     await page.waitForURL("app://leshy/");
     const host = { page, worker, version, memory: async () => [] };
     for (const family of families) {
+      if (family === "replay") {
+        await replayWorkers(host, "desktop", dir);
+        continue;
+      }
       if (
         family.startsWith("paste-") ||
         [

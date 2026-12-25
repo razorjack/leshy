@@ -8,13 +8,15 @@ import { transferBatch } from "../scripts/studies/linkage/transfer.ts";
 import { json } from "../scripts/studies/revision/tables.ts";
 import { outsiderBatch } from "../scripts/studies/linkage/outsiders.ts";
 import { withHost } from "./edition2-host.ts";
+import { replayWorkers } from "./linkage-replay.ts";
 import { scan } from "./edition2-scan.ts";
 import { grouped } from "./linkage-batches.ts";
 
 const [dir, mode] = process.argv.slice(2);
-assert(dir && (!mode || mode === "outsiders"));
+assert(dir && (!mode || mode === "outsiders" || mode === "replay"));
 const version = JSON.parse(readFileSync("package.json", "utf8")).version;
 await withHost("demo", false, async (host) => {
+  if (mode === "replay") return replayWorkers(host, "demo", dir);
   for (const family of mode ? [mode] : families) {
     for (const salt of salts) {
       const name = family + "-" + salt;
