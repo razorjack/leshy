@@ -230,3 +230,29 @@ test("context removes the entire private field even across shifted or crossing e
     }),
   ).toEqual(["123", "!"]);
 });
+
+test("keeping a public word and deleting its line are separate checks on candidate rejection", () => {
+  const dir = "docs/research/linkage";
+  const first = table("reservation", dir);
+  const next = table("word", dir);
+  const originals = (rows: typeof first) => rows.filter((r) => r.arm === "original");
+  expect(originals(next)).toEqual(originals(first));
+  expect(next).toHaveLength(1043 * 2 * 2 * 2);
+  expect(first).toHaveLength(next.length * 2);
+  const all = first.concat(next.filter((r) => r.arm === "word"));
+  expect(all.every((r) => r.valid === "1")).toBe(true);
+  expect(
+    all
+      .filter((r) => r.hit === "0")
+      .every((r) => r.intervention === "0" && r.duplicate === "0" && r.stale === "0"),
+  ).toBe(true);
+  const stale = first.filter((r) => r.arm === "present" && r.stale === "1");
+  expect(stale).toMatchObject([
+    { salt: "3", pool: "english", source: "93", index: "89", upper: "0" },
+  ]);
+  expect(
+    next
+      .filter((r) => r.arm === "word")
+      .every((r) => r.stale === "0" && r.duplicate === "0" && r.hit === r.intervention),
+  ).toBe(true);
+});

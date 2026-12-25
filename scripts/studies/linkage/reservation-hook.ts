@@ -1,15 +1,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
+import { appears } from "./search.ts";
 
 export const arms = ["original", "exact", "lower", "present"] as const;
-type Arm = (typeof arms)[number];
+type Arm = (typeof arms)[number] | "word";
 export const lower = (s: string) => s.normalize("NFC").toLowerCase();
 let active: Arm | undefined;
 export const reserve = (fake: string, input: string, kept: string[]) => {
   assert(active);
   if (active === "original") return false;
   if (active === "exact") return kept.includes(fake);
+  if (active === "word")
+    return kept.some((value) => lower(value) === lower(fake) && appears(input, value));
   return kept.some(
     (value) => lower(value) === lower(fake) && (active !== "present" || input.includes(value)),
   );

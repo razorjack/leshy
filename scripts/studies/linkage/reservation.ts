@@ -3,7 +3,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import type { ScrubResult } from "../../../src/core/types.ts";
 import { arms, install, lower, run } from "./reservation-hook.ts";
 
-const [dir, out] = process.argv.slice(2);
+const [dir, out, mode] = process.argv.slice(2);
+assert(mode === undefined || mode === "word");
+const interventions = mode ? (["original", "word"] as const) : arms;
 assert(dir && out);
 const check = install();
 const { scrub } = await import("../../../src/core/engine.ts");
@@ -42,7 +44,7 @@ const assess = async ({ salt, pair, alone, base, archived, uppercase }: Case) =>
   const eligible = Boolean(before && selected);
   const rows = [];
   let original: ScrubResult | undefined;
-  for (const arm of arms) {
+  for (const arm of interventions) {
     const kept = await run(arm, () => scrub(input, { config }));
     const deleted = await run(arm, () => scrub(first, { config }));
     verifyEdits(input, kept);
@@ -104,4 +106,5 @@ for (const salt of salts) {
   }
   console.log(salt, lines.length - 1);
 }
-writeFileSync(out + "/reservation.csv", lines.join("\n") + "\n", { flag: "wx" });
+const file = mode ? "/word.csv" : "/reservation.csv";
+writeFileSync(out + file, lines.join("\n") + "\n", { flag: "wx" });

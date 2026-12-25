@@ -4749,3 +4749,16 @@ uppercase cues survived a fixed locale where the experiment explicitly
 preserved them across records. These are engineered contrasts in
 synthetic text. Vary casing, name length and transliteration independently
 between records before generalizing to how people share logs.
+
+## December 25 · Reserving kept values introduces edit history
+
+A [rules-only intervention](linkage/reservation.md) blocked all 1,043
+selected original-spelling duplicates after Keep. After deleting the
+public line, every output now differed from a fresh paste with the
+same salt. The proposed rejection still consulted the retained Keep
+list. Requiring the selected text to occur in the input reduced the
+difference to one case. Alex remained a substring of Alexandre. A
+whole-word check resolved it in a post-hoc replay. These are selected
+synthetic cases across eight salts. There is no product change. Test
+ordinary edits, fresh pastes and visibility of the selected word
+separately before considering a different generation policy.
