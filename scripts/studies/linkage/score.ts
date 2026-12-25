@@ -108,7 +108,7 @@ const load = (dir: string, family: string, salt: string) => {
   return { lookup, receipt: { family, salt, count: inputs.length, ...receipt } };
 };
 
-const score = async (dir: string, out: string, groups: string[]) => {
+const score = async (dir: string, out: string, groups: string[], workerOnly = false) => {
   const lines = [
     "layout,format,salt,source,policy,coverage,literal,lost,match,decoy,within,across,bridge",
   ];
@@ -119,7 +119,7 @@ const score = async (dir: string, out: string, groups: string[]) => {
     for (const [index, salt] of salts.entries()) {
       const batch = load(dir, family, salt);
       receipts.push(batch.receipt);
-      for (const source of ["gold", "worker"]) {
+      for (const source of workerOnly ? ["worker"] : ["gold", "worker"]) {
         const arms = source === "gold" ? policies : shipping;
         for (const policy of arms) {
           const lookup = source === "gold" ? goldLookup(policy, salt) : batch.lookup(policy);
@@ -158,7 +158,7 @@ const score = async (dir: string, out: string, groups: string[]) => {
   json(out, "examples", examples);
 };
 if (import.meta.main) {
-  const [dir, out, dev] = process.argv.slice(2);
+  const [dir, out, mode] = process.argv.slice(2);
   assert(dir && out);
-  await score(dir, out, dev === "dev" ? ["dev"] : families);
+  await score(dir, out, mode === "dev" ? ["dev"] : families, mode === "worker");
 }
