@@ -306,3 +306,19 @@ test("the probability of a duplicated display is exact over every size of a smal
     });
   }
 });
+
+test("reversing the selected pairs changes both assignments only on shared displays", () => {
+  const cases = table("order", "docs/research/linkage");
+  expect(cases).toHaveLength(2 * (66 + 1024));
+  expect(cases.filter((r) => r.pool === "given" && r.hit === "1")).toHaveLength(66);
+  expect(
+    cases.every(
+      (r) =>
+        r.hit === r.same &&
+        r.first === "c" &&
+        r.second === (r.hit === "1" ? "w" : "c") &&
+        r.changeX === r.hit &&
+        r.changeY === r.hit,
+    ),
+  ).toBe(true);
+});

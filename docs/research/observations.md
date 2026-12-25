@@ -4773,3 +4773,15 @@ selected duplicate after Keep and none on the neighboring controls.
 Restoring the second value without regenerating the first would have
 avoided every selected duplicate. A targeted screen can verify a
 mechanism without establishing how often ordinary records trigger it.
+
+## December 25 · Locally unique replacements can reverse a cross-document attribution
+
+On salt 0, Wera and Ines each became Braxton in isolation. Together,
+the first became Braxton in either order. The [directory experiment](linkage/order.md)
+found that same reversal on all 66 selected authored collisions across
+eight salts, with none on paired controls. The 204 first words had
+only eight colliding unordered pairs on salt 0. Even so, 17.28% of the
+possible 32-entry subsets contained at least one pair sharing a display
+in separate releases. This is a group event under uniform sampling,
+not the probability of a wrong answer about a specified person. None
+of the 216 complete authored names shared a display on these salts.
