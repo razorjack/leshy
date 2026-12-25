@@ -1,3 +1,4 @@
+import { orders } from "../scripts/studies/linkage/cascade.ts";
 import { readFileSync } from "node:fs";
 import { table } from "../scripts/studies/revision/tables.ts";
 import { duplicateGroups } from "../scripts/studies/linkage/order.ts";
@@ -342,7 +343,7 @@ test("the full-line search recovers covered names when edits break private templ
       const slots = row.displays!.split("."),
         search = row.anywhere!.split("."),
         context = row.context!.split(".");
-      for (const [i, state] of [...row.states!].entries()) {
+      for (const [i, state] of row.states!.split("").entries()) {
         if (!"1e".includes(state)) continue;
         n++;
         const hits = search[i]!.split("+").filter((id) => known.has(id));
@@ -370,4 +371,10 @@ test("wrong candidate matches can be part of an address even when the name was f
   expect(new Set(rows.map((r) => r.actor + "/" + r.candidate)).size).toBe(13);
   expect(rows.filter((r) => r.origin === "exact_address")).toHaveLength(28);
   expect(rows.every((r) => r.context === "0")).toBe(true);
+});
+
+test("the three-actor replay enumerates every nonempty ordered subset once", () => {
+  const cases = orders([1, 2, 3]);
+  expect(new Set(cases.map((ids) => ids.join("."))).size).toBe(15);
+  expect([1, 2, 3].map((n) => cases.filter((ids) => ids.length === n).length)).toEqual([3, 6, 6]);
 });
