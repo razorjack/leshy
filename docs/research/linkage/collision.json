@@ -1,0 +1,376 @@
+{
+  "summary": [
+    {
+      "salt": 0,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 2,
+      "targets": 2,
+      "projected": [
+        0.00004829518014102187, 0.00038636144112817495, 0.0015454457645127009, 0.0030908915290254004
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 0,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3174,
+      "targets": 1804,
+      "projected": [
+        0.00031397081080438913, 0.0025078177049525454, 0.009977434657479951, 0.019812826076760222
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 0,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    },
+    {
+      "salt": 1,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 4,
+      "targets": 3,
+      "projected": [
+        0.00009659036028204374, 0.0007660285008506641, 0.002972305344124675, 0.005699787596841395
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 1,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3172,
+      "targets": 1799,
+      "projected": [
+        0.0003137729716041343, 0.0025062455085633466, 0.0099712940604225, 0.019800957018898894
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 1,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    },
+    {
+      "salt": 2,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 3,
+      "targets": 3,
+      "projected": [
+        0.0000724427702115328, 0.0005795421616922624, 0.0023181686467690513, 0.004636337293538101
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 2,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3169,
+      "targets": 1817,
+      "projected": [
+        0.0003134762128037521, 0.0025040121477775826, 0.0099642568005566, 0.01979178168064112
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 2,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    },
+    {
+      "salt": 3,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 2,
+      "targets": 2,
+      "projected": [
+        0.00004829518014102187, 0.00038636144112817495, 0.0015454457645127009, 0.0030908915290254004
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 3,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3175,
+      "targets": 1810,
+      "projected": [
+        0.00031406973040451654, 0.002508770572835554, 0.009983419310026978, 0.019830392391911245
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 3,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    },
+    {
+      "salt": 4,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 4,
+      "targets": 3,
+      "projected": [
+        0.00009659036028204374, 0.0007660285008506641, 0.002972305344124675, 0.005699787596841395
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 4,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3174,
+      "targets": 1822,
+      "projected": [
+        0.0003139708108043892, 0.0025079449023343277, 0.009979684052296633, 0.019821943521238932
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 4,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    },
+    {
+      "salt": 5,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 2,
+      "targets": 2,
+      "projected": [
+        0.00004829518014102187, 0.00038636144112817495, 0.0015454457645127009, 0.0030908915290254004
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 5,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3173,
+      "targets": 1793,
+      "projected": [
+        0.0003138718912042617, 0.0025070991825986207, 0.009975533100008312, 0.019811491645387393
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 5,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    },
+    {
+      "salt": 6,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 1,
+      "targets": 1,
+      "projected": [
+        0.000024147590070510934, 0.00019318072056408747, 0.0007727228822563504,
+        0.0015454457645127002
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 6,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3173,
+      "targets": 1809,
+      "projected": [
+        0.0003138718912042617, 0.0025071600948622266, 0.009976605376032033, 0.01981581359874116
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 6,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    },
+    {
+      "salt": 7,
+      "pool": "given",
+      "n": 204,
+      "eligible": 204,
+      "opportunities": 1,
+      "targets": 1,
+      "projected": [
+        0.000024147590070510934, 0.00019318072056408747, 0.0007727228822563504,
+        0.0015454457645127002
+      ],
+      "hash": "c1d666b2deec9b3349cce2608e7254d77a0b54a22bdf05f867a5b30b4f323b05"
+    },
+    {
+      "salt": 7,
+      "pool": "english",
+      "n": 3180,
+      "eligible": 3180,
+      "opportunities": 3162,
+      "targets": 1803,
+      "projected": [
+        0.0003127837756028603, 0.002498469108023533, 0.0099420320837592, 0.019747172816717094
+      ],
+      "hash": "50e864e6d342f9b217950f056477ad8e7eaf48d27ddf3ca383cc4789e07515e8"
+    },
+    {
+      "salt": 7,
+      "pool": "full",
+      "n": 216,
+      "eligible": 216,
+      "opportunities": 0,
+      "targets": 0,
+      "projected": [0, 0, 0, 0],
+      "hash": "bdec27dbe818a744418570c1ff73c08649158756fdd2682b6ecf7b157d5e6660"
+    }
+  ],
+  "receipts": [
+    {
+      "version": "0.9.2",
+      "inputs": "364454e7bc24b2d234943b91d790bfb35cda94b8559bde0dbfd51d511a1cacd0",
+      "outputs": "f138dd8efc7aafc97f9537a2861f8d45791519a708649efb758996f73df46e35",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 19056,
+      "salt": "linkage-25-dec-0"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "3a36bc3afec74b4596b7515adf2435e15a3f292e04b63a3b92d3c9d00aa6e0da",
+      "outputs": "f4b1d2c353c4b51069dc81f250cfe157179e5f5c55e44dd925df7b2308700097",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 19056,
+      "salt": "linkage-25-dec-1"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "01286ab7cb40c1460d77a245cccd63a266bad56eb0f082c912fbc59a06b5a63e",
+      "outputs": "f30dddfe4b7a18b0bd0d38bf9a396d7ecba365d09022b970a97ec98a0c6b67b2",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 19032,
+      "salt": "linkage-25-dec-2"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "833e4c98af2259ba0d7ec7a46fcba1d2ab51205207de755b6d60a0f7c29e6795",
+      "outputs": "91a253374a64f6c1d713633a20010fc7c2269143b651082a2e34ff829307592e",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 19062,
+      "salt": "linkage-25-dec-3"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "8889386312a5708bf2f26546bdc4d5d8c4c53d401e7b0463066de92a722d0ab9",
+      "outputs": "8152d568401c81541ec9369471e67fe605af3262ac84332c428e00269a771f3d",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 19068,
+      "salt": "linkage-25-dec-4"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "e18da7cb10682ee8d0af0f7f19a203d0905a8178babc280aeae8034a7dc7de92",
+      "outputs": "5cb78031c89b43986795a219891d7e5a80232d1f933144d823c6a07b436c5670",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 19050,
+      "salt": "linkage-25-dec-5"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "ab919fc03df2684d9c308148c115d9de3ac8a2ddaa80b9fd594c6a83c58790ba",
+      "outputs": "3aa6ca45b61eebd3cb0c60c33ba6f6c98d08faa836cdfbddb664f729a2594e30",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 19044,
+      "salt": "linkage-25-dec-6"
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "30b83886e909746f9c91f1d60e9018e78fe53819b782b87355cf5e0630bc3580",
+      "outputs": "530f029ef9c6701cad8d41d32a2063b24f12bcf511c30ce22954003905e281e1",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "count": 18978,
+      "salt": "linkage-25-dec-7"
+    }
+  ]
+}

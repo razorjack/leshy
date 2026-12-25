@@ -256,3 +256,32 @@ test("keeping a public word and deleting its line are separate checks on candida
       .every((r) => r.stale === "0" && r.duplicate === "0" && r.hit === r.intervention),
   ).toBe(true);
 });
+
+test("the Keep screen counts opportunities separately from the corrections actually run", () => {
+  const dir = "docs/research/linkage";
+  const data = table("collisions-summary", dir);
+  const receipts = JSON.parse(readFileSync(dir + "/collision.json", "utf8")) as {
+    summary: {
+      salt: number;
+      pool: string;
+      n: number;
+      eligible: number;
+      opportunities: number;
+      projected: number[];
+    }[];
+  };
+  expect(receipts.summary).toHaveLength(24);
+  for (const { salt, pool, n, eligible, opportunities, projected } of receipts.summary) {
+    expect(eligible).toBe(n);
+    expect(projected[0]).toBeCloseTo(opportunities / (n * (n - 1)), 12);
+    const rows = data.filter((r) => r.pool === pool && r.salt === String(salt));
+    expect(rows.length).toBe(opportunities ? 4 : 0);
+    for (const row of rows) {
+      expect([row.n, row.eligible, row.restored, row.privateCovered].map(Number)).toEqual(
+        Array(4).fill(opportunities),
+      );
+      expect(row.splice).toBe("0");
+      expect(Number(row.collision)).toBe(Number(row.hit) * opportunities);
+    }
+  }
+});

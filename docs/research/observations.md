@@ -4762,3 +4762,14 @@ whole-word check resolved it in a post-hoc replay. These are selected
 synthetic cases across eight salts. There is no product change. Test
 ordinary edits, fresh pastes and visibility of the selected word
 separately before considering a different generation policy.
+
+## December 25 · The population supplying the public names changes the result
+
+Across eight salts, the [preselected name screen](linkage/collisions.md)
+found 1–4 opportunities per 41,412 ordered authored first-word pairs,
+zero per 46,440 full-name pairs and 3,162–3,175 per 10,109,220 pairs
+from the English generator vocabulary. The worker reproduced every
+selected duplicate after Keep and none on the neighboring controls.
+Restoring the second value without regenerating the first would have
+avoided every selected duplicate. A targeted screen can verify a
+mechanism without establishing how often ordinary records trigger it.
