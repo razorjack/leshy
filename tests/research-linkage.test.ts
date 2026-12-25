@@ -1,3 +1,4 @@
+import { table } from "../scripts/studies/revision/tables.ts";
 import { classify } from "../scripts/studies/linkage/appearance.ts";
 import { presentations } from "../scripts/studies/linkage/paste.ts";
 import { pasteResult } from "../scripts/studies/linkage/paste-score.ts";
@@ -75,4 +76,65 @@ test("appearance decisions separate casing and shape from matching text", () => 
   expect(classify(["Nina Grove", "Maya Lin Finch", "Liv Perch"])[2]).toBe("0");
   expect(classify(["Nina Grove", "MAYA FINCH", "nina grove"])[0]).toBe("0");
   expect(classify(["Nina Grove", "", "nina grove"])).toBe("----");
+});
+
+test("the archived salts preserve detection and isolate the two changes of scope", () => {
+  const data = table("trials", "docs/research/linkage");
+  expect(data).toHaveLength(72 * 4 * 8 * 10);
+  const worker = data.filter((row) => row.source === "worker");
+  const index = new Map(
+    worker.map((row) => [[row.layout, row.format, row.salt, row.policy].join("/"), row]),
+  );
+  let matches = 0,
+    follow = 0,
+    linked = 0,
+    strict = 0,
+    eligible = 0;
+  for (const row of worker) {
+    const initial = index.get([row.layout, row.format, 0, "persistent"].join("/"))!;
+    if (initial.coverage !== row.coverage) throw Error("changed coverage " + row.layout);
+    const other = (policy: string) =>
+      index.get([row.layout, row.format, row.salt, policy].join("/"))!;
+    if (row.within !== other("persistent").within) throw Error("B changed");
+    if (
+      row.policy !== "document" &&
+      (row.across !== other("persistent").across || row.bridge !== other("persistent").bridge)
+    )
+      throw Error("B or C changed");
+    if (row.policy !== "persistent" && row.match !== other("incident").match)
+      throw Error("A changed");
+    if (row.salt !== "0" || row.policy !== "persistent") continue;
+    for (let i = 0; i < 8; i++) {
+      const mask = row.coverage!.slice(6 * i, 6 * i + 6);
+      if (row.format === "full") {
+        if (i % 2 === 0 && [0, 1, 4].every((j) => mask[j] === "1")) {
+          matches += Number(row.match![i]);
+          expect(other("incident").match![i]).toBe("0");
+        }
+        if ([2, 3, 5].every((j) => mask[j] === "1")) {
+          follow += Number(row.across![i] === "c");
+          expect(other("document").across![i]).toBe("-");
+        }
+      }
+      if (
+        row.format === "surname" &&
+        mask.slice(2) === "1111" &&
+        row.lost!.slice(i * 6 + 2, i * 6 + 6) === "0000"
+      ) {
+        strict++;
+        expect(row.across![i]).toBe("-");
+        if (i % 2 === Math.floor(i / 2) % 2) {
+          eligible++;
+          linked += Number(row.bridge![i]);
+        }
+      }
+    }
+  }
+  expect({ matches, follow, strict, eligible, linked }).toEqual({
+    matches: 158,
+    follow: 313,
+    strict: 270,
+    eligible: 135,
+    linked: 88,
+  });
 });

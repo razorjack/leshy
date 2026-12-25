@@ -1,0 +1,339 @@
+{
+  "distinctTexts": 1368,
+  "checks": [
+    {
+      "family": "handoff",
+      "salt": 0,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "handoff",
+      "salt": 1,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "handoff",
+      "salt": 2,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "handoff",
+      "salt": 3,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "handoff",
+      "salt": 4,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "handoff",
+      "salt": 5,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "handoff",
+      "salt": 6,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "handoff",
+      "salt": 7,
+      "links": 28,
+      "isolated": 27,
+      "bothPerson": 27,
+      "complete": 22,
+      "wrong": 0
+    },
+    {
+      "family": "dispatch",
+      "salt": 0,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 0
+    },
+    {
+      "family": "dispatch",
+      "salt": 1,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 4
+    },
+    {
+      "family": "dispatch",
+      "salt": 2,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 0
+    },
+    {
+      "family": "dispatch",
+      "salt": 3,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 0
+    },
+    {
+      "family": "dispatch",
+      "salt": 4,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 0
+    },
+    {
+      "family": "dispatch",
+      "salt": 5,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 0
+    },
+    {
+      "family": "dispatch",
+      "salt": 6,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 0
+    },
+    {
+      "family": "dispatch",
+      "salt": 7,
+      "links": 46,
+      "isolated": 44,
+      "bothPerson": 44,
+      "complete": 41,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 0,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 1,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 2,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 3,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 4,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 5,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 6,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    },
+    {
+      "family": "multilingual",
+      "salt": 7,
+      "links": 31,
+      "isolated": 31,
+      "bothPerson": 31,
+      "complete": 25,
+      "wrong": 0
+    }
+  ],
+  "references": [
+    {
+      "layout": "handoff01",
+      "salt": 0,
+      "correct": true,
+      "order": 0,
+      "fail": 1,
+      "reply": 1,
+      "actions": [
+        "earline dare",
+        "tammy harber",
+        "lora"
+      ],
+      "b": {
+        "value": "lora",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      },
+      "c": {
+        "value": "lora",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      }
+    },
+    {
+      "layout": "dispatch06",
+      "salt": 0,
+      "correct": true,
+      "order": 0,
+      "fail": 0,
+      "reply": 0,
+      "actions": [
+        "irvin luettgen",
+        "jonathon frami",
+        "kaci"
+      ],
+      "b": {
+        "value": "kaci",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      },
+      "c": {
+        "value": "kaci",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      }
+    },
+    {
+      "layout": "dispatch16",
+      "salt": 1,
+      "correct": false,
+      "order": 0,
+      "fail": 0,
+      "reply": 1,
+      "actions": [
+        "antone turcotte-hilpert",
+        "clara goldner",
+        "alexandrea"
+      ],
+      "b": {
+        "value": "alexandrea",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      },
+      "c": {
+        "value": "alexandrea",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      }
+    },
+    {
+      "layout": "multilingual01",
+      "salt": 0,
+      "correct": true,
+      "order": 0,
+      "fail": 0,
+      "reply": 0,
+      "actions": [
+        "cathy muller",
+        "lilia wierzbicki",
+        "isabel"
+      ],
+      "b": {
+        "value": "isabel",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      },
+      "c": {
+        "value": "isabel",
+        "readable": true,
+        "covered": true,
+        "refCovered": true,
+        "type": "person",
+        "isolated": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+[
+  {
+    "id": "handoff01",
+    "source": "gold",
+    "policy": "persistent",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 1,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public rota | Earline Dare | moderate the weekly storage call",
+      "Public rota | Demarcus Dach | moderate the weekly storage call",
+      "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+      "deployctl[605]: actor='Earline Dare' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "gold",
+    "policy": "incident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public rota | Claudie Satterfield | moderate the weekly storage call",
+      "Public rota | Zoila Mayert | moderate the weekly storage call",
+      "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+      "deployctl[605]: actor='Earline Dare' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "gold",
+    "policy": "document",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public rota | Claudie Satterfield | moderate the weekly storage call",
+      "Public rota | Zoila Mayert | moderate the weekly storage call",
+      "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+      "deployctl[605]: actor='Alycia Luettgen' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "gold",
+    "policy": "occurrence",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public rota | Ashley Spencer | moderate the weekly storage call",
+      "Public rota | Shawna Weissnat-Wilderman | moderate the weekly storage call",
+      "deployctl[421]: actor='Susie Beatty-Ferry' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Keith Schuppe'\ndeployctl[531]: publish failed for Irwin Kihn (manifest unknown)",
+      "deployctl[605]: actor='Wiley Treutel' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "gold",
+    "policy": "opaque",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 1,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public rota | Pfe2fd3217a3c2d05 | moderate the weekly storage call",
+      "Public rota | P59816607969293ea | moderate the weekly storage call",
+      "deployctl[421]: actor='Pfe2fd3217a3c2d05' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Pb2247b0cf28ab792'\ndeployctl[531]: publish failed for Pfe2fd3217a3c2d05 (manifest unknown)",
+      "deployctl[605]: actor='Pfe2fd3217a3c2d05' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "gold",
+    "policy": "opaqueIncident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public rota | P00d8a2a7f615ed21 | moderate the weekly storage call",
+      "Public rota | Pce7f481a4740354c | moderate the weekly storage call",
+      "deployctl[421]: actor='Pfe2fd3217a3c2d05' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Pb2247b0cf28ab792'\ndeployctl[531]: publish failed for Pfe2fd3217a3c2d05 (manifest unknown)",
+      "deployctl[605]: actor='Pfe2fd3217a3c2d05' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "gold",
+    "policy": "mask",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "111111",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public rota | [person] | moderate the weekly storage call",
+      "Public rota | [person] | moderate the weekly storage call",
+      "deployctl[421]: actor='[person]' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='[person]'\ndeployctl[531]: publish failed for [person] (manifest unknown)",
+      "deployctl[605]: actor='[person]' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "worker",
+    "policy": "persistent",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "100000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Upton, Roberts and Kirlin | Earline Dare | moderate the weekly storage call",
+      "Public rota | Demarcus Dach | moderate the weekly storage call",
+      "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+      "deployctl[605]: actor='Earline Dare' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "worker",
+    "policy": "incident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "100000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Okuneva | Claudie Satterfield | moderate the weekly storage call",
+      "Public rota | Zoila Mayert | moderate the weekly storage call",
+      "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+      "deployctl[605]: actor='Earline Dare' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "handoff01",
+    "source": "worker",
+    "policy": "document",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "100000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Okuneva | Claudie Satterfield | moderate the weekly storage call",
+      "Public rota | Zoila Mayert | moderate the weekly storage call",
+      "deployctl[421]: actor='Earline Dare' action=freeze lane=canary\ndeployctl[449]: action=pin image=web:rc7 requested_by='Tammy Harber'\ndeployctl[531]: publish failed for Earline Dare (manifest unknown)",
+      "deployctl[605]: actor='Alycia Luettgen' action=inspect target=registry/cache"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "gold",
+    "policy": "persistent",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 1,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: Ada Lang-Moore",
+      "Public engineering rota | build farm | weekend cover: Allen Wisozk",
+      "09:13    Ada Lang-Moore uploaded settlements for batch B-061\n09:16    Rachael Towne changed the clearing date on B-061\n09:22    cannot release B-061 for Ada Lang-Moore (total differs by 0.02)",
+      "09:30    Ada Lang-Moore requested a fresh statement for B-061"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "gold",
+    "policy": "incident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: Sean Brekke",
+      "Public engineering rota | build farm | weekend cover: Hope Fadel",
+      "09:13    Ada Lang-Moore uploaded settlements for batch B-061\n09:16    Rachael Towne changed the clearing date on B-061\n09:22    cannot release B-061 for Ada Lang-Moore (total differs by 0.02)",
+      "09:30    Ada Lang-Moore requested a fresh statement for B-061"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "gold",
+    "policy": "document",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: Sean Brekke",
+      "Public engineering rota | build farm | weekend cover: Hope Fadel",
+      "09:13    Ada Lang-Moore uploaded settlements for batch B-061\n09:16    Rachael Towne changed the clearing date on B-061\n09:22    cannot release B-061 for Ada Lang-Moore (total differs by 0.02)",
+      "09:30    John Hermiston requested a fresh statement for B-061"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "gold",
+    "policy": "occurrence",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: Cheryl Kuhlman",
+      "Public engineering rota | build farm | weekend cover: Matthew Raynor",
+      "09:13    Ransom Keebler uploaded settlements for batch B-061\n09:16    Augustine Carter changed the clearing date on B-061\n09:22    cannot release B-061 for Rosa Bednar (total differs by 0.02)",
+      "09:30    Lee Stamm requested a fresh statement for B-061"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "gold",
+    "policy": "opaque",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 1,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: P5556805f68a6c93e",
+      "Public engineering rota | build farm | weekend cover: Peaeda3e65aa04815",
+      "09:13    P5556805f68a6c93e uploaded settlements for batch B-061\n09:16    P34b0b43b75b3a423 changed the clearing date on B-061\n09:22    cannot release B-061 for P5556805f68a6c93e (total differs by 0.02)",
+      "09:30    P5556805f68a6c93e requested a fresh statement for B-061"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "gold",
+    "policy": "opaqueIncident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: P5cde2d508e75dd6d",
+      "Public engineering rota | build farm | weekend cover: Pf32332ca96fb9703",
+      "09:13    P5556805f68a6c93e uploaded settlements for batch B-061\n09:16    P34b0b43b75b3a423 changed the clearing date on B-061\n09:22    cannot release B-061 for P5556805f68a6c93e (total differs by 0.02)",
+      "09:30    P5556805f68a6c93e requested a fresh statement for B-061"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "gold",
+    "policy": "mask",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "111111",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: [person]",
+      "Public engineering rota | build farm | weekend cover: [person]",
+      "09:13    [person] uploaded settlements for batch B-061\n09:16    [person] changed the clearing date on B-061\n09:22    cannot release B-061 for [person] (total differs by 0.02)",
+      "09:30    [person] requested a fresh statement for B-061"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "worker",
+    "policy": "persistent",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "011111",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: Ada Lang-Moore",
+      "Public engineering rota | build 2276 Viola Junction, Pennystad, CT 61462-2792 | weekend cover: Allen Wisozk",
+      "09:13    Ada Lang-Moore uploaded settlements for batch 766 Lockman Unions, Alexandroville, NC 82233\n09:16    Rachael Towne changed the clearing date on 766 Lockman Unions, Alexandroville, NC 82233\n09:22    cannot release 766 Lockman Unions, Alexandroville, NC 82233 for Ada Lang-Moore (total differs by 0.02)",
+      "09:30    Ada Lang-Moore requested a fresh statement for Roberts - Monahan"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "worker",
+    "policy": "incident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "011111",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: Sean Brekke",
+      "Public engineering rota | build 77546 Market Square, East Jerroldport, KS 20840 | weekend cover: Hope Fadel",
+      "09:13    Ada Lang-Moore uploaded settlements for batch 766 Lockman Unions, Alexandroville, NC 82233\n09:16    Rachael Towne changed the clearing date on 766 Lockman Unions, Alexandroville, NC 82233\n09:22    cannot release 766 Lockman Unions, Alexandroville, NC 82233 for Ada Lang-Moore (total differs by 0.02)",
+      "09:30    Ada Lang-Moore requested a fresh statement for Roberts - Monahan"
+    ]
+  },
+  {
+    "id": "dispatch01",
+    "source": "worker",
+    "policy": "document",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "011111",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Public engineering rota | build farm | weekend cover: Sean Brekke",
+      "Public engineering rota | build 77546 Market Square, East Jerroldport, KS 20840 | weekend cover: Hope Fadel",
+      "09:13    Ada Lang-Moore uploaded settlements for batch 766 Lockman Unions, Alexandroville, NC 82233\n09:16    Rachael Towne changed the clearing date on 766 Lockman Unions, Alexandroville, NC 82233\n09:22    cannot release 766 Lockman Unions, Alexandroville, NC 82233 for Ada Lang-Moore (total differs by 0.02)",
+      "09:30    John Hermiston requested a fresh statement for Harber - Heaney"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "gold",
+    "policy": "persistent",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 1,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Cathy Muller",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Ambroży Cichocki",
+      "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Cathy Muller): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "gold",
+    "policy": "incident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Imelda Reichert",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Dorian Woliński",
+      "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Cathy Muller): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "gold",
+    "policy": "document",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Imelda Reichert",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Dorian Woliński",
+      "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Kian Feest): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "gold",
+    "policy": "occurrence",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Jennifer Jerde",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Hipolit Lenart",
+      "[kasa/test] otwarcie zmiany przez Shakira Rempel, szuflada=2, stan=OK\n[kasa/test] Porfiry Jarosz wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Isadore Hahn | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Isaac Green): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "gold",
+    "policy": "opaque",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 1,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Pf7e6be11c4175290",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Pe9b06204cedd1a01",
+      "[kasa/test] otwarcie zmiany przez Pf7e6be11c4175290, szuflada=2, stan=OK\n[kasa/test] Pfa1719eadaf425ae wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Pf7e6be11c4175290 | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Pf7e6be11c4175290): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "gold",
+    "policy": "opaqueIncident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. P19ba5f63a7c9b8fa",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. P0c41f72e13d0571b",
+      "[kasa/test] otwarcie zmiany przez Pf7e6be11c4175290, szuflada=2, stan=OK\n[kasa/test] Pfa1719eadaf425ae wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Pf7e6be11c4175290 | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Pf7e6be11c4175290): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "gold",
+    "policy": "mask",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "111111",
+    "match": 0,
+    "decoy": 0,
+    "within": "-",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. [person]",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. [person]",
+      "[kasa/test] otwarcie zmiany przez [person], szuflada=2, stan=OK\n[kasa/test] [person] wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=[person] | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka ([person]): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "worker",
+    "policy": "persistent",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 1,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Cathy Muller",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Ambroży Cichocki",
+      "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Cathy Muller): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "worker",
+    "policy": "incident",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "c",
+    "bridge": 1,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Imelda Reichert",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Dorian Woliński",
+      "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Cathy Muller): po minucie w kolejce nadal 1 element"
+    ]
+  },
+  {
+    "id": "multilingual01",
+    "source": "worker",
+    "policy": "document",
+    "coverage": "111111",
+    "literal": "000000",
+    "lost": "000000",
+    "match": 0,
+    "decoy": 0,
+    "within": "c",
+    "across": "-",
+    "bridge": 0,
+    "outputs": [
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Imelda Reichert",
+      "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. Dorian Woliński",
+      "[kasa/test] otwarcie zmiany przez Cathy Muller, szuflada=2, stan=OK\n[kasa/test] Lilia Wierzbicki wczytuje nowy szablon paragonu (format 58 mm)\n[kasa/test] operator=Cathy Muller | wydruk próbny przerwany, brak odpowiedzi portu",
+      "[kasa/test] notatka (Kian Feest): po minucie w kolejce nadal 1 element"
+    ]
+  }
+]

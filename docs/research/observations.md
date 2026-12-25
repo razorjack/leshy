@@ -4699,3 +4699,26 @@ lost a total of 19 prefix positions when either set of highlights
 changed alone. Changing both restored all 19. The review found this
 interaction retrospectively. Test both backgrounds with fixed proposals
 and fresh examples before inferring why it happens.
+
+## December 25 · Linking two references can fail to identify either actor
+
+In the [ticket experiment](linkage/README.md), two people performed
+different actions. A failure and a follow-up each used a final word.
+In 270 crossings from 39 layouts, Desktop covered every name and the
+reader could parse all four fields. With the primary salt, comparing
+the short strings linked 88/135 same-person pairs and 0/135 different
+ones. Yet comparing a follow-up with the last word of the two displayed
+full names identified its author's action in 0/270 trials. This extra
+filter was chosen after seeing the results. One different salt produced
+four wrong links, all on the same pair of distinct names in one layout.
+Shared surnames made true and false links equally frequent by design.
+
+The same reader on covered full names linked the public duty record
+to the failure 158/273 times, with zero links on 273 decoys. Changing
+only the duty record's salt removed those matches. If the follow-up
+itself was public, the reader still linked 166/258 same-person pairs
+within the incident. The release boundary and the information available
+to the recipient matter. A limited reader's abstention does not establish
+privacy. The [trial table](linkage/trials.csv) and [audit](linkage/audit.json)
+separate cases, salts and assignments. Recompute with
+`python3 -B scripts/studies/linkage/report.py docs/research/linkage`.

@@ -111,29 +111,22 @@ collateral replacements. Neither panel is blind.
 
 ### Paper 4 candidate · When Consistency Becomes a Privacy Liability
 
-After the two pending articles, test whether using the same pseudonym
-across roles helps a recipient infer private values or incorrectly link
-unrelated people. Start with the [dictionary observer](help-observer/README.md)
-and [corrections](transfer/corrections.md). Cross a known technical
-phrase with a matching person, a different owner and unrelated decoys.
-Compare current behavior, masking and separate scopes under multiple
-salts, before and after a correction. Give a blinded observer the public
-context and scrubbed output only. Count correct recoveries, wrong links,
-abstentions and broken genuine links at the same coverage. Include
-chance collisions, repeated keys and a baseline using context alone.
-If the output adds no information beyond context, report that result.
-This is a research question, with no publication commitment.
+The [paired ticket study](linkage/README.md) measured roster linkage,
+same-incident references and action attribution on 72 separately
+authored layouts. A surname can link a failure to a reply without
+linking either to a full name. Incident scope kept B and C fixed
+by design. An independently public reply could still identify the
+failing actor under that policy. Check [visible shape](linkage/appearance.md),
+[paste boundaries and accidental collisions](linkage/extensions.md)
+before recommending a product change.
 
-Start with matched synthetic ticket pairs. A public duty roster
-identifies an engineer in the first ticket. In the second, vary
-whether the actor is that engineer or a different person while
-holding the surrounding text fixed. Use known spans and entity IDs
-first. Compare assignments across releases, per incident, per
-document and per occurrence. Include masking and opaque identifiers
-to separate repeated values from the cues in realistic names. Score
-both linkage across tickets and the ability to follow a genuine
-reference inside an incident. Freeze the observer's information,
-abstention criteria and denominators before opening the test cases.
+Next, test whether an unfamiliar reader can exploit the links under
+partial template knowledge. Compare against context alone. Cross a
+known technical phrase with a matching person, a different owner
+and unrelated decoys. Keep the [dictionary observer](help-observer/README.md)
+and [corrections](transfer/corrections.md) as controls. Separate
+selection-dependent edits from equality of generated names. Measure
+false links as well as recoveries under several plausible base rates.
 
 The [December 23 collision](revision/corrections.md#what-the-two-panels-missed)
 provides a positive control for a false link. It deliberately chooses
