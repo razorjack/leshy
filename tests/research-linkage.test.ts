@@ -1,3 +1,4 @@
+import { bigrams } from "../scripts/studies/linkage/bigrams.ts";
 import { orders } from "../scripts/studies/linkage/cascade.ts";
 import { readFileSync } from "node:fs";
 import { table } from "../scripts/studies/revision/tables.ts";
@@ -505,4 +506,27 @@ test("desktop controls reproduced duplicate displays, order and the three-person
     "Janie Ellis Garrett",
     "Ellis Janie Jay",
   ]);
+});
+
+test("the alternate reader drops pairs shared by both lines without joining across removed fields", () => {
+  expect(
+    bigrams(["Desk chat: Tess Lee"], ["Desk chat: Ian Bell"], ["Desk chat: Ian Bell"]),
+  ).toEqual({ all: -2, distinct: 1 });
+  expect(bigrams(["Tess", "Lee"], ["Ian Bell"], ["Tess Lee"])).toEqual({ all: -1, distinct: -1 });
+  expect(bigrams(["Rémi Li"], ["Dara Lee"], ["RE\u0301MI Li"])).toEqual({ all: 0, distinct: 0 });
+});
+
+test("the reader comparison holds both sets of 407 releases fixed across all eight salts", () => {
+  const data = table("bigrams-summary", "docs/research/linkage/demo").filter(
+    (r) =>
+      r.style === "full" &&
+      r.subset === "both" &&
+      r.policy === "persistent" &&
+      r.method === "Distinct",
+  );
+  expect(data).toHaveLength(16);
+  for (const row of data) {
+    const counts = [row.n, row.templateRight, row.right, row.wrong].map(Number);
+    expect(counts).toEqual(row.pipeline === "desktop" ? [407, 251, 356, 0] : [407, 346, 355, 0]);
+  }
 });

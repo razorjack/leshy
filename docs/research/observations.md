@@ -4831,3 +4831,16 @@ on two lines and reversed the change with Keep. The study used five
 Node formats and a synthetic vocabulary. On full names, parsing the
 same form before comparison raised correct choices from zero to 280
 of 1,023 covered queries. Test what a recipient can actually parse.
+
+## December 25 · Changing the reader reversed the apparent utility ranking
+
+On [the same 407 full-name comparisons](linkage/demo/readers.md), a
+template reader found the correct follow-up action 251 times on Desktop
+and 346 times on the demo. Matching any two adjacent words instead
+gave 253 and 215. Repeated technical phrases could qualify both
+candidate lines. Discarding word pairs common to both lines gave
+356 and 355, still with 31 discordant decisions. These readers all
+abstained on the remaining questions on that subset. They were developed
+sequentially. The last is a post-hoc diagnostic. The same choice of
+reader performed poorly on short references. Treat the recipient,
+format and prior knowledge as part of the task.

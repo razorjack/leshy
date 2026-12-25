@@ -21,11 +21,18 @@ const pairs = (parts: string[]) => {
 };
 export const bigrams = (first: string[], second: string[], query: string[]) => {
   const shared = pairs(query);
-  const hits = (line: string[]) => [...pairs(line)].some((p) => shared.has(p));
-  const a = hits(first),
-    b = hits(second);
-  if (a === b) return -1;
-  return a ? 0 : 1;
+  const a = pairs(first),
+    b = pairs(second);
+  const choice = (exclusive: boolean) => {
+    const hits = (line: Set<string>, other: Set<string>) =>
+      [...line].some((p) => shared.has(p) && !(exclusive && other.has(p)));
+    const left = hits(a, b),
+      right = hits(b, a);
+    if (left && right) return -2;
+    if (!left && !right) return -1;
+    return left ? 0 : 1;
+  };
+  return { all: choice(false), distinct: choice(true) };
 };
 
 const context = (ticket: Ticket, result: ScrubResult, line: number) => {
@@ -56,7 +63,7 @@ const analyze = (b: Ticket, c: Ticket, first: ScrubResult, reply: ScrubResult, s
   const baseline = choose(tail(a.values[0]!), tail(a.values[1]!), q.values[0]!);
   const lines = first.output.split("\n");
   if (lines.length !== 3 || reply.output.includes("\n"))
-    return { coverage, baseline, search: -1, control: null };
+    return { coverage, baseline, search: { all: -1, distinct: -1 }, control: null };
   const search = bigrams([lines[0]!], [lines[1]!], [reply.output]);
   const x = context(b, first, 0),
     y = context(b, first, 1),
@@ -69,7 +76,7 @@ if (import.meta.main) {
   const [desktop, demo, out] = process.argv.slice(2);
   assert(desktop && demo && out);
   const lines = [
-    "family,style,salt,policy,desktop,demo,desktopTemplate,demoTemplate,desktopSearch,demoSearch,desktopContext,demoContext",
+    "family,style,salt,policy,desktop,demo,desktopTemplate,demoTemplate,desktopSearch,demoSearch,desktopContext,demoContext,desktopDistinct,demoDistinct,desktopBlank,demoBlank,desktopTies,demoTies",
   ];
   for (const family of families) {
     for (const [i, salt] of salts.entries()) {
@@ -92,12 +99,15 @@ if (import.meta.main) {
                 return [
                   result.coverage,
                   grade(result.baseline),
-                  grade(result.search),
-                  grade(result.control),
+                  grade(result.search.all),
+                  grade(result.control?.all ?? null),
+                  grade(result.search.distinct),
+                  grade(result.control?.distinct ?? null),
+                  Number(result.search.all === -2),
                 ];
               }),
             );
-            const columns = [0, 1, 2, 3].flatMap((k) =>
+            const columns = [0, 1, 2, 3, 4, 5, 6].flatMap((k) =>
               scores.map((rows) => rows.map((r) => r[k]).join("")),
             );
             lines.push([layout.id, format, i, policy, ...columns].join(","));

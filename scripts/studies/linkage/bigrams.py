@@ -28,7 +28,7 @@ def summarize(desktop, demo):
                 if subset == "both" and any(r[p][3*i:3*i+3] != "111" for p in data):
                     continue
                 for p in data:
-                    for method in ("Search", "Context"):
+                    for method in ("Search", "Context", "Distinct", "Blank"):
                         t = counts[(*key[1:], subset, p, method)]
                         a, b = r[p+"Template"][i], r[p+method][i]
                         t["n"] += 1
