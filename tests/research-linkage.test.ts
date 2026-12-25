@@ -12,6 +12,7 @@ import {
   salts,
   trials,
 } from "../scripts/studies/linkage/panel.ts";
+import { appears, search, surrounding } from "../scripts/studies/linkage/search.ts";
 import { choose, readSlots } from "../scripts/studies/linkage/reader.ts";
 import { evaluate, view } from "../scripts/studies/linkage/score.ts";
 
@@ -192,4 +193,40 @@ test("appearance decisions on readable exact person pairs need no mapping or sal
         );
     expect([(exact.length * 2) / 3, correct("rotated"), correct("english")]).toEqual(counts);
   }
+});
+
+test("the directory reader gets no private format and keeps all competing public matches", () => {
+  const values = new Map([
+    ["rémi", 1],
+    ["rémi lee", 37],
+  ]);
+  expect(search(["owner=RE\u0301MI Lee!"], values)).toBe("1+11");
+  expect(search(["rémi", "lee"], values)).toBe("1");
+  expect(search(["rémi2", "Örémi", "rémi\u0307"], values)).toBe("-");
+  expect(appears("élise_lee2_lee", "lee")).toBe(true);
+  expect(appears("𐐀lee", "lee")).toBe(false);
+  expect(appears("a", "")).toBe(false);
+});
+
+test("context removes the entire private field even across shifted or crossing edits", () => {
+  const mark = { start: 4, end: 9 };
+  expect(surrounding(mark, { output: "1234Alice!", replacements: [] })).toEqual(["1234", "!"]);
+  expect(
+    surrounding(mark, {
+      output: "LONG34ABCD!",
+      replacements: [
+        { sourceStart: 0, sourceEnd: 2, start: 0, end: 4 },
+        { sourceStart: 4, sourceEnd: 9, start: 6, end: 10 },
+      ],
+    }),
+  ).toEqual(["LONG34", "!"]);
+  expect(
+    surrounding(mark, {
+      output: "123XicYYY!",
+      replacements: [
+        { sourceStart: 3, sourceEnd: 6, start: 3, end: 4 },
+        { sourceStart: 8, sourceEnd: 10, start: 6, end: 9 },
+      ],
+    }),
+  ).toEqual(["123", "!"]);
 });

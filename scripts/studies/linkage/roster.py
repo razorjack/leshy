@@ -36,13 +36,13 @@ def check():
             assert tuple(counts) == votes(5, k, own, cards[1:].count("x"), cards[1:].count("-"))
 
 
-def fields(row):
-    values = row["displays"].split(".")
+def fields(row, reader="displays"):
+    values = row[reader].split(".")
     assert len(row["states"]) == len(values) == 128
     return list(zip(row["states"], values))
 
 
-def count(cards, queries, pool, allowed):
+def count(cards, queries, pool, allowed, reader):
     matching = defaultdict(set)
     for i in pool:
         matching[cards[i][1]].add(i)
@@ -56,13 +56,17 @@ def count(cards, queries, pool, allowed):
             if state not in allowed:
                 continue
             eligible = True
-            if value == "-":
+            if value == "-" and reader == "displays":
                 states[None] += 1
                 continue
-            others = matching[value] - {i}
+            matches = set()
+            if value != "-":
+                for token in value.split("+"):
+                    matches.update(matching[token])
+            others = matches - {i}
             pairs.update((i, j) for j in others)
             own = "missing" if cards[i][1] == "-" else "other"
-            if i in matching[value]:
+            if i in matches:
                 own = "same"
             states[own, len(others), len(matching["-"] - {i})] += 1
         layouts += eligible
@@ -85,21 +89,21 @@ def summarize(rows):
     for salt in range(8):
         batch = [r for r in rows if int(r["salt"]) == salt]
         assert len(batch) == 150
-        for style in ("full", "last", "tail"):
+        for style, reader in product(("full", "last", "tail"), ("displays", "anywhere", "context")):
             form = "full" if style == "full" else "last"
-            queries = [fields(r) for r in batch if r["style"] == form and r["policy"] == "query"]
+            queries = [fields(r, reader) for r in batch if r["style"] == form and r["policy"] == "query"]
             arms = {r["policy"]: fields(r) for r in batch if r["style"] == style and r["id"] == "cards"}
             assert len(queries) == 72 and set(arms) == {"persistent", "incident"}
             for subset, allowed in (("all", "01pe"), ("covered", "1e"), ("person", "e")):
                 pool = {i for i in range(128) if all(cards[i][0] in allowed for cards in arms.values())}
                 n = len(pool)
                 for policy, cards in arms.items():
-                    states, layouts, pairs = count(cards, queries, pool, allowed)
+                    states, layouts, pairs = count(cards, queries, pool, allowed, reader)
                     for k in (1, 4, 16, 32, 64):
                         if k >= n or not states:
                             continue
                         right, wrong, skip, false, abstain = rates(states, n, k)
-                        result = dict(salt=salt, style=style, subset=subset, policy=policy, k=k,
+                        result = dict(salt=salt, style=style, reader=reader, subset=subset, policy=policy, k=k,
                                       actors=n, layouts=layouts, queries=sum(states.values()),
                                       unreadable=states[None], unequalPairs=len(pairs),
                                       right=right, wrong=wrong, skip=skip, false=false, abstain=abstain)

@@ -14,6 +14,7 @@ import {
   salts,
   type Ticket,
 } from "./panel.ts";
+import { search, surrounding } from "./search.ts";
 import { view } from "./score.ts";
 
 const layouts = families.flatMap(panel);
@@ -63,7 +64,12 @@ const extract = (ticket: Ticket, result: ScrubResult) => {
     (r) => r.type === "person" && r.sourceStart === mark.start && r.sourceEnd === mark.end,
   );
   if (person) assert.equal(coverage, "1");
-  return { value: values[0]!, state: person ? "e" : coverage };
+  return {
+    value: values[0]!,
+    state: person ? "e" : coverage,
+    output: result.output,
+    context: surrounding(mark, result),
+  };
 };
 interface Batch {
   inputs: string;
@@ -104,13 +110,28 @@ const score = (dir: string, salt: string, lines: string[]) => {
     if (!ids.has(value)) ids.set(value, ids.size);
     return ids.get(value)!.toString(36);
   };
-  for (const { id, style, policy, key, tickets } of bundles(salt)) {
+  const groups = bundles(salt);
+  const cards = new Map<string, number>();
+  for (const { id, style, policy, key, tickets } of [
+    ...groups.filter((g) => g.id === "cards"),
+    ...groups.filter((g) => g.id !== "cards"),
+  ]) {
     const fields = tickets.map((ticket) => extract(ticket, index.get(requestKey(ticket, key))!));
     const states = fields.map((f) => f.state).join("");
     const displays = (tail: boolean) =>
       fields.map((f) => encode(tail ? last(f.value) : f.value)).join(".");
     const emit = (shape: string, tail: boolean) => {
-      lines.push([salts.indexOf(salt), id, shape, policy, states, displays(tail)].join(","));
+      const labels = displays(tail);
+      if (id === "cards") {
+        for (const [value, token] of ids) cards.set(value, token);
+        lines.push([salts.indexOf(salt), id, shape, policy, states, labels, "", ""].join(","));
+        return;
+      }
+      const anywhere = fields.map((f) => search([f.output], cards)).join(".");
+      const context = fields.map((f) => search(f.context, cards)).join(".");
+      lines.push(
+        [salts.indexOf(salt), id, shape, policy, states, labels, anywhere, context].join(","),
+      );
     };
     emit(style, false);
     if (id === "cards" && style === "full") emit("tail", true);
@@ -120,7 +141,7 @@ const score = (dir: string, salt: string, lines: string[]) => {
 if (import.meta.main) {
   const [dir, out] = process.argv.slice(2);
   assert(dir && out);
-  const lines = ["salt,id,style,policy,states,displays"];
+  const lines = ["salt,id,style,policy,states,displays,anywhere,context"];
   const receipts = salts.map((salt) => score(dir, salt, lines));
   json(out, "roster", { namesHash: digest(names), receipts });
   writeFileSync(out + "/roster.csv", lines.join("\n") + "\n", { flag: "wx" });

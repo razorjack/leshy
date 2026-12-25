@@ -39,3 +39,21 @@ is on the list in 1%, 10% or 50% of queries, holding the conditional
 experiments fixed. These are hypothetical priors. An empty set of
 selections has undefined precision. Averaging over possible directories
 does not increase the number of independent names or templates.
+
+## If the private format is unfamiliar
+
+Added before running the directory capture. Use the same public cards.
+Without the private template, search anywhere in the released private
+line for each candidate value, bounded on both sides by the edge of
+the line or a character other than a Unicode letter, mark or number.
+Compare trimmed NFC lowercased values, preserving interior punctuation
+and spaces. Still abstain on multiple candidates or a damaged directory.
+Search for the value even if the private line no longer parses.
+
+As a diagnostic, remove the private slot from that same output, including
+any whole edit overlapping it. Search the remaining left and right pieces
+separately. This control uses annotations to create the test input, and
+has no way to match across the removed slot. Any selection it makes
+comes from the surrounding text, including incidental replacements.
+A boundary can appear where text was removed. Count these controls
+separately. Neither reader has access to a salt, source text or labels.
