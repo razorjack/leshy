@@ -4785,3 +4785,21 @@ possible 32-entry subsets contained at least one pair sharing a display
 in separate releases. This is a group event under uniform sampling,
 not the probability of a wrong answer about a specified person. None
 of the 216 complete authored names shared a display on these salts.
+
+## December 25 · Template damage can make a link harder to measure
+
+The [open roster study](linkage/roster.md) reused 128 names in 72
+follow-up formats. On 8,460 covered full-name queries, searching the
+entire line recovered 1,019 correct links missed by the private template
+parser. The surrounding text changed but the displayed person still
+matched. All 8,101 successes required matching public and private salts
+here. This is a recipient with labeled examples of earlier releases.
+
+With short references, searching more broadly can also find someone
+else's displayed name in a generated address or a replacement for a
+program name. For directories of 32 on the first salt, the estimated
+share correct among selections fell from 99.34% at 50% membership to
+65.82% at 1% membership. Both are hypothetical priors on this finite
+synthetic panel. Count absent operators and abstentions. Use the
+[attribution records](linkage/provenance.csv) to distinguish a display
+collision in the marked field from an incidental word elsewhere.

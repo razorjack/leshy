@@ -322,3 +322,52 @@ test("reversing the selected pairs changes both assignments only on shared displ
     ),
   ).toBe(true);
 });
+
+test("the full-line search recovers covered names when edits break private templates", () => {
+  const dir = "docs/research/linkage";
+  const data = table("roster", dir);
+  expect(data).toHaveLength(8 * 150);
+  for (const salt of salts.keys()) {
+    const rows = data.filter((row) => row.salt === String(salt) && row.style === "full");
+    const directory = (policy: string) =>
+      rows.find((r) => r.policy === policy)!.displays!.split(".");
+    const same = directory("persistent"),
+      other = directory("incident");
+    const known = new Set(same.concat(other));
+    const layouts = new Set<string>();
+    let n = 0,
+      matched = 0,
+      recovered = 0;
+    for (const row of rows.filter((r) => r.policy === "query")) {
+      const slots = row.displays!.split("."),
+        search = row.anywhere!.split("."),
+        context = row.context!.split(".");
+      for (const [i, state] of [...row.states!].entries()) {
+        if (!"1e".includes(state)) continue;
+        n++;
+        const hits = search[i]!.split("+").filter((id) => known.has(id));
+        if (context[i]!.split("+").some((id) => known.has(id))) throw Error("full name in context");
+        if (state === "e") {
+          if (hits.length !== 1 || hits[0] !== same[i] || other.includes(hits[0]!))
+            throw Error("unexpected search answer");
+          if (slots[i] === same[i]) matched++;
+          else if (slots[i] === "-") {
+            recovered++;
+            layouts.add(row.id!);
+          }
+        } else if (hits.length) throw Error("match without exact person edit");
+      }
+    }
+    expect([n, matched, recovered, layouts.size]).toEqual([8460, 7082, 1019, 24]);
+  }
+});
+
+test("wrong candidate matches can be part of an address even when the name was fully edited", () => {
+  const rows = table("provenance", "docs/research/linkage").filter(
+    (r) => r.salt === "0" && r.policy === "persistent" && r.style === "last",
+  );
+  expect(rows).toHaveLength(126);
+  expect(new Set(rows.map((r) => r.actor + "/" + r.candidate)).size).toBe(13);
+  expect(rows.filter((r) => r.origin === "exact_address")).toHaveLength(28);
+  expect(rows.every((r) => r.context === "0")).toBe(true);
+});

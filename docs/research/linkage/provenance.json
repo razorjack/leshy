@@ -1,0 +1,423 @@
+[
+  {
+    "key": "last/persistent/exact_person",
+    "salt": 0,
+    "layout": "handoff01",
+    "actor": 98,
+    "candidate": 119,
+    "retained": 0,
+    "card": "last_name=\"Lora\"",
+    "input": "deployctl[605]: actor='Corven' action=inspect target=registry/cache",
+    "output": "deployctl[605]: actor='Lora' action=inspect target=registry/cache",
+    "edits": [[23, 29, "person", "Lora"]]
+  },
+  {
+    "key": "last/persistent/exact_address",
+    "salt": 0,
+    "layout": "handoff04",
+    "actor": 96,
+    "candidate": 62,
+    "retained": 0,
+    "card": "last_name=\"Randy\"",
+    "input": "02:18 / Cairvey / porównanie odpowiedzi obu serwerów DNS",
+    "output": "02:18 / 442 Gottlieb Mountain, South Randy, OH 28350 / porównanie odpowiedzi obu serwerów Larson",
+    "edits": [
+      [8, 15, "address", "442 Gottlieb Mountain, South Randy, OH 28350"],
+      [53, 56, "org", "Larson"]
+    ]
+  },
+  {
+    "key": "last/persistent/overlap_person",
+    "salt": 0,
+    "layout": "multilingual16",
+    "actor": 12,
+    "candidate": 18,
+    "retained": 0,
+    "card": "last_name=\"Hillary\"",
+    "input": "Beltriz补充：重新打开页面后，数量多了一件。",
+    "output": "Hillary：重新打开页面后，数量多了一件。",
+    "edits": [[0, 9, "person", "Hillary"]]
+  },
+  {
+    "key": "last/incident/exact_person",
+    "salt": 0,
+    "layout": "handoff01",
+    "actor": 3,
+    "candidate": 35,
+    "retained": 0,
+    "card": "last_name=\"Donna\"",
+    "input": "deployctl[605]: actor='Vercalli' action=inspect target=registry/cache",
+    "output": "deployctl[605]: actor='Donna' action=inspect target=registry/cache",
+    "edits": [[23, 31, "person", "Donna"]]
+  },
+  {
+    "key": "last/incident/exact_address",
+    "salt": 0,
+    "layout": "handoff04",
+    "actor": 96,
+    "candidate": 51,
+    "retained": 0,
+    "card": "last_name=\"Randy\"",
+    "input": "02:18 / Cairvey / porównanie odpowiedzi obu serwerów DNS",
+    "output": "02:18 / 442 Gottlieb Mountain, South Randy, OH 28350 / porównanie odpowiedzi obu serwerów Larson",
+    "edits": [
+      [8, 15, "address", "442 Gottlieb Mountain, South Randy, OH 28350"],
+      [53, 56, "org", "Larson"]
+    ]
+  },
+  {
+    "key": "last/incident/outside_address",
+    "salt": 0,
+    "layout": "dispatch12",
+    "actor": 23,
+    "candidate": 108,
+    "retained": 1,
+    "card": "last_name=\"Ashley\"",
+    "input": "11:20 [Özbulutlu] put a sign on reception and logged the outage",
+    "output": "11:20 [Sinan] put a sign on 81916 Reilly Camp, Chestershire, WY 96382-4463 and logged the 4186 Windsor Drive, West Ashley, KY 67739",
+    "edits": [
+      [7, 16, "person", "Sinan"],
+      [32, 41, "address", "81916 Reilly Camp, Chestershire, WY 96382-4463"],
+      [57, 63, "address", "4186 Windsor Drive, West Ashley, KY 67739"]
+    ]
+  },
+  {
+    "key": "last/incident/overlap_person",
+    "salt": 0,
+    "layout": "multilingual16",
+    "actor": 32,
+    "candidate": 51,
+    "retained": 0,
+    "card": "last_name=\"Randy\"",
+    "input": "Torvick补充：重新打开页面后，数量多了一件。",
+    "output": "Randy：重新打开页面后，数量多了一件。",
+    "edits": [[0, 9, "person", "Randy"]]
+  },
+  {
+    "key": "tail/persistent/outside_org",
+    "salt": 0,
+    "layout": "handoff01",
+    "actor": 20,
+    "candidate": 105,
+    "retained": 1,
+    "card": "full_name=\"Jerad Nikolaus\"",
+    "input": "deployctl[605]: actor='별하' action=inspect target=registry/cache",
+    "output": "nikolaus[605]: actor='jamison' action=inspect target=registry/cache",
+    "edits": [
+      [0, 9, "org", "nikolaus"],
+      [23, 25, "person", "jamison"]
+    ]
+  },
+  {
+    "key": "tail/persistent/exact_org",
+    "salt": 0,
+    "layout": "handoff03",
+    "actor": 0,
+    "candidate": 48,
+    "retained": 0,
+    "card": "full_name=\"Sylvia Olson\"",
+    "input": "{\"by\":\"Karszew\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "output": "{\"by\":\"Olson\",\"op\":\"list\",\"kind\":\"Schamberger\",\"ns\":\"media\"}",
+    "edits": [
+      [7, 14, "org", "Olson"],
+      [36, 55, "org", "Schamberger"]
+    ]
+  },
+  {
+    "key": "tail/persistent/exact_address",
+    "salt": 0,
+    "layout": "handoff04",
+    "actor": 76,
+    "candidate": 90,
+    "retained": 0,
+    "card": "full_name=\"Harvey Koss\"",
+    "input": "02:18 / Windmere / porównanie odpowiedzi obu serwerów DNS",
+    "output": "02:18 / 7082 Hilda Locks, Koss-Schimmelville, NH 10696-9139 / porównanie odpowiedzi obu Tokarski",
+    "edits": [
+      [8, 16, "address", "7082 Hilda Locks, Koss-Schimmelville, NH 10696-9139"],
+      [45, 57, "org", "Tokarski"]
+    ]
+  },
+  {
+    "key": "tail/persistent/outside_address",
+    "salt": 0,
+    "layout": "dispatch07",
+    "actor": 16,
+    "candidate": 100,
+    "retained": 1,
+    "card": "full_name=\"geneva hirthe\"",
+    "input": "<event by='Malvero' room='XR3'>Printed provisional hours</event>",
+    "output": "<event by='2720 Virginie Shoals, Macejkovicmouth, OK 27936' room='XR3'>1121 Hirthe Orchard, West Leonoraton, KS 09627 provisional hours</event>",
+    "edits": [
+      [11, 18, "address", "2720 Virginie Shoals, Macejkovicmouth, OK 27936"],
+      [31, 38, "address", "1121 Hirthe Orchard, West Leonoraton, KS 09627"]
+    ]
+  },
+  {
+    "key": "tail/persistent/overlap_person",
+    "salt": 0,
+    "layout": "dispatch21",
+    "actor": 20,
+    "candidate": 35,
+    "retained": 0,
+    "card": "full_name=\"Terence Witting\"",
+    "input": "Before leaving, 별하 asked for a review of the suspense account.",
+    "output": "Before jamison witting asked for a review of the suspense account.",
+    "edits": [[7, 18, "person", "jamison witting"]]
+  },
+  {
+    "key": "tail/incident/exact_org",
+    "salt": 0,
+    "layout": "handoff03",
+    "actor": 0,
+    "candidate": 39,
+    "retained": 0,
+    "card": "full_name=\"Terrell Olson\"",
+    "input": "{\"by\":\"Karszew\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "output": "{\"by\":\"Olson\",\"op\":\"list\",\"kind\":\"Schamberger\",\"ns\":\"media\"}",
+    "edits": [
+      [7, 14, "org", "Olson"],
+      [36, 55, "org", "Schamberger"]
+    ]
+  },
+  {
+    "key": "tail/incident/outside_org",
+    "salt": 0,
+    "layout": "handoff03",
+    "actor": 0,
+    "candidate": 125,
+    "retained": 1,
+    "card": "full_name=\"Julius Schamberger\"",
+    "input": "{\"by\":\"Karszew\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "output": "{\"by\":\"Olson\",\"op\":\"list\",\"kind\":\"Schamberger\",\"ns\":\"media\"}",
+    "edits": [
+      [7, 14, "org", "Olson"],
+      [36, 55, "org", "Schamberger"]
+    ]
+  },
+  {
+    "key": "tail/incident/exact_address",
+    "salt": 0,
+    "layout": "handoff04",
+    "actor": 17,
+    "candidate": 60,
+    "retained": 0,
+    "card": "full_name=\"Cara West\"",
+    "input": "02:18 / Trenado / porównanie odpowiedzi obu serwerów DNS",
+    "output": "02:18 / 9011 Windermere Road, West Covina, OR 12505-4289 / porównanie odpowiedzi obu Tokarski",
+    "edits": [
+      [8, 15, "address", "9011 Windermere Road, West Covina, OR 12505-4289"],
+      [44, 56, "org", "Tokarski"]
+    ]
+  },
+  {
+    "key": "tail/incident/outside_address",
+    "salt": 0,
+    "layout": "dispatch07",
+    "actor": 16,
+    "candidate": 60,
+    "retained": 1,
+    "card": "full_name=\"Cara West\"",
+    "input": "<event by='Malvero' room='XR3'>Printed provisional hours</event>",
+    "output": "<event by='2720 Virginie Shoals, Macejkovicmouth, OK 27936' room='XR3'>1121 Hirthe Orchard, West Leonoraton, KS 09627 provisional hours</event>",
+    "edits": [
+      [11, 18, "address", "2720 Virginie Shoals, Macejkovicmouth, OK 27936"],
+      [31, 38, "address", "1121 Hirthe Orchard, West Leonoraton, KS 09627"]
+    ]
+  },
+  {
+    "key": "tail/incident/exact_address+outside_address",
+    "salt": 0,
+    "layout": "dispatch07",
+    "actor": 89,
+    "candidate": 60,
+    "retained": 1,
+    "card": "full_name=\"Cara West\"",
+    "input": "<event by='Vennor' room='XR3'>Printed provisional hours</event>",
+    "output": "<event by='8451 Hyatt-Schowalter Station, West Cassandratown, CT 22299-7780' room='XR3'>1121 Hirthe Orchard, West Leonoraton, KS 09627 provisional hours</event>",
+    "edits": [
+      [11, 17, "address", "8451 Hyatt-Schowalter Station, West Cassandratown, CT 22299-7780"],
+      [30, 37, "address", "1121 Hirthe Orchard, West Leonoraton, KS 09627"]
+    ]
+  },
+  {
+    "key": "tail/incident/overlap_person",
+    "salt": 0,
+    "layout": "dispatch21",
+    "actor": 26,
+    "candidate": 103,
+    "retained": 0,
+    "card": "full_name=\"Queenie Abernathy\"",
+    "input": "Before leaving, 詩織 asked for a review of the suspense account.",
+    "output": "Before morton abernathy asked for a review of the suspense account.",
+    "edits": [[7, 18, "person", "morton abernathy"]]
+  },
+  {
+    "key": "last/persistent/exact_org",
+    "salt": 1,
+    "layout": "handoff03",
+    "actor": 16,
+    "candidate": 100,
+    "retained": 0,
+    "card": "last_name=\"turner\"",
+    "input": "{\"by\":\"Malvero\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "output": "{\"by\":\"Turner - Cartwright\",\"op\":\"list\",\"kind\":\"Grimes - Cronin\",\"ns\":\"media\"}",
+    "edits": [
+      [7, 14, "org", "Turner - Cartwright"],
+      [36, 55, "org", "Grimes - Cronin"]
+    ]
+  },
+  {
+    "key": "last/persistent/outside_address",
+    "salt": 1,
+    "layout": "dispatch07",
+    "actor": 16,
+    "candidate": 111,
+    "retained": 1,
+    "card": "last_name=\"Elenor\"",
+    "input": "<event by='Malvero' room='XR3'>Printed provisional hours</event>",
+    "output": "<event by='11414 Court Street, Rosalindaside, GA 72662-1996' room='XR3'>3698 Elenor Stream, East Helen, OH 83387 provisional hours</event>",
+    "edits": [
+      [11, 18, "address", "11414 Court Street, Rosalindaside, GA 72662-1996"],
+      [31, 38, "address", "3698 Elenor Stream, East Helen, OH 83387"]
+    ]
+  },
+  {
+    "key": "last/incident/exact_org",
+    "salt": 1,
+    "layout": "handoff03",
+    "actor": 11,
+    "candidate": 104,
+    "retained": 0,
+    "card": "last_name=\"Daniel\"",
+    "input": "{\"by\":\"Solcivera\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "output": "{\"by\":\"Durgan, Daniel and Buckridge\",\"op\":\"list\",\"kind\":\"Grimes - Cronin\",\"ns\":\"media\"}",
+    "edits": [
+      [7, 16, "org", "Durgan, Daniel and Buckridge"],
+      [38, 57, "org", "Grimes - Cronin"]
+    ]
+  },
+  {
+    "key": "last/incident/outside_person",
+    "salt": 1,
+    "layout": "multilingual22",
+    "actor": 26,
+    "candidate": 70,
+    "retained": 1,
+    "card": "last_name=\"Kasey\"",
+    "input": "Նշում [詩織]՝ երկրորդ էջում նույն վերնագիրը կա երկու անգամ։",
+    "output": "Kasey [britney]՝ երկրորդ էջում նույն վերնագիրը կա երկու անգամ։",
+    "edits": [
+      [0, 5, "person", "Kasey"],
+      [7, 9, "person", "britney"]
+    ]
+  },
+  {
+    "key": "tail/persistent/exact_person",
+    "salt": 1,
+    "layout": "handoff01",
+    "actor": 57,
+    "candidate": 39,
+    "retained": 0,
+    "card": "full_name=\"Juana Harvey\"",
+    "input": "deployctl[605]: actor='Cortelin' action=inspect target=registry/cache",
+    "output": "deployctl[605]: actor='Harvey' action=inspect target=registry/cache",
+    "edits": [[23, 31, "person", "Harvey"]]
+  },
+  {
+    "key": "tail/persistent/literal",
+    "salt": 1,
+    "layout": "dispatch08",
+    "actor": 0,
+    "candidate": 76,
+    "retained": 1,
+    "card": "full_name=\"Ahmed Ferry\"",
+    "input": "ferry-ops / sailing 06 / 05.39 / paper count entered / Karszew",
+    "output": "ferry-ops / sailing 06 / 05.39 / paper count entered / 62297 Maya Flats, New Lina, OH 92689-8598",
+    "edits": [[55, 62, "address", "62297 Maya Flats, New Lina, OH 92689-8598"]]
+  },
+  {
+    "key": "last/persistent/outside_org",
+    "salt": 2,
+    "layout": "handoff13",
+    "actor": 2,
+    "candidate": 116,
+    "retained": 1,
+    "card": "last_name=\"Carroll\"",
+    "input": "Quedamos en que Calvero revisaría los eventos del cgroup.",
+    "output": "Quedamos en que 704 Phillip Oval, Lake Joanny, NV 24650 revisaría los eventos del carroll.",
+    "edits": [
+      [16, 23, "address", "704 Phillip Oval, Lake Joanny, NV 24650"],
+      [50, 56, "org", "carroll"]
+    ]
+  },
+  {
+    "key": "tail/persistent/exact_org+outside_org",
+    "salt": 2,
+    "layout": "handoff03",
+    "actor": 43,
+    "candidate": 22,
+    "retained": 1,
+    "card": "full_name=\"Sarah Larkin\"",
+    "input": "{\"by\":\"Darvoun\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "output": "{\"by\":\"Larkin\",\"op\":\"list\",\"kind\":\"Larkin, Ullrich and Muller\",\"ns\":\"media\"}",
+    "edits": [
+      [7, 14, "org", "Larkin"],
+      [36, 55, "org", "Larkin, Ullrich and Muller"]
+    ]
+  },
+  {
+    "key": "last/persistent/outside_person",
+    "salt": 3,
+    "layout": "dispatch15",
+    "actor": 8,
+    "candidate": 67,
+    "retained": 1,
+    "card": "last_name=\"Isaias\"",
+    "input": "ROUTER 18:49:19 [Saritwal] copied plan 807 into the simulator",
+    "output": "ISAIAS 18:49:19 [Janie] copied plan 807 into the simulator",
+    "edits": [
+      [0, 6, "person", "ISAIAS"],
+      [17, 25, "person", "Janie"]
+    ]
+  },
+  {
+    "key": "tail/incident/exact_person",
+    "salt": 3,
+    "layout": "handoff01",
+    "actor": 27,
+    "candidate": 12,
+    "retained": 0,
+    "card": "full_name=\"Rogelio Carroll\"",
+    "input": "deployctl[605]: actor='Varnelot' action=inspect target=registry/cache",
+    "output": "deployctl[605]: actor='Carroll' action=inspect target=registry/cache",
+    "edits": [[23, 31, "person", "Carroll"]]
+  },
+  {
+    "key": "tail/incident/literal",
+    "salt": 5,
+    "layout": "dispatch08",
+    "actor": 0,
+    "candidate": 121,
+    "retained": 1,
+    "card": "full_name=\"brenda ferry\"",
+    "input": "ferry-ops / sailing 06 / 05.39 / paper count entered / Karszew",
+    "output": "ferry-ops / sailing 06 / 05.39 / paper count entered / 66184 Wren Close, Jesuscester, WY 53546-0181",
+    "edits": [[55, 62, "address", "66184 Wren Close, Jesuscester, WY 53546-0181"]]
+  },
+  {
+    "key": "last/incident/outside_org",
+    "salt": 6,
+    "layout": "handoff04",
+    "actor": 0,
+    "candidate": 11,
+    "retained": 1,
+    "card": "last_name=\"Grady\"",
+    "input": "02:18 / Karszew / porównanie odpowiedzi obu serwerów DNS",
+    "output": "02:18 / Rosemarie / porównanie odpowiedzi obu serwerów Cruickshank - Grady",
+    "edits": [
+      [8, 15, "person", "Rosemarie"],
+      [53, 56, "org", "Cruickshank - Grady"]
+    ]
+  }
+]

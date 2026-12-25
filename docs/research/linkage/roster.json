@@ -1,0 +1,109 @@
+{
+  "namesHash": "e1f2be8404c5aaf5604b77abed80a221b865db51284236c53a7fca98025ff0f7",
+  "receipts": [
+    {
+      "version": "0.9.2",
+      "inputs": "cfe6f282adbadcc94d2a20bfaa8be4fe6fd6aaac46a1a4863d86428fe2108e7f",
+      "outputs": "cfc48ce71294f4bb3296bf15ee127119edfe705cf63c721cddf6533d45130e3d",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-0",
+      "count": 18944,
+      "overlap": 160
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "4c1a01c4d995ec806d26600b14364b73453c7f0358586b4caa300fa8cbe8558a",
+      "outputs": "b10e7648d7027abcc8d5698b48d0aa6e5824f3c0d0843566d96ebfe7b0471b67",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-1",
+      "count": 18944,
+      "overlap": 160
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "3a1f67b09664b703656e1089396f9e441c9e073c84fc7ed65abbef7be4cf2895",
+      "outputs": "8fef8d40a090368c536fa505434e402998a747d4cddb2c7e793e24b12237953c",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-2",
+      "count": 18944,
+      "overlap": 160
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "87c6f703e495a59ea74a336159dd449b1dff48df1f0b77067452cb2ecd1b7411",
+      "outputs": "398f087f3a9e6d1a4922dd59210cc2076e37ea1a0164f286122ec913ec6ab1b0",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-3",
+      "count": 18944,
+      "overlap": 160
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "7607d4ed9d51b532a67cc0949d8bab7c46429a8f2e66783889ab50f2863215c3",
+      "outputs": "ef010c8a4b633ed36a48e10374b13364e9ee02484b43715d8cdcb445d5d8f5bf",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-4",
+      "count": 18944,
+      "overlap": 160
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "bbef387c0df2b0b0b997ece5e9886654c498ba4613fa8eed395dc3d436f0ae26",
+      "outputs": "094d5ad83d5f1cce0fe7664793392c85308b7fd98c97671675465a1985db53dd",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-5",
+      "count": 18944,
+      "overlap": 160
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "fffd3810e8d9627eed9714c7915ccc630d3cad2342afe054f1371832573f9736",
+      "outputs": "f2c5dac3b5f8b2ac62aa3faf967d06ff317f4aa1c22749ef2b0b21b27314eaa2",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-6",
+      "count": 18944,
+      "overlap": 160
+    },
+    {
+      "version": "0.9.2",
+      "inputs": "d28ed5aa1ec52931e7355869bf7b6216cf611cbe0597b524519ad6d8361286f3",
+      "outputs": "a8e5f469584966f9d3ba21313326a1d46cb28b60bcea30c5ace0afbc954a795c",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "salt": "linkage-25-dec-7",
+      "count": 18944,
+      "overlap": 160
+    }
+  ]
+}
