@@ -39,6 +39,9 @@ def reports():
     figure = subprocess.check_output([sys.executable, "-B", str(HERE / "reader-figure.py"), str(demo)])
     assert figure == (demo / "reader-choices.svg").read_bytes()
     print("Matched reader figure regenerated from the paired answers")
+    order_figure = subprocess.check_output([sys.executable, "-B", str(HERE / "order-figure.py")])
+    assert order_figure == (DATA.parent / "drafts/operator-order.svg").read_bytes()
+    print("Operator order figure regenerated from Desktop receipts")
 
 
 def compare(script, name, root, *args):
@@ -61,9 +64,12 @@ def matched_spelling():
     pairs = {k: v for k, v in eligible.items() if "full" in v and "surname" in v}
     same = [v for (_, i), v in pairs.items() if (i // 2) % 2 == i % 2]
     assert len(pairs) == 240 and len({layout for layout, _ in pairs}) == 36 and len(same) == 119
-    assert sum(v["full"][0] == "c" for v in pairs.values()) == 237
+    assert Counter(v["full"][0] for v in pairs.values()) == {"c": 237, "-": 3}
     assert all(v["surname"][0] == "-" for v in pairs.values())
     assert [sum(v[key][1] == "1" for v in same) for key in ("full", "surname")] == [115, 80]
+    for (_, i), v in pairs.items():
+        if (i // 2) % 2 != i % 2:
+            assert v["full"][1] == v["surname"][1] == "0"
     print("Matched spelling: 237 and 0 correct actions on the same 240 questions")
 
 

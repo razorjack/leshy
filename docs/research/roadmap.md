@@ -109,7 +109,7 @@ collateral replacements. Neither panel is blind.
 
 ## Queued experiments
 
-### Paper 4 candidate · When a Unique Pseudonym Points to the Wrong Operator
+### Paper 4 · When a Unique Pseudonym Points to the Wrong Operator
 
 The [December 25 evidence guide](linkage/guide.md) maps the claims
 and controls. The [ticket experiment](linkage/README.md) measured
@@ -135,14 +135,15 @@ repeated the ticket and directory tasks with another shipping pipeline.
 the same number of wrong short-form answers but almost never the same
 wrong choice on the same query.
 
-Next, draft one engineering article. The December 25 review and
+The [first draft](drafts/unique-pseudonym.md) is ready for manuscript
+review and remains unpublished. The December 25 evidence review and
 [additional generator controls](linkage/transfer.md#a-third-operator-changes-without-sharing-the-original-collision)
 support the mechanism. Leave the product default unchanged.
 
-1. Lead with the known earlier card, order reversal and mistaken
-   attribution. Distinguish the result from [prior work on surrogate
-   reuse](literature/README.md). Retain the null results for full-name
-   grouping. The remaining experiments concern generalization and policy.
+1. Review the distinction between what the recipient sees and what
+   the scorer knows, the denominators for selected cases and the scope
+   of the [prior work](literature/README.md). The remaining experiments
+   concern generalization and policy.
 2. Test an independently specified debugging task with an unknown
    number of actors and a reader who does not know the field positions.
    Keep the third-author control. Vary field order independently

@@ -1,7 +1,7 @@
 # Evidence guide for the fourth study
 
-Working notes, 25 December 2026. The proposed title is _When a Unique
-Pseudonym Points to the Wrong Operator_. The research question is which
+Working notes, 25 December 2026, for the [unpublished draft](../drafts/unique-pseudonym.md).
+The research question is which
 relationships a recipient can infer from a particular export, and
 whether they help the recipient answer the debugging question.
 
@@ -11,7 +11,8 @@ Start with the [primary design](protocol.md) and [observed outcomes](README.md).
 The [release replay](../../../scripts/studies/linkage/replay.py) works
 from text and edit ranges on the first salt. The [full offline
 check](../../../scripts/studies/linkage/verify.py) also regenerates
-the summaries and the figure. The [short worker replay](README.md#short-worker-replay)
+the summaries, the [opening figure](../drafts/operator-order.svg) and
+the [reader comparison](demo/reader-choices.svg). The [short worker replay](README.md#short-worker-replay)
 requires the model assets. It repeats actual inference on both builds.
 The latter two checks cover different questions.
 
