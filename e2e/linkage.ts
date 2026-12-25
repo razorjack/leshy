@@ -10,9 +10,11 @@ import { json } from "../scripts/studies/revision/tables.ts";
 import { pasteBatch } from "../scripts/studies/linkage/paste.ts";
 import { collisionBatch } from "../scripts/studies/linkage/collision.ts";
 import { grouped } from "./linkage-batches.ts";
+import { appearanceBatch } from "../scripts/studies/linkage/appearance.ts";
 import { scan } from "./edition2-scan.ts";
 
 const buildBatch = async (family: string, salt: string) => {
+  if (family === "appearance") return appearanceBatch(salt);
   if (family === "collision") return collisionBatch(salt);
   if (family.startsWith("paste-")) return pasteBatch(family.slice(6), salt);
   return requests(panel(family), salt);
@@ -34,7 +36,7 @@ try {
     await page.waitForURL("app://leshy/");
     const host = { page, worker, version, memory: async () => [] };
     for (const family of families) {
-      if (family.startsWith("paste-") || family === "collision") {
+      if (family.startsWith("paste-") || family === "collision" || family === "appearance") {
         const groups = [];
         for (const salt of salts) {
           const rows = await buildBatch(family, salt);

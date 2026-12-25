@@ -1,3 +1,4 @@
+import { classify } from "../scripts/studies/linkage/appearance.ts";
 import { presentations } from "../scripts/studies/linkage/paste.ts";
 import { pasteResult } from "../scripts/studies/linkage/paste-score.ts";
 import { expect, test } from "vite-plus/test";
@@ -67,4 +68,11 @@ test("joined and reversed references retain owner order in the absence of edits"
     expect(result.readable).toBe("111");
     expect(result.lost + result.gained).toBe(0);
   }
+});
+
+test("appearance decisions separate casing and shape from matching text", () => {
+  expect(classify(["Nina Grove", "MAYA FINCH", "LIV PERCH"])[3]).toBe("1");
+  expect(classify(["Nina Grove", "Maya Lin Finch", "Liv Perch"])[2]).toBe("0");
+  expect(classify(["Nina Grove", "MAYA FINCH", "nina grove"])[0]).toBe("0");
+  expect(classify(["Nina Grove", "", "nina grove"])).toBe("----");
 });
