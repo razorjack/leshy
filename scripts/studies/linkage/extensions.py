@@ -1,4 +1,4 @@
-"""Report every appearance, paste and collision comparison without pooling salts."""
+"""Report each paired comparison without pooling salts."""
 import csv
 import sys
 from collections import defaultdict
@@ -78,9 +78,18 @@ def collision(rows):
         yield totals
 
 
+def reservation(rows):
+    for (salt, pool, hit, upper, arm), group in grouped(rows, ("salt", "pool", "hit", "upper", "arm")):
+        totals = dict(salt=salt, pool=pool, hit=hit, upper=upper, arm=arm, n=len(group))
+        for field in ("eligible", "restored", "covered", "valid", "duplicate", "changed", "intervention", "stale"):
+            totals[field] = sum(int(r[field]) for r in group)
+        yield totals
+
+
 if __name__ == "__main__":
     root = Path(sys.argv[1])
-    readout = {"paste": paste, "appearance": appearance, "collisions": collision}
+    readout = {"paste": paste, "appearance": appearance, "collisions": collision,
+               "reservation": reservation}
     with (root / (sys.argv[2] + ".csv")).open(newline="") as src:
         results = list(readout[sys.argv[2]](csv.DictReader(src)))
     writer = csv.DictWriter(sys.stdout, fieldnames=results[0].keys(), lineterminator="\n")

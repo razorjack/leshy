@@ -23,9 +23,9 @@ const lists = () => {
   return { given, english, full };
 };
 
-const line = (name: string) =>
+export const line = (name: string) =>
   name.includes(" ") ? 'full_name="' + name + '"' : "first_name=" + name;
-const field = (result: ScrubResult, start: number, text: string) => {
+export const field = (result: ScrubResult, start: number, text: string) => {
   const edit = result.replacements.find(
     (r) => r.sourceStart === start && r.sourceEnd === start + text.length,
   );
@@ -82,7 +82,7 @@ export const opportunities = async (salt: string) => {
 };
 
 type Pair = Awaited<ReturnType<typeof opportunities>>["pairs"][number];
-const requests = ({ word, visible }: Pair, salt: string) => {
+export const requests = ({ word, visible }: Pair, salt: string) => {
   const first = line(word);
   const both = first + "\n" + line(visible);
   return [
@@ -91,7 +91,7 @@ const requests = ({ word, visible }: Pair, salt: string) => {
     { input: both, overrides: { salt, keep: [visible] }, forget: true },
   ];
 };
-const candidates = async (dir: string, salt: string) => {
+export const candidates = async (dir: string, salt: string) => {
   const name = "candidates-" + salt;
   const path = dir + "/" + name + ".json";
   if (existsSync(path)) {
