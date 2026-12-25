@@ -378,3 +378,54 @@ test("the three-actor replay enumerates every nonempty ordered subset once", () 
   expect(new Set(cases.map((ids) => ids.join("."))).size).toBe(15);
   expect([1, 2, 3].map((n) => cases.filter((ids) => ids.length === n).length)).toEqual([3, 6, 6]);
 });
+
+test("joint last-word directories trade almost equal numbers of right and wrong answers for abstentions", () => {
+  const dir = "docs/research/linkage";
+  const groups = table("joint-summary", dir).filter(
+    (row) =>
+      row.salt === "0" && row.subset === "covered" && row.present === "1" && row.style === "last",
+  );
+  const sum = (field: string) => groups.reduce((n, r) => n + Number(r[field]), 0);
+  expect(sum("n")).toBe(7423 * 16);
+  expect(sum("join_changed")).toBe(273);
+  expect(sum("joint_right") - sum("single_right")).toBe(136);
+  expect(sum("joint_wrong") - sum("single_wrong")).toBe(137);
+  expect(sum("single_skip") - sum("joint_skip")).toBe(273);
+  const rows = table("joint-cards", dir);
+  expect(rows.every((row) => row.states === "e".repeat(96))).toBe(true);
+  expect(
+    rows
+      .filter((row) => row.style === "full")
+      .every((row) => row.joined === "0".repeat(32) && row.reversed === row.joined),
+  ).toBe(true);
+  const tied = rows.filter((row) => row.salt === "0" && row.joined!.includes("1"));
+  expect(tied.map((r) => r.group)).toEqual(["10", "26", "50"]);
+  for (const row of tied) {
+    const changed = row
+      .actors!.split(".")
+      .filter((_, i) => row.reversed![i] === "1")
+      .sort();
+    expect(changed).toEqual(["119", "98"]);
+  }
+});
+
+test("inserting or removing the intermediate occupied name reverses all four third-name changes", () => {
+  const rows = JSON.parse(readFileSync("docs/research/linkage/owners.json", "utf8")) as Record<
+    string,
+    string[]
+  >[];
+  expect(rows).toHaveLength(4);
+  for (const r of rows) {
+    const [a, b, c] = r.isolated!;
+    const changed = r.together![2];
+    expect(a).toBe(b);
+    expect(b).not.toBe(c);
+    expect(changed).not.toBe(c);
+    expect(r.together).toEqual([a, c, changed]);
+    expect(r.skipFirst).toEqual([a, b, c]);
+    expect(r.skipSecond).toEqual([a, c, c]);
+    expect(r.addFirst).toEqual([c, changed]);
+    expect(r.addSecond).toEqual([changed]);
+    expect(r.placebo).toEqual([b, c]);
+  }
+});

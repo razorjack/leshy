@@ -6,10 +6,10 @@ Wera and Ines are different operators. In separate records, both became
 Braxton. Scrub the same two lines together and Leshy gives them
 different names. Which person is Braxton?
 
-| First line | Second line | Who appears to be Braxton? |
-| --- | --- | --- |
-| Wera → Braxton | Ines → Salvador | Wera |
-| Ines → Braxton | Wera → Della | Ines |
+| First line     | Second line     | Who appears to be Braxton? |
+| -------------- | --------------- | -------------------------- |
+| Wera → Braxton | Ines → Salvador | Wera                       |
+| Ines → Braxton | Wera → Della    | Ines                       |
 
 These are the first colliding authored words in source order on salt 0,
 indices 9 and 48. The fields are `first_name` in all four inputs.
@@ -35,11 +35,11 @@ tracking group size counts all groups with no duplicate. Subtract
 from all possible groups. The following percentages are exact finite
 population calculations rounded for display.
 
-| Sources on salt 0 | 2 entries | 8 | 32 | 64 |
-| --- | ---: | ---: | ---: | ---: |
-| 204 authored first words | 0.039% | 1.07% | 17.28% | 54.52% |
-| 3,180 English generator first names | 0.045% | 1.25% | 20.01% | 59.74% |
-| 216 authored full names | 0 | 0 | 0 | 0 |
+| Sources on salt 0                   | 2 entries |     8 |     32 |     64 |
+| ----------------------------------- | --------: | ----: | -----: | -----: |
+| 204 authored first words            |    0.039% | 1.07% | 17.28% | 54.52% |
+| 3,180 English generator first names |    0.045% | 1.25% | 20.01% | 59.74% |
+| 216 authored full names             |         0 |     0 |      0 |      0 |
 
 Across eight salts the 32-entry result ranged from 9.28% to 31.11%
 for the authored words and 19.30% to 20.02% for the English stress

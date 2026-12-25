@@ -38,13 +38,13 @@ has 1,043 opportunities across eight salts. Duplicate means equal
 after lowercasing and NFC normalization. After deletion we compare
 the complete output with a fresh paste of the remaining line.
 
-| Rejection condition added | Duplicates | Duplicates with uppercase public field | Differs after deletion | Differs after deletion, uppercase |
-| --- | ---: | ---: | ---: | ---: |
-| None | 1,043 | 1,043 | 0 | 0 |
-| Equal to a kept value | 0 | 1,043 | 1,043 | 0 |
-| Equal ignoring case | 0 | 0 | 1,043 | 1,043 |
-| Ignore case and require literal presence | 0 | 0 | 1 | 0 |
-| Ignore case and require a whole word | 0 | 0 | 0 | 0 |
+| Rejection condition added                | Duplicates | Duplicates with uppercase public field | Differs after deletion | Differs after deletion, uppercase |
+| ---------------------------------------- | ---------: | -------------------------------------: | ---------------------: | --------------------------------: |
+| None                                     |      1,043 |                                  1,043 |                      0 |                                 0 |
+| Equal to a kept value                    |          0 |                                  1,043 |                  1,043 |                                 0 |
+| Equal ignoring case                      |          0 |                                      0 |                  1,043 |                             1,043 |
+| Ignore case and require literal presence |          0 |                                      0 |                      1 |                                 0 |
+| Ignore case and require a whole word     |          0 |                                      0 |                      0 |                                 0 |
 
 All corresponding control columns were zero. No intervention changed
 the first fake on a control. On the uppercase positives the unmodified

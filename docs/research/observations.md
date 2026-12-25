@@ -4803,3 +4803,17 @@ share correct among selections fell from 99.34% at 50% membership to
 synthetic panel. Count absent operators and abstentions. Use the
 [attribution records](linkage/provenance.csv) to distinguish a display
 collision in the marked field from an incidental word elsewhere.
+
+## December 25 · Enforcing uniqueness can turn abstentions into errors
+
+In the [32-person directory replay](linkage/joint.md), presenting
+short forms together converted 273 abstentions to 136 right and 137
+wrong selections on salt 0. All changes came from the same two names,
+in three groups. With full names all decisions stayed fixed. On another
+salt an entry changed a third person's fake only when a second entry
+was present. The first person's choice made the second take the third
+person's usual display. Removing either earlier entry, or interrupting
+either assignment in a Node replay, restored the third person's name.
+Inserting the occupied display alone reproduced the effect. All four
+selected triples followed this pattern. The evidence explains the
+mechanism in these fields. It does not estimate its frequency elsewhere.

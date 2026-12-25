@@ -1,0 +1,54 @@
+[
+  {
+    "salt": "linkage-25-dec-4",
+    "ids": [21, 105, 95],
+    "names": ["Pelford", "Cernoveanu", "Kaldrup"],
+    "isolated": ["Wilbert", "Wilbert", "Keely"],
+    "together": ["Wilbert", "Keely", "Wendell"],
+    "skipFirst": ["Wilbert", "Wilbert", "Keely"],
+    "skipSecond": ["Wilbert", "Keely", "Keely"],
+    "addFirst": ["Keely", "Wendell"],
+    "addSecond": ["Wendell"],
+    "placebo": ["Wilbert", "Keely"],
+    "checked": 26
+  },
+  {
+    "salt": "linkage-25-dec-6",
+    "ids": [13, 59, 47],
+    "names": ["Tressandier", "Vellard", "Lenčar"],
+    "isolated": ["Janie", "Janie", "Ellis"],
+    "together": ["Janie", "Ellis", "Garrett"],
+    "skipFirst": ["Janie", "Janie", "Ellis"],
+    "skipSecond": ["Janie", "Ellis", "Ellis"],
+    "addFirst": ["Ellis", "Garrett"],
+    "addSecond": ["Garrett"],
+    "placebo": ["Janie", "Ellis"],
+    "checked": 37
+  },
+  {
+    "salt": "linkage-25-dec-6",
+    "ids": [50, 59, 47],
+    "names": ["Pădurilă", "Vellard", "Lenčar"],
+    "isolated": ["Janie", "Janie", "Ellis"],
+    "together": ["Janie", "Ellis", "Garrett"],
+    "skipFirst": ["Janie", "Janie", "Ellis"],
+    "skipSecond": ["Janie", "Ellis", "Ellis"],
+    "addFirst": ["Ellis", "Garrett"],
+    "addSecond": ["Garrett"],
+    "placebo": ["Janie", "Ellis"],
+    "checked": 37
+  },
+  {
+    "salt": "linkage-25-dec-7",
+    "ids": [74, 73, 81],
+    "names": ["Fontelar", "Orvantes", "Nderuvo"],
+    "isolated": ["Elsa", "Elsa", "Thomas"],
+    "together": ["Elsa", "Thomas", "Shirley"],
+    "skipFirst": ["Elsa", "Elsa", "Thomas"],
+    "skipSecond": ["Elsa", "Thomas", "Thomas"],
+    "addFirst": ["Thomas", "Shirley"],
+    "addSecond": ["Shirley"],
+    "placebo": ["Elsa", "Thomas"],
+    "checked": 26
+  }
+]

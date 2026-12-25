@@ -1,0 +1,927 @@
+[
+  {
+    "salt": "linkage-25-dec-0",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "d4b73f079d15faee2dbea999e355244b63a3413bb75c5b181111d04232d95f57",
+        "outputs": "aa503d24b5e07415f3df9c329df169c61854b39bf4248ee08253458d40cd3771",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 2
+      },
+      "observed": [
+        {
+          "ids": [98, 119],
+          "labels": ["Lora", "Diana"]
+        },
+        {
+          "ids": [119, 98],
+          "labels": ["Lora", "Jodie"]
+        }
+      ]
+    },
+    "triples": [],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 0
+      },
+      "observed": []
+    },
+    "outcomes": []
+  },
+  {
+    "salt": "linkage-25-dec-1",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "4552e77868523889bb490449f22458373bf0aeb7985ddc55c0a25863fc07d5cb",
+        "outputs": "a62c1a308cb7b1bc25849d5fb37d92633718cbd83718bce19abf97f6bf16dbd9",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 6
+      },
+      "observed": [
+        {
+          "ids": [6, 91],
+          "labels": ["Alex", "Providenci"]
+        },
+        {
+          "ids": [8, 125],
+          "labels": ["Maria", "Della"]
+        },
+        {
+          "ids": [16, 54],
+          "labels": ["Timmy", "Weston"]
+        },
+        {
+          "ids": [54, 16],
+          "labels": ["Timmy", "Derrick"]
+        },
+        {
+          "ids": [91, 6],
+          "labels": ["Alex", "Corvin"]
+        },
+        {
+          "ids": [125, 8],
+          "labels": ["Maria", "Pamela"]
+        }
+      ]
+    },
+    "triples": [],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 0
+      },
+      "observed": []
+    },
+    "outcomes": []
+  },
+  {
+    "salt": "linkage-25-dec-2",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "753ec076b5a5b801490244aaaa5b69ec35bad34950b67f4c6c07564b6e6c4c53",
+        "outputs": "1fd5bdc8026cb3dea0cf039d0bc7c8c2b6691a1f95503cf4dfad6e6cc4fce57c",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 4
+      },
+      "observed": [
+        {
+          "ids": [25, 90],
+          "labels": ["Blanche", "Carley"]
+        },
+        {
+          "ids": [73, 93],
+          "labels": ["Alize", "Jim"]
+        },
+        {
+          "ids": [90, 25],
+          "labels": ["Blanche", "Raven"]
+        },
+        {
+          "ids": [93, 73],
+          "labels": ["Alize", "Taya"]
+        }
+      ]
+    },
+    "triples": [],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 0
+      },
+      "observed": []
+    },
+    "outcomes": []
+  },
+  {
+    "salt": "linkage-25-dec-3",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "09ea3a32284c010e7eb3be2bf925d76302b48a680b733134064e4e34c530fcf8",
+        "outputs": "da5ecb032873b63ffd1ea91904131e787fdf247abe540a91a2a307a779a4ab3e",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 8
+      },
+      "observed": [
+        {
+          "ids": [30, 75],
+          "labels": ["Vincenzo", "Manuela"]
+        },
+        {
+          "ids": [38, 76],
+          "labels": ["Garfield", "Nettie"]
+        },
+        {
+          "ids": [53, 103],
+          "labels": ["Dereck", "Sidney"]
+        },
+        {
+          "ids": [75, 30],
+          "labels": ["Vincenzo", "Dallas"]
+        },
+        {
+          "ids": [76, 38],
+          "labels": ["Garfield", "Clair"]
+        },
+        {
+          "ids": [93, 125],
+          "labels": ["Destany", "Chris"]
+        },
+        {
+          "ids": [103, 53],
+          "labels": ["Dereck", "Tristian"]
+        },
+        {
+          "ids": [125, 93],
+          "labels": ["Destany", "Sheldon"]
+        }
+      ]
+    },
+    "triples": [],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 0
+      },
+      "observed": []
+    },
+    "outcomes": []
+  },
+  {
+    "salt": "linkage-25-dec-4",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "950a52cf5267d2d6a3d4eeea3354a0661f964a240580e91df55becb621a0fdaa",
+        "outputs": "bb163daf30506ee757160b7ba7b0400eb01eb4062cf5506a819f9378eaea8aa9",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 10
+      },
+      "observed": [
+        {
+          "ids": [21, 105],
+          "labels": ["Wilbert", "Keely"]
+        },
+        {
+          "ids": [25, 103],
+          "labels": ["Leigh", "Leilani"]
+        },
+        {
+          "ids": [70, 101],
+          "labels": ["Rudy", "Salvador"]
+        },
+        {
+          "ids": [73, 107],
+          "labels": ["Zora", "Mara"]
+        },
+        {
+          "ids": [96, 119],
+          "labels": ["Becky", "Claudia"]
+        },
+        {
+          "ids": [101, 70],
+          "labels": ["Rudy", "Mariela"]
+        },
+        {
+          "ids": [103, 25],
+          "labels": ["Leigh", "Kelvin"]
+        },
+        {
+          "ids": [105, 21],
+          "labels": ["Wilbert", "Scot"]
+        },
+        {
+          "ids": [107, 73],
+          "labels": ["Zora", "Brayan"]
+        },
+        {
+          "ids": [119, 96],
+          "labels": ["Becky", "Gabriella"]
+        }
+      ]
+    },
+    "triples": [
+      {
+        "first": 21,
+        "second": 105,
+        "third": 95,
+        "control": 0
+      }
+    ],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "3389dc8305a08bdcafaa369418432234ba8bbb1d9decd3c21eb5d2b74c0508b0",
+        "outputs": "a11d8dd2206c4ecc3da1536fec460bb1de79a64e5fe3b7fd675fc68b3f03efa7",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 26
+      },
+      "observed": [
+        {
+          "ids": [21],
+          "labels": ["Wilbert"]
+        },
+        {
+          "ids": [21, 105],
+          "labels": ["Wilbert", "Keely"]
+        },
+        {
+          "ids": [21, 105, 95],
+          "labels": ["Wilbert", "Keely", "Wendell"]
+        },
+        {
+          "ids": [21, 95],
+          "labels": ["Wilbert", "Keely"]
+        },
+        {
+          "ids": [21, 95, 105],
+          "labels": ["Wilbert", "Keely", "Modesto"]
+        },
+        {
+          "ids": [105],
+          "labels": ["Wilbert"]
+        },
+        {
+          "ids": [105, 21],
+          "labels": ["Wilbert", "Scot"]
+        },
+        {
+          "ids": [105, 21, 95],
+          "labels": ["Wilbert", "Scot", "Keely"]
+        },
+        {
+          "ids": [105, 95],
+          "labels": ["Wilbert", "Keely"]
+        },
+        {
+          "ids": [105, 95, 21],
+          "labels": ["Wilbert", "Keely", "Scot"]
+        },
+        {
+          "ids": [95],
+          "labels": ["Keely"]
+        },
+        {
+          "ids": [95, 21],
+          "labels": ["Keely", "Wilbert"]
+        },
+        {
+          "ids": [95, 21, 105],
+          "labels": ["Keely", "Wilbert", "Modesto"]
+        },
+        {
+          "ids": [95, 105],
+          "labels": ["Keely", "Wilbert"]
+        },
+        {
+          "ids": [95, 105, 21],
+          "labels": ["Keely", "Wilbert", "Scot"]
+        },
+        {
+          "ids": [0],
+          "labels": ["Elizabeth"]
+        },
+        {
+          "ids": [0, 105],
+          "labels": ["Elizabeth", "Wilbert"]
+        },
+        {
+          "ids": [0, 105, 95],
+          "labels": ["Elizabeth", "Wilbert", "Keely"]
+        },
+        {
+          "ids": [0, 95],
+          "labels": ["Elizabeth", "Keely"]
+        },
+        {
+          "ids": [0, 95, 105],
+          "labels": ["Elizabeth", "Keely", "Wilbert"]
+        },
+        {
+          "ids": [105, 0],
+          "labels": ["Wilbert", "Elizabeth"]
+        },
+        {
+          "ids": [105, 0, 95],
+          "labels": ["Wilbert", "Elizabeth", "Keely"]
+        },
+        {
+          "ids": [105, 95, 0],
+          "labels": ["Wilbert", "Keely", "Elizabeth"]
+        },
+        {
+          "ids": [95, 0],
+          "labels": ["Keely", "Elizabeth"]
+        },
+        {
+          "ids": [95, 0, 105],
+          "labels": ["Keely", "Elizabeth", "Wilbert"]
+        },
+        {
+          "ids": [95, 105, 0],
+          "labels": ["Keely", "Wilbert", "Elizabeth"]
+        }
+      ]
+    },
+    "outcomes": [
+      {
+        "a": 21,
+        "second": 105,
+        "third": 95,
+        "control": false,
+        "original": "Keely",
+        "both": ["Wilbert", "Keely", "Wendell"],
+        "single": ["Keely", "Keely"],
+        "eligible": true,
+        "indirect": true
+      },
+      {
+        "a": 0,
+        "second": 105,
+        "third": 95,
+        "control": true,
+        "original": "Keely",
+        "both": ["Elizabeth", "Wilbert", "Keely"],
+        "single": ["Keely", "Keely"],
+        "eligible": true,
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "salt": "linkage-25-dec-5",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "53a20cce333bd684dcdcbd662198b1eb64107bc85bd991f7c23d0c2dad182895",
+        "outputs": "d4e461c37d2a8509e3f948153d15dab4372b16bbd74a4334a5e381752403c5cc",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 2
+      },
+      "observed": [
+        {
+          "ids": [4, 127],
+          "labels": ["Clark", "Nancy"]
+        },
+        {
+          "ids": [127, 4],
+          "labels": ["Clark", "Clifton"]
+        }
+      ]
+    },
+    "triples": [],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 0
+      },
+      "observed": []
+    },
+    "outcomes": []
+  },
+  {
+    "salt": "linkage-25-dec-6",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "e5afe7ef050ee7efae46c047b7f6218ffb5aed8e3b3f3d552e5694711cada852",
+        "outputs": "43bd75ad1b374504761e526ff010631449697e321bc27aecf44a0e1a41dad41b",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 10
+      },
+      "observed": [
+        {
+          "ids": [13, 50],
+          "labels": ["Janie", "Jay"]
+        },
+        {
+          "ids": [13, 59],
+          "labels": ["Janie", "Ellis"]
+        },
+        {
+          "ids": [38, 40],
+          "labels": ["Terri", "Hope"]
+        },
+        {
+          "ids": [40, 38],
+          "labels": ["Terri", "Jimmie"]
+        },
+        {
+          "ids": [45, 97],
+          "labels": ["gunner", "billy"]
+        },
+        {
+          "ids": [50, 13],
+          "labels": ["Janie", "Ervin"]
+        },
+        {
+          "ids": [50, 59],
+          "labels": ["Janie", "Ellis"]
+        },
+        {
+          "ids": [59, 13],
+          "labels": ["Janie", "Ervin"]
+        },
+        {
+          "ids": [59, 50],
+          "labels": ["Janie", "Jay"]
+        },
+        {
+          "ids": [97, 45],
+          "labels": ["gunner", "kristie"]
+        }
+      ]
+    },
+    "triples": [
+      {
+        "first": 13,
+        "second": 59,
+        "third": 47,
+        "control": 0
+      },
+      {
+        "first": 50,
+        "second": 59,
+        "third": 47,
+        "control": 0
+      }
+    ],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "6211c5bc8ae66009c4f290b7bb93bbef0f55eb51f641b77c7d49af80e90e4e8a",
+        "outputs": "f0f05345714a53abf408acb8aeb713adee9f7683586b55d784c722feb9183bbf",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 37
+      },
+      "observed": [
+        {
+          "ids": [13],
+          "labels": ["Janie"]
+        },
+        {
+          "ids": [13, 59],
+          "labels": ["Janie", "Ellis"]
+        },
+        {
+          "ids": [13, 59, 47],
+          "labels": ["Janie", "Ellis", "Garrett"]
+        },
+        {
+          "ids": [13, 47],
+          "labels": ["Janie", "Ellis"]
+        },
+        {
+          "ids": [13, 47, 59],
+          "labels": ["Janie", "Ellis", "Annie"]
+        },
+        {
+          "ids": [59],
+          "labels": ["Janie"]
+        },
+        {
+          "ids": [59, 13],
+          "labels": ["Janie", "Ervin"]
+        },
+        {
+          "ids": [59, 13, 47],
+          "labels": ["Janie", "Ervin", "Ellis"]
+        },
+        {
+          "ids": [59, 47],
+          "labels": ["Janie", "Ellis"]
+        },
+        {
+          "ids": [59, 47, 13],
+          "labels": ["Janie", "Ellis", "Ervin"]
+        },
+        {
+          "ids": [47],
+          "labels": ["Ellis"]
+        },
+        {
+          "ids": [47, 13],
+          "labels": ["Ellis", "Janie"]
+        },
+        {
+          "ids": [47, 13, 59],
+          "labels": ["Ellis", "Janie", "Annie"]
+        },
+        {
+          "ids": [47, 59],
+          "labels": ["Ellis", "Janie"]
+        },
+        {
+          "ids": [47, 59, 13],
+          "labels": ["Ellis", "Janie", "Ervin"]
+        },
+        {
+          "ids": [0],
+          "labels": ["Rosemarie"]
+        },
+        {
+          "ids": [0, 59],
+          "labels": ["Rosemarie", "Janie"]
+        },
+        {
+          "ids": [0, 59, 47],
+          "labels": ["Rosemarie", "Janie", "Ellis"]
+        },
+        {
+          "ids": [0, 47],
+          "labels": ["Rosemarie", "Ellis"]
+        },
+        {
+          "ids": [0, 47, 59],
+          "labels": ["Rosemarie", "Ellis", "Janie"]
+        },
+        {
+          "ids": [59, 0],
+          "labels": ["Janie", "Rosemarie"]
+        },
+        {
+          "ids": [59, 0, 47],
+          "labels": ["Janie", "Rosemarie", "Ellis"]
+        },
+        {
+          "ids": [59, 47, 0],
+          "labels": ["Janie", "Ellis", "Rosemarie"]
+        },
+        {
+          "ids": [47, 0],
+          "labels": ["Ellis", "Rosemarie"]
+        },
+        {
+          "ids": [47, 0, 59],
+          "labels": ["Ellis", "Rosemarie", "Janie"]
+        },
+        {
+          "ids": [47, 59, 0],
+          "labels": ["Ellis", "Janie", "Rosemarie"]
+        },
+        {
+          "ids": [50],
+          "labels": ["Janie"]
+        },
+        {
+          "ids": [50, 59],
+          "labels": ["Janie", "Ellis"]
+        },
+        {
+          "ids": [50, 59, 47],
+          "labels": ["Janie", "Ellis", "Garrett"]
+        },
+        {
+          "ids": [50, 47],
+          "labels": ["Janie", "Ellis"]
+        },
+        {
+          "ids": [50, 47, 59],
+          "labels": ["Janie", "Ellis", "Annie"]
+        },
+        {
+          "ids": [59, 50],
+          "labels": ["Janie", "Jay"]
+        },
+        {
+          "ids": [59, 50, 47],
+          "labels": ["Janie", "Jay", "Ellis"]
+        },
+        {
+          "ids": [59, 47, 50],
+          "labels": ["Janie", "Ellis", "Jay"]
+        },
+        {
+          "ids": [47, 50],
+          "labels": ["Ellis", "Janie"]
+        },
+        {
+          "ids": [47, 50, 59],
+          "labels": ["Ellis", "Janie", "Annie"]
+        },
+        {
+          "ids": [47, 59, 50],
+          "labels": ["Ellis", "Janie", "Jay"]
+        }
+      ]
+    },
+    "outcomes": [
+      {
+        "a": 13,
+        "second": 59,
+        "third": 47,
+        "control": false,
+        "original": "Ellis",
+        "both": ["Janie", "Ellis", "Garrett"],
+        "single": ["Ellis", "Ellis"],
+        "eligible": true,
+        "indirect": true
+      },
+      {
+        "a": 0,
+        "second": 59,
+        "third": 47,
+        "control": true,
+        "original": "Ellis",
+        "both": ["Rosemarie", "Janie", "Ellis"],
+        "single": ["Ellis", "Ellis"],
+        "eligible": true,
+        "indirect": false
+      },
+      {
+        "a": 50,
+        "second": 59,
+        "third": 47,
+        "control": false,
+        "original": "Ellis",
+        "both": ["Janie", "Ellis", "Garrett"],
+        "single": ["Ellis", "Ellis"],
+        "eligible": true,
+        "indirect": true
+      },
+      {
+        "a": 0,
+        "second": 59,
+        "third": 47,
+        "control": true,
+        "original": "Ellis",
+        "both": ["Rosemarie", "Janie", "Ellis"],
+        "single": ["Ellis", "Ellis"],
+        "eligible": true,
+        "indirect": false
+      }
+    ]
+  },
+  {
+    "salt": "linkage-25-dec-7",
+    "pairs": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "397786aa67f72c42c209a75e154f80859ff4ecea670cf9e6bffc6cd6de454332",
+        "outputs": "37866bfc139c952c3170c8947a19de8597089c50298702bc4dff8065e8c85abb",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 2
+      },
+      "observed": [
+        {
+          "ids": [73, 74],
+          "labels": ["Elsa", "Nadine"]
+        },
+        {
+          "ids": [74, 73],
+          "labels": ["Elsa", "Thomas"]
+        }
+      ]
+    },
+    "triples": [
+      {
+        "first": 74,
+        "second": 73,
+        "third": 81,
+        "control": 0
+      }
+    ],
+    "replay": {
+      "receipt": {
+        "version": "0.9.2",
+        "inputs": "abfbbf4e134a85fafcbe2fb1cf73107cfedabac066646780354e9383ae9aa12b",
+        "outputs": "c15e579485e0b75d4796803950a80cbbb650e41425d5299094d706f6cf901106",
+        "environment": {
+          "isolated": true,
+          "cores": 10,
+          "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+        },
+        "count": 26
+      },
+      "observed": [
+        {
+          "ids": [74],
+          "labels": ["Elsa"]
+        },
+        {
+          "ids": [74, 73],
+          "labels": ["Elsa", "Thomas"]
+        },
+        {
+          "ids": [74, 73, 81],
+          "labels": ["Elsa", "Thomas", "Shirley"]
+        },
+        {
+          "ids": [74, 81],
+          "labels": ["Elsa", "Thomas"]
+        },
+        {
+          "ids": [74, 81, 73],
+          "labels": ["Elsa", "Thomas", "Isabella"]
+        },
+        {
+          "ids": [73],
+          "labels": ["Elsa"]
+        },
+        {
+          "ids": [73, 74],
+          "labels": ["Elsa", "Nadine"]
+        },
+        {
+          "ids": [73, 74, 81],
+          "labels": ["Elsa", "Nadine", "Thomas"]
+        },
+        {
+          "ids": [73, 81],
+          "labels": ["Elsa", "Thomas"]
+        },
+        {
+          "ids": [73, 81, 74],
+          "labels": ["Elsa", "Thomas", "Nadine"]
+        },
+        {
+          "ids": [81],
+          "labels": ["Thomas"]
+        },
+        {
+          "ids": [81, 74],
+          "labels": ["Thomas", "Elsa"]
+        },
+        {
+          "ids": [81, 74, 73],
+          "labels": ["Thomas", "Elsa", "Isabella"]
+        },
+        {
+          "ids": [81, 73],
+          "labels": ["Thomas", "Elsa"]
+        },
+        {
+          "ids": [81, 73, 74],
+          "labels": ["Thomas", "Elsa", "Nadine"]
+        },
+        {
+          "ids": [0],
+          "labels": ["Randolph"]
+        },
+        {
+          "ids": [0, 73],
+          "labels": ["Randolph", "Elsa"]
+        },
+        {
+          "ids": [0, 73, 81],
+          "labels": ["Randolph", "Elsa", "Thomas"]
+        },
+        {
+          "ids": [0, 81],
+          "labels": ["Randolph", "Thomas"]
+        },
+        {
+          "ids": [0, 81, 73],
+          "labels": ["Randolph", "Thomas", "Elsa"]
+        },
+        {
+          "ids": [73, 0],
+          "labels": ["Elsa", "Randolph"]
+        },
+        {
+          "ids": [73, 0, 81],
+          "labels": ["Elsa", "Randolph", "Thomas"]
+        },
+        {
+          "ids": [73, 81, 0],
+          "labels": ["Elsa", "Thomas", "Randolph"]
+        },
+        {
+          "ids": [81, 0],
+          "labels": ["Thomas", "Randolph"]
+        },
+        {
+          "ids": [81, 0, 73],
+          "labels": ["Thomas", "Randolph", "Elsa"]
+        },
+        {
+          "ids": [81, 73, 0],
+          "labels": ["Thomas", "Elsa", "Randolph"]
+        }
+      ]
+    },
+    "outcomes": [
+      {
+        "a": 74,
+        "second": 73,
+        "third": 81,
+        "control": false,
+        "original": "Thomas",
+        "both": ["Elsa", "Thomas", "Shirley"],
+        "single": ["Thomas", "Thomas"],
+        "eligible": true,
+        "indirect": true
+      },
+      {
+        "a": 0,
+        "second": 73,
+        "third": 81,
+        "control": true,
+        "original": "Thomas",
+        "both": ["Randolph", "Elsa", "Thomas"],
+        "single": ["Thomas", "Thomas"],
+        "eligible": true,
+        "indirect": false
+      }
+    ]
+  }
+]

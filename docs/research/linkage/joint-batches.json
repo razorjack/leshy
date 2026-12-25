@@ -1,0 +1,15 @@
+{
+  "uniqueInputs": 256,
+  "chunks": [
+    {
+      "inputs": "b5ac3a11684be2de92d55953f3b6442d3d44fdc71372cca915e316394f913de4",
+      "environment": {
+        "isolated": true,
+        "cores": 10,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Leshy/0.9.2 Chrome/152.0.7977.169 Electron/44.12.2 Safari/537.36"
+      },
+      "outputs": "db563cbcc90b9d0b668bc34021553bde2ef0408f38c6ebdfd407886be99f6662",
+      "count": 2048
+    }
+  ]
+}
