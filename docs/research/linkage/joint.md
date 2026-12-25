@@ -130,3 +130,20 @@ lists matching display IDs separated by plus signs for each of the
 128 actors, with dots between actors. The IDs are local to this
 experiment and salt. The Python summary recomputes all selections from
 these two tables. Its `reverse` changes compare reversed with joint.
+
+## Do these examples reach the application?
+
+After scoring, we [replayed](controls.json) the Lenčar reductions and
+the Wera / Ines pair through the built Desktop 0.9.2 interface in a
+temporary profile. All nine displayed outputs and the text sent to
+Copy agreed with the respective examples. We also used both the text
+and table controls for Tevi / Salma and Selin / Ruben, plus their two
+[neighbor controls](collisions.md). Both selected pairs produced a
+duplicate through either control. Neither neighbor did. Undo restored
+all eight original outputs. These were deliberately selected checks
+of the interface. Clipboard writes were intercepted in memory. The
+test did not inspect the operating system clipboard or save a file.
+
+```sh
+node e2e/linkage-controls.ts "$out"
+```

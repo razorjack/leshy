@@ -429,3 +429,80 @@ test("inserting or removing the intermediate occupied name reverses all four thi
     expect(r.placebo).toEqual([b, c]);
   }
 });
+
+test("the disjoint directory screen separates duplicate assignments from original-word exclusions", () => {
+  const dir = "docs/research/linkage";
+  const data = table("transfer-summary", dir).filter(
+    (r) => r.subset === "covered" && r.present === "1" && r.format !== "parsed",
+  );
+  expect(data).toHaveLength(80);
+  expect(data.filter((r) => r.style === "full").every((r) => r.changed === "0")).toBe(true);
+  for (const salt of salts.keys()) {
+    const cases = data.filter((r) => r.style === "last" && r.salt === String(salt));
+    const total = (field: string) => cases.reduce((a, r) => a + Number(r[field]), 0);
+    expect(total("n")).toBe(5093);
+    expect(total("new_right")).toBeGreaterThan(0);
+    expect(total("new_wrong")).toBeGreaterThan(0);
+    if (!salt)
+      expect([total("new_right"), total("new_wrong"), total("other"), total("tied")]).toEqual([
+        13, 16, 1, 29,
+      ]);
+  }
+  const audit = JSON.parse(readFileSync(dir + "/transfer-audit.json", "utf8")) as {
+    others: number[];
+    blocked: number;
+    pair?: string;
+    forward: string;
+    opposite?: string;
+    alone?: string;
+    kept?: string;
+    neighbor?: string;
+    value: string;
+  }[];
+  expect(audit).toHaveLength(61);
+  const originally = audit.filter((r) => r.others.length === 0);
+  expect(originally).toHaveLength(7);
+  for (const r of originally) {
+    expect(r.blocked).toBeGreaterThanOrEqual(0);
+    expect(r.pair).not.toBe(r.value);
+    expect([r.pair, r.opposite]).toEqual([r.forward, r.forward]);
+    expect([r.alone, r.kept, r.neighbor]).toEqual([r.value, r.value, r.value]);
+  }
+});
+
+test("desktop controls reproduced duplicate displays, order and the three-person change", () => {
+  const data = JSON.parse(readFileSync("docs/research/linkage/controls.json", "utf8")) as {
+    corrections: {
+      input: string;
+      duplicate: boolean;
+      copied: boolean;
+      undo: boolean;
+      control: string;
+    }[];
+    releases: { result: string; copied: boolean }[];
+  };
+  for (const control of ["text", "table"]) {
+    const records = data.corrections.filter((r) => r.control === control);
+    expect(records.map((r) => r.duplicate)).toEqual([true, false, true, false]);
+    expect(records.every((r) => r.copied && r.undo)).toBe(true);
+  }
+  expect(data.releases.every((r) => r.copied)).toBe(true);
+  expect(
+    data.releases.map((r) =>
+      r.result
+        .split("\n")
+        .map((line) => line.split("=")[1]!.replaceAll('"', ""))
+        .join(" "),
+    ),
+  ).toEqual([
+    "Braxton",
+    "Braxton",
+    "Braxton Salvador",
+    "Braxton Della",
+    "Ellis",
+    "Janie Ellis",
+    "Janie Ellis",
+    "Janie Ellis Garrett",
+    "Ellis Janie Jay",
+  ]);
+});

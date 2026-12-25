@@ -1,0 +1,133 @@
+{
+  "version": "44.12.2",
+  "corrections": [
+    {
+      "input": "first_name=Tevi\nfirst_name=Salma",
+      "control": "text",
+      "before": "first_name=Emilia\nfirst_name=Blanche",
+      "after": "first_name=Salma\nfirst_name=Salma",
+      "duplicate": true,
+      "copied": true,
+      "undo": true
+    },
+    {
+      "input": "first_name=Tevi\nfirst_name=Salma",
+      "control": "table",
+      "before": "first_name=Emilia\nfirst_name=Blanche",
+      "after": "first_name=Salma\nfirst_name=Salma",
+      "duplicate": true,
+      "copied": true,
+      "undo": true
+    },
+    {
+      "input": "first_name=Tevi\nfirst_name=Idris",
+      "control": "text",
+      "before": "first_name=Salma\nfirst_name=Devon",
+      "after": "first_name=Salma\nfirst_name=Idris",
+      "duplicate": false,
+      "copied": true,
+      "undo": true
+    },
+    {
+      "input": "first_name=Tevi\nfirst_name=Idris",
+      "control": "table",
+      "before": "first_name=Salma\nfirst_name=Devon",
+      "after": "first_name=Salma\nfirst_name=Idris",
+      "duplicate": false,
+      "copied": true,
+      "undo": true
+    },
+    {
+      "input": "first_name=Selin\nfirst_name=Ruben",
+      "control": "text",
+      "before": "first_name=Catherine\nfirst_name=Jonathan",
+      "after": "first_name=Ruben\nfirst_name=Ruben",
+      "duplicate": true,
+      "copied": true,
+      "undo": true
+    },
+    {
+      "input": "first_name=Selin\nfirst_name=Ruben",
+      "control": "table",
+      "before": "first_name=Catherine\nfirst_name=Jonathan",
+      "after": "first_name=Ruben\nfirst_name=Ruben",
+      "duplicate": true,
+      "copied": true,
+      "undo": true
+    },
+    {
+      "input": "first_name=Selin\nfirst_name=Ábel",
+      "control": "text",
+      "before": "first_name=Ruben\nfirst_name=Lizzie",
+      "after": "first_name=Ruben\nfirst_name=Ábel",
+      "duplicate": false,
+      "copied": true,
+      "undo": true
+    },
+    {
+      "input": "first_name=Selin\nfirst_name=Ábel",
+      "control": "table",
+      "before": "first_name=Ruben\nfirst_name=Lizzie",
+      "after": "first_name=Ruben\nfirst_name=Ábel",
+      "duplicate": false,
+      "copied": true,
+      "undo": true
+    }
+  ],
+  "releases": [
+    {
+      "input": "first_name=Wera",
+      "salt": 0,
+      "result": "first_name=Braxton",
+      "copied": true
+    },
+    {
+      "input": "first_name=Ines",
+      "salt": 0,
+      "result": "first_name=Braxton",
+      "copied": true
+    },
+    {
+      "input": "first_name=Wera\nfirst_name=Ines",
+      "salt": 0,
+      "result": "first_name=Braxton\nfirst_name=Salvador",
+      "copied": true
+    },
+    {
+      "input": "first_name=Ines\nfirst_name=Wera",
+      "salt": 0,
+      "result": "first_name=Braxton\nfirst_name=Della",
+      "copied": true
+    },
+    {
+      "input": "last_name=\"Lenčar\"",
+      "salt": 6,
+      "result": "last_name=\"Ellis\"",
+      "copied": true
+    },
+    {
+      "input": "last_name=\"Pădurilă\"\nlast_name=\"Lenčar\"",
+      "salt": 6,
+      "result": "last_name=\"Janie\"\nlast_name=\"Ellis\"",
+      "copied": true
+    },
+    {
+      "input": "last_name=\"Vellard\"\nlast_name=\"Lenčar\"",
+      "salt": 6,
+      "result": "last_name=\"Janie\"\nlast_name=\"Ellis\"",
+      "copied": true
+    },
+    {
+      "input": "last_name=\"Pădurilă\"\nlast_name=\"Vellard\"\nlast_name=\"Lenčar\"",
+      "salt": 6,
+      "result": "last_name=\"Janie\"\nlast_name=\"Ellis\"\nlast_name=\"Garrett\"",
+      "copied": true
+    },
+    {
+      "input": "last_name=\"Lenčar\"\nlast_name=\"Vellard\"\nlast_name=\"Pădurilă\"",
+      "salt": 6,
+      "result": "last_name=\"Ellis\"\nlast_name=\"Janie\"\nlast_name=\"Jay\"",
+      "copied": true
+    }
+  ]
+}

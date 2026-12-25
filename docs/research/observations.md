@@ -4817,3 +4817,17 @@ either assignment in a Node replay, restored the third person's name.
 Inserting the occupied display alone reproduced the effect. All four
 selected triples followed this pattern. The evidence explains the
 mechanism in these fields. It does not estimate its frequency elsewhere.
+
+## December 25 · The directory effect transferred, including a different source of error
+
+In a [second panel](linkage/transfer.md) using 1,024 other surnames,
+combining the directory turned abstentions into both right and wrong
+answers under all eight fresh salts. On the first salt 29 decisions
+resolved a tie and one correct answer disappeared. The missing link
+was Kathrada → Douglas. Douglas was also another original in the group,
+so the generator excluded that candidate in either order. The
+[interventions](linkage/transfer-audit.json) reproduced seven such cases
+on two lines and reversed the change with Keep. The study used five
+Node formats and a synthetic vocabulary. On full names, parsing the
+same form before comparison raised correct choices from zero to 280
+of 1,023 covered queries. Test what a recipient can actually parse.
