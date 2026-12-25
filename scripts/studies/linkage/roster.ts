@@ -35,7 +35,7 @@ const actors = () => {
   return names;
 };
 const names = actors();
-const bundles = (salt: string) => {
+export const bundles = (salt: string) => {
   const rows = [];
   for (const short of [false, true]) {
     const style = short ? "last" : "full";
@@ -77,7 +77,7 @@ interface Batch {
   version: string;
   results: ScrubResult[];
 }
-const load = (dir: string, family: string, salt: string) => {
+export const load = (dir: string, family: string, salt: string) => {
   const rows = family === "roster" ? rosterBatch(salt) : requests(panel(family), salt);
   const { results, ...receipt }: Batch = JSON.parse(
     readFileSync(dir + "/" + family + "-" + salt + ".json", "utf8"),

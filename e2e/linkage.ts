@@ -11,11 +11,13 @@ import { pasteBatch } from "../scripts/studies/linkage/paste.ts";
 import { collisionBatch } from "../scripts/studies/linkage/collision.ts";
 import { grouped } from "./linkage-batches.ts";
 import { appearanceBatch } from "../scripts/studies/linkage/appearance.ts";
+import { jointBatch } from "../scripts/studies/linkage/joint.ts";
 import { orderBatch } from "../scripts/studies/linkage/order.ts";
 import { rosterBatch } from "../scripts/studies/linkage/roster.ts";
 import { scan } from "./edition2-scan.ts";
 
 const buildBatch = async (dir: string, family: string, salt: string) => {
+  if (family === "joint") return jointBatch(salt);
   if (family === "order") return orderBatch(dir, salt);
   if (family === "roster") return rosterBatch(salt);
   if (family === "appearance") return appearanceBatch(salt);
@@ -42,7 +44,7 @@ try {
     for (const family of families) {
       if (
         family.startsWith("paste-") ||
-        ["collision", "appearance", "roster", "order"].includes(family)
+        ["collision", "appearance", "roster", "order", "joint"].includes(family)
       ) {
         const groups = [];
         for (const salt of salts) {
