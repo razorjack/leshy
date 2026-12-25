@@ -1,0 +1,218 @@
+[
+  {
+    "id": "dispatch01",
+    "names": ["Nelia Vordell", "Ivor Kestrow", "Oren Meldin"],
+    "anchor": "Public engineering rota | build farm | weekend cover: @@",
+    "first": "09:13    @@ uploaded settlements for batch B-061",
+    "second": "09:16    @@ changed the clearing date on B-061",
+    "failed": "09:22    cannot release B-061 for @@ (total differs by 0.02)",
+    "follow": "09:30    @@ requested a fresh statement for B-061"
+  },
+  {
+    "id": "dispatch02",
+    "names": ["Tavia Burrowick", "Kiril Orsnik", "Erla Silvenor"],
+    "anchor": "Engineering open hours this week hosted by @@ in the compiler room.",
+    "first": "Desk chat > @@: I've pushed the morning ultrasound slots back ten minutes.",
+    "second": "Desk chat > @@: I turned on the reserve list for that block.",
+    "failed": "Desk chat > @@: Can't lock the block. The calendar says it's in use.",
+    "follow": "Desk chat > @@: Sent the activity export to support."
+  },
+  {
+    "id": "dispatch03",
+    "names": ["Galen Sheltrey", "Marna Tevick", "Corin Valegar"],
+    "anchor": "service,public_duty,engineer = mirrors,triage,@@",
+    "first": "TRIP,8039,ADD_STOP,platform C,by=@@,ok",
+    "second": "TRIP,8039,RENUMBER_BAYS,from=12,by=@@,ok",
+    "failed": "TRIP,8039,PUBLISH,by=@@,error=overlapping dwell times",
+    "follow": "TRIP,8039,SHOW_CONFLICTS,by=@@,rows=4"
+  },
+  {
+    "id": "dispatch04",
+    "names": ["Simra Dovekett", "Emil Tarnoux", "Fara Minsall"],
+    "anchor": "Public status page duty (network engineering) - @@",
+    "first": "{\"cart\":328,\"operator\":\"@@\",\"action\":\"attach_voucher\",\"ok\":true}",
+    "second": "{\"cart\":328,\"operator\":\"@@\",\"action\":\"split_delivery\",\"parts\":2}",
+    "failed": "{\"cart\":328,\"operator\":\"@@\",\"action\":\"reprice\",\"error\":\"tax zone missing\"}",
+    "follow": "{\"cart\":328,\"operator\":\"@@\",\"action\":\"save_quote\",\"rev\":6}"
+  },
+  {
+    "id": "dispatch05",
+    "names": ["Dilan Fehrig", "Nomi Carvett", "Pavel Norski"],
+    "anchor": "Public patch review: @@ (storage engineer), Wed 13-15",
+    "first": "Case R42. The delivery radius was extended to 18 km by @@.",
+    "second": "The same case shows @@ marking the river crossing as closed.",
+    "failed": "When @@ tried to assign a van, the route planner returned an empty list.",
+    "follow": "Support got a screenshot of the depot settings from @@ an hour later."
+  },
+  {
+    "id": "dispatch06",
+    "names": ["Sela Windmere", "Brin Pelford", "Ruben Darvyn"],
+    "anchor": "[public roster] @@ / systems engineer / test cluster caretaker",
+    "first": "ledger=> select * from audit where ref='P18'; 301 | @@ | credit memo created | draft",
+    "second": "                                             302 | @@ | invoice linked      | draft",
+    "failed": "                                             303 | @@ | apply credit        | ERROR 23514",
+    "follow": "                                             304 | @@ | note appended       | draft"
+  },
+  {
+    "id": "dispatch07",
+    "names": ["Ábel Korlai", "Mira Tersvel", "Klara Endrek"],
+    "anchor": "Open lab duty log: @@ staffed the firmware engineering table.",
+    "first": "<event by='@@' room='XR3'>Added a walk-in window</event>",
+    "second": "<event by='@@' room='XR3'>Imported holiday exceptions</event>",
+    "failed": "<reject room='XR3' reason='gap in coverage' by='@@'>Confirm shift</reject>",
+    "follow": "<event by='@@' room='XR3'>Printed provisional hours</event>"
+  },
+  {
+    "id": "dispatch08",
+    "names": ["Olia Wyrtek", "Darek Zabrin", "Róża Melwick"],
+    "anchor": "Engineering duty board, public kiosk maintenance: @@",
+    "first": "ferry-ops / sailing 06 / 05.33 / reopen lower deck / @@",
+    "second": "ferry-ops / sailing 06 / 05.35 / move trailer limit to 4 / @@",
+    "failed": "ferry-ops / sailing 06 / 05.36 / manifest download failed (504) / @@",
+    "follow": "ferry-ops / sailing 06 / 05.39 / paper count entered / @@"
+  },
+  {
+    "id": "dispatch09",
+    "names": ["Junia Veldrup", "Kolya Pranick", "Linnet Ordellin"],
+    "anchor": "Community engineering desk - public release duty assigned to @@.",
+    "first": "Returns #58: @@ scanned both items at the counter. Counts look right.",
+    "second": "#58 update from @@ - swapped payment method to store credit",
+    "failed": "#58 / @@ got 'already redeemed' on finalize even after a refresh",
+    "follow": "#58 / reopened by @@ with receipt attached"
+  },
+  {
+    "id": "dispatch10",
+    "names": ["Noam Kivren", "Salma Edrov", "Idris Vennor"],
+    "anchor": "Public schedule > audio engineering > stream checks > @@",
+    "first": "queue=benefits rule=77 actor=\"@@\" op=set_priority value=low",
+    "second": "queue=benefits rule=77 actor=\"@@\" op=add_language value=it",
+    "failed": "queue=benefits rule=77 actor=\"@@\" op=simulate result=fail msg=\"cycle at node 8\"",
+    "follow": "queue=benefits rule=77 actor=\"@@\" op=export_graph format=svg"
+  },
+  {
+    "id": "dispatch11",
+    "names": ["Runa Alstvik", "Eskil Frølundin", "Dagny Rolsenne"],
+    "anchor": "Published duty sheet | @@ | on-call hardware engineer | week 32",
+    "first": "Dispute D7 was moved to second review (changed by @@).",
+    "second": "A scan of the till slip was added to D7 (changed by @@).",
+    "failed": "D7 submission failed for @@. The gateway refused an attachment over 4 MB.",
+    "follow": "The due date for D7 was checked again by @@."
+  },
+  {
+    "id": "dispatch12",
+    "names": ["Elio Trovani", "Ines Arvello", "Luca Vestrani"],
+    "anchor": "Build engineering | Today's public help session | facilitator @@",
+    "first": "11:05 [@@] booked the mobile scanner for the afternoon clinic",
+    "second": "11:12 [@@] held two bays for urgent referrals btw",
+    "failed": "11:14 [@@] tried opening check-in, just got a blank panel :(",
+    "follow": "11:20 [@@] put a sign on reception and logged the outage"
+  },
+  {
+    "id": "dispatch13",
+    "names": ["Anik Ravelkar", "Reva Kodani", "Veer Sandekar"],
+    "anchor": "Open source duty roster: @@, engineering contact for package reviews",
+    "first": "rail.freight INFO [load-96] reserve_wagons(3) as '@@' -> OK",
+    "second": "rail.freight INFO [load-96] set_axle_class('C') as '@@' -> OK",
+    "failed": "rail.freight WARN [load-96] validate_path() as '@@' -> ERR clearance unknown",
+    "follow": "rail.freight INFO [load-96] list_alternates() as '@@' -> 2 rows"
+  },
+  {
+    "id": "dispatch14",
+    "names": ["Bela Sornall", "Nico Malvero", "Zora Crevett"],
+    "anchor": "Public engineering calendar - database clinic duty for @@, 10am",
+    "first": "stocktake/section-F: @@ made shelf 6 countable again",
+    "second": "stocktake/section-F: @@ merged the loose cartons into lot 48",
+    "failed": "stocktake/section-F: close count refused for @@ - 1 line unpriced",
+    "follow": "stocktake/section-F: variance sheet sent to printer by @@"
+  },
+  {
+    "id": "dispatch15",
+    "names": ["Joris Veldrik", "Petra Breunel", "Merel Halsveen"],
+    "anchor": "On duty for public API office hours this Friday is platform engineer @@.",
+    "first": "ROUTER 18:47:02 [@@] bypassed toll segments in plan 807",
+    "second": "ROUTER 18:47:14 [@@] pinned unloading to the east entrance in plan 807",
+    "failed": "ROUTER 18:48:00 [@@] plan 807 won't sync to handset (invalid geometry)",
+    "follow": "ROUTER 18:49:19 [@@] copied plan 807 into the simulator"
+  },
+  {
+    "id": "dispatch16",
+    "names": ["Alma Trenado", "Dario Belmora", "Iria Fontelar"],
+    "anchor": "Weekly public engineering shift | @@ | accessibility triage",
+    "first": "payroll_history(run,step,staff,result) VALUES (19,'import overtime','@@','done')",
+    "second": "payroll_history(run,step,staff,result) VALUES (19,'freeze deductions','@@','done')",
+    "failed": "payroll_history(run,step,staff,result) VALUES (19,'preview payslips','@@','font missing')",
+    "follow": "payroll_history(run,step,staff,result) VALUES (19,'hold run','@@','done')"
+  },
+  {
+    "id": "dispatch17",
+    "names": ["Nadja Sorevic", "Luka Miradin", "Vesna Kraveli"],
+    "anchor": "Public projects / engineering volunteer duty / map tiles / @@",
+    "first": "Appointment template 41 - lunch break adjusted per audit trail (staff: @@)",
+    "second": "Appointment template 41 - disabled remote visits for Thu (staff: @@)",
+    "failed": "Appointment template 41 - replicate to next month FAILED, date out of range (staff: @@)",
+    "follow": "Appointment template 41 - ticket linked to scheduling backlog (staff: @@)"
+  },
+  {
+    "id": "dispatch18",
+    "names": ["Milan Torbeck", "Elva Harnettin", "Soren Dulwick"],
+    "anchor": "Today's engineering duty at the public demo bench is covered by @@.",
+    "first": "From @@ | Re: coach 14 | Loaded the replacement seating chart this morning.",
+    "second": "From @@ | Re: coach 14 | Just blocked out the rear row for equipment.",
+    "failed": "From @@ | Re: coach 14 | Tried printing tickets. It says seat labels must be unique.",
+    "follow": "From @@ | Re: coach 14 | Attached the two versions for comparison."
+  },
+  {
+    "id": "dispatch19",
+    "names": ["Ayla Temrik", "Ozan Kesvir", "Defne Arselik"],
+    "anchor": "Community bulletin: @@ has the public engineering shift for docs tooling.",
+    "first": "catalog[sku=J81] Locale added -> fr / editor '@@'",
+    "second": "catalog[sku=J81] Sale price set -> 6.95 / editor '@@'",
+    "failed": "catalog[sku=J81] Publish rejected -> missing unit / editor '@@'",
+    "follow": "catalog[sku=J81] Revision diff opened -> 81..82 / editor '@@'"
+  },
+  {
+    "id": "dispatch20",
+    "names": ["Tomasz Witrel", "Lidia Karszew", "Borys Stawikowski"],
+    "anchor": "Open engineering day | badge printer duty | @@ | noon slot",
+    "first": "call flow cf27 // @@ recorded a new out-of-hours greeting",
+    "second": "call flow cf27 // @@ moved overflow to the general queue",
+    "failed": "call flow cf27 // test dial by @@ dropped at menu 2 (no target)",
+    "follow": "call flow cf27 // @@ saved trace to the case folder"
+  },
+  {
+    "id": "dispatch21",
+    "names": ["Maia Dravelle", "René Cortelin", "Loïc Verneau"],
+    "anchor": "Public schedule for engineering Q&A: @@ is on duty for installation issues.",
+    "first": "Close notes, period 08. @@ brought forward the outstanding balances.",
+    "second": "On the same worksheet @@ corrected the rounding rule for foreign cash.",
+    "failed": "The period close wizard stopped at step 4 for @@ with an unbalanced journal.",
+    "follow": "Before leaving, @@ asked for a review of the suspense account."
+  },
+  {
+    "id": "dispatch22",
+    "names": ["Teo Gavrin", "Zina Moldrescu", "Anca Dobrel"],
+    "anchor": "Public engineering support shift for sensor kits: @@ (afternoon)",
+    "first": "referrals | inbox-5 | @@ | bulk tag: physio | 13 matched",
+    "second": "referrals | inbox-5 | @@ | set booking horizon: 21 days | saved",
+    "failed": "referrals | inbox-5 | @@ | send slot offers | aborted: template is empty",
+    "follow": "referrals | inbox-5 | @@ | mark for phone booking | 13 updated"
+  },
+  {
+    "id": "dispatch23",
+    "names": ["Kian Branneth", "Orla Neldrum", "Ewan Cairvey"],
+    "anchor": "Engineering duty log (public): @@ took the first shift at the repair workshop.",
+    "first": "Dock log 7B: reassigned inbound load to door 9. Initialled by @@.",
+    "second": "Dock log 7B: bumped cold storage allowance to 12 pallets. Initialled by @@.",
+    "failed": "Dock log 7B: @@ couldn't issue the unload pass, gate terminal offline.",
+    "follow": "Dock log 7B: @@ rang control to arrange manual access."
+  },
+  {
+    "id": "dispatch24",
+    "names": ["Yara Selnour", "Amir Jadvani", "Hana Darvoun"],
+    "anchor": "Public maintenance calendar / engineering / @@ / desktop lab duty",
+    "first": "PATCH /shops/6/pickup 200 (staff=@@) cutoff moved to 16:00",
+    "second": "POST /shops/6/lockers 201 (staff=@@) added bank B",
+    "failed": "POST /shops/6/activate 409 (staff=@@) overlapping collection windows",
+    "follow": "GET /shops/6/windows?view=grid 200 (staff=@@) 11 entries"
+  }
+]

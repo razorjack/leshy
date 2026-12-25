@@ -1,0 +1,218 @@
+[
+  {
+    "id": "handoff01",
+    "names": ["Odra Veskell", "Malin Corven", "Tibor Dalmek"],
+    "anchor": "Public rota | @@ | moderate the weekly storage call",
+    "first": "deployctl[421]: actor='@@' action=freeze lane=canary",
+    "second": "deployctl[449]: action=pin image=web:rc7 requested_by='@@'",
+    "failed": "deployctl[531]: publish failed for @@ (manifest unknown)",
+    "follow": "deployctl[605]: actor='@@' action=inspect target=registry/cache"
+  },
+  {
+    "id": "handoff02",
+    "names": ["Nela Darvick", "Kavi Ashmer", "Orin Salloway"],
+    "anchor": "Who's running the open build clinic? @@ has this week's slot.",
+    "first": "01:40 <@@> lowered the dirty ratio to 8, watching iostat",
+    "second": "01:43 <@@> disabled the nightly scrub on the hot volume",
+    "failed": "01:47 <@@> ugh, my remount just hung too",
+    "follow": "01:52 <@@> dumping blocked tasks to the console now"
+  },
+  {
+    "id": "handoff03",
+    "names": ["Elva Norevik", "Tomas Ildren", "Rúna Feldal"],
+    "anchor": "Public calendar entry: ingress office hours (host: @@)",
+    "first": "{\"op\":\"uncordon\",\"node\":\"pool-b-3\",\"by\":\"@@\"}",
+    "second": "{\"by\":\"@@\",\"op\":\"scale\",\"set\":\"thumbs\",\"to\":32}",
+    "failed": "{\"op\":\"evict\",\"by\":\"@@\",\"status\":429,\"detail\":\"would violate disruption budget\"}",
+    "follow": "{\"by\":\"@@\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}"
+  },
+  {
+    "id": "handoff04",
+    "names": ["Wera Mielnikow", "Darek Leszwar", "Ola Borynek"],
+    "anchor": "Publiczna lista dyżurów: @@ poprowadzi warsztaty z Gita.",
+    "first": "02:08 / @@ / zmiana TTL rekordu na 60 s",
+    "second": "02:11 / @@ / aktualizacja numeru seryjnego strefy",
+    "failed": "02:14 / błąd przy przeładowaniu strefy (SERVFAIL) / operator: @@",
+    "follow": "02:18 / @@ / porównanie odpowiedzi obu serwerów DNS"
+  },
+  {
+    "id": "handoff05",
+    "names": ["Isen Rowden", "Bria Merrithew", "Asha Vellard"],
+    "anchor": "Public shift schedule, release notes desk, Thu PM, @@",
+    "first": "queue,8841,linux-arm64,reprioritize,urgent,\"@@\"",
+    "second": "runner,arm-07,remove-label,lowmem,ok,\"@@\"",
+    "failed": "job,8841,retry,failed,no eligible runners,\"@@\"",
+    "follow": "audit,8841,show-required-labels,ok,\"@@\""
+  },
+  {
+    "id": "handoff06",
+    "names": ["Mila Endreska", "Lio Varnes", "Sven Kaldrup"],
+    "anchor": "* Public demo day: @@ to staff the welcome table.",
+    "first": "- [x] @@ bumped the candidate version in the spec file",
+    "second": "- [x] @@ rebuilt the source RPM in a clean chroot",
+    "failed": "- [!] @@ couldn't push to updates-testing (repo lock busy)",
+    "follow": "- [ ] @@ to check how long the lock has been held"
+  },
+  {
+    "id": "handoff07",
+    "names": ["Tevi Olanek", "Maren Brisell", "Zoya Kirven"],
+    "anchor": "Open documentation sprint :: triage duty assigned to @@",
+    "first": "dbmaint: @@ set statement_timeout=0 for the maintenance session",
+    "second": "dbmaint: suspended new batch inserts at the request of @@",
+    "failed": "dbmaint: @@ failed to acquire ACCESS EXCLUSIVE on events_09",
+    "follow": "dbmaint: lock tree exported by @@ for the incident ticket"
+  },
+  {
+    "id": "handoff08",
+    "names": ["Éloi Mercelin", "Noémie Valdran", "Luc Mornelle"],
+    "anchor": "Planning public des permanences | revue des traductions | @@",
+    "first": "14h03 – @@ : purge du cache en périphérie",
+    "second": "14h06 – @@ : retrait temporaire de la règle de compression",
+    "failed": "14h08 – échec du test de bout en bout pour @@ (réponse tronquée)",
+    "follow": "14h15 – @@ : capture des en-têtes sur le chemin direct"
+  },
+  {
+    "id": "handoff09",
+    "names": ["Niko Halderin", "Sana Quellor", "Ivo Trembeck"],
+    "anchor": "Public volunteer roster: @@ covers the accessibility Q&A.",
+    "first": "<event actor=\"@@\" verb=\"detach\" device=\"loop8\" />",
+    "second": "<event verb=\"expand\" actor=\"@@\" image=\"test-root.raw\" delta=\"2G\" />",
+    "failed": "<error step=\"mount\" errno=\"22\"><operator>@@</operator></error>",
+    "follow": "<event verb=\"probe\" tool=\"blkid\"><operator>@@</operator></event>"
+  },
+  {
+    "id": "handoff10",
+    "names": ["Iris Venholt", "Pavel Gorzen", "Lina Castrel"],
+    "anchor": "Public minutes: next month's package review chair will be @@.",
+    "first": "We had @@ cap the number of open connections per worker at 120.",
+    "second": "At about the same time @@ took the slowest upstream out of rotation.",
+    "failed": "The reload attempted by @@ failed because the new config referenced an undefined pool.",
+    "follow": "A few minutes later @@ attached a diff against the last working config."
+  },
+  {
+    "id": "handoff11",
+    "names": ["Davi Calvero", "Fia Landres", "Yan Torvick"],
+    "anchor": "Public signup board / @@ / record the community podcast",
+    "first": "++ @@ :: git switch -c release/4.7",
+    "second": "++ @@ :: git fetch --prune --tags origin",
+    "failed": "!! @@ :: git push origin v4.7.0 => rejected (already exists)",
+    "follow": "++ @@ :: git ls-remote --tags origin 'v4.7*'"
+  },
+  {
+    "id": "handoff12",
+    "names": ["Oda Hjelvik", "Jakob Renslo", "Anja Vinterdal"],
+    "anchor": "Public calendar / @@ is on duty for the newcomer walkthrough.",
+    "first": "time=08:10 level=INFO msg=\"paused compaction\" stream=orders actor=\"@@\"",
+    "second": "time=08:12 level=INFO actor=\"@@\" msg=\"added broker\" rack=west",
+    "failed": "time=08:16 level=ERROR msg=\"partition reassignment timed out\" actor=\"@@\"",
+    "follow": "time=08:20 level=INFO msg=\"requested lag report\" actor=\"@@\" scope=cluster"
+  },
+  {
+    "id": "handoff13",
+    "names": ["Luz Valdeira", "Biel Orvantes", "Maia Beltriz"],
+    "anchor": "Turnos públicos: @@ se encarga del taller de redes.",
+    "first": "En la guardia, @@ bajó el límite de memoria del proceso de indexación.",
+    "second": "Luego @@ movió la cola de importaciones a otro nodo.",
+    "failed": "A @@ le falló el reinicio del servicio por falta de memoria.",
+    "follow": "Quedamos en que @@ revisaría los eventos del cgroup."
+  },
+  {
+    "id": "handoff14",
+    "names": ["Tari Omelun", "Ravi Chavrik", "Selin Dovran"],
+    "anchor": "Published meeting agenda: @@ will take notes at the kernel meetup.",
+    "first": "| 21:15 | @@ | rotate staging cert | done |",
+    "second": "| 21:19 | @@ | refresh CA bundle on build nodes | done |",
+    "failed": "| 21:23 | @@ | smoke test artifact upload | FAIL: unknown authority |",
+    "follow": "| 21:27 | @@ | inspect chain served by proxy | in progress |"
+  },
+  {
+    "id": "handoff15",
+    "names": ["Bryn Kelthorn", "Ada Fenwicke", "Joel Penderly"],
+    "anchor": "Community duty (public): call for papers inbox, Tue, @@",
+    "first": "From the bridge: @@ put /var/lib/build on a separate LV.",
+    "second": "Also heard that @@ added a 10G swapfile.",
+    "failed": "Reboot via the out-of-band panel failed for @@; still stuck at initramfs.",
+    "follow": "Serial console open now, @@ is checking the UUIDs in fstab."
+  },
+  {
+    "id": "handoff16",
+    "names": ["Kaja Želvik", "Petr Lovarek", "Hana Křivena"],
+    "anchor": "OPEN ROSTER >> @@ >> maintain the conference status page",
+    "first": "AUDIT[cache] SET max_size=30G (operator @@)",
+    "second": "AUDIT[cache] PURGE prefix=obj/debug/ (operator @@)",
+    "failed": "AUDIT[cache] REPACK aborted: ENOSPC (operator @@)",
+    "follow": "AUDIT[cache] STATS include_stale=1 (operator @@)"
+  },
+  {
+    "id": "handoff17",
+    "names": ["Ines Ferrado", "Caio Velmar", "Elis Bravelo"],
+    "anchor": "Public duty sheet lists @@ for the Friday browser test clinic.",
+    "first": "run 193 / disabled flaky test quarantine / triggered by @@",
+    "second": "run 194 / switched suite to 8 shards / triggered by @@",
+    "failed": "run 195 / FAIL merging junit reports: unexpected EOF / triggered by @@",
+    "follow": "run 196 / collect raw shard output / triggered by @@"
+  },
+  {
+    "id": "handoff18",
+    "names": ["Miro Lenčar", "Aila Sorvinen", "Leif Kroval"],
+    "anchor": "Public task board: @@ to host the data tooling roundtable.",
+    "first": "Mar  8 03:01:14 edge-2 netctl[802]: @@ applied policy table 110",
+    "second": "Mar  8 03:01:59 edge-2 netctl[823]: @@ set mtu 1400 dev tun4",
+    "failed": "Mar  8 03:02:06 edge-2 netctl[831]: route add by @@ failed: File exists",
+    "follow": "Mar  8 03:02:44 edge-2 netctl[845]: requested by @@: ip rule show"
+  },
+  {
+    "id": "handoff19",
+    "names": ["Meera Keshvan", "Tali Nereth", "Kian Dooran"],
+    "anchor": "Published support calendar: @@ handles questions on the sample apps today.",
+    "first": "Change #511 (owner: @@) moved the binary builds to a newer SDK.",
+    "second": "Change #512 (owner: @@) turned on stripping for release archives.",
+    "failed": "The symbol upload from @@ failed with a build ID mismatch.",
+    "follow": "Attached by @@: readelf output for the binary in the final tarball."
+  },
+  {
+    "id": "handoff20",
+    "names": ["Greta Willroth", "Jens Krambeck", "Leni Waldnerz"],
+    "anchor": "Öffentlicher Dienstplan: @@ übernimmt die Sprechstunde für das Wiki.",
+    "first": "09:22 @@ hat den Sicherungsjob angehalten.",
+    "second": "09:25 @@ hat den alten Snapshot freigegeben.",
+    "failed": "09:29 Der Wiederherstellungsversuch von @@ ist fehlgeschlagen (Volume belegt).",
+    "follow": "09:31 @@ prüft die offenen Dateideskriptoren."
+  },
+  {
+    "id": "handoff21",
+    "names": ["Neve Carmot", "Emil Vossler", "Sara Drevik"],
+    "anchor": "Public events // floor duty at the hardware lab // @@",
+    "first": "- {actor: '@@', action: drain, pool: gpu-small}",
+    "second": "- {action: load_module, name: vfio_pci, actor: '@@'}",
+    "failed": "- {action: start_vm, actor: '@@', error: 'IOMMU group is not viable'}",
+    "follow": "- {actor: '@@', action: list_devices, group: 18}"
+  },
+  {
+    "id": "handoff22",
+    "names": ["Noor Harvani", "Amal Zinour", "Ilya Morvek"],
+    "anchor": "Public on-call board: @@ takes the bug bash help desk after lunch.",
+    "first": "fyi @@ cut over the queue consumers to the green stack",
+    "second": "and @@ dropped prefetch from 100 to 10",
+    "failed": "bad news from @@, replay attempt failed at offset 731 again",
+    "follow": "@@ is grabbing the dead letter count before we touch anything else"
+  },
+  {
+    "id": "handoff23",
+    "names": ["Rosa Vercalli", "Nico Falveri", "Elia Ortani"],
+    "anchor": "Public schedule // @@ will review submissions for the plugin showcase.",
+    "first": "release-bot> @@ approved the stable channel promotion",
+    "second": "release-bot> rollout ceiling set to 5% by @@",
+    "failed": "release-bot> @@: failed to update channel index (precondition failed)",
+    "follow": "release-bot> current index revision requested by @@"
+  },
+  {
+    "id": "handoff24",
+    "names": ["Yara Nembel", "Timo Vardell", "Ena Sildor"],
+    "anchor": "Published rota: @@ to watch the community chat during the livestream.",
+    "first": "INC-380 [comment] @@: masked the timer so it won't run twice",
+    "second": "INC-380 [comment] @@: fixed the working directory in the unit override",
+    "failed": "INC-380 [comment] @@: my manual start failed with status=203/EXEC",
+    "follow": "INC-380 [comment] @@: checking for noexec on the tools mount"
+  }
+]

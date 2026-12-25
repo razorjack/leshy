@@ -1,0 +1,218 @@
+[
+  {
+    "id": "multilingual01",
+    "names": ["Leonia Marzewska", "Matylda Wołenna", "Kalina Rudlińska"],
+    "anchor": "Dyżury publiczne | sobota 08–16 | serwis tablic przystankowych | inż. @@",
+    "first": "[kasa/test] otwarcie zmiany przez @@, szuflada=2, stan=OK",
+    "second": "[kasa/test] @@ wczytuje nowy szablon paragonu (format 58 mm)",
+    "failed": "[kasa/test] operator=@@ | wydruk próbny przerwany, brak odpowiedzi portu",
+    "follow": "[kasa/test] notatka (@@): po minucie w kolejce nadal 1 element"
+  },
+  {
+    "id": "multilingual02",
+    "names": ["森波 詩織", "雪庭 結衣", "星倉 真帆"],
+    "anchor": "公開当番表 / 地震計の保守 / 担当技師：@@ / 夜間",
+    "first": "校正アプリ＞@@ さんが縦書きモードに切替",
+    "second": "校正アプリ＞禁則処理の辞書を更新しました（実行者：@@）",
+    "failed": "プレビュー生成に失敗［操作：@@］「行頭の位置が不正です」",
+    "follow": "@@ さんの追記：二段組でも同じ表示。"
+  },
+  {
+    "id": "multilingual03",
+    "names": ["نور السندري", "ريم الزاهقي", "هدى البرمقي"],
+    "anchor": "جدول المناوبات العام | هندسة شبكات الري | مناوبة الظهر: @@",
+    "first": "شاشة التذاكر: تحميل حزمة الخطوط العربية، بواسطة @@",
+    "second": "تغيير لغة العرض إلى العربية | منفذ العملية: @@ | OK",
+    "failed": "فشلت معاينة التذكرة. المشغل: @@ (layout overflow)",
+    "follow": "تعليق @@: رقم المقعد يظهر مرتين في الزاوية."
+  },
+  {
+    "id": "multilingual04",
+    "names": ["Gaëlle Varnelot", "Maëlys Corbeval", "Inès Tressandier"],
+    "anchor": "Astreinte publique des ingénieurs du dépôt vélo, lundi soir : @@.",
+    "first": "essai dictée – micro intégré sélectionné par @@ ; gain auto",
+    "second": "essai dictée – @@ charge le lexique fr-CA (312 entrées)",
+    "failed": "export des sous-titres refusé pour « @@ » : horodatage négatif à la ligne 3",
+    "follow": "retour de @@ : décalage visible dès le premier mot, env. 200 ms"
+  },
+  {
+    "id": "multilingual05",
+    "names": ["ნია მთირიძე", "თეა ცისკრელი", "ლიკა თოვლაძე"],
+    "anchor": "საჯარო მორიგეობა • ხიდის სენსორები • ინჟინერი @@ • 09:00",
+    "first": "map-editor / ფენის დამატება / ავტორი: @@ / ტიპი: გზა",
+    "second": "map-editor / @@ / მასშტაბი შეიცვალა 1:5000",
+    "failed": "ფილის შენახვა ვერ მოხერხდა (მომხმარებელი: @@) ERR_BAD_BOUNDS",
+    "follow": "შენიშვნა [@@]: რუკის მარჯვენა მხარე ცარიელია"
+  },
+  {
+    "id": "multilingual06",
+    "names": ["Tú Uyểnlâm", "Khánh Vânsơn", "Diệp Trúcgiang"],
+    "anchor": "Lịch trực công khai trạm quan trắc: kỹ sư @@, ca sáng thứ ba",
+    "first": "Bếp thử • @@ đã bật chế độ bán theo cân",
+    "second": "Bếp thử • nạp bảng giá cuối tuần | thực hiện bởi @@",
+    "failed": "Không tính được tổng giỏ hàng [người thao tác=@@] decimal separator mismatch",
+    "follow": "@@ ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký."
+  },
+  {
+    "id": "multilingual07",
+    "names": ["Göksu Çamveren", "Ilgın Özbulutlu", "Çağıl Gökduru"],
+    "anchor": "Halka açık nöbet çizelgesi • tünel aydınlatma mühendisi @@ • cuma",
+    "first": "i18n-test | kullanıcı '@@' | dizin oluşturuldu: Işık",
+    "second": "i18n-test | arama dili tr-TR olarak değiştirildi | kullanıcı '@@'",
+    "failed": "WARN arama sonuçları alınamadı (işlemi başlatan: @@) key collision",
+    "follow": "Hata kaydı / @@ / küçük harfle de sonuç yok"
+  },
+  {
+    "id": "multilingual08",
+    "names": ["Ingdao Saengwareekul", "Pimjai Mektiwakorn", "Kanda Lomchanwan"],
+    "anchor": "ตารางเวรสาธารณะ | วิศวกรดูแลระบบสูบน้ำ: @@ | รอบเช้า",
+    "first": "ทดสอบจองห้อง: @@ เลือกปฏิทิน พ.ศ.",
+    "second": "ทดสอบจองห้อง: เพิ่มช่วงเวลาว่าง 13:30-14:00 โดย @@",
+    "failed": "บันทึกการจองไม่สำเร็จ ผู้ใช้=@@ [year out of range]",
+    "follow": "บันทึกจาก @@ : วันที่บนหน้าจอยังถูกต้อง"
+  },
+  {
+    "id": "multilingual09",
+    "names": ["Ирина Лесогорцева", "Алина Ветровицкая", "Дарья Ручейникова"],
+    "anchor": "Открытый график дежурств / инженер радиорелейной линии @@ / смена № 4",
+    "first": "аудиогид :: импорт главы «Введение» завершён :: автор действия @@",
+    "second": "аудиогид :: @@ / скорость воспроизведения теперь 0,75",
+    "failed": "ERR переход к следующему фрагменту не выполнен, оператор «@@», индекс -1",
+    "follow": "Дополнение (подпись: @@) – таймер при этом идёт."
+  },
+  {
+    "id": "multilingual10",
+    "names": ["강 해온", "문 새롬", "류 별하"],
+    "anchor": "공개 당직표 | 승강기 점검 엔지니어 @@ | 야간",
+    "first": "사진 인화기 > 용지 크기 변경 (4x6) / 작업자 @@",
+    "second": "사진 인화기 > @@ 님이 테두리 없는 인쇄를 선택했습니다.",
+    "failed": "인화 요청 실패: 잘못된 여백 값 [작업자=@@]",
+    "follow": "추가 메모(@@): 미리보기에는 흰 줄이 보임"
+  },
+  {
+    "id": "multilingual11",
+    "names": ["Zselyke Ködvári", "Boglárka Rétszegi", "Emőke Tóberki"],
+    "anchor": "Nyilvános ügyeleti lista | hálózati mérnök: @@ | kedd, éjszaka",
+    "first": "próba / címkenyomtató: @@ betöltötte a rövid cikkszámokat",
+    "second": "próba / címkenyomtató: karakterkészlet váltása latin2-re, kezelő=@@",
+    "failed": "A vonalkód előállítása sikertelen. Kezelő: @@. Ok: túl hosszú adat.",
+    "follow": "@@ megjegyzése: az előnézetben két üres hely van a kód végén."
+  },
+  {
+    "id": "multilingual12",
+    "names": ["Himani Neelvan", "Kavya Dhoopkar", "Meera Saritwal"],
+    "anchor": "सार्वजनिक ड्यूटी सूची / सौर संयंत्र / पाली अभियंता @@ / सुबह",
+    "first": "परीक्षा ऐप | @@ ने हिंदी प्रश्नपत्र खोला | build 73",
+    "second": "परीक्षा ऐप | अंक दिखाने का विकल्प चालू | ऑपरेटर: @@",
+    "failed": "उत्तर जमा नहीं हुआ (प्रयासकर्ता: @@) validation: invalid digit",
+    "follow": "@@ की टिप्पणी: स्क्रीन पर ५ दिखता है, लॉग में खाली जगह है।"
+  },
+  {
+    "id": "multilingual13",
+    "names": ["Elói Brumarel", "Cauê Fonteluz", "Ítalo Serrovale"],
+    "anchor": "Escala pública de manutenção do cais | engenheiro de plantão @@ | domingo",
+    "first": "depuração da balança: tara manual aplicada por @@ (0,15 kg)",
+    "second": "depuração da balança: @@ ativou a leitura contínua via USB",
+    "failed": "falha ao gravar pesagem; operador=@@; campo peso veio como texto",
+    "follow": "obs. de @@ no chamado: o visor fica piscando depois do aviso"
+  },
+  {
+    "id": "multilingual14",
+    "names": ["Δάφνη Λιθοπούλου", "Ηρώ Θαλασσινούδη", "Μυρτώ Ροδοβίτη"],
+    "anchor": "Δημόσιος πίνακας βαρδιών | μηχανικός σταθμού ανέμου @@ | πρωί",
+    "first": "δοκιμή ξεναγού: επιλογή ελληνικής φωνής από χρήστη @@",
+    "second": "δοκιμή ξεναγού: @@ / λήψη πακέτου εκτός σύνδεσης / ολοκληρώθηκε",
+    "failed": "Αποτυχία εκκίνησης διαδρομής (χειριστής @@) : missing locale",
+    "follow": "Σχόλιο [@@] Το μενού ανοίγει κανονικά μετά το σφάλμα."
+  },
+  {
+    "id": "multilingual15",
+    "names": ["יערה גבעוניור", "שירה נחלרום", "נוגה אורגלעד"],
+    "anchor": "לוח תורנויות פומבי | הנדסת תאורת רחוב | @@ | משמרת ערב",
+    "first": "עורך טפסים / שינוי כיוון הפסקה לימין / בוצע על ידי @@",
+    "second": "עורך טפסים / הוספת שדה מספרי / משתמש: @@",
+    "failed": "שמירת הטופס נכשלה | משתמש=@@ | invalid cursor offset",
+    "follow": "הערה של @@: הסמן קופץ לתחילת השורה אחרי הקלדה"
+  },
+  {
+    "id": "multilingual16",
+    "names": ["楠 音岑", "原 芷溪", "林 雨澄"],
+    "anchor": "供水工程师公开值班表：@@（周三中班）",
+    "first": "〔仓库手持机〕操作人@@，已切换至离线盘点。",
+    "second": "〔仓库手持机〕本地货架清单下载完成，共42条；执行人：@@",
+    "failed": "扫码入库失败：批次字段为空。操作员【@@】",
+    "follow": "@@补充：重新打开页面后，数量多了一件。"
+  },
+  {
+    "id": "multilingual17",
+    "names": ["Sólveig Kveldsdóttir", "Yrsa Mánaberg", "Ásdís Fannarlind"],
+    "anchor": "Opin vaktaskrá • verkfræðingur á vakt við jarðhitastöð: @@ • laugardagur",
+    "first": "prófun á orðabók | @@ | nýtt orðasafn lesið inn",
+    "second": "prófun á orðabók | röðun eftir íslenska stafrófinu virk | notandi @@",
+    "failed": "Leit mistókst hjá notanda með auðkennið „@@“ [index out of range]",
+    "follow": "Athugasemd (skráð af: @@) síðasta orðið vantar á listann"
+  },
+  {
+    "id": "multilingual18",
+    "names": ["Mariona Solcivera", "Núria Brucamunt", "Aina Vallroquer"],
+    "anchor": "Torns públics del funicular | enginyera de guàrdia @@ | migdia",
+    "first": "reserves de pista >>> @@ obre el calendari setmanal",
+    "second": "reserves de pista >>> afegida excepció de festiu per @@",
+    "failed": "No s'ha pogut duplicar la franja. Operador: @@ (conflicte a les 00.00)",
+    "follow": "@@ diu al tiquet que el problema es repeteix cada dilluns."
+  },
+  {
+    "id": "multilingual19",
+    "names": ["Wema Mwangito", "Neema Kilimara", "Tumaini Nderuvo"],
+    "anchor": "Ratiba ya umma ya zamu za wahandisi wa bandari: @@, usiku",
+    "first": "Kituo cha mauzo | @@ amefungua orodha ya bidhaa za majaribio",
+    "second": "Kituo cha mauzo | sarafu imebadilishwa kuwa TZS na @@",
+    "failed": "Malipo yameshindwa, mhudumu: @@ / amount cannot be rounded",
+    "follow": "Maoni ya @@: jumla ilionekana sawa kabla ya kubonyeza kitufe."
+  },
+  {
+    "id": "multilingual20",
+    "names": ["Eetu Kuusivirta", "Lumi Tuulenketo", "Aava Kaislarinne"],
+    "anchor": "Julkinen päivystyslista / jääradan kylmätekniikka / insinööri @@ / ma",
+    "first": "lajittelija[sim]: käyttäjä @@ käynnisti kuljetinhihnan",
+    "second": "lajittelija[sim]: uusi viivakoodiprofiili käytössä (muokkaaja @@)",
+    "failed": "lajittelija[sim]: paketin ohjaus epäonnistui | käyttäjä @@ | kohde puuttuu",
+    "follow": "Lisätieto, kirjaaja @@: keltainen valo jäi päälle."
+  },
+  {
+    "id": "multilingual21",
+    "names": ["Róisín Ceobhrán", "Niamh Glasruan", "Fiadh Carraigín"],
+    "anchor": "Róta poiblí na n-innealtóirí • soilse an chuain • @@ • Déardaoin",
+    "first": "ga_IE | @@ enabled dual-language captions on the demo stream",
+    "second": "ga_IE | comhad fuaime nua uaslódáilte ag @@",
+    "failed": "playback test failed for @@ [rian fuaime ar iarraidh]",
+    "follow": "Ó @@ sa ticéad: both tracks show up again after a refresh."
+  },
+  {
+    "id": "multilingual22",
+    "names": ["Անի Սարալուսյան", "Մարի Ձորասարյան", "Նարե Վարդամշյան"],
+    "anchor": "Հանրային հերթացուցակ | ջրամբարի հերթապահ ինժեներ՝ @@ | երեկո",
+    "first": "Գրադարան / @@ / նոր բաժին է բացվել",
+    "second": "Գրադարան / գրքերի ցանկը ներմուծված է / կատարող՝ @@",
+    "failed": "Քարտի ստեղծումը ձախողվեց (օպերատոր՝ @@) duplicate key",
+    "follow": "Նշում [@@]՝ երկրորդ էջում նույն վերնագիրը կա երկու անգամ։"
+  },
+  {
+    "id": "multilingual23",
+    "names": ["Răzvan Cernoveanu", "Doinița Mărgelaru", "Sorin Pădurilă"],
+    "anchor": "Grafic public de permanență, inginer de serviciu la releu: @@, joi",
+    "first": "diag bord tramvai > @@ a selectat traseul de probă",
+    "second": "diag bord tramvai > pachet de anunțuri instalat de @@ [ro]",
+    "failed": "diag bord tramvai > simularea opririi a eșuat | operator @@ | stop index null",
+    "follow": "completare (@@): pe afișaj scrie încă «următoarea stație»"
+  },
+  {
+    "id": "multilingual24",
+    "names": ["Mila Zilverbroek", "Ties Duinakker", "Fenne Maanveen"],
+    "anchor": "Openbaar dienstrooster waterkering | ingenieur @@ | nachtploeg",
+    "first": "proefrit // @@ heeft de fietscomputer gekoppeld via Bluetooth",
+    "second": "proefrit // eenheden op km/u gezet door @@",
+    "failed": "proefrit // rit opslaan mislukt voor @@, afstand buiten bereik (NaN)",
+    "follow": "aanvulling van @@ op de melding: grafiek stopt na precies één minuut"
+  }
+]

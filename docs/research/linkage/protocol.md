@@ -93,3 +93,33 @@ corrections change the practical trade-off. Keep evidence about edits
 to public program wording separate from evidence about equal fakes.
 A successful synthetic observer does not establish human behavior,
 real-world frequency or an ability to identify arbitrary people.
+
+## Implementation decisions before opening reserved inputs
+
+Three isolated authors each supply 24 layouts following the same slot
+contract. Only the separate development layout has been run so far.
+Case normalization uses JavaScript NFC, trim and lowercase. A line
+with altered prefix or suffix makes its slot unavailable. A missing
+line invalidates that document. A mask is always uninformative.
+Each layout supplies two operators and one unrelated roster decoy.
+Compare the same failure against a known roster match, its byte-identical
+namesake alternative and a decoy. When comparing a surname to a full
+name take the last token of the displayed full name only. The shared
+surname control gives both operators X's surname. The twins control
+gives both X's entire name. The latter two can make the answer
+unknowable. Do not credit an oracle with inferring the hidden owner.
+
+Use exactly the same B salt in all three worker comparisons. Change
+only A for incident scope, then only C for document scope. Treat
+layouts as separate worlds. Deduplicate identical worker requests
+within each family and salt. Score the eight crossings in order,
+action order outermost, failure owner next, reply owner innermost.
+Report primary results for salt 0 and sensitivity across 0 through 7.
+Retain all variants for utility. A–B link counts have four distinct
+order/failure opportunities per layout because C is irrelevant.
+For matched coverage require both A alternatives and the failed field
+for the roster comparison, both actions and the relevant query for
+utility, and the two references for the bridge. Record literal
+equality of extracted fields separately. This does not test substrings
+inside fakes. Archive every cell, keeping the first full example
+per family for inspection.
