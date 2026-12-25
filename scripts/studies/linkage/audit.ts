@@ -53,7 +53,16 @@ for (const family of families) {
         isolated: edit?.fake === predicted,
       };
     };
-    const stats = { family, salt: i, links: 0, isolated: 0, bothPerson: 0, complete: 0, wrong: 0 };
+    const stats = {
+      family,
+      salt: i,
+      links: 0,
+      isolated: 0,
+      bothPerson: 0,
+      bothPersonAndIsolated: 0,
+      complete: 0,
+      wrong: 0,
+    };
     for (const layout of layouts)
       for (const row of trials(layout)) {
         if (row.format !== "surname") continue;
@@ -63,8 +72,11 @@ for (const family of families) {
         const correct = row.fail === row.reply;
         if (correct) {
           stats.links++;
-          stats.isolated += Number(b.isolated && c.isolated);
-          stats.bothPerson += Number(b.type === "person" && c.type === "person");
+          const isolated = b.isolated && c.isolated;
+          const bothPerson = b.type === "person" && c.type === "person";
+          stats.isolated += Number(isolated);
+          stats.bothPerson += Number(bothPerson);
+          stats.bothPersonAndIsolated += Number(isolated && bothPerson);
           stats.complete += Number(b.covered && c.covered && b.readable && c.readable);
         } else stats.wrong++;
         const kind = family + ":" + correct;

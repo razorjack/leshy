@@ -106,9 +106,22 @@ records. The same counts held for all salts. With full names this
 stricter filter yielded 295 correct action answers out of 300, on
 a different subset of 43 layouts.
 
-In [a follow-up audit](audit.json), 102 of the 105 correct links
-under every salt had exact person edits on both short forms and
-matched the fake produced by generating a one-word person separately.
+After review we matched the full and short versions by layout, order
+and owners on salt 0. Both versions passed the four-slot filter on
+**240 questions from 36 layouts**. The reader answered 237 correctly
+with full names and abstained on all 240 with short references. On
+the 119 questions where the failing operator wrote the reply, it
+linked the two mentions 115 times with full names and 80 times with
+short references. Recognizing a repeat can still leave the action
+unknown. Changing the spelling also changes the worker input.
+
+The archive at `069a401` reported two counts of 102 among 105 correct
+links. Those totals alone allow an overlap of 99 to 102. We replayed
+the [audit](../../../scripts/studies/linkage/audit.ts) on the original
+captures and counted [both conditions together](audit.json) on each
+link. On every salt the same 102 links within that salt had exact
+person edits on both short forms and matched the fake produced by
+generating a one-word person separately.
 The [person generator](../../../src/core/generate/generators.ts)
 uses a given name in that case. The result is consistent with repeated
 one-word assignment. Output equality cannot prove what the resolver

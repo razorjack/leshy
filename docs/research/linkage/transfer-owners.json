@@ -1,0 +1,18 @@
+{
+  "salt": "linkage-25-dec-2/transfer",
+  "group": 21,
+  "ids": [28, 23, 14],
+  "names": ["Yost", "Osei", "Hahn"],
+  "isolated": ["Ora", "Ora", "Nichole"],
+  "capture": "72676b57cefb36c6c28b09001af8eaf5ba4b232686b62c4ec4c773ee91e79530",
+  "forward": ["Milton", "Ora", "Nichole"],
+  "reverse": ["Ora", "Nichole", "Dawson"],
+  "together": ["Ora", "Nichole", "Dawson"],
+  "withoutFirst": ["Ora", "Nichole"],
+  "withoutSecond": ["Ora", "Nichole"],
+  "skipFirst": ["Ora", "Ora", "Nichole"],
+  "skipSecond": ["Ora", "Nichole", "Nichole"],
+  "addFirst": ["Nichole", "Dawson"],
+  "addSecond": ["Dawson"],
+  "placebo": ["Ora", "Nichole"]
+}

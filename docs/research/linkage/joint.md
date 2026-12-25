@@ -40,6 +40,14 @@ indices 98 and 119, together in groups 10, 26 and 50. The 273
 observations are repeated consequences of that pair. Even without
 filtering the private queries for coverage the same 273 changed.
 
+We also required the readable private field itself to equal the shared
+display after normalization. The [offline check](../../../scripts/studies/linkage/verify.py)
+matches the [private fields](roster.csv) to the directory queries by
+layout and actor. This leaves 78 queries across 44 layouts, each
+repeated in three groups. Of the 234 abstentions, 117 became correct
+and 117 became wrong. All still come from Corven and Serrovale.
+The effect survives excluding matches elsewhere in the log.
+
 With the operator absent there were 1,626 wrong selections in 356,304
 covered decisions under all three presentations on salt 0. Other salts
 behaved differently. On salt 6 combining the directory added 519 wrong

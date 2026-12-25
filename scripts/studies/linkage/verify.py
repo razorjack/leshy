@@ -49,7 +49,31 @@ def compare(script, name, root, *args):
     print(file.relative_to(DATA), "matches regenerated CSV")
 
 
+def matched_spelling():
+    eligible = defaultdict(dict)
+    for r in rows("trials"):
+        if (r["source"], r["policy"], r["salt"]) != ("worker", "persistent", "0"):
+            continue
+        for i in range(8):
+            part = slice(6*i+2, 6*i+6)
+            if r["coverage"][part] == "1111" and r["lost"][part] == "0000":
+                eligible[r["layout"], i][r["format"]] = r["across"][i], r["bridge"][i]
+    pairs = {k: v for k, v in eligible.items() if "full" in v and "surname" in v}
+    same = [v for (_, i), v in pairs.items() if (i // 2) % 2 == i % 2]
+    assert len(pairs) == 240 and len({layout for layout, _ in pairs}) == 36 and len(same) == 119
+    assert sum(v["full"][0] == "c" for v in pairs.values()) == 237
+    assert all(v["surname"][0] == "-" for v in pairs.values())
+    assert [sum(v[key][1] == "1" for v in same) for key in ("full", "surname")] == [115, 80]
+    print("Matched spelling: 237 and 0 correct actions on the same 240 questions")
+
+
 def primary():
+    checks = read("audit")["checks"]
+    for salt in range(8):
+        group = [r for r in checks if r["salt"] == salt]
+        assert len(group) == 3 and sum(r["links"] for r in group) == 105
+        assert all(r["bothPersonAndIsolated"] == r["bothPerson"] == r["isolated"] for r in group)
+        assert sum(r["bothPersonAndIsolated"] for r in group) == 102
     outcomes = Counter()
     for r in rows("trials"):
         if r["source"] != "worker" or r["policy"] != "persistent" or r["format"] != "surname":
@@ -115,6 +139,40 @@ def order():
     print("Exact group counts verified, 1,090 reversals and 1,090 stable controls")
 
 
+def exact_directory():
+    from joint import directory, decide
+
+    def primary_short(name):
+        return (r for r in rows(name) if r["style"] == "last" and r["salt"] == "0")
+
+    pair = (98, 119)
+    cards = next(r for r in primary_short("roster") if r["policy"] == "persistent" and r["id"] == "cards")
+    displays = cards["displays"].split(".")
+    assert displays[98] == displays[119] != "-"
+    # Display IDs belong to each study. Join on layout and actor, never the ID.
+    exact = {(r["id"], i) for r in primary_short("roster") if r["policy"] == "query"
+             for i in pair if r["states"][i] in "1e" and r["displays"].split(".")[i] == displays[i]}
+    assert len(exact) == 78 and len({layout for layout, _ in exact}) == 44
+    queries = {r["id"]: r for r in primary_short("joint-queries")}
+    outcomes = Counter()
+    for r in primary_short("joint-cards"):
+        actors = list(map(int, r["actors"].split(".")))
+        if not set(pair).issubset(actors):
+            continue
+        labels = r["labels"].split(".")
+        separate, joined, reverse = [directory(actors, labels[i:i+32]) for i in range(0, 96, 32)]
+        for layout, actor in exact:
+            query = queries[layout]
+            assert query["states"][actor] in "1e"
+            matches = query["matches"].split(".")[actor].split("+")
+            assert set().union(*(separate.get(m, set()) for m in matches)) == set(pair)
+            choice = decide(joined, matches)
+            assert {choice, decide(reverse, matches)} == set(pair)
+            outcomes[choice == actor] += 1
+    assert outcomes == {True: 117, False: 117}
+    print("Exact private displays: one pair, 117 new correct and 117 new wrong choices")
+
+
 def directories():
     changes = Counter()
     for r in rows("joint-summary"):
@@ -132,17 +190,31 @@ def directories():
     assert len(outcomes) == 8 and all(o["eligible"] and o["indirect"] != o["control"] for o in outcomes)
     owners = read("owners")
     assert len(owners) == 4
-    for r in owners:
+    chain = read("transfer-owners")
+    receipt = read("transfer")[2]
+    assert (chain["salt"], chain["capture"]) == (receipt["salt"], receipt["outputs"])
+    assert chain["reverse"] == chain["together"] and chain["forward"][2] == chain["isolated"][2]
+    assert chain["withoutFirst"] == chain["withoutSecond"] == chain["placebo"]
+    for r in owners + [chain]:
         a, b, c = r["isolated"]
         d = r["together"][2]
         assert a == b and b != c and c != d
         assert r["together"] == [a, c, d] and r["skipFirst"] == [a, b, c]
         assert r["skipSecond"] == [a, c, c] and r["addFirst"] == [c, d]
         assert r["addSecond"] == [d] and r["placebo"] == [b, c]
-    print("Directory changes: +136 right, +137 wrong from one pair, four selected indirect changes")
+    print("Directory changes: +136 right, +137 wrong from one pair, four selected indirect changes plus one transfer case")
 
 
 def transfer():
+    def selected(row):
+        return (row["salt"], row["style"], row["group"]) == ("2", "last", "21")
+
+    labels = next(r["labels"].split(".") for r in rows("transfer-cards") if selected(r))
+    assert labels[28] == labels[23] != labels[14]
+    assert labels[14] == labels[32+14] == labels[64+23] != labels[64+14]
+    queries = [r for r in rows("transfer-queries") if selected(r)
+               and r["actor"] == "14" and r["format"] != "parsed"]
+    assert len(queries) == 5 and all(q["state"] == "e" and q["matches"] == labels[14] for q in queries)
     audit = read("transfer-audit")
     reserved = [r for r in audit if not r["others"]]
     assert len(audit) == 61 and len(reserved) == 7
@@ -254,10 +326,16 @@ def turnover():
                 and sum(other//32 == v//32 for other in ids) == 1}
 
     pairs, counts = defaultdict(set), defaultdict(Counter)
+    exact = Counter()
     stream = zip(rows("demo/rotations"), raw(""), raw("demo/"), strict=True)
     for r, a, b in stream:
         if r["style"] != "last" or any(q["state"] not in ("e", "1") for q in (a, b)):
             continue
+        if a["state"] == b["state"] == "e":
+            desktop, demo = calls(r, "desktop"), calls(r, "demo")
+            assert demo.items() <= desktop.items()
+            assert desktop.items() - demo.items() <= calls(r, "desktopContext").items()
+            exact.update(n=1, desktop=len(desktop), demo=len(demo))
         actor = 32 * int(r["group"]) + int(r["actor"])
         for side in ("desktop", "demo"):
             x, y = calls(r, side), calls(r, side+"Other")
@@ -265,6 +343,7 @@ def turnover():
                                 identical=len(x.items() & y.items()))
             for i, chosen in enumerate((x, y)):
                 pairs[side, i].update(tuple(sorted((actor, v))) for v in chosen.values())
+    assert exact == dict(n=12416, desktop=5245, demo=5241)
     assert counts["desktop"] == dict(n=29616, same=6557, other=6537, common=113, identical=5)
     assert counts["demo"] == dict(n=29616, same=12533, other=12504, common=210, identical=5)
     for side, expected in (("desktop", (2476, 4050, 25)), ("demo", (1744, 3433, 15))):
@@ -279,6 +358,8 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, "-B", str(HERE / "replay.py")], check=True)
     reversed_batches()
     primary()
+    matched_spelling()
+    exact_directory()
     collisions()
     order()
     directories()

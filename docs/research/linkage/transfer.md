@@ -68,6 +68,28 @@ reproduced the new display in either order. Substituting a control or
 keeping the other original restored the isolated display in every case.
 These are reduced rules replays, not additional desktop replications.
 
+### A third operator changes without sharing the original collision
+
+The review identified one more [chain](transfer-owners.json) in the
+new vocabulary. On salt 2 in group 21, Yost and Osei each became Ora
+when released alone. Hahn became Nichole. In the reversed directory
+Yost took Ora, Osei took Nichole and Hahn became Dawson. Hahn's
+separate queries still matched Nichole in all five raw formats.
+
+We reproduced the separate cards and both 32-card orders byte for
+byte against the Desktop captures using rules alone. Then we reduced
+the reversed order to Yost, Osei and Hahn. The three assignments held.
+Removing either of the first two names restored Nichole for Hahn.
+Reserving Ora before processing Osei and Hahn produced Nichole and
+Dawson. Reserving Nichole before processing Hahn alone produced Dawson.
+Suppressing Osei's reservation of Nichole let Hahn keep Nichole too.
+An unrelated reservation had no effect.
+
+This is a fifth selected case of the [generator mechanism](joint.md#testing-the-proposed-cause).
+We chose it after seeing the results. Only the original cards and
+directories were compared with worker captures. The interventions
+used the rules engine and cannot estimate frequency in real logs.
+
 ## A decoder changes what the reader can see
 
 For full names on salt 0 the raw reader correctly identified 780/1,024
@@ -103,4 +125,5 @@ node e2e/linkage.ts "$d" transfer
 node "$t/transfer-score.ts" "$d" "$out"
 python3 -B "$t/transfer.py" "$out" > "$out/transfer-summary.csv"
 node "$t/transfer-audit.ts" "$d" "$out"
+node "$t/transfer-owners.ts" "$d" "$out"
 ```

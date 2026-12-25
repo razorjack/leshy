@@ -90,10 +90,16 @@ cyclically. Count any change of selected actor, including abstentions.
 The zero in the full-name absent row depends on the salt and the
 directory. [Changing either](rotation.md) gave wrong answers too.
 Across eight salts, when both workers used exact person edits, every
-decision agreed across pipelines for all three directory presentations,
-with or without the actor. That comparison covers 23,720 full-name
+decision agreed across pipelines for all three presentations of the
+actor's directory and the next directory. That comparison covers 23,720 full-name
 and 12,416 short-form queries before varying the reader's directory.
 Agreement can include a shared mistake.
+
+Expanding the separate-card search to **all 31 absent directories**
+on those 12,416 short queries gave 5,245 wrong choices on Desktop and
+5,241 on the demo. All four extra Desktop choices survived a search
+of the context alone. Exact edits on the operator leave room for
+different evidence elsewhere in the output. See the [rotation data](rotations.csv).
 
 Joining the cards gave the demo both new right and new wrong answers
 on all eight salts, as it did [on Desktop](../transfer.md). On its own
@@ -107,7 +113,8 @@ changed with grouping.
 
 On 1,013 common covered full-name forms the raw reader found zero
 matches on either pipeline. It expected a space where the form used
-a plus sign. Reading the operator with `URLSearchParams` gave 278
+a plus sign. Parsing also restricted the search to one field, so the
+comparison changes two things. Reading the operator with `URLSearchParams` gave 278
 right on Desktop and 962 on the demo. Twelve were unique to Desktop
 and 696 to the demo. All 266 forms with exact person edits on both
 sides gave the right answer on both after decoding.

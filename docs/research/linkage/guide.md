@@ -1,7 +1,7 @@
 # Evidence guide for the fourth study
 
-Working notes, 25 December 2026. The proposed title is _When Consistency
-Becomes a Privacy Liability_. The research question is which
+Working notes, 25 December 2026. The proposed title is _When a Unique
+Pseudonym Points to the Wrong Operator_. The research question is which
 relationships a recipient can infer from a particular export, and
 whether they help the recipient answer the debugging question.
 
@@ -22,7 +22,16 @@ the first example, the same display refers to a different person after
 reordering. In the second, a repeated reference is easy to recognize
 but hard to attribute. Both can occur while every marked name is
 covered. Show the previous public release explicitly. Without it
-there is no reason to infer Wera from the display Braxton.
+there is no reason to infer Wera from the display Braxton. With only
+Wera's earlier card, the recipient can mistake Ines for Wera when
+Ines comes first. With both earlier cards, the recipient can see
+that either person could have been Braxton.
+
+Use the [matched spelling comparison](README.md#the-case-where-the-two-questions-diverge)
+for the debugging task. Keep the 240 questions fixed across spellings.
+Use the [exact private-field comparison](joint.md#pair-the-decisions-including-abstentions)
+to rule out an incidental match in the surrounding text. Count the
+one colliding pair separately from the 234 decisions it changed.
 
 The most useful causal result is the third person's name. Show the
 three singletons, both two-line deletions and the full triple. Then
@@ -54,6 +63,11 @@ redactor assigns names.
 
 ## What should remain secondary
 
+- The 358 in-pair questions with an eligible [outsider control](demo/outsiders.md)
+  are a subset of the 407 [reader questions](demo/readers.md).
+  The review found that weighting layouts equally reversed the
+  diagnostic reader's three-answer advantage on the demo by less
+  than a tenth of a percentage point. Treat that result as a near tie.
 - Hidden identity is not recoverable in the identical-input controls.
   Report these as limits. Do not count them as detection failures.
 - Changing only the roster salt leaves the incident's two documents
@@ -83,6 +97,7 @@ operator has to choose the boundary. Give the reader an unknown
 number of actions and allow the reply author to be absent. Include
 context alone, a visible group identifier and a linkable public
 follow-up. Make any study using people a separate decision. Keep all
-cases synthetic. Reconcile claims about prior work with the
-[literature register](../literature/README.md) and the independent
-review before making any novelty claim.
+cases synthetic. [Prior work](../literature/README.md) already documents
+spurious links from surrogate reuse. The narrower contribution here is
+the change from ambiguity to a wrong unique choice across exports,
+and the ability to reproduce or undo that change in the generator.

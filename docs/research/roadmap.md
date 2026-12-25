@@ -109,7 +109,7 @@ collateral replacements. Neither panel is blind.
 
 ## Queued experiments
 
-### Paper 4 candidate · When Consistency Becomes a Privacy Liability
+### Paper 4 candidate · When a Unique Pseudonym Points to the Wrong Operator
 
 The [December 25 evidence guide](linkage/guide.md) maps the claims
 and controls. The [ticket experiment](linkage/README.md) measured
@@ -135,20 +135,23 @@ repeated the ticket and directory tasks with another shipping pipeline.
 the same number of wrong short-form answers but almost never the same
 wrong choice on the same query.
 
-Next, prioritize review over more variations of the same fixtures.
+Next, draft one engineering article. The December 25 review and
+[additional generator controls](linkage/transfer.md#a-third-operator-changes-without-sharing-the-original-collision)
+support the mechanism. Leave the product default unchanged.
 
-1. Check the contribution against prior work on surrogate consistency,
-   cross-release linkage, mistaken attribution and task utility. Review
-   the study's sampling frames and the interpretation of the controls
-   before writing. Retain the null results for full-name grouping.
+1. Lead with the known earlier card, order reversal and mistaken
+   attribution. Distinguish the result from [prior work on surrogate
+   reuse](literature/README.md). Retain the null results for full-name
+   grouping. The remaining experiments concern generalization and policy.
 2. Test an independently specified debugging task with an unknown
    number of actors and a reader who does not know the field positions.
    Keep the third-author control. Vary field order independently
    of the actors so that a reader cannot succeed by matching labels.
    Include shared names, mixed spellings and unrelated public context.
    Freeze the reader and prompts before opening the cases.
-3. Before proposing a product change, let incident membership be
-   uncertain. Measure which links survive an accidental merge or split
+3. Before proposing a product change, have the sender choose which
+   records belong together under uncertainty. Measure debugging cost,
+   wrong choices and which links survive an accidental merge or split
    and a newly public reply. For Keep, test standalone words inside
    longer protected values, labels and encoded records. Compare actual
    displayed text after deletion and undo with a fresh paste.

@@ -4880,3 +4880,22 @@ answer points to, even when comparing two policies with similar totals.
 Record actor-level transitions and many absent controls. One adjacent
 group missed both the hyphenated-name example and the example where
 a replacement for `retry` supplied the apparent match.
+
+## December 25 · A third operator can inherit the cost of a collision
+
+Review of the new directory vocabulary identified a [three-person
+case](linkage/transfer.md#a-third-operator-changes-without-sharing-the-original-collision).
+Yost and Osei each became Ora in separate exports. When Yost took
+Ora first, Osei took Nichole, the name a recipient had seen for Hahn.
+Hahn became Dawson. Removing either earlier operator restored Nichole
+for Hahn. Reserving Nichole directly reproduced Dawson even with
+Hahn alone. The reduced rules replay matched the original Desktop
+cards and both directory orders. The intervention was selected after
+review and tests a mechanism, not a population rate.
+
+The [stricter directory check](linkage/joint.md) also retained 117 new
+correct and 117 new wrong choices on readable exact field matches.
+Those 234 choices share a single pair of names. Report distinct pairs,
+layouts and decisions separately. Run `python3 -B scripts/studies/linkage/verify.py`
+for the archived checks. The [reproduction steps](linkage/transfer.md#reproduction)
+include the generator intervention.

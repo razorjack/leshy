@@ -7,6 +7,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -16,6 +17,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -25,6 +27,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -34,6 +37,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -43,6 +47,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -52,6 +57,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -61,6 +67,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -70,6 +77,7 @@
       "links": 28,
       "isolated": 27,
       "bothPerson": 27,
+      "bothPersonAndIsolated": 27,
       "complete": 22,
       "wrong": 0
     },
@@ -79,6 +87,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 0
     },
@@ -88,6 +97,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 4
     },
@@ -97,6 +107,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 0
     },
@@ -106,6 +117,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 0
     },
@@ -115,6 +127,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 0
     },
@@ -124,6 +137,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 0
     },
@@ -133,6 +147,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 0
     },
@@ -142,6 +157,7 @@
       "links": 46,
       "isolated": 44,
       "bothPerson": 44,
+      "bothPersonAndIsolated": 44,
       "complete": 41,
       "wrong": 0
     },
@@ -151,6 +167,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     },
@@ -160,6 +177,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     },
@@ -169,6 +187,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     },
@@ -178,6 +197,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     },
@@ -187,6 +207,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     },
@@ -196,6 +217,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     },
@@ -205,6 +227,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     },
@@ -214,6 +237,7 @@
       "links": 31,
       "isolated": 31,
       "bothPerson": 31,
+      "bothPersonAndIsolated": 31,
       "complete": 25,
       "wrong": 0
     }

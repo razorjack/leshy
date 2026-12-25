@@ -36,6 +36,15 @@ The L identifiers, access notes and placement suggestions come from
 that review. They include previously listed works. Check the original
 sources before making any new claims based on this register.
 
+The [December 25 linkage review](linkage-sources.csv) provides 17
+records with review-local IDs. We checked S01, [Stubbs et al.,
+section 27.5.1, p. 728](https://groups.csail.mit.edu/medg/ftp/psz-papers/2015%20Stubbs.pdf#page=12).
+The authors discuss how a limited pool of replacements can introduce
+spurious co-references and ambiguity. The [directory experiment](../linkage/joint.md)
+asks what happens when a document resolves a collision locally while
+an earlier release still uses the shared name. The other entries and
+verification labels are supplied research leads.
+
 ## Can removing one harmless prediction expose a different identity?
 
 This is the most useful question to test first. Three mechanisms could
