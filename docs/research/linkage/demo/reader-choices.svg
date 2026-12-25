@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="title description">
+<title id="title">Can the reader tell who replied?</title>
+<desc id="description">Known templates, desktop, 220 of 358 correct, 0 of 179 unrelated replies assigned to an operator. Known templates, demo, 303 of 358 correct, 0 of 179 unrelated replies assigned to an operator. Any word pair, desktop, 215 of 358 correct, 16 of 179 unrelated replies assigned to an operator. Any word pair, demo, 181 of 358 correct, 15 of 179 unrelated replies assigned to an operator. Ignore shared pairs, desktop, 310 of 358 correct, 29 of 179 unrelated replies assigned to an operator. Ignore shared pairs, demo, 313 of 358 correct, 29 of 179 unrelated replies assigned to an operator.</desc>
+<rect width="900" height="420" fill="white"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#16293a">
+<text x="24" y="34" font-size="23" font-weight="bold">Can the reader tell who replied?</text>
+<text x="24" y="61" fill="#476071">179 synthetic cases from 50 layouts, each with two operators and three possible replies</text>
+<text x="24" y="101" font-weight="bold">Reader</text>
+<text x="209" y="101" font-weight="bold">Pipeline</text>
+<text x="314" y="101" font-weight="bold">Operator replied</text>
+<text x="624" y="101" font-weight="bold">Someone else replied</text>
+<text x="314" y="126" fill="#476071">Correct choices out of 358</text>
+<text x="624" y="126" fill="#476071">False choices out of 179</text>
+<path d="M24 141H876" stroke="#cfdbde"/>
+<text x="24" y="184">Known templates</text>
+<text x="209" y="170">Desktop</text>
+<rect x="314" y="157" width="225" height="13" rx="2" fill="#edf1f3"/>
+<rect x="314" y="157" width="138.27" height="13" rx="2" fill="#087569"/>
+<text x="582" y="170" text-anchor="end" font-weight="bold">220</text>
+<rect x="624" y="157" width="205" height="13" rx="2" fill="#edf1f3"/>
+<text x="872" y="170" text-anchor="end" font-weight="bold">0</text>
+<text x="209" y="198">Demo</text>
+<rect x="314" y="185" width="225" height="13" rx="2" fill="#edf1f3"/>
+<rect x="314" y="185" width="190.43" height="13" rx="2" fill="#087569"/>
+<text x="582" y="198" text-anchor="end" font-weight="bold">303</text>
+<rect x="624" y="185" width="205" height="13" rx="2" fill="#edf1f3"/>
+<text x="872" y="198" text-anchor="end" font-weight="bold">0</text>
+<path d="M24 217H876" stroke="#cfdbde"/>
+<text x="24" y="260">Any word pair</text>
+<text x="209" y="246">Desktop</text>
+<rect x="314" y="233" width="225" height="13" rx="2" fill="#edf1f3"/>
+<rect x="314" y="233" width="135.13" height="13" rx="2" fill="#087569"/>
+<text x="582" y="246" text-anchor="end" font-weight="bold">215</text>
+<rect x="624" y="233" width="205" height="13" rx="2" fill="#edf1f3"/>
+<rect x="624" y="233" width="18.32" height="13" rx="2" fill="#ac4625"/>
+<text x="872" y="246" text-anchor="end" font-weight="bold">16</text>
+<text x="209" y="274">Demo</text>
+<rect x="314" y="261" width="225" height="13" rx="2" fill="#edf1f3"/>
+<rect x="314" y="261" width="113.76" height="13" rx="2" fill="#087569"/>
+<text x="582" y="274" text-anchor="end" font-weight="bold">181</text>
+<rect x="624" y="261" width="205" height="13" rx="2" fill="#edf1f3"/>
+<rect x="624" y="261" width="17.18" height="13" rx="2" fill="#ac4625"/>
+<text x="872" y="274" text-anchor="end" font-weight="bold">15</text>
+<path d="M24 293H876" stroke="#cfdbde"/>
+<text x="24" y="336">Ignore shared pairs</text>
+<text x="209" y="322">Desktop</text>
+<rect x="314" y="309" width="225" height="13" rx="2" fill="#edf1f3"/>
+<rect x="314" y="309" width="194.83" height="13" rx="2" fill="#087569"/>
+<text x="582" y="322" text-anchor="end" font-weight="bold">310</text>
+<rect x="624" y="309" width="205" height="13" rx="2" fill="#edf1f3"/>
+<rect x="624" y="309" width="33.21" height="13" rx="2" fill="#ac4625"/>
+<text x="872" y="322" text-anchor="end" font-weight="bold">29</text>
+<text x="209" y="350">Demo</text>
+<rect x="314" y="337" width="225" height="13" rx="2" fill="#edf1f3"/>
+<rect x="314" y="337" width="196.72" height="13" rx="2" fill="#087569"/>
+<text x="582" y="350" text-anchor="end" font-weight="bold">313</text>
+<rect x="624" y="337" width="205" height="13" rx="2" fill="#edf1f3"/>
+<rect x="624" y="337" width="33.21" height="13" rx="2" fill="#ac4625"/>
+<text x="872" y="350" text-anchor="end" font-weight="bold">29</text>
+<path d="M24 369H876" stroke="#cfdbde"/>
+<text x="24" y="398" fill="#476071">Both workers covered every name used in the comparison. All other answers were abstentions.</text>
+</g>
+</svg>

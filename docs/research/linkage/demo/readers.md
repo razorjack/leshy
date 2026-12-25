@@ -54,6 +54,8 @@ After seeing these ties we changed **one** rule. Discard word pairs
 shared by both candidate lines before checking the reply. The third
 row is this post-hoc diagnostic. It resolved another 103 and 140
 queries respectively. We have no blind test of that reader.
+A [later control](outsiders.md) checks what it does when a third
+person replies to the same incident.
 
 ## Checks against incidental agreement
 

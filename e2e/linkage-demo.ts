@@ -6,19 +6,20 @@ import { verifyEdits } from "../scripts/edition2/application.ts";
 import { families, panel, requests, salts } from "../scripts/studies/linkage/panel.ts";
 import { transferBatch } from "../scripts/studies/linkage/transfer.ts";
 import { json } from "../scripts/studies/revision/tables.ts";
+import { outsiderBatch } from "../scripts/studies/linkage/outsiders.ts";
 import { withHost } from "./edition2-host.ts";
 import { scan } from "./edition2-scan.ts";
 import { grouped } from "./linkage-batches.ts";
 
-const [dir] = process.argv.slice(2);
-assert(dir);
+const [dir, mode] = process.argv.slice(2);
+assert(dir && (!mode || mode === "outsiders"));
 const version = JSON.parse(readFileSync("package.json", "utf8")).version;
 await withHost("demo", false, async (host) => {
-  for (const family of families) {
+  for (const family of mode ? [mode] : families) {
     for (const salt of salts) {
       const name = family + "-" + salt;
       const path = join(dir, name + ".json");
-      const batch = requests(panel(family), salt);
+      const batch = mode ? outsiderBatch(salt) : requests(panel(family), salt);
       const inputs = digest(batch);
       if (existsSync(path)) {
         const prior = JSON.parse(readFileSync(path, "utf8"));
@@ -39,6 +40,7 @@ await withHost("demo", false, async (host) => {
       console.log(name, batch.length);
     }
   }
+  if (mode) return;
   const groups = salts.map((salt) => ({
     name: "transfer-" + salt,
     rows: transferBatch(salt),

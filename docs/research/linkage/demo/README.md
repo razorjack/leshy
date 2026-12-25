@@ -2,7 +2,7 @@
 
 [Plan](../demo-plan.md) · [Paired counts](pipelines.csv) ·
 [Output comparisons](release-pairs.csv) · [Change of reader](readers.md) ·
-[Change of directory](rotation.md)
+[Change of directory](rotation.md) · [Unrelated replies](outsiders.md)
 
 Every one of 17,408 public releases was identical on Desktop and the
 local demo. Of the 81,920 private releases, 47,992 differed. Even when

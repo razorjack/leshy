@@ -1,0 +1,1957 @@
+[
+  {
+    "layout": "handoff01",
+    "style": "full",
+    "input": "deployctl[605]: actor='Tibor Dalmek' action=inspect target=registry/cache",
+    "desktop": {
+      "output": "deployctl[605]: actor='Demarcus Dach' action=inspect target=registry/cache",
+      "edits": [[23, 35, 23, 36]]
+    },
+    "demo": {
+      "output": "deployctl[605]: actor='Demarcus Dach' action=inspect target=registry/cache",
+      "edits": [[23, 35, 23, 36]]
+    }
+  },
+  {
+    "layout": "handoff01",
+    "style": "surname",
+    "input": "deployctl[605]: actor='Dalmek' action=inspect target=registry/cache",
+    "desktop": {
+      "output": "deployctl[605]: actor='Roy' action=inspect target=registry/cache",
+      "edits": [[23, 29, 23, 26]]
+    },
+    "demo": {
+      "output": "deployctl[605]: actor='Roy' action=inspect target=registry/cache",
+      "edits": [[23, 29, 23, 26]]
+    }
+  },
+  {
+    "layout": "handoff02",
+    "style": "full",
+    "input": "01:52 <Orin Salloway> dumping blocked tasks to the console now",
+    "desktop": {
+      "output": "01:52 <Dorris Schoen> dumping blocked tasks to the console now",
+      "edits": [[7, 20, 7, 20]]
+    },
+    "demo": {
+      "output": "01:52 <Orin Salloway> dumping blocked tasks to the console now",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff02",
+    "style": "surname",
+    "input": "01:52 <Salloway> dumping blocked tasks to the console now",
+    "desktop": {
+      "output": "01:52 <Salloway> dumping blocked tasks to the console now",
+      "edits": []
+    },
+    "demo": {
+      "output": "01:52 <Salloway> dumping blocked tasks to the console now",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff03",
+    "style": "full",
+    "input": "{\"by\":\"Rúna Feldal\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "desktop": {
+      "output": "{\"by\":\"Guillermo Gutmann-Dare\",\"op\":\"list\",\"kind\":\"Schamberger\",\"ns\":\"media\"}",
+      "edits": [
+        [7, 18, 7, 29],
+        [40, 59, 51, 62]
+      ]
+    },
+    "demo": {
+      "output": "{\"by\":\"Guillermo Gutmann-Dare\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+      "edits": [[7, 18, 7, 29]]
+    }
+  },
+  {
+    "layout": "handoff03",
+    "style": "surname",
+    "input": "{\"by\":\"Feldal\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+    "desktop": {
+      "output": "{\"by\":\"Swift\",\"op\":\"list\",\"kind\":\"Schamberger\",\"ns\":\"media\"}",
+      "edits": [
+        [7, 13, 7, 12],
+        [35, 54, 34, 45]
+      ]
+    },
+    "demo": {
+      "output": "{\"by\":\"Wendy\",\"op\":\"list\",\"kind\":\"PodDisruptionBudget\",\"ns\":\"media\"}",
+      "edits": [[7, 13, 7, 12]]
+    }
+  },
+  {
+    "layout": "handoff04",
+    "style": "full",
+    "input": "02:18 / Ola Borynek / porównanie odpowiedzi obu serwerów DNS",
+    "desktop": {
+      "output": "02:18 / Marian Auer / porównanie odpowiedzi obu serwerów Larson",
+      "edits": [
+        [8, 19, 8, 19],
+        [57, 60, 57, 63]
+      ]
+    },
+    "demo": {
+      "output": "02:18 / Marian Auer / porównanie odpowiedzi obu serwerów DNS",
+      "edits": [[8, 19, 8, 19]]
+    }
+  },
+  {
+    "layout": "handoff04",
+    "style": "surname",
+    "input": "02:18 / Borynek / porównanie odpowiedzi obu serwerów DNS",
+    "desktop": {
+      "output": "02:18 / 13850 E Center Street, Enid, FL 14665 / porównanie odpowiedzi obu serwerów Larson",
+      "edits": [
+        [8, 15, 8, 45],
+        [53, 56, 83, 89]
+      ]
+    },
+    "demo": {
+      "output": "02:18 / Gunnar / porównanie odpowiedzi obu serwerów DNS",
+      "edits": [[8, 15, 8, 14]]
+    }
+  },
+  {
+    "layout": "handoff05",
+    "style": "full",
+    "input": "audit,8841,show-required-labels,ok,\"Asha Vellard\"",
+    "desktop": {
+      "output": "audit,8841,show-required-labels,ok,\"Gisselle Wolf-Reinger\"",
+      "edits": [[36, 48, 36, 57]]
+    },
+    "demo": {
+      "output": "audit,8841,show-required-labels,ok,\"Gisselle Wolf-Reinger\"",
+      "edits": [[36, 48, 36, 57]]
+    }
+  },
+  {
+    "layout": "handoff05",
+    "style": "surname",
+    "input": "audit,8841,show-required-labels,ok,\"Vellard\"",
+    "desktop": {
+      "output": "audit,8841,show-required-labels,ok,\"Haley - Feest\"",
+      "edits": [[36, 43, 36, 49]]
+    },
+    "demo": {
+      "output": "audit,8841,show-required-labels,ok,\"Megan\"",
+      "edits": [[36, 43, 36, 41]]
+    }
+  },
+  {
+    "layout": "handoff06",
+    "style": "full",
+    "input": "- [ ] Sven Kaldrup to check how long the lock has been held",
+    "desktop": {
+      "output": "- [ ] Major Glover to check how long the lock has been held",
+      "edits": [[6, 18, 6, 18]]
+    },
+    "demo": {
+      "output": "- [ ] Sven Patty to check how long the lock has been held",
+      "edits": [[11, 18, 11, 16]]
+    }
+  },
+  {
+    "layout": "handoff06",
+    "style": "surname",
+    "input": "- [ ] Kaldrup to check how long the lock has been held",
+    "desktop": {
+      "output": "- [ ] Patty to check how long the lock has been held",
+      "edits": [[6, 13, 6, 11]]
+    },
+    "demo": {
+      "output": "- [ ] Patty to check how long the lock has been held",
+      "edits": [[6, 13, 6, 11]]
+    }
+  },
+  {
+    "layout": "handoff07",
+    "style": "full",
+    "input": "dbmaint: lock tree exported by Zoya Kirven for the incident ticket",
+    "desktop": {
+      "output": "dbmaint: lock tree exported by Randall Vandervort for the incident ticket",
+      "edits": [[31, 42, 31, 49]]
+    },
+    "demo": {
+      "output": "dbmaint: lock tree exported by Randall Vandervort for the incident ticket",
+      "edits": [[31, 42, 31, 49]]
+    }
+  },
+  {
+    "layout": "handoff07",
+    "style": "surname",
+    "input": "dbmaint: lock tree exported by Kirven for the incident ticket",
+    "desktop": {
+      "output": "dbmaint: lock tree exported by Jerry for the incident ticket",
+      "edits": [[31, 37, 31, 36]]
+    },
+    "demo": {
+      "output": "dbmaint: lock tree exported by Jerry for the incident ticket",
+      "edits": [[31, 37, 31, 36]]
+    }
+  },
+  {
+    "layout": "handoff08",
+    "style": "full",
+    "input": "14h15 – Luc Mornelle : capture des en-têtes sur le chemin direct",
+    "desktop": {
+      "output": "14h15 – Luc Mornelle : capture des en-têtes sur le 60116 The Crescent, Shaneton, IN 32872-6229",
+      "edits": [[51, 64, 51, 94]]
+    },
+    "demo": {
+      "output": "14h15 – Luc Mornelle : 4494 Stefanie Dam, Arden-Arcade, WI 59750-6521 sur le chemin direct",
+      "edits": [[23, 43, 23, 69]]
+    }
+  },
+  {
+    "layout": "handoff08",
+    "style": "surname",
+    "input": "14h15 – Mornelle : capture des en-têtes sur le chemin direct",
+    "desktop": {
+      "output": "14h15 – Mornelle : capture des en-têtes sur le 60116 The Crescent, Shaneton, IN 32872-6229",
+      "edits": [[47, 60, 47, 90]]
+    },
+    "demo": {
+      "output": "14h15 – Mornelle : 4494 Stefanie Dam, Arden-Arcade, WI 59750-6521 sur le chemin direct",
+      "edits": [[19, 39, 19, 65]]
+    }
+  },
+  {
+    "layout": "handoff09",
+    "style": "full",
+    "input": "<event verb=\"probe\" tool=\"blkid\"><operator>Ivo Trembeck</operator></event>",
+    "desktop": {
+      "output": "<event verb=\"probe\" tool=\"blkid\"><operator>Ellis Aufderhar</operator></event>",
+      "edits": [[43, 55, 43, 58]]
+    },
+    "demo": {
+      "output": "<event verb=\"probe\" tool=\"blkid\"><operator>Ellis Aufderhar</operator></event>",
+      "edits": [[43, 55, 43, 58]]
+    }
+  },
+  {
+    "layout": "handoff09",
+    "style": "surname",
+    "input": "<event verb=\"probe\" tool=\"blkid\"><operator>Trembeck</operator></event>",
+    "desktop": {
+      "output": "<event verb=\"probe\" tool=\"blkid\"><operator>Kemmer</operator></event>",
+      "edits": [[43, 51, 43, 49]]
+    },
+    "demo": {
+      "output": "<event verb=\"probe\" tool=\"blkid\"><operator>Kiara</operator></event>",
+      "edits": [[43, 51, 43, 48]]
+    }
+  },
+  {
+    "layout": "handoff10",
+    "style": "full",
+    "input": "A few minutes later Lina Castrel attached a diff against the last working config.",
+    "desktop": {
+      "output": "A few minutes later Sylvia Olson attached a diff against the last working config.",
+      "edits": [[20, 32, 20, 32]]
+    },
+    "demo": {
+      "output": "A few minutes later Sylvia Olson attached a diff against the last working config.",
+      "edits": [[20, 32, 20, 32]]
+    }
+  },
+  {
+    "layout": "handoff10",
+    "style": "surname",
+    "input": "A few minutes later Castrel attached a diff against the last working config.",
+    "desktop": {
+      "output": "A few minutes later Collin attached a diff against the last working config.",
+      "edits": [[20, 27, 20, 26]]
+    },
+    "demo": {
+      "output": "A few minutes later Collin attached a diff against the last working config.",
+      "edits": [[20, 27, 20, 26]]
+    }
+  },
+  {
+    "layout": "handoff11",
+    "style": "full",
+    "input": "++ Yan Torvick :: git ls-remote --tags origin 'v4.7*'",
+    "desktop": {
+      "output": "++ Yan Torvick :: git ls-remote --tags origin 'v4.7*'",
+      "edits": []
+    },
+    "demo": {
+      "output": "++ Yan Torvick :: git ls-remote --tags origin 'v4.7*'",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff11",
+    "style": "surname",
+    "input": "++ Torvick :: git ls-remote --tags origin 'v4.7*'",
+    "desktop": {
+      "output": "++ Torvick :: git ls-remote --tags origin 'v4.7*'",
+      "edits": []
+    },
+    "demo": {
+      "output": "++ Torvick :: git ls-remote --tags origin 'v4.7*'",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff12",
+    "style": "full",
+    "input": "time=08:20 level=INFO msg=\"requested lag report\" actor=\"Anja Vinterdal\" scope=cluster",
+    "desktop": {
+      "output": "time=08:20 level=INFO msg=\"requested lag report\" actor=\"Serena Hodkiewicz\" scope=cluster",
+      "edits": [[56, 70, 56, 73]]
+    },
+    "demo": {
+      "output": "time=08:20 level=INFO msg=\"requested lag report\" actor=\"Serena Hodkiewicz\" scope=cluster",
+      "edits": [[56, 70, 56, 73]]
+    }
+  },
+  {
+    "layout": "handoff12",
+    "style": "surname",
+    "input": "time=08:20 level=INFO msg=\"requested lag report\" actor=\"Vinterdal\" scope=cluster",
+    "desktop": {
+      "output": "time=08:20 level=INFO msg=\"requested lag report\" actor=\"Betsy\" scope=cluster",
+      "edits": [[56, 65, 56, 61]]
+    },
+    "demo": {
+      "output": "time=08:20 level=INFO msg=\"requested lag report\" actor=\"Betsy\" scope=cluster",
+      "edits": [[56, 65, 56, 61]]
+    }
+  },
+  {
+    "layout": "handoff13",
+    "style": "full",
+    "input": "Quedamos en que Maia Beltriz revisaría los eventos del cgroup.",
+    "desktop": {
+      "output": "Quedamos en que Queen Willms revisaría los eventos del cgroup.",
+      "edits": [[16, 28, 16, 28]]
+    },
+    "demo": {
+      "output": "Quedamos en que Queen Willms revisaría los eventos del cgroup.",
+      "edits": [[16, 28, 16, 28]]
+    }
+  },
+  {
+    "layout": "handoff13",
+    "style": "surname",
+    "input": "Quedamos en que Beltriz revisaría los eventos del cgroup.",
+    "desktop": {
+      "output": "Quedamos en que Leon revisaría los eventos del cgroup.",
+      "edits": [[16, 23, 16, 20]]
+    },
+    "demo": {
+      "output": "Quedamos en que Leon revisaría los eventos del cgroup.",
+      "edits": [[16, 23, 16, 20]]
+    }
+  },
+  {
+    "layout": "handoff14",
+    "style": "full",
+    "input": "| 21:27 | Selin Dovran | inspect chain served by proxy | in progress |",
+    "desktop": {
+      "output": "| 21:27 | Roosevelt Wintheiser | inspect chain served by o | in progress |",
+      "edits": [
+        [10, 22, 10, 30],
+        [49, 54, 57, 58]
+      ]
+    },
+    "demo": {
+      "output": "| 21:27 | Roosevelt Wintheiser | inspect chain served by proxy | in progress |",
+      "edits": [[10, 22, 10, 30]]
+    }
+  },
+  {
+    "layout": "handoff14",
+    "style": "surname",
+    "input": "| 21:27 | Dovran | inspect chain served by proxy | in progress |",
+    "desktop": {
+      "output": "| 21:27 | Thelma | inspect chain served by o | in progress |",
+      "edits": [
+        [10, 16, 10, 16],
+        [43, 48, 43, 44]
+      ]
+    },
+    "demo": {
+      "output": "| 21:27 | Thelma | inspect chain served by proxy | in progress |",
+      "edits": [[10, 16, 10, 16]]
+    }
+  },
+  {
+    "layout": "handoff15",
+    "style": "full",
+    "input": "Serial console open now, Joel Penderly is checking the UUIDs in fstab.",
+    "desktop": {
+      "output": "Serial console open now, Winston Mraz is checking the UUIDs in fstab.",
+      "edits": [[25, 38, 25, 37]]
+    },
+    "demo": {
+      "output": "Serial console open now, Winston Mraz is checking the UUIDs in fstab.",
+      "edits": [[25, 38, 25, 37]]
+    }
+  },
+  {
+    "layout": "handoff15",
+    "style": "surname",
+    "input": "Serial console open now, Penderly is checking the UUIDs in fstab.",
+    "desktop": {
+      "output": "Serial console open now, Lowell is checking the UUIDs in fstab.",
+      "edits": [[25, 33, 25, 31]]
+    },
+    "demo": {
+      "output": "Serial console open now, Penderly is checking the UUIDs in fstab.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff16",
+    "style": "full",
+    "input": "AUDIT[cache] STATS include_stale=1 (operator Hana Křivena)",
+    "desktop": {
+      "output": "AUDIT[cache] STATS include_stale=1 (operator Angie Satterfield)",
+      "edits": [[45, 57, 45, 62]]
+    },
+    "demo": {
+      "output": "AUDIT[cache] STATS include_stale=1 (operator Angie Satterfield)",
+      "edits": [[45, 57, 45, 62]]
+    }
+  },
+  {
+    "layout": "handoff16",
+    "style": "surname",
+    "input": "AUDIT[cache] STATS include_stale=1 (operator Křivena)",
+    "desktop": {
+      "output": "AUDIT[cache] STATS include_stale=1 (operator Miriam)",
+      "edits": [[45, 52, 45, 51]]
+    },
+    "demo": {
+      "output": "AUDIT[cache] STATS include_stale=1 (operator Miriam)",
+      "edits": [[45, 52, 45, 51]]
+    }
+  },
+  {
+    "layout": "handoff17",
+    "style": "full",
+    "input": "run 196 / collect raw shard output / triggered by Elis Bravelo",
+    "desktop": {
+      "output": "run 196 / collect raw shard output / triggered by Kent Hermiston",
+      "edits": [[50, 62, 50, 64]]
+    },
+    "demo": {
+      "output": "run 196 / collect raw shard output / triggered by Kent Hermiston",
+      "edits": [[50, 62, 50, 64]]
+    }
+  },
+  {
+    "layout": "handoff17",
+    "style": "surname",
+    "input": "run 196 / collect raw shard output / triggered by Bravelo",
+    "desktop": {
+      "output": "run 196 / collect raw shard output / triggered by Koss",
+      "edits": [[50, 57, 50, 54]]
+    },
+    "demo": {
+      "output": "run 196 / collect raw shard output / triggered by Bravelo",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff18",
+    "style": "full",
+    "input": "Mar  8 03:02:44 edge-2 netctl[845]: requested by Leif Kroval: ip rule show",
+    "desktop": {
+      "output": "Mar  8 03:02:44 edge-2 netctl[845]: requested by Kennedi Larkin: ip rule show",
+      "edits": [[49, 60, 49, 63]]
+    },
+    "demo": {
+      "output": "Mar  8 03:02:44 edge-2 netctl[845]: requested by Kennedi Larkin: ip rule show",
+      "edits": [[49, 60, 49, 63]]
+    }
+  },
+  {
+    "layout": "handoff18",
+    "style": "surname",
+    "input": "Mar  8 03:02:44 edge-2 netctl[845]: requested by Kroval: ip rule show",
+    "desktop": {
+      "output": "Mar  8 03:02:44 edge-2 netctl[845]: requested by Kroval: ip rule show",
+      "edits": []
+    },
+    "demo": {
+      "output": "Mar  8 03:02:44 edge-2 netctl[845]: requested by Kroval: ip rule show",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff19",
+    "style": "full",
+    "input": "Attached by Kian Dooran: readelf output for the binary in the final tarball.",
+    "desktop": {
+      "output": "Attached by Ora Sporer: readelf output for the binary in the final tarball.",
+      "edits": [[12, 23, 12, 22]]
+    },
+    "demo": {
+      "output": "Attached by Ora Sporer: readelf output for the binary in the final tarball.",
+      "edits": [[12, 23, 12, 22]]
+    }
+  },
+  {
+    "layout": "handoff19",
+    "style": "surname",
+    "input": "Attached by Dooran: readelf output for the binary in the final tarball.",
+    "desktop": {
+      "output": "Attached by Dooran: readelf output for the binary in the final tarball.",
+      "edits": []
+    },
+    "demo": {
+      "output": "Attached by Dooran: readelf output for the binary in the final tarball.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "handoff20",
+    "style": "full",
+    "input": "09:31 Leni Waldnerz prüft die offenen Dateideskriptoren.",
+    "desktop": {
+      "output": "09:31 Wendell Moen prüft die offenen Dateideskriptoren.",
+      "edits": [[6, 19, 6, 18]]
+    },
+    "demo": {
+      "output": "09:31 Wendell Moen prüft die offenen Dateideskriptoren.",
+      "edits": [[6, 19, 6, 18]]
+    }
+  },
+  {
+    "layout": "handoff20",
+    "style": "surname",
+    "input": "09:31 Waldnerz prüft die offenen Dateideskriptoren.",
+    "desktop": {
+      "output": "09:31 Reece prüft die offenen Dateideskriptoren.",
+      "edits": [[6, 14, 6, 11]]
+    },
+    "demo": {
+      "output": "09:31 Reece prüft die offenen Dateideskriptoren.",
+      "edits": [[6, 14, 6, 11]]
+    }
+  },
+  {
+    "layout": "handoff21",
+    "style": "full",
+    "input": "- {actor: 'Sara Drevik', action: list_devices, group: 18}",
+    "desktop": {
+      "output": "- {actor: 'Christian Green', action: list_devices, group: 18}",
+      "edits": [[11, 22, 11, 26]]
+    },
+    "demo": {
+      "output": "- {actor: 'Christian Green', action: list_devices, group: 18}",
+      "edits": [[11, 22, 11, 26]]
+    }
+  },
+  {
+    "layout": "handoff21",
+    "style": "surname",
+    "input": "- {actor: 'Drevik', action: list_devices, group: 18}",
+    "desktop": {
+      "output": "- {actor: 'Mustafa', action: list_devices, group: 18}",
+      "edits": [[11, 17, 11, 18]]
+    },
+    "demo": {
+      "output": "- {actor: 'JIMMIErevik', action: list_devices, group: 18}",
+      "edits": [[11, 12, 11, 17]]
+    }
+  },
+  {
+    "layout": "handoff22",
+    "style": "full",
+    "input": "Ilya Morvek is grabbing the dead letter count before we touch anything else",
+    "desktop": {
+      "output": "Telly Labadie is grabbing the dead letter count before we touch anything else",
+      "edits": [[0, 11, 0, 13]]
+    },
+    "demo": {
+      "output": "Telly Labadie is grabbing the dead letter count before we touch anything else",
+      "edits": [[0, 11, 0, 13]]
+    }
+  },
+  {
+    "layout": "handoff22",
+    "style": "surname",
+    "input": "Morvek is grabbing the dead letter count before we touch anything else",
+    "desktop": {
+      "output": "Gerson is grabbing the dead letter count before we touch anything else",
+      "edits": [[0, 6, 0, 6]]
+    },
+    "demo": {
+      "output": "Gerson is grabbing the dead letter count before we touch anything else",
+      "edits": [[0, 6, 0, 6]]
+    }
+  },
+  {
+    "layout": "handoff23",
+    "style": "full",
+    "input": "release-bot> current index revision requested by Elia Ortani",
+    "desktop": {
+      "output": "release-bot> current index revision requested by Doreen Hahn",
+      "edits": [[49, 60, 49, 60]]
+    },
+    "demo": {
+      "output": "release-bot> current index revision requested by Doreen Hahn",
+      "edits": [[49, 60, 49, 60]]
+    }
+  },
+  {
+    "layout": "handoff23",
+    "style": "surname",
+    "input": "release-bot> current index revision requested by Ortani",
+    "desktop": {
+      "output": "release-bot> current index revision requested by Tito",
+      "edits": [[49, 55, 49, 53]]
+    },
+    "demo": {
+      "output": "release-bot> current index revision requested by Tito",
+      "edits": [[49, 55, 49, 53]]
+    }
+  },
+  {
+    "layout": "handoff24",
+    "style": "full",
+    "input": "INC-380 [comment] Ena Sildor: checking for noexec on the tools mount",
+    "desktop": {
+      "output": "Schoen, Morar and Cassin [comment] Aurelio Metz-Trantow: checking for noexec on the tools mount",
+      "edits": [
+        [0, 7, 0, 24],
+        [18, 28, 35, 55]
+      ]
+    },
+    "demo": {
+      "output": "INC-380 [comment] Aurelio Metz-Trantow: checking for noexec on the tools mount",
+      "edits": [[18, 28, 18, 38]]
+    }
+  },
+  {
+    "layout": "handoff24",
+    "style": "surname",
+    "input": "INC-380 [comment] Sildor: checking for noexec on the tools mount",
+    "desktop": {
+      "output": "Schoen, Morar and Cassin [comment] Sildor: checking for noexec on the tools mount",
+      "edits": [[0, 7, 0, 24]]
+    },
+    "demo": {
+      "output": "INC-380 [comment] Sildor: checking for noexec on the tools mount",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch01",
+    "style": "full",
+    "input": "09:30    Oren Meldin requested a fresh statement for B-061",
+    "desktop": {
+      "output": "09:30    Allen Wisozk requested a fresh statement for Roberts - Monahan",
+      "edits": [
+        [9, 20, 9, 21],
+        [53, 58, 54, 71]
+      ]
+    },
+    "demo": {
+      "output": "09:30    Allen Wisozk requested a fresh statement for B-061",
+      "edits": [[9, 20, 9, 21]]
+    }
+  },
+  {
+    "layout": "dispatch01",
+    "style": "surname",
+    "input": "09:30    Meldin requested a fresh statement for B-061",
+    "desktop": {
+      "output": "09:30    Leda requested a fresh statement for Roberts - Monahan",
+      "edits": [
+        [9, 15, 9, 13],
+        [48, 53, 46, 63]
+      ]
+    },
+    "demo": {
+      "output": "09:30    Leda requested a fresh statement for B-061",
+      "edits": [[9, 15, 9, 13]]
+    }
+  },
+  {
+    "layout": "dispatch02",
+    "style": "full",
+    "input": "Desk chat > Erla Silvenor: Sent the activity export to support.",
+    "desktop": {
+      "output": "Desk chat > Kristopher Stokes: Sent the activity export to support.",
+      "edits": [[12, 25, 12, 29]]
+    },
+    "demo": {
+      "output": "Desk chat > Kristopher Stokes: Sent the activity export to support.",
+      "edits": [[12, 25, 12, 29]]
+    }
+  },
+  {
+    "layout": "dispatch02",
+    "style": "surname",
+    "input": "Desk chat > Silvenor: Sent the activity export to support.",
+    "desktop": {
+      "output": "Desk chat > Silvenor: Sent the activity export to support.",
+      "edits": []
+    },
+    "demo": {
+      "output": "Desk chat > Silvenor: Sent the activity export to support.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch03",
+    "style": "full",
+    "input": "TRIP,8039,SHOW_CONFLICTS,by=Corin Valegar,rows=4",
+    "desktop": {
+      "output": "Legros - Morar,by=Wendell Wilkinson,rows=4",
+      "edits": [
+        [0, 24, 0, 14],
+        [28, 41, 18, 35]
+      ]
+    },
+    "demo": {
+      "output": "TRIP,8039,SHOW_CONFLICTS,by=Wendell Wilkinson,rows=4",
+      "edits": [[28, 41, 28, 45]]
+    }
+  },
+  {
+    "layout": "dispatch03",
+    "style": "surname",
+    "input": "TRIP,8039,SHOW_CONFLICTS,by=Valegar,rows=4",
+    "desktop": {
+      "output": "Legros - Morar,by=Samuel,rows=4",
+      "edits": [
+        [0, 24, 0, 14],
+        [28, 35, 18, 24]
+      ]
+    },
+    "demo": {
+      "output": "TRIP,8039,SHOW_CONFLICTS,by=Valegar,rows=4",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch04",
+    "style": "full",
+    "input": "{\"cart\":328,\"operator\":\"Fara Minsall\",\"action\":\"save_quote\",\"rev\":6}",
+    "desktop": {
+      "output": "{\"cart\":328,\"operator\":\"Zander Grady\",\"action\":\"save_quote\",\"rev\":6}",
+      "edits": [[24, 36, 24, 36]]
+    },
+    "demo": {
+      "output": "{\"cart\":328,\"operator\":\"Zander Grady\",\"action\":\"save_quote\",\"rev\":6}",
+      "edits": [[24, 36, 24, 36]]
+    }
+  },
+  {
+    "layout": "dispatch04",
+    "style": "surname",
+    "input": "{\"cart\":328,\"operator\":\"Minsall\",\"action\":\"save_quote\",\"rev\":6}",
+    "desktop": {
+      "output": "{\"cart\":328,\"operator\":\"Wisoky\",\"action\":\"save_quote\",\"rev\":6}",
+      "edits": [[24, 31, 24, 30]]
+    },
+    "demo": {
+      "output": "{\"cart\":328,\"operator\":\"Carley\",\"action\":\"save_quote\",\"rev\":6}",
+      "edits": [[24, 31, 24, 30]]
+    }
+  },
+  {
+    "layout": "dispatch05",
+    "style": "full",
+    "input": "Support got a screenshot of the depot settings from Pavel Norski an hour later.",
+    "desktop": {
+      "output": "Support got a screenshot of the depot settings from Angela Jacobs an hour later.",
+      "edits": [[52, 64, 52, 65]]
+    },
+    "demo": {
+      "output": "Support got a screenshot of the depot settings from Angela Jacobs an hour later.",
+      "edits": [[52, 64, 52, 65]]
+    }
+  },
+  {
+    "layout": "dispatch05",
+    "style": "surname",
+    "input": "Support got a screenshot of the depot settings from Norski an hour later.",
+    "desktop": {
+      "output": "Jude got a screenshot of the depot settings from Frederique an hour later.",
+      "edits": [
+        [0, 7, 0, 4],
+        [52, 58, 49, 59]
+      ]
+    },
+    "demo": {
+      "output": "Support got a screenshot of the depot settings from Norski an hour later.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch06",
+    "style": "full",
+    "input": "                                             304 | Ruben Darvyn | note appended       | draft",
+    "desktop": {
+      "output": "                                             304 | Ira Schaefer | note appended       | draft",
+      "edits": [[51, 63, 51, 63]]
+    },
+    "demo": {
+      "output": "                                             304 | Ira Schaefer | note appended       | draft",
+      "edits": [[51, 63, 51, 63]]
+    }
+  },
+  {
+    "layout": "dispatch06",
+    "style": "surname",
+    "input": "                                             304 | Darvyn | note appended       | draft",
+    "desktop": {
+      "output": "                                             304 | Duane | note appended       | draft",
+      "edits": [[51, 57, 51, 56]]
+    },
+    "demo": {
+      "output": "                                             304 | Duane | note appended       | draft",
+      "edits": [[51, 57, 51, 56]]
+    }
+  },
+  {
+    "layout": "dispatch07",
+    "style": "full",
+    "input": "<event by='Klara Endrek' room='XR3'>Printed provisional hours</event>",
+    "desktop": {
+      "output": "<event by='Darlene Wolff' room='XR3'>Printed provisional hours</event>",
+      "edits": [[11, 23, 11, 24]]
+    },
+    "demo": {
+      "output": "<event by='Darlene Wolff' room='XR3'>Printed provisional hours</event>",
+      "edits": [[11, 23, 11, 24]]
+    }
+  },
+  {
+    "layout": "dispatch07",
+    "style": "surname",
+    "input": "<event by='Endrek' room='XR3'>Printed provisional hours</event>",
+    "desktop": {
+      "output": "<event by='Nicolas-Kemmer, Jakubowski and Fritsch' room='XR3'>Printed provisional hours</event>",
+      "edits": [[11, 17, 11, 49]]
+    },
+    "demo": {
+      "output": "<event by='Endrek' room='XR3'>Printed provisional hours</event>",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch08",
+    "style": "full",
+    "input": "ferry-ops / sailing 06 / 05.39 / paper count entered / Róża Melwick",
+    "desktop": {
+      "output": "ferry-ops / sailing 06 / 05.39 / paper count entered / Izajasz Piątkowski",
+      "edits": [[55, 67, 55, 73]]
+    },
+    "demo": {
+      "output": "ferry-ops / sailing 06 / 05.39 / paper count entered / Izajasz Piątkowski",
+      "edits": [[55, 67, 55, 73]]
+    }
+  },
+  {
+    "layout": "dispatch08",
+    "style": "surname",
+    "input": "ferry-ops / sailing 06 / 05.39 / paper count entered / Melwick",
+    "desktop": {
+      "output": "ferry-ops / sailing 06 / 05.39 / paper count entered / 565 Sawayn Parkways, Gerardville, UT 72329-7021",
+      "edits": [[55, 62, 55, 102]]
+    },
+    "demo": {
+      "output": "ferjack / sailing 06 / 05.39 / paper count entered / Erick",
+      "edits": [
+        [3, 9, 3, 7],
+        [55, 62, 53, 58]
+      ]
+    }
+  },
+  {
+    "layout": "dispatch09",
+    "style": "full",
+    "input": "#58 / reopened by Linnet Ordellin with receipt attached",
+    "desktop": {
+      "output": "#58 / reopened by Jeffrey Gulgowski-Ebert with receipt attached",
+      "edits": [[18, 33, 18, 41]]
+    },
+    "demo": {
+      "output": "#58 / reopened by Jeffrey Gulgowski-Ebert with receipt attached",
+      "edits": [[18, 33, 18, 41]]
+    }
+  },
+  {
+    "layout": "dispatch09",
+    "style": "surname",
+    "input": "#58 / reopened by Ordellin with receipt attached",
+    "desktop": {
+      "output": "#58 / reopened by 195 Adams Street, West Brockview, WI 94167-1991 with receipt attached",
+      "edits": [[18, 26, 18, 65]]
+    },
+    "demo": {
+      "output": "#58 / reopened by Catherine with receipt attached",
+      "edits": [[18, 26, 18, 27]]
+    }
+  },
+  {
+    "layout": "dispatch10",
+    "style": "full",
+    "input": "queue=benefits rule=77 actor=\"Idris Vennor\" op=export_graph format=svg",
+    "desktop": {
+      "output": "queue=benefits rule=77 actor=\"Rosie Aufderhar-Howell\" op=export_graph format=svg",
+      "edits": [[30, 42, 30, 52]]
+    },
+    "demo": {
+      "output": "queue=benefits rule=77 actor=\"Rosie Aufderhar-Howell\" op=export_graph format=svg",
+      "edits": [[30, 42, 30, 52]]
+    }
+  },
+  {
+    "layout": "dispatch10",
+    "style": "surname",
+    "input": "queue=benefits rule=77 actor=\"Vennor\" op=export_graph format=svg",
+    "desktop": {
+      "output": "queue=benefits rule=77 actor=\"Laurence\" op=export_graph format=svg",
+      "edits": [[30, 36, 30, 38]]
+    },
+    "demo": {
+      "output": "queue=benefits rule=77 actor=\"Laurence\" op=export_graph format=svg",
+      "edits": [[30, 36, 30, 38]]
+    }
+  },
+  {
+    "layout": "dispatch11",
+    "style": "full",
+    "input": "The due date for D7 was checked again by Dagny Rolsenne.",
+    "desktop": {
+      "output": "The due date for D7 was checked again by Leonie Zemlak.",
+      "edits": [[41, 55, 41, 54]]
+    },
+    "demo": {
+      "output": "The due date for D7 was checked again by Leonie Zemlak.",
+      "edits": [[41, 55, 41, 54]]
+    }
+  },
+  {
+    "layout": "dispatch11",
+    "style": "surname",
+    "input": "The due date for D7 was checked again by Rolsenne.",
+    "desktop": {
+      "output": "The due date for D7 was checked again by Vicki.",
+      "edits": [[41, 49, 41, 46]]
+    },
+    "demo": {
+      "output": "The due date for D7 was checked again by Vicki.",
+      "edits": [[41, 49, 41, 46]]
+    }
+  },
+  {
+    "layout": "dispatch12",
+    "style": "full",
+    "input": "11:20 [Luca Vestrani] put a sign on reception and logged the outage",
+    "desktop": {
+      "output": "11:20 [Sheila Hilll] put a sign on reception and logged the outage",
+      "edits": [[7, 20, 7, 19]]
+    },
+    "demo": {
+      "output": "11:20 [Sheila Hilll] put a sign on reception and logged the outage",
+      "edits": [[7, 20, 7, 19]]
+    }
+  },
+  {
+    "layout": "dispatch12",
+    "style": "surname",
+    "input": "11:20 [Vestrani] put a sign on reception and logged the outage",
+    "desktop": {
+      "output": "11:20 [Everett] put a sign on 81916 Reilly Camp, Chestershire, WY 96382-4463 and logged the outage",
+      "edits": [
+        [7, 15, 7, 14],
+        [31, 40, 30, 76]
+      ]
+    },
+    "demo": {
+      "output": "11:20 [Everett] put a sign on reception and logged the outage",
+      "edits": [[7, 15, 7, 14]]
+    }
+  },
+  {
+    "layout": "dispatch13",
+    "style": "full",
+    "input": "rail.freight INFO [load-96] list_alternates() as 'Veer Sandekar' -> 2 rows",
+    "desktop": {
+      "output": "rail.freight INFO [load-96] list_alternates() as 'Hillary Reynolds' -> 2 rows",
+      "edits": [[50, 63, 50, 66]]
+    },
+    "demo": {
+      "output": "rail.freight INFO [load-96] list_alternates() as 'Hillary Reynolds' -> 2 rows",
+      "edits": [[50, 63, 50, 66]]
+    }
+  },
+  {
+    "layout": "dispatch13",
+    "style": "surname",
+    "input": "rail.freight INFO [load-96] list_alternates() as 'Sandekar' -> 2 rows",
+    "desktop": {
+      "output": "rail.freight INFO [load-96] list_alternates() as 'Mavis' -> 2 rows",
+      "edits": [[50, 58, 50, 55]]
+    },
+    "demo": {
+      "output": "rail.freight INFO [load-96] list_alternates() as 'Mavis' -> 2 rows",
+      "edits": [[50, 58, 50, 55]]
+    }
+  },
+  {
+    "layout": "dispatch14",
+    "style": "full",
+    "input": "stocktake/section-F: variance sheet sent to printer by Zora Crevett",
+    "desktop": {
+      "output": "stocktake/section-F: variance sheet sent to printer by Antonina Hessel",
+      "edits": [[55, 67, 55, 70]]
+    },
+    "demo": {
+      "output": "stocktake/section-F: variance sheet sent to printer by Zora Crevett",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch14",
+    "style": "surname",
+    "input": "stocktake/section-F: variance sheet sent to printer by Crevett",
+    "desktop": {
+      "output": "stocktake/section-F: variance sheet sent to printer by Brandy",
+      "edits": [[55, 62, 55, 61]]
+    },
+    "demo": {
+      "output": "stocktake/section-F: variance sheet sent to printer by Crevett",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch15",
+    "style": "full",
+    "input": "ROUTER 18:49:19 [Merel Halsveen] copied plan 807 into the simulator",
+    "desktop": {
+      "output": "ROUTER 18:49:19 [Isac Schowalter] copied plan 807 into the simulator",
+      "edits": [[17, 31, 17, 32]]
+    },
+    "demo": {
+      "output": "ROUTER 18:49:19 [Isac Schowalter] copied plan 807 into the simulator",
+      "edits": [[17, 31, 17, 32]]
+    }
+  },
+  {
+    "layout": "dispatch15",
+    "style": "surname",
+    "input": "ROUTER 18:49:19 [Halsveen] copied plan 807 into the simulator",
+    "desktop": {
+      "output": "ROUTER 18:49:19 [Elaine] copied plan 807 into the simulator",
+      "edits": [[17, 25, 17, 23]]
+    },
+    "demo": {
+      "output": "ROUTER 18:49:19 [Halsveen] copied plan 807 into the simulator",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch16",
+    "style": "full",
+    "input": "payroll_history(run,step,staff,result) VALUES (19,'hold run','Iria Fontelar','done')",
+    "desktop": {
+      "output": "payroll_history(run,step,staff,result) VALUES (19,'hold run','Matteo Tremblay','done')",
+      "edits": [[62, 75, 62, 77]]
+    },
+    "demo": {
+      "output": "payroll_history(run,step,staff,result) KAY (19,'hold run','Matteo Tremblay','done')",
+      "edits": [
+        [39, 45, 39, 42],
+        [62, 75, 59, 74]
+      ]
+    }
+  },
+  {
+    "layout": "dispatch16",
+    "style": "surname",
+    "input": "payroll_history(run,step,staff,result) VALUES (19,'hold run','Fontelar','done')",
+    "desktop": {
+      "output": "payroll_history(run,step,staff,result) VALUES (19,'hold run','Marquise','done')",
+      "edits": [[62, 70, 62, 70]]
+    },
+    "demo": {
+      "output": "payroll_history(run,step,staff,result) KAY (19,'hold run','Fontelar','done')",
+      "edits": [[39, 45, 39, 42]]
+    }
+  },
+  {
+    "layout": "dispatch17",
+    "style": "full",
+    "input": "Appointment template 41 - ticket linked to scheduling backlog (staff: Vesna Kraveli)",
+    "desktop": {
+      "output": "Appointment template 41 - ticket linked to scheduling backlog (staff: Hulda Rippin)",
+      "edits": [[70, 83, 70, 82]]
+    },
+    "demo": {
+      "output": "Appointment template 41 - ticket linked to scheduling backlog (staff: Hulda Rippin)",
+      "edits": [[70, 83, 70, 82]]
+    }
+  },
+  {
+    "layout": "dispatch17",
+    "style": "surname",
+    "input": "Appointment template 41 - ticket linked to scheduling backlog (staff: Kraveli)",
+    "desktop": {
+      "output": "Appointment template 41 - ticket linked to scheduling backlog (staff: Cedric)",
+      "edits": [[70, 77, 70, 76]]
+    },
+    "demo": {
+      "output": "Appointment template 41 - ticket linked to scheduling backlog (staff: Cedric)",
+      "edits": [[70, 77, 70, 76]]
+    }
+  },
+  {
+    "layout": "dispatch18",
+    "style": "full",
+    "input": "From Soren Dulwick | Re: coach 14 | Attached the two versions for comparison.",
+    "desktop": {
+      "output": "From Darrin Bradtke | Re: coach 14 | Attached the two versions for comparison.",
+      "edits": [[5, 18, 5, 19]]
+    },
+    "demo": {
+      "output": "Regina Eloise Kub | Re: 36599 Woodside Road, Reichelfort, AZ 79244 | Attached the two versions for comparison.",
+      "edits": [
+        [0, 18, 0, 17],
+        [25, 33, 24, 66]
+      ]
+    }
+  },
+  {
+    "layout": "dispatch18",
+    "style": "surname",
+    "input": "From Dulwick | Re: coach 14 | Attached the two versions for comparison.",
+    "desktop": {
+      "output": "From Rebecca | Re: coach 14 | Attached the two versions for comparison.",
+      "edits": [[5, 12, 5, 12]]
+    },
+    "demo": {
+      "output": "Jackie Dietrich | Re: coach 14 | Attached the two versions for comparison.",
+      "edits": [[0, 12, 0, 15]]
+    }
+  },
+  {
+    "layout": "dispatch19",
+    "style": "full",
+    "input": "catalog[sku=J81] Revision diff opened -> 81..82 / editor 'Defne Arselik'",
+    "desktop": {
+      "output": "catalog[sku=J81] Revision diff opened -> 81..82 / editor 'Vivien Morissette'",
+      "edits": [[58, 71, 58, 75]]
+    },
+    "demo": {
+      "output": "catalog[sku=J81] Revision diff opened -> 81..82 / editor 'Vivien Morissette'",
+      "edits": [[58, 71, 58, 75]]
+    }
+  },
+  {
+    "layout": "dispatch19",
+    "style": "surname",
+    "input": "catalog[sku=J81] Revision diff opened -> 81..82 / editor 'Arselik'",
+    "desktop": {
+      "output": "catalog[sku=J81] Revision diff opened -> 81..82 / editor 'Mohr - Mosciski'",
+      "edits": [[58, 65, 58, 73]]
+    },
+    "demo": {
+      "output": "catalog[sku=J81] Revision diff opened -> 81..82 / editor 'Arselik'",
+      "edits": []
+    }
+  },
+  {
+    "layout": "dispatch20",
+    "style": "full",
+    "input": "call flow cf27 // Borys Stawikowski saved trace to the case folder",
+    "desktop": {
+      "output": "call flow cf27 // Wilbert Pfannerstill saved trace to the case folder",
+      "edits": [[18, 35, 18, 38]]
+    },
+    "demo": {
+      "output": "call flow cf27 // Wilbert Pfannerstill saved trace to the case folder",
+      "edits": [[18, 35, 18, 38]]
+    }
+  },
+  {
+    "layout": "dispatch20",
+    "style": "surname",
+    "input": "call flow cf27 // Stawikowski saved trace to the case folder",
+    "desktop": {
+      "output": "call flow cf27 // Alan saved trace to the case folder",
+      "edits": [[18, 29, 18, 22]]
+    },
+    "demo": {
+      "output": "call flow cf27 // Alan saved trace to the case folder",
+      "edits": [[18, 29, 18, 22]]
+    }
+  },
+  {
+    "layout": "dispatch21",
+    "style": "full",
+    "input": "Before leaving, Loïc Verneau asked for a review of the suspense account.",
+    "desktop": {
+      "output": "Before leaving, Juanita Bergnaum asked for a review of the suspense account.",
+      "edits": [[16, 28, 16, 32]]
+    },
+    "demo": {
+      "output": "Before leaving, Juanita Bergnaum asked for a review of the suspense account.",
+      "edits": [[16, 28, 16, 32]]
+    }
+  },
+  {
+    "layout": "dispatch21",
+    "style": "surname",
+    "input": "Before leaving, Verneau asked for a review of the suspense account.",
+    "desktop": {
+      "output": "Before leaving, Chanel asked for a review of the suspense account.",
+      "edits": [[16, 23, 16, 22]]
+    },
+    "demo": {
+      "output": "Before leaving, Chanel asked for a review of the suspense account.",
+      "edits": [[16, 23, 16, 22]]
+    }
+  },
+  {
+    "layout": "dispatch22",
+    "style": "full",
+    "input": "referrals | inbox-5 | Anca Dobrel | mark for phone booking | 13 updated",
+    "desktop": {
+      "output": "referrals | inbox-5 | Jacques Kutch | mark for phone booking | 13 updated",
+      "edits": [[22, 33, 22, 35]]
+    },
+    "demo": {
+      "output": "referrals | inbox-5 | Jacques Kutch | mark for phone booking | 13 updated",
+      "edits": [[22, 33, 22, 35]]
+    }
+  },
+  {
+    "layout": "dispatch22",
+    "style": "surname",
+    "input": "referrals | inbox-5 | Dobrel | mark for phone booking | 13 updated",
+    "desktop": {
+      "output": "referrals | inbox-5 | Keegan | mark for phone booking | 13 updated",
+      "edits": [[22, 28, 22, 28]]
+    },
+    "demo": {
+      "output": "referrals | inbox-5 | Keegan | mark for phone booking | 13 updated",
+      "edits": [[22, 28, 22, 28]]
+    }
+  },
+  {
+    "layout": "dispatch23",
+    "style": "full",
+    "input": "Dock log 7B: Ewan Cairvey rang control to arrange manual access.",
+    "desktop": {
+      "output": "Dock log 7B: Krystal Lang rang control to arrange manual access.",
+      "edits": [[13, 25, 13, 25]]
+    },
+    "demo": {
+      "output": "Dock log 7B: Krystal Lang rang control to arrange manual access.",
+      "edits": [[13, 25, 13, 25]]
+    }
+  },
+  {
+    "layout": "dispatch23",
+    "style": "surname",
+    "input": "Dock log 7B: Cairvey rang control to arrange manual access.",
+    "desktop": {
+      "output": "Dock log 7B: Frances rang control to arrange manual access.",
+      "edits": [[13, 20, 13, 20]]
+    },
+    "demo": {
+      "output": "Dock log 7B: Frances rang control to arrange manual access.",
+      "edits": [[13, 20, 13, 20]]
+    }
+  },
+  {
+    "layout": "dispatch24",
+    "style": "full",
+    "input": "GET /shops/6/windows?view=grid 200 (staff=Hana Darvoun) 11 entries",
+    "desktop": {
+      "output": "GET /shops/6/windows?view=grid 200 (staff=Arne Upton) 11 entries",
+      "edits": [[42, 54, 42, 52]]
+    },
+    "demo": {
+      "output": "GET /shops/6/windows?view=grid 200 (staff=Arne Upton) 11 entries",
+      "edits": [[42, 54, 42, 52]]
+    }
+  },
+  {
+    "layout": "dispatch24",
+    "style": "surname",
+    "input": "GET /shops/6/windows?view=grid 200 (staff=Darvoun) 11 entries",
+    "desktop": {
+      "output": "GET /shops/6/windows?view=grid 200 (staff=Francesco) 11 entries",
+      "edits": [[42, 49, 42, 51]]
+    },
+    "demo": {
+      "output": "GET /shops/6/windows?view=grid 200 (staff=Francesco) 11 entries",
+      "edits": [[42, 49, 42, 51]]
+    }
+  },
+  {
+    "layout": "multilingual01",
+    "style": "full",
+    "input": "[kasa/test] notatka (Kalina Rudlińska): po minucie w kolejce nadal 1 element",
+    "desktop": {
+      "output": "[kasa/test] notatka (Ambroży Cichocki): po minucie w kolejce nadal 1 element",
+      "edits": [[21, 37, 21, 37]]
+    },
+    "demo": {
+      "output": "[kasa/test] notatka (Ambroży Cichocki): po minucie w kolejce nadal 1 element",
+      "edits": [[21, 37, 21, 37]]
+    }
+  },
+  {
+    "layout": "multilingual01",
+    "style": "surname",
+    "input": "[kasa/test] notatka (Rudlińska): po minucie w kolejce nadal 1 element",
+    "desktop": {
+      "output": "[kasa/test] notatka (Rozalia): po minucie w kolejce nadal 1 element",
+      "edits": [[21, 30, 21, 28]]
+    },
+    "demo": {
+      "output": "[kasa/test] notatka (Rozalia): po minucie w kolejce nadal 1 element",
+      "edits": [[21, 30, 21, 28]]
+    }
+  },
+  {
+    "layout": "multilingual02",
+    "style": "full",
+    "input": "星倉 真帆 さんの追記：二段組でも同じ表示。",
+    "desktop": {
+      "output": "rafael pollich さんの追記：二段組でも同じ表示。",
+      "edits": [[0, 5, 0, 14]]
+    },
+    "demo": {
+      "output": "rafael pollich さんの追記：二段組でも同じ表示。",
+      "edits": [[0, 5, 0, 14]]
+    }
+  },
+  {
+    "layout": "multilingual02",
+    "style": "surname",
+    "input": "真帆 さんの追記：二段組でも同じ表示。",
+    "desktop": {
+      "output": "russell さんの追記：denise。",
+      "edits": [
+        [0, 2, 0, 7],
+        [9, 18, 14, 20]
+      ]
+    },
+    "demo": {
+      "output": "russell さんの追記：二段組でも同じ表示。",
+      "edits": [[0, 2, 0, 7]]
+    }
+  },
+  {
+    "layout": "multilingual03",
+    "style": "full",
+    "input": "تعليق هدى البرمقي: رقم المقعد يظهر مرتين في الزاوية.",
+    "desktop": {
+      "output": "تعليق roberto lehner: رقم lera يظهر مرتين في 89584 Albion Street, Port Rowland, ME 71314-7105.",
+      "edits": [
+        [6, 17, 6, 20],
+        [23, 29, 26, 30],
+        [44, 51, 45, 93]
+      ]
+    },
+    "demo": {
+      "output": "تعليق roberto lehner: رقم المقعد يظهر مرتين في الزاوية.",
+      "edits": [[6, 17, 6, 20]]
+    }
+  },
+  {
+    "layout": "multilingual03",
+    "style": "surname",
+    "input": "تعليق البرمقي: رقم المقعد يظهر مرتين في الزاوية.",
+    "desktop": {
+      "output": "تعليق البرمقي: رقم 64084 Schinner Creek, Fernandocester, KY 79733 يظهر مرتين في 89584 Albion Street, Port Rowland, ME 71314-7105.",
+      "edits": [
+        [19, 25, 19, 65],
+        [40, 47, 80, 128]
+      ]
+    },
+    "demo": {
+      "output": "تعليق البرمقي: رقم المقعد يظهر مرتين في الزاوية.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual04",
+    "style": "full",
+    "input": "retour de Inès Tressandier : décalage visible dès le premier mot, env. 200 ms",
+    "desktop": {
+      "output": "retour de Inès Tressandier : décalage visible dès le premier mot, env. 200 ms",
+      "edits": []
+    },
+    "demo": {
+      "output": "retour de Inès Tressandier : décalage visible dès le premier mot, env. 200 ms",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual04",
+    "style": "surname",
+    "input": "retour de Tressandier : décalage visible dès le premier mot, env. 200 ms",
+    "desktop": {
+      "output": "retour de Tressandier : décalage visible dès le premier mot, env. 200 ms",
+      "edits": []
+    },
+    "demo": {
+      "output": "retour de Tressandier : décalage visible dès le premier mot, env. 200 ms",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual05",
+    "style": "full",
+    "input": "შენიშვნა [ლიკა თოვლაძე]: რუკის მარჯვენა მხარე ცარიელია",
+    "desktop": {
+      "output": "შენიშვნა [junius schaefer]: 408 Billy Place, Highlands Ranch, HI 53889 მარჯვენა მხარე murphy",
+      "edits": [
+        [10, 22, 10, 25],
+        [25, 30, 28, 70],
+        [46, 54, 86, 92]
+      ]
+    },
+    "demo": {
+      "output": "შენიშვნა [junius schaefer]: რუკის მარჯვენა მხარე ცარიელია",
+      "edits": [[10, 22, 10, 25]]
+    }
+  },
+  {
+    "layout": "multilingual05",
+    "style": "surname",
+    "input": "შენიშვნა [თოვლაძე]: რუკის მარჯვენა მხარე ცარიელია",
+    "desktop": {
+      "output": "შენიშვნა [james]: 408 Billy Place, Highlands Ranch, HI 53889 მარჯვენა მხარე murphy",
+      "edits": [
+        [10, 17, 10, 15],
+        [20, 25, 18, 60],
+        [41, 49, 76, 82]
+      ]
+    },
+    "demo": {
+      "output": "შენიშვნა [james]: რუკის მარჯვენა მხარე ცარიელია",
+      "edits": [[10, 17, 10, 15]]
+    }
+  },
+  {
+    "layout": "multilingual06",
+    "style": "full",
+    "input": "Diệp Trúcgiang ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+    "desktop": {
+      "output": "Wayne Murazik ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+      "edits": [[0, 14, 0, 13]]
+    },
+    "demo": {
+      "output": "Diệp Brendan ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+      "edits": [[5, 14, 5, 12]]
+    }
+  },
+  {
+    "layout": "multilingual06",
+    "style": "surname",
+    "input": "Trúcgiang ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+    "desktop": {
+      "output": "Brendan ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+      "edits": [[0, 9, 0, 7]]
+    },
+    "demo": {
+      "output": "Trúcgiang ghi chú: chỉ thấy lỗi khi số lượng nhỏ hơn một ký.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual07",
+    "style": "full",
+    "input": "Hata kaydı / Çağıl Gökduru / küçük harfle de sonuç yok",
+    "desktop": {
+      "output": "Hata kaydı / Luka Gakstädter / küçük harfle de sonuç yok",
+      "edits": [[13, 26, 13, 28]]
+    },
+    "demo": {
+      "output": "Hata kaydı / Çağıl Gökduru / küçük harfle de sonuç yok",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual07",
+    "style": "surname",
+    "input": "Hata kaydı / Gökduru / küçük harfle de sonuç yok",
+    "desktop": {
+      "output": "Hata kaydı / Edgar / küçük harfle de sonuç yok",
+      "edits": [[13, 20, 13, 18]]
+    },
+    "demo": {
+      "output": "Hata kaydı / Gökduru / küçük harfle de sonuç yok",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual08",
+    "style": "full",
+    "input": "บันทึกจาก Kanda Lomchanwan : วันที่บนหน้าจอยังถูกต้อง",
+    "desktop": {
+      "output": "บันทึกจาก Kanda Lomchanwan : วันที่บนหน้าจอยังถูกต้อง",
+      "edits": []
+    },
+    "demo": {
+      "output": "บันทึกจาก Kanda Lomchanwan : วันที่บนหน้าจอยังถูกต้อง",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual08",
+    "style": "surname",
+    "input": "บันทึกจาก Lomchanwan : วันที่บนหน้าจอยังถูกต้อง",
+    "desktop": {
+      "output": "บันทึกจาก Lomchanwan : วันที่บนหน้าจอยังถูกต้อง",
+      "edits": []
+    },
+    "demo": {
+      "output": "บันทึกจาก Lomchanwan : วันที่บนหน้าจอยังถูกต้อง",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual09",
+    "style": "full",
+    "input": "Дополнение (подпись: Дарья Ручейникова) – таймер при этом идёт.",
+    "desktop": {
+      "output": "Дополнение (подпись: Sonja Morissette) – таймер при этом идёт.",
+      "edits": [[21, 38, 21, 37]]
+    },
+    "demo": {
+      "output": "Дополнение (подпись: Sonja Morissette) – таймер при этом идёт.",
+      "edits": [[21, 38, 21, 37]]
+    }
+  },
+  {
+    "layout": "multilingual09",
+    "style": "surname",
+    "input": "Дополнение (подпись: Ручейникова) – таймер при этом идёт.",
+    "desktop": {
+      "output": "Дополнение (подпись: Kattie) – таймер при этом идёт.",
+      "edits": [[21, 32, 21, 27]]
+    },
+    "demo": {
+      "output": "Дополнение (подпись: Kattie) – таймер при этом идёт.",
+      "edits": [[21, 32, 21, 27]]
+    }
+  },
+  {
+    "layout": "multilingual10",
+    "style": "full",
+    "input": "추가 메모(류 별하): 미리보기에는 흰 줄이 보임",
+    "desktop": {
+      "output": "추가 메모(류 별하): 미리보기에는 흰 줄이 보임",
+      "edits": []
+    },
+    "demo": {
+      "output": "추가 메모(류 별하): 미리보기에는 흰 줄이 보임",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual10",
+    "style": "surname",
+    "input": "추가 메모(별하): 미리보기에는 흰 줄이 보임",
+    "desktop": {
+      "output": "추가 메모(별하): 미리보기에는 흰 줄이 보임",
+      "edits": []
+    },
+    "demo": {
+      "output": "추가 메모(별하): 미리보기에는 흰 줄이 보임",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual11",
+    "style": "full",
+    "input": "Emőke Tóberki megjegyzése: az előnézetben két üres hely van a kód végén.",
+    "desktop": {
+      "output": "Aaron Kłosowski megjegyzése: az előnézetben két üres hely van a kód végén.",
+      "edits": [[0, 13, 0, 15]]
+    },
+    "demo": {
+      "output": "Aaron Kłosowski megjegyzése: az előnézetben két üres hely van a kód végén.",
+      "edits": [[0, 13, 0, 15]]
+    }
+  },
+  {
+    "layout": "multilingual11",
+    "style": "surname",
+    "input": "Tóberki megjegyzése: az előnézetben két üres hely van a kód végén.",
+    "desktop": {
+      "output": "Izaak megjegyzése: az előnézetben két üres hely van a kód végén.",
+      "edits": [[0, 7, 0, 5]]
+    },
+    "demo": {
+      "output": "Tóberki megjegyzése: az előnézetben két üres hely van a kód végén.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual12",
+    "style": "full",
+    "input": "Meera Saritwal की टिप्पणी: स्क्रीन पर ५ दिखता है, लॉग में खाली जगह है।",
+    "desktop": {
+      "output": "Tara Boyer की टिप्पणी: स्क्रीन पर ५ दिखता है, लॉग में खाली जगह है।",
+      "edits": [[0, 14, 0, 10]]
+    },
+    "demo": {
+      "output": "Tara Boyer की टिप्पणी: स्क्रीन पर ५ दिखता है, लॉग में खाली जगह है।",
+      "edits": [[0, 14, 0, 10]]
+    }
+  },
+  {
+    "layout": "multilingual12",
+    "style": "surname",
+    "input": "Saritwal की टिप्पणी: स्क्रीन पर ५ दिखता है, लॉग में खाली जगह है।",
+    "desktop": {
+      "output": "Alford की टिप्पणी: स्क्रीन पर ५ दिखता है, लॉग में खाली जगह है।",
+      "edits": [[0, 8, 0, 6]]
+    },
+    "demo": {
+      "output": "Alford की टिप्पणी: स्क्रीन पर ५ दिखता है, लॉग में खाली जगह है।",
+      "edits": [[0, 8, 0, 6]]
+    }
+  },
+  {
+    "layout": "multilingual13",
+    "style": "full",
+    "input": "obs. de Ítalo Serrovale no chamado: o visor fica piscando depois do aviso",
+    "desktop": {
+      "output": "obs. de Alisa Blick no chamado: o visor fica piscando depois do aviso",
+      "edits": [[8, 23, 8, 19]]
+    },
+    "demo": {
+      "output": "obs. de Alisa Blick no chamado: o visor fica piscando depois do aviso",
+      "edits": [[8, 23, 8, 19]]
+    }
+  },
+  {
+    "layout": "multilingual13",
+    "style": "surname",
+    "input": "obs. de Serrovale no chamado: o visor fica piscando depois do aviso",
+    "desktop": {
+      "output": "obs. de Lora no chamado: o visor fica piscando depois do aviso",
+      "edits": [[8, 17, 8, 12]]
+    },
+    "demo": {
+      "output": "obBrakus, Hansen and Schinner Lora no chamado: o visor fica piscando depois do aviso",
+      "edits": [
+        [2, 7, 2, 29],
+        [8, 17, 30, 34]
+      ]
+    }
+  },
+  {
+    "layout": "multilingual14",
+    "style": "full",
+    "input": "Σχόλιο [Μυρτώ Ροδοβίτη] Το μενού ανοίγει κανονικά μετά το σφάλμα.",
+    "desktop": {
+      "output": "Σχόλιο [Adan Leffler] Το μενού ανοίγει κανονικά μετά το σφάλμα.",
+      "edits": [[8, 22, 8, 20]]
+    },
+    "demo": {
+      "output": "Σχόλιο [Μυρτώ Ροδοβίτη] Το μενού ανοίγει κανονικά μετά το σφάλμα.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual14",
+    "style": "surname",
+    "input": "Σχόλιο [Ροδοβίτη] Το μενού ανοίγει κανονικά μετά το σφάλμα.",
+    "desktop": {
+      "output": "Σχόλιο [Jared] Το μενού ανοίγει κανονικά μετά το σφάλμα.",
+      "edits": [[8, 16, 8, 13]]
+    },
+    "demo": {
+      "output": "Σχόλιο [Ροδοβίτη] Το μενού ανοίγει κανονικά μετά το σφάλμα.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual15",
+    "style": "full",
+    "input": "הערה של נוגה אורגלעד: הסמן קופץ לתחילת השורה אחרי הקלדה",
+    "desktop": {
+      "output": "הערה של נוגה אורגלעד: winston ebert לתחילת השורה אחרי הקלדה",
+      "edits": [[22, 31, 22, 35]]
+    },
+    "demo": {
+      "output": "הערה של roxanne אורdebraלעד: הסמן קופץ לתחילת השורה אחרי הקלדה",
+      "edits": [
+        [8, 12, 8, 15],
+        [16, 17, 19, 24]
+      ]
+    }
+  },
+  {
+    "layout": "multilingual15",
+    "style": "surname",
+    "input": "הערה של אורגלעד: הסמן קופץ לתחילת השורה אחרי הקלדה",
+    "desktop": {
+      "output": "הערה של אורגלעד: הסמן קופץ לתחילת השורה אחרי הקלדה",
+      "edits": []
+    },
+    "demo": {
+      "output": "הערה של haroldרגלעד: הסמן irmaפץ לתחילת השורה אחרי הקלדה",
+      "edits": [
+        [8, 10, 8, 14],
+        [22, 24, 26, 30]
+      ]
+    }
+  },
+  {
+    "layout": "multilingual16",
+    "style": "full",
+    "input": "林 雨澄补充：重新打开页面后，数量多了一件。",
+    "desktop": {
+      "output": "denise sporer：重新打开页面后，数量多了一件。",
+      "edits": [[0, 6, 0, 13]]
+    },
+    "demo": {
+      "output": "dariana corkery补充：重新打开页面后，数量多了一件。",
+      "edits": [[0, 4, 0, 15]]
+    }
+  },
+  {
+    "layout": "multilingual16",
+    "style": "surname",
+    "input": "雨澄补充：重新打开页面后，数量多了一件。",
+    "desktop": {
+      "output": "nelson：重新打开页面后，数量多了一件。",
+      "edits": [[0, 4, 0, 6]]
+    },
+    "demo": {
+      "output": "hassie补充：重新打开页面后，数量多了一件。",
+      "edits": [[0, 2, 0, 6]]
+    }
+  },
+  {
+    "layout": "multilingual17",
+    "style": "full",
+    "input": "Athugasemd (skráð af: Ásdís Fannarlind) síðasta orðið vantar á listann",
+    "desktop": {
+      "output": "Athugasemd (skráð af: Virgil Nolan) síðasta orðið vantar á listann",
+      "edits": [[22, 38, 22, 34]]
+    },
+    "demo": {
+      "output": "Athugasemd (skráð af: Virgil Nolan) síðasta orðið vantar á listann",
+      "edits": [[22, 38, 22, 34]]
+    }
+  },
+  {
+    "layout": "multilingual17",
+    "style": "surname",
+    "input": "Athugasemd (skráð af: Fannarlind) síðasta orðið vantar á listann",
+    "desktop": {
+      "output": "Athugasemd (skráð af: Katrina) síðasta orðið vantar á listann",
+      "edits": [[22, 32, 22, 29]]
+    },
+    "demo": {
+      "output": "Athugasemd (skráð af: Katrina) síðasta orðið vantar á listann",
+      "edits": [[22, 32, 22, 29]]
+    }
+  },
+  {
+    "layout": "multilingual18",
+    "style": "full",
+    "input": "Aina Vallroquer diu al tiquet que el problema es repeteix cada dilluns.",
+    "desktop": {
+      "output": "Shawn Hagenes diu al tiquet que el problema es repeteix cada dilluns.",
+      "edits": [[0, 15, 0, 13]]
+    },
+    "demo": {
+      "output": "Shawn Hagenes diu al tiquet que el problema es repeteix cada dilluns.",
+      "edits": [[0, 15, 0, 13]]
+    }
+  },
+  {
+    "layout": "multilingual18",
+    "style": "surname",
+    "input": "Vallroquer diu al tiquet que el problema es repeteix cada dilluns.",
+    "desktop": {
+      "output": "Gladys diu al tiquet que el problema es repeteix cada dilluns.",
+      "edits": [[0, 10, 0, 6]]
+    },
+    "demo": {
+      "output": "Gladys diu al tiquet que el problema es repeteix cada dilluns.",
+      "edits": [[0, 10, 0, 6]]
+    }
+  },
+  {
+    "layout": "multilingual19",
+    "style": "full",
+    "input": "Maoni ya Tumaini Nderuvo: jumla ilionekana sawa kabla ya kubonyeza kitufe.",
+    "desktop": {
+      "output": "Maoni ya Darren Fahey: jumla ilionekana sawa kabla ya kubonyeza kitufe.",
+      "edits": [[9, 24, 9, 21]]
+    },
+    "demo": {
+      "output": "Maoni ya Tumaini Nderuvo: jumla ilionekana sawa kabla ya kubonyeza kitufe.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual19",
+    "style": "surname",
+    "input": "Maoni ya Nderuvo: jumla ilionekana sawa kabla ya kubonyeza kitufe.",
+    "desktop": {
+      "output": "Maoni ya Nderuvo: jumla ilionekana sawa kabla ya kubonyeza kitufe.",
+      "edits": []
+    },
+    "demo": {
+      "output": "Maoni ya Nderuvo: jumla ilionekana sawa kabla ya kubonyeza kitufe.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual20",
+    "style": "full",
+    "input": "Lisätieto, kirjaaja Aava Kaislarinne: keltainen valo jäi päälle.",
+    "desktop": {
+      "output": "Lisätieto, kirjaaja Judith Barton: keltainen valo jäi päälle.",
+      "edits": [[20, 36, 20, 33]]
+    },
+    "demo": {
+      "output": "Lisätieto, kirjaaja Judith Barton: keltainen valo jäi päälle.",
+      "edits": [[20, 36, 20, 33]]
+    }
+  },
+  {
+    "layout": "multilingual20",
+    "style": "surname",
+    "input": "Lisätieto, kirjaaja Kaislarinne: keltainen valo jäi päälle.",
+    "desktop": {
+      "output": "Lisätieto, kirjaaja Kaislarinne: keltainen valo jäi päälle.",
+      "edits": []
+    },
+    "demo": {
+      "output": "Lisätieto, kirjaaja Kaislarinne: keltainen valo jäi päälle.",
+      "edits": []
+    }
+  },
+  {
+    "layout": "multilingual21",
+    "style": "full",
+    "input": "Ó Fiadh Carraigín sa ticéad: both tracks show up again after a refresh.",
+    "desktop": {
+      "output": "BRANDY Damon Harber sa ticéad: both tracks show up again after a refresh.",
+      "edits": [[0, 17, 0, 19]]
+    },
+    "demo": {
+      "output": "BRANDY Damon Harber sa ticéad: both tracks show up again after a refresh.",
+      "edits": [[0, 17, 0, 19]]
+    }
+  },
+  {
+    "layout": "multilingual21",
+    "style": "surname",
+    "input": "Ó Carraigín sa ticéad: both tracks show up again after a refresh.",
+    "desktop": {
+      "output": "Ó 40133 Murray Square, Port Aaron, NM 37731-1752 sa ticéad: both tracks show up again after a refresh.",
+      "edits": [[2, 11, 2, 48]]
+    },
+    "demo": {
+      "output": "OMAR Rau sa ticéad: both tracks show up again after a refresh.",
+      "edits": [[0, 11, 0, 8]]
+    }
+  },
+  {
+    "layout": "multilingual22",
+    "style": "full",
+    "input": "Նշում [Նարե Վարդամշյան]՝ երկրորդ էջում նույն վերնագիրը կա երկու անգամ։",
+    "desktop": {
+      "output": "Նշում [Maximillian Schroeder]՝ երկրորդ էջում նույն վերնագիրը կա երկու անգամ։",
+      "edits": [[7, 22, 7, 28]]
+    },
+    "demo": {
+      "output": "Նշում [Նաkristinե KARSONարդաtheresaն]donnie elvira xander gardner annabel carla marianna hane",
+      "edits": [
+        [9, 10, 9, 16],
+        [12, 13, 18, 24],
+        [17, 21, 28, 35],
+        [23, 70, 37, 93]
+      ]
+    }
+  },
+  {
+    "layout": "multilingual22",
+    "style": "surname",
+    "input": "Նշում [Վարդամշյան]՝ երկրորդ էջում նույն վերնագիրը կա երկու անգամ։",
+    "desktop": {
+      "output": "Traci [Brian]՝ երկրորդ էջում նույն վերնագիրը կա երկու անգամ։",
+      "edits": [
+        [0, 5, 0, 5],
+        [7, 17, 7, 12]
+      ]
+    },
+    "demo": {
+      "output": "Նշում [Վարդամշյան]donnie elvira xander gardner annabel carla marianna hane",
+      "edits": [[18, 65, 18, 74]]
+    }
+  },
+  {
+    "layout": "multilingual23",
+    "style": "full",
+    "input": "completare (Sorin Pădurilă): pe afișaj scrie încă «următoarea stație»",
+    "desktop": {
+      "output": "completare (Jaqueline Bartoletti): pe afișaj scrie încă «următoarea stație»",
+      "edits": [[12, 26, 12, 32]]
+    },
+    "demo": {
+      "output": "completare (Jaqueline Bartoletti): pe afișaj scrie încă «următoarea stație»",
+      "edits": [[12, 26, 12, 32]]
+    }
+  },
+  {
+    "layout": "multilingual23",
+    "style": "surname",
+    "input": "completare (Pădurilă): pe afișaj scrie încă «următoarea stație»",
+    "desktop": {
+      "output": "completare (Winona): pe afișaj scrie încă «următoarea stație»",
+      "edits": [[12, 20, 12, 18]]
+    },
+    "demo": {
+      "output": "completare (Winona): pe afișaj scrie încă «următoarea stație»",
+      "edits": [[12, 20, 12, 18]]
+    }
+  },
+  {
+    "layout": "multilingual24",
+    "style": "full",
+    "input": "aanvulling van Fenne Maanveen op de melding: grafiek stopt na precies één minuut",
+    "desktop": {
+      "output": "aanvulling van Jeremiah Jacobs op de melding: grafiek stopt na precies één minuut",
+      "edits": [[15, 29, 15, 30]]
+    },
+    "demo": {
+      "output": "aanvulling van Jeremiah Jacobs op de melding: grafiek stopt na precies één minuut",
+      "edits": [[15, 29, 15, 30]]
+    }
+  },
+  {
+    "layout": "multilingual24",
+    "style": "surname",
+    "input": "aanvulling van Maanveen op de melding: grafiek stopt na precies één minuut",
+    "desktop": {
+      "output": "aanvulling van Rochelle op de melding: grafiek stopt na precies één minuut",
+      "edits": [[15, 23, 15, 23]]
+    },
+    "demo": {
+      "output": "aanvulling van Rochelle op de melding: grafiek stopt na precies één minuut",
+      "edits": [[15, 23, 15, 23]]
+    }
+  }
+]

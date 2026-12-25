@@ -55,7 +55,13 @@ const context = (ticket: Ticket, result: ScrubResult, line: number) => {
   );
 };
 
-const analyze = (b: Ticket, c: Ticket, first: ScrubResult, reply: ScrubResult, short: boolean) => {
+export const analyze = (
+  b: Ticket,
+  c: Ticket,
+  first: ScrubResult,
+  reply: ScrubResult,
+  short: boolean,
+) => {
   const a = view(b, first),
     q = view(c, reply);
   const coverage = a.coverage.slice(0, 2) + q.coverage;

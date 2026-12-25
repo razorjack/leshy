@@ -82,20 +82,37 @@ def coverage(start, name, edits):
     return "p" if len(hits) == 2 else str(int(hits.pop()))
 
 
+def surrounding(result, line, end, left, right):
+    # Project the two retained source pieces independently onto the release.
+    for a, b, _, _ in result["edits"]:
+        if a < line < b or a < end < b:
+            return None
+        if a < right and b > left:
+            left, right = min(a, left), max(b, right)
+
+    def project(pos):
+        return pos + sum((y-x)-(b-a) for a, b, x, y in result["edits"] if b <= pos)
+
+    output = result["output"].encode("utf-16-le")
+    return [output[2*project(a):2*project(b)].decode("utf-16-le") for a, b in ((line, left), (right, end))]
+
+
 def render(index, side, scope, fields):
     lines = [pattern.replace("@@", name) for pattern, name in fields]
     result = index[SALT + scope, "\n".join(lines)][side]
     output = result["output"].split("\n")
     valid = output if len(output) == len(lines) else []
-    values, states, literal, lost = [], "", "", ""
+    values, states, literal, lost, context = [], "", "", "", []
     for i, (pattern, name) in enumerate(fields):
         value = field(valid, pattern, i)
         values.append(value)
-        start = sum(units(s) + 1 for s in lines[:i]) + units(pattern.split("@@")[0])
+        begin = sum(units(s) + 1 for s in lines[:i])
+        start = begin + units(pattern.split("@@")[0])
+        context.append(surrounding(result, begin, begin+units(lines[i]), start, start+units(name)))
         states += coverage(start, name, result["edits"])
         literal += str(int(value == normalize(name)))
         lost += str(int(not value))
-    return values, states, literal, lost, valid
+    return values, states, literal, lost, valid, context if valid else []
 
 
 def gram_set(line):
@@ -106,13 +123,24 @@ def gram_set(line):
 def grade(first, second, truth):
     if first == second:
         return "-"
-    return "c" if (0 if first else 1) == truth else "w"
+    choice = 0 if first else 1
+    if truth == 2:
+        return str(choice)
+    return "c" if choice == truth else "w"
 
 
 def readers(actions, reply, truth):
     if not actions or not reply:
         return "-", "-", "0"
-    x, y = [gram_set(line) & gram_set(reply[0]) for line in actions[:2]]
+    if None in actions[:2] or reply[0] is None:
+        return "?", "?", "?"
+
+    def pairs(line):
+        if isinstance(line, str):
+            return gram_set(line)
+        return gram_set(line[0]) | gram_set(line[1])
+
+    x, y = [pairs(line) & pairs(reply[0]) for line in actions[:2]]
     return (grade(bool(x), bool(y), truth), grade(bool(x-y), bool(y-x), truth),
             str(int(bool(x) and bool(y))))
 
@@ -123,7 +151,7 @@ def replay(index, layout, side, style, policy, order, fail, reply):
         second = second.split()[0] + " " + first.split()[-1]
     if style == "twins":
         second = first
-    people = [first, second][::(-1 if order else 1)]
+    people = (second, first) if order else (first, second)
     short = style in ("surname", "shared")
 
     def ref(name):
@@ -135,7 +163,9 @@ def replay(index, layout, side, style, policy, order, fail, reply):
     a, d = anchor(people[fail]), anchor(stranger)
     b = render(index, side, "", [(layout["first"], people[0]), (layout["second"], people[1]),
                                 (layout["failed"], ref(people[fail]))])
-    c = render(index, side, "/follow" if policy == "document" else "", [(layout["follow"], ref(people[reply]))])
+    sender = stranger if reply == 2 else people[reply]
+    c = render(index, side, "/follow" if policy == "document" else "",
+               [(layout["follow"], ref(sender))])
     x, y, error = b[0]
     author = c[0][0]
 
@@ -151,7 +181,8 @@ def replay(index, layout, side, style, policy, order, fail, reply):
               for i, name in enumerate(("coverage", "literal", "lost"), 1)}
     fields.update(match=linked(a[0][0]), decoy=linked(d[0][0]), bridge=str(int(bool(error) and error == author)),
                   within=action(error, fail), across=action(author, reply))
-    return fields, readers(b[4], c[4], reply)
+    controls = readers(b[5], c[5], reply)[:2] if b[5] and c[5] else ("?", "?")
+    return fields, readers(b[4], c[4], reply) + controls
 
 
 def csv_rows(file):
@@ -159,6 +190,29 @@ def csv_rows(file):
         for r in csv.DictReader(src):
             if r["salt"] == "0":
                 yield r
+
+
+def check_outsiders(layouts, index):
+    replies = json.loads((DATA / "demo" / "outsider-replies.json").read_text(encoding="utf-8"))
+    assert len(replies) == 144
+    for row in replies:
+        key = SALT, row["input"]
+        assert key not in index
+        index[key] = row
+        for side in SIDES:
+            check_edits(row["input"], row[side])
+    total = 0
+    for row in csv_rows(DATA / "demo" / "outsiders.csv"):
+        for side in SIDES:
+            fields, alternate = replay(index, layouts[row["layout"]], side, row["style"], "persistent",
+                                       int(row["order"]), int(row["fail"]), 2)
+            assert fields["coverage"][2:4] + fields["coverage"][5] == row[side][:2] + row[side][-1]
+            for name, result in zip(("Template", "Search", "Distinct", "Context", "Blank"),
+                                    (fields["across"], *alternate[:2], *alternate[3:]), strict=True):
+                assert row[side+name][-1] == result
+            total += 1
+    assert total == 1152
+    print("Replayed all 1,152 primary decoy decisions per reader")
 
 
 def check():
@@ -181,9 +235,10 @@ def check():
                 for name, value in fields.items():
                     assert value == row[name][i*len(value):(i+1)*len(value)], (key, side, i, name)
                 if style in ("full", "surname") and policy != "incident":
-                    for method, answer in zip(("Search", "Distinct", "Ties"), alternate, strict=True):
+                    for method, answer in zip(("Search", "Distinct", "Ties", "Context", "Blank"), alternate, strict=True):
                         assert answer == bigrams[key][side+method][i], (key, side, i, method)
         assert len(checked) == 72 * 4 * 3 and len(bigrams) == 72 * 2 * 2
+    check_outsiders(layouts, index)
     print("Replayed 13,824 primary worker trials and 4,608 alternate-reader trials from release text")
 
 

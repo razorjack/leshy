@@ -34,6 +34,10 @@ def reports():
     compare("transfer", "transfer-summary", demo, demo)
     compare("pipelines", "pipelines", demo, DATA, demo)
     compare("rotation", "rotation-summary", demo, DATA, demo)
+    compare("outsiders", "outsider-summary", demo, demo)
+    figure = subprocess.check_output([sys.executable, "-B", str(HERE / "reader-figure.py"), str(demo)])
+    assert figure == (demo / "reader-choices.svg").read_bytes()
+    print("Matched reader figure regenerated from the paired answers")
 
 
 def compare(script, name, root, *args):

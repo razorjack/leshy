@@ -567,3 +567,36 @@ test("only seven absent directory offsets produce a false full-name match", () =
     expect(all).toMatchObject({ pairs: "6", wrong: pipeline === "desktop" ? "31" : "38" });
   }
 });
+
+test("the reply from a third person can match an action solely through INFO msg", () => {
+  const first =
+    'time=08:10 level=INFO msg="paused compaction" stream=orders actor="Lindsay Hickle"';
+  const second = 'time=08:12 level=INFO actor="Josefina Hand" msg="added broker" rack=west';
+  const reply =
+    'time=08:20 level=INFO msg="requested lag report" actor="Serena Hodkiewicz" scope=cluster';
+  const match = (line: string) => bigrams([first], [second], [line]);
+  expect(match(reply)).toEqual({ all: -2, distinct: 0 });
+  expect(match(reply.replace("INFO msg=", "INFO note="))).toEqual({ all: -2, distinct: -1 });
+  expect(match(reply.replace("scope=cluster", "scope=all"))).toEqual({ all: -2, distinct: 0 });
+  expect(
+    match(
+      reply.replace(
+        'INFO msg="requested lag report" actor="Serena Hodkiewicz"',
+        'INFO actor="Serena Hodkiewicz" msg="requested lag report"',
+      ),
+    ),
+  ).toEqual({ all: -2, distinct: 1 });
+});
+
+test("adding a third author exposes choices that survive removing every relevant name", () => {
+  const data = table("outsider-summary", "docs/research/linkage/demo").filter(
+    (r) => r.style === "full" && r.subset === "both" && r.omit === "none",
+  );
+  expect(data).toHaveLength(48);
+  for (const row of data) {
+    expect([row.blocks, row.layouts, row.wrong]).toEqual(["179", "50", "0"]);
+    expect(row.false).toBe(row.surviving);
+    if (row.method === "Template") expect(row.false).toBe("0");
+    if (row.method === "Distinct") expect([row.false, row.affected]).toEqual(["29", "8"]);
+  }
+});
