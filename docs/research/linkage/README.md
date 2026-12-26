@@ -112,8 +112,19 @@ and owners on salt 0. Both versions passed the four-slot filter on
 with full names and abstained on all 240 with short references. On
 the 119 questions where the failing operator wrote the reply, it
 linked the two mentions 115 times with full names and 80 times with
-short references. Recognizing a repeat can still leave the action
-unknown. Changing the spelling also changes the worker input.
+short references. On those 80, full names gave 79 correct action
+answers. Short references gave none. Changing the spelling also
+changes the worker input.
+
+The same 240 questions qualified on all eight salts. On the 121
+different-person questions the short form produced four false links
+on salt 1 and none on any other salt. All four are the two assignments
+of the same operators to the actions crossed with the two possible
+failure owners in [`dispatch16`](../../../scripts/studies/linkage/dispatch.json).
+Full names produced no false links on this subset. The [offline
+check](../../../scripts/studies/linkage/verify.py) uses the per-salt
+decision flags in [trials.csv](trials.csv). The raw text replay
+available here covers only salt 0.
 
 The archive at `069a401` reported two counts of 102 among 105 correct
 links. Those totals alone allow an overlap of 99 to 102. We replayed

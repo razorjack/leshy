@@ -53,23 +53,30 @@ def compare(script, name, root, *args):
 
 
 def matched_spelling():
-    eligible = defaultdict(dict)
+    eligible = defaultdict(lambda: defaultdict(dict))
     for r in rows("trials"):
-        if (r["source"], r["policy"], r["salt"]) != ("worker", "persistent", "0"):
+        if r["source"] != "worker" or r["policy"] != "persistent":
             continue
         for i in range(8):
             part = slice(6*i+2, 6*i+6)
             if r["coverage"][part] == "1111" and r["lost"][part] == "0000":
-                eligible[r["layout"], i][r["format"]] = r["across"][i], r["bridge"][i]
-    pairs = {k: v for k, v in eligible.items() if "full" in v and "surname" in v}
-    same = [v for (_, i), v in pairs.items() if (i // 2) % 2 == i % 2]
-    assert len(pairs) == 240 and len({layout for layout, _ in pairs}) == 36 and len(same) == 119
-    assert Counter(v["full"][0] for v in pairs.values()) == {"c": 237, "-": 3}
-    assert all(v["surname"][0] == "-" for v in pairs.values())
-    assert [sum(v[key][1] == "1" for v in same) for key in ("full", "surname")] == [115, 80]
-    for (_, i), v in pairs.items():
-        if (i // 2) % 2 != i % 2:
-            assert v["full"][1] == v["surname"][1] == "0"
+                eligible[r["salt"]][r["layout"], i][r["format"]] = r["across"][i], r["bridge"][i]
+    baseline = None
+    for salt in map(str, range(8)):
+        pairs = {k: v for k, v in eligible[salt].items() if "full" in v and "surname" in v}
+        if baseline is None:
+            baseline = set(pairs)
+        assert pairs.keys() == baseline
+        same = [v for (_, i), v in pairs.items() if (i // 2) % 2 == i % 2]
+        assert len(pairs) == 240 and len({layout for layout, _ in pairs}) == 36 and len(same) == 119
+        assert Counter(v["full"][0] for v in pairs.values()) == {"c": 237, "-": 3}
+        assert all(v["surname"][0] == "-" for v in pairs.values())
+        assert [sum(v[key][1] == "1" for v in same) for key in ("full", "surname")] == [115, 80]
+        assert sum(v["full"][0] == "c" and v["surname"][1] == "1" for v in same) == 79
+        false_links = {(layout, i, style) for (layout, i), v in pairs.items()
+                       if (i // 2) % 2 != i % 2 for style in ("full", "surname") if v[style][1] == "1"}
+        payroll = {("dispatch16", i, "surname") for i in (1, 2, 5, 6)}
+        assert false_links == (payroll if salt == "1" else set())
     print("Matched spelling: 237 and 0 correct actions on the same 240 questions")
 
 
@@ -121,7 +128,12 @@ def collisions():
 
 
 def order():
-    for receipt in read("order"):
+    receipts = read("order")
+    assert sum(r["personEdits"] for r in receipts) == 37228
+    for receipt in receipts:
+        # The two first-name lists overlap by 36 entries. The worker sees each input once.
+        singles = 3564
+        assert receipt["personEdits"] == singles + 2 * (receipt["count"] - singles)
         for pool in receipt["pools"]:
             hist = {int(size): n for size, n in pool["histogram"].items()}
             assert sum(size * n for size, n in hist.items()) == pool["n"]
@@ -158,7 +170,8 @@ def exact_directory():
     # Display IDs belong to each study. Join on layout and actor, never the ID.
     exact = {(r["id"], i) for r in primary_short("roster") if r["policy"] == "query"
              for i in pair if r["states"][i] in "1e" and r["displays"].split(".")[i] == displays[i]}
-    assert len(exact) == 78 and len({layout for layout, _ in exact}) == 44
+    assert Counter(actor for _, actor in exact) == {98: 39, 119: 39}
+    assert len({layout for layout, _ in exact}) == 44
     queries = {r["id"]: r for r in primary_short("joint-queries")}
     outcomes = Counter()
     for r in primary_short("joint-cards"):
@@ -177,6 +190,24 @@ def exact_directory():
             outcomes[choice == actor] += 1
     assert outcomes == {True: 117, False: 117}
     print("Exact private displays: one pair, 117 new correct and 117 new wrong choices")
+
+
+def third_operator():
+    from joint import directory, decide
+
+    row = next(r for r in rows("joint-cards")
+               if (r["salt"], r["style"], r["group"]) == ("6", "last", "16"))
+    actors = list(map(int, row["actors"].split(".")))
+    labels = row["labels"].split(".")
+    cards = [directory(actors, labels[i:i+32]) for i in (0, 32, 64)]
+    target, substitute = 47, 59
+    choices = Counter()
+    for r in rows("joint-queries"):
+        if r["salt"] == "6" and r["style"] == "last" and r["states"][target] in "1e":
+            matches = r["matches"].split(".")[target].split("+")
+            choices[tuple(decide(card, matches) for card in cards)] += 1
+    assert choices == {(target, target, substitute): 56, (None, None, None): 4}
+    print("Lenčar: 56 choices switched to Vellard, four remained abstentions")
 
 
 def directories():
@@ -209,6 +240,30 @@ def directories():
         assert r["skipSecond"] == [a, c, c] and r["addFirst"] == [c, d]
         assert r["addSecond"] == [d] and r["placebo"] == [b, c]
     print("Directory changes: +136 right, +137 wrong from one pair, four selected indirect changes plus one transfer case")
+
+
+def transfer_groups():
+    from transfer import comparisons
+
+    changes = Counter()
+    pairs = set()
+    for key, actor, choices, group, collisions, _ in comparisons(DATA):
+        salt, style, form, present, subset = key
+        if (salt, style, present, subset) != ("0", "last", 1, "covered") or form == "parsed":
+            continue
+        before, after, _ = choices
+        if before == after:
+            continue
+        if collisions:
+            assert len(collisions) == 1 and before is None and after is not None
+            pairs.update((group, a, b) for a, b in collisions)
+            changes["right" if actor == after else "wrong"] += 1
+        else:
+            assert group == 23 and before == actor and after is None
+            changes["lost"] += 1
+    assert changes == {"right": 13, "wrong": 16, "lost": 1}
+    assert Counter(group for group, _, _ in pairs) == {3: 1, 5: 1, 18: 1, 25: 2, 26: 1, 31: 1}
+    print("Transfer: seven pairs in six groups broke ties, another group lost a correct answer")
 
 
 def transfer():
@@ -369,6 +424,8 @@ if __name__ == "__main__":
     collisions()
     order()
     directories()
+    third_operator()
+    transfer_groups()
     transfer()
     readers()
     paired_releases()

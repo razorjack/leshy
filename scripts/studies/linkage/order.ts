@@ -139,8 +139,11 @@ const score = async (dir: string, salt: string, lines: string[]) => {
   assert.equal(batch.length, results.length);
   const index = new Map(
     batch.map(({ input }, i) => {
-      verifyEdits(input, results[i]!);
-      return [input, results[i]!] as const;
+      const result = results[i]!;
+      verifyEdits(input, result);
+      assert.equal(result.replacements.length, input.split("\n").length);
+      assert(result.replacements.every((edit) => edit.type === "person"));
+      return [input, result] as const;
     }),
   );
   const pools = [];
@@ -188,7 +191,8 @@ const score = async (dir: string, salt: string, lines: string[]) => {
       );
     }
   }
-  return { salt, ...receipt, count: batch.length, pools };
+  const personEdits = results.reduce((sum, result) => sum + result.replacements.length, 0);
+  return { salt, ...receipt, count: batch.length, personEdits, pools };
 };
 
 if (import.meta.main) {

@@ -1,6 +1,6 @@
 # Evidence guide for the fourth study
 
-Working notes, 25 December 2026, for the [unpublished draft](../drafts/unique-pseudonym.md).
+Working notes updated 26 December 2026 for the [unpublished draft](../drafts/unique-pseudonym.md).
 The research question is which
 relationships a recipient can infer from a particular export, and
 whether they help the recipient answer the debugging question.
@@ -18,7 +18,8 @@ The latter two checks cover different questions.
 
 ## What to lead with
 
-Start with Wera and Ines, then introduce the two-action incident. In
+Start with Wera and Ines and the directory experiment. Compare the
+result with the two-action incident later in the article. In
 the first example, the same display refers to a different person after
 reordering. In the second, a repeated reference is easy to recognize
 but hard to attribute. Both can occur while every marked name is

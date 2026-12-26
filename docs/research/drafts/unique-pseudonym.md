@@ -2,33 +2,31 @@
 
 _What a name in one scrubbed log tells you about a name in another_
 
-_Working draft v0.1 · December 25, 2026 · Unpublished_
+_Working draft v0.2 · December 26, 2026 · Unpublished_
 
 ## Abstract
 
-A developer knows that a colleague appeared as Braxton in a scrubbed
-log. In a second log, exactly one line says Braxton. Does that line
-belong to the same person?
+We gave a program one labeled record and asked it to find the same
+operator in a second export. It chose a line only when exactly one
+displayed name matched. In our synthetic logs, the only match could
+belong to somebody else.
 
-We tested this inference in Leshy Desktop 0.9.2. We selected pairs
-of people who received the same replacement name in separate exports.
-When we put both people in one document, Leshy gave the name to the
-first person and found another for the second. Reversing two lines
-could therefore change who an earlier record appeared to identify.
-We also reproduced a case where the second person's new name
-displaced a third person's.
+Leshy Desktop 0.9.2 can give two people the same pseudonym in separate
+files. Put both people in one file and the first can keep the name
+while the second gets another. We traced how that second choice can
+even change the name of a third person.
 
-We held private messages fixed and varied how we scrubbed a public
-directory of 32 operators. We repeated the test with 32 groups of
-new names and eight different salts, the values Leshy uses to make
-replacements repeatable. With single-word names, combining directory
-entries turned some ties into correct choices and others into wrong
-choices under every salt. With full names, grouping changed no answers.
+We held private messages fixed and changed how we scrubbed a public
+directory. After testing overlapping groups of 32 operators, we tried
+32 disjoint groups with new names and five machine-generated message
+formats. With single-word names, combining entries turned some ties
+into correct choices and others into wrong choices under all eight
+settings we tested for the generator. With full names, grouping
+changed no decisions.
 
-A useful test of pseudonymization needs a question the recipient
-wants to answer, a record of what they already know and a way for
-them to say they can't tell. We measured the answers available to
-specific programs. We did not measure what people would believe.
+These tests measure what a program can infer under specified
+conditions. We did not measure what people would believe or how
+often these errors occur in real logs.
 
 ## Which line belongs to Wera?
 
@@ -44,28 +42,191 @@ first_name=Braxton
 first_name=Della
 ```
 
-If you picked the first line for Wera, you picked Ines.
-
-We ran the same two lines in both orders. The figure adds the original
-names so we can score the choice. The recipient saw only the export
-and knew Wera's earlier name.
+Our program looked for exactly one match to Wera's earlier label.
+It picked the first line. **That line belonged to Ines.** Wera was
+in the file, exactly as promised, but this time she appeared as Della.
 
 ![Wera appeared as Braxton in an earlier record. Whichever operator comes first now gets Braxton. With Ines first, Wera appears as Della.](operator-order.svg)
 
-_Figure 1. We chose the pair because their separate exports matched.
-The highlighted line is the only match in each file.
-[Desktop outputs](../linkage/controls.json) · [Figure source](../../../scripts/studies/linkage/order-figure.py)_
+_Figure 1. The lower file is the example above. We chose the pair
+because their separate exports matched. In each run the program knew
+only Wera's earlier label and the current export. We show the original
+names and order for scoring. [Desktop outputs](../linkage/controls.json)
+· [Figure source](../../../scripts/studies/linkage/order-figure.py)_
 
-Here is the missing piece of evidence. **Ines on her own also became
-Braxton.** With both earlier records labeled, you could see why either
-person might appear under that name. With neither record, the name
-alone would give you no reason to pick Wera. With just Wera's record,
-there is one plausible match in the file, and it can be wrong.
+**Ines on her own also became Braxton.** With both earlier records
+labeled, you could see the ambiguity. With neither, you'd have no
+reason to associate Braxton with Wera. With just Wera's record,
+matching Braxton does exactly as well as always picking line one.
+Each rule gets one of the two orders right.
 
-In this example, matching Braxton does exactly as well as always
-picking the first line. We checked both orders and the two individual
-records in the built desktop app. The displayed text and the text
-sent to Copy agreed. We intercepted the clipboard write in memory.
+We checked all four files in the desktop app. The displayed text
+and the text sent to Copy agreed. We intercepted the clipboard write
+in memory.
+
+Leshy [derives a candidate](../../adr/0002-consistency-derivation.md)
+from the value being replaced, its type and a private setting called
+a salt. We reused the same salt across files for the order and
+directory tests, then repeated the tests with different salts.
+
+Within a document, the [generator](../../../src/core/engine.ts)
+records which normalized source value claimed each replacement
+string. If a different value would get that same string, the generator
+tries again. It has no list of real people. This check applies to
+whole names. Recognized parts of a longer name follow a separate path.
+Each file starts with an empty table.
+
+We [tested both orders](../linkage/order.md) of 1,090 pair and salt
+combinations whose separate outputs matched. We used all 66 matches
+among the authored first names and the first 128 matches per salt
+from an English list across eight salts. The first entry always got
+the shared name. In 1,090 controls with different separate outputs,
+neither name changed on reversal. Each edit covered exactly the
+intended value in both orders.
+
+These trials were selected for a collision or its absence. What
+happens if we group people before looking at their pseudonyms?
+
+## When combining a directory breaks a tie
+
+A recipient has a directory of known operators and a message about
+a private incident. Even after we reorder the directory, the recipient
+knows who each entry belongs to. Our program searches the message
+for each displayed name between word boundaries, ignoring case and
+normalizing Unicode. It picks an operator only if exactly one entry
+matches. It abstains on a tie, no match or an unreadable directory.
+
+For the short-name test we used the final word of each operator's
+name in both files. We put each of 128 operators with distinct
+final words into 72 message layouts. We [divided the operators](../linkage/joint-plan.md)
+into groups of 32 in 16 ways. We scrubbed each directory entry
+separately, then all entries together, then together in reverse
+order. We kept each private message **byte for byte identical**.
+
+Take a message about Corven that says Lora. Separately, Corven and
+Serrovale both became Lora. The program abstained. Together, with
+Corven earlier in the directory, only Corven became Lora. The program
+chose correctly. Reverse the directory and only Serrovale became
+Lora. Now the program was wrong.
+
+### One pair accounted for every change
+
+On the first salt we had 7,423 messages where Leshy covered the
+operator's short name, meaning every marked letter and digit fell
+inside a replacement. Each message had 16 directories containing its
+operator, one per partition. Every public name received an exact
+person edit.
+
+| How we scrubbed the directory | Correct | Wrong | Abstained |
+| ----------------------------- | ------: | ----: | --------: |
+| Each entry separately         |  97,167 |   117 |    21,484 |
+| All entries together          |  97,303 |   254 |    21,211 |
+| Together in reverse order     |  97,304 |   253 |    21,211 |
+
+Combining the entries changed 273 decisions. All had been abstentions.
+Of those, 136 became correct and 137 became wrong. Reversing the
+directory then changed **which person** the reader picked on all 273,
+even though the totals moved by just one.
+
+All 273 came from Corven and Serrovale. They appeared together in
+three directories. To check whether surrounding text could explain
+the result, we required the private name field itself to be readable
+and to equal the shared name after normalization. That left 39
+messages per operator across 44 layouts. In each of the three
+directories the program chose the same operator for all 78 messages.
+The resulting [117 right and 117 wrong](../linkage/joint.md) follow
+from the equal counts. They tell us nothing about the odds that a
+match in a real directory is wrong.
+
+## How a third person loses a name
+
+With another salt, reversing one 32-entry directory changed the
+answer even for an operator who had no part in the original collision.
+Of 60 covered messages about Lenčar, the program picked Lenčar for
+56 and abstained on four. After reversal **all 56 choices went to
+Vellard**. The four abstentions stayed put. These were different
+messages about one person.
+
+We reduced [that directory](../linkage/joint.md#a-third-name-changes)
+to three `last_name` fields. The last row below preserves their
+original order. The row above it reverses them.
+
+| Input, in order           | Displayed names, in order |
+| ------------------------- | ------------------------- |
+| Pădurilă                  | Janie                     |
+| Vellard                   | Janie                     |
+| Lenčar                    | Ellis                     |
+| Pădurilă, Lenčar          | Janie, Ellis              |
+| Vellard, Lenčar           | Janie, Ellis              |
+| Pădurilă, Vellard, Lenčar | Janie, Ellis, Garrett     |
+| Lenčar, Vellard, Pădurilă | Ellis, Janie, Jay         |
+
+Either colleague alone leaves Lenčar as Ellis. Together, in the
+reversed order, they turn Lenčar into Garrett. A search for Ellis
+now selects Vellard.
+
+We suspected that Pădurilă took Janie, so Vellard tried again and
+got Ellis. That would leave Lenčar looking for another name too.
+But deleting a line also changes what the detector sees. Could we
+get the same effect without touching the text?
+
+### Changing only what the generator remembers
+
+We reproduced the worker's assignments in the rules engine, then
+[instrumented the assignment table](../../../scripts/studies/linkage/owners-hook.ts)
+in a separate Node process. We kept the same salt and checked that
+the engine continued to replace exactly the intended names.
+
+- **Remove a reservation.** Let Pădurilă use Janie but skip recording
+  that assignment. The three become Janie, Janie, Ellis. Record Janie
+  as usual but skip recording Vellard's Ellis and they become Janie,
+  Ellis, Ellis. Either change restores Ellis to Lenčar.
+- **Insert a reservation.** Leave Pădurilă out of the input but mark
+  Janie as taken. Vellard and Lenčar become Ellis and Garrett. Mark
+  an unrelated name as taken instead and they stay Janie and Ellis.
+- **Remove both colleagues.** Give the engine only Lenčar and mark
+  Ellis as taken. Lenčar becomes Garrett.
+
+After finding this example we screened all 22 pair and salt
+combinations with identical isolated replacements, including case.
+In four of the 44 orders across three salts the second operator
+received a third operator's isolated name. The [interventions](../linkage/owners.json)
+worked in all four. Two examples share Vellard and Lenčar. We also
+checked the reduced Lenčar example in the [desktop interface](../linkage/joint.md#do-these-examples-reach-the-application).
+Only the research replay could change the assignment table.
+
+## A new set of 1,024 surnames
+
+For a [second test](../linkage/transfer-plan.md) we used 1,024
+other surnames, each with a distinct given name. We formed 32 disjoint
+groups of 32 before looking at replacements. Node generated five
+formats per private message. The names come from the same library
+family that Leshy uses to generate replacements.
+
+On the first new salt, combining entries changed 30 of 5,093 decisions
+with a covered short reference and the operator present. **Seven pairs
+in six groups** accounted for 29 ties that became choices. Thirteen
+were correct and sixteen were wrong.
+
+A seventh group lost one correct answer. Kathrada alone became Douglas,
+but another operator was actually named Douglas. Leshy also rejects
+candidates that match a detected original. Together, in either order,
+Kathrada became Hilda. The private form still said Douglas. The
+program abstained. Across the other seven salts we again saw ties
+turn into both correct and wrong choices, with 14 to 40 changed
+decisions per salt.
+
+We found [another three-person example](../linkage/transfer-owners.json)
+during review. With Yost and Osei ahead of Hahn, the program chose
+Osei instead of Hahn in all five formats. Removing either earlier
+operator restored Hahn's isolated name in a reduced rules replay.
+
+**With full names, grouping changed no displayed name under the
+program's comparison and no decision in either directory study.**
+Even so, the program found no matches in 1,023 covered full-name
+forms on the first new salt. [Parsing the forms](../linkage/transfer.md)
+and searching just the operator field recovered 280 correct answers.
+That changed both the decoding and where we looked.
 
 ## What does a repeated name buy us?
 
@@ -104,230 +265,45 @@ can follow the name all the way back to the second action.
 
 ### The same questions with two spellings
 
-We [specified the task](../linkage/protocol.md) before running the
-Desktop worker. Three AI agents each wrote 24 synthetic layouts from
-a shared brief without access to the detector, the scoring code or
-one another's cases. We varied the action order, which operator had
-the failure and which operator sent the reply. That gave eight
-questions per layout. For each question we tried both spellings,
-leaving the two earlier actions in full.
+We [specified the questions](../linkage/protocol.md) before scoring
+72 synthetic layouts. Three AI agents wrote 24 each from a shared
+brief without seeing the detector, scoring code or each other's
+cases. We swapped the operators between the two fixed actions and
+varied independently who had the failure and who replied. We tried
+all eight combinations with both spellings.
 
-Our reader was a program that knew how to find each field from the
-text around it. It compared displayed names, ignoring case. For a
-short reference it compared the last word of each displayed full
-name with the reference. It chose an action only on a unique match.
-The reader had no access to the original names or Leshy's replacement
-list. We scored its answers separately.
+This program knew the field templates. For a short reply it compared
+the displayed reference with the last word of each displayed full
+name. For a full reply it compared whole names. Only a unique match
+counted as a choice. The last-word convention won't fit every naming
+system.
 
-After seeing the first results we made the comparison stricter. We
-kept a question only if, under **both** spellings, the worker covered
-every letter and digit of all four names and the reader could still
-extract all four fields. That left 240 of 576 questions across 36
-of the 72 layouts on the first test salt.
+After seeing the results we [restricted the comparison](../linkage/README.md#the-case-where-the-two-questions-diverge)
+to questions where both spellings left all four names covered and
+all four fields readable. The same 240 of 576 questions from 36
+layouts qualified on every salt. Here are the first salt's results.
 
 | What could the reader do?                                        | Full names | Short references |
 | ---------------------------------------------------------------- | ---------: | ---------------: |
 | Link the failure and reply when both referred to the same person | 115 of 119 |        80 of 119 |
 | Identify the reply author's earlier action                       | 237 of 240 |         0 of 240 |
 
-On the other 121 questions the failure and reply concerned different
-people. Neither spelling produced a false link. For the action question,
-the reader abstained three times with full names and all 240 times
-with short references. It could recognize many of the repeats without
-connecting a single one to the right action.
+On the 80 questions where short references correctly linked the
+failure and reply, the program couldn't choose an action even once.
+With full names it picked the right action on 79 of those same
+questions. Changing the spelling also changes the detector's input.
 
-These are [matched questions](../linkage/README.md#the-case-where-the-two-questions-diverge)
-on a subset that both versions handled well enough to read. Requiring
-short references to use the last word is a convention of this test.
-It won't fit every naming system. Changing the spelling also changes
-what the detector sees. To isolate how the generator handles competing
-names, we turned to records where we could verify every edit.
-
-## How a third person loses a name
-
-Leshy [derives a candidate](../../adr/0002-consistency-derivation.md)
-from the value being replaced, its type and a private setting called
-a salt. We deliberately reused the same salt across exports in these
-examples. That makes it possible to repeat a replacement without
-saving a list of people's real and invented names.
-
-Two different inputs can still produce the same candidate. Within
-one document, the [generator](../../../src/core/engine.ts) remembers
-which whole names it has already assigned. If a candidate belongs
-to another identity, the generator tries again. A new document starts
-with an empty table. An earlier export has no claim on the name.
-
-We [tested both orders](../linkage/order.md) of 1,090 pairs selected
-because the two names matched when processed individually. These
-included 66 pair and salt combinations from the authored first names
-and 1,024 from an English name list. In every case the first person
-got the shared name. In 1,090 matched controls without that collision,
-neither person's display changed on reversal. The fields received
-exact person replacements in both orders. We selected the collisions
-in advance of the order test, so these counts tell us what happened
-once a collision existed.
-
-In a directory of 32 operators, we found something harder to explain.
-Lenčar usually appeared as Ellis. Two colleagues who both appeared
-as Janie in separate records could change that. We reduced the
-directory to three `last_name` fields. Here is what the Desktop
-worker returned with test salt 6.
-
-| Input, in order           | Displayed names, in order |
-| ------------------------- | ------------------------- |
-| Pădurilă                  | Janie                     |
-| Vellard                   | Janie                     |
-| Lenčar                    | Ellis                     |
-| Pădurilă, Lenčar          | Janie, Ellis              |
-| Vellard, Lenčar           | Janie, Ellis              |
-| Pădurilă, Vellard, Lenčar | Janie, Ellis, Garrett     |
-| Lenčar, Vellard, Pădurilă | Ellis, Janie, Jay         |
-
-Read down the rows that end in Lenčar. Either colleague alone leaves
-Lenčar as Ellis. Together they turn Lenčar into Garrett. Anyone using
-an earlier record to look for Ellis will find Vellard instead.
-
-The proposed explanation has two steps. Pădurilă gets Janie first,
-so Vellard tries again and gets Ellis. Now Lenčar has to try again
-too. We could test each step without changing the text of the
-remaining names.
-
-### Changing only what the generator remembers
-
-We reproduced the worker's assignments in the rules engine, then
-[instrumented the assignment table](../../../scripts/studies/linkage/owners-hook.ts)
-in a separate Node process. We kept the same salt and checked that
-the engine continued to replace exactly the intended names.
-
-- **Remove a reservation.** Let Pădurilă use Janie but skip recording
-  that assignment. The three become Janie, Janie, Ellis. Record Janie
-  as usual but skip recording Vellard's Ellis and they become Janie,
-  Ellis, Ellis. Either change restores Ellis to Lenčar.
-- **Insert a reservation.** Leave Pădurilă out of the input but mark
-  Janie as taken. Vellard and Lenčar become Ellis and Garrett. Mark
-  an unrelated name as taken instead and they stay Janie and Ellis.
-- **Remove both colleagues.** Give the engine only Lenčar and mark
-  Ellis as taken. Lenčar becomes Garrett.
-
-After seeing the directory example, we searched both orders of all
-22 colliding pair and salt combinations in that panel. Four orders
-across three salts gave a second person the isolated name of a third.
-The [removal and insertion tests](../linkage/owners.json) worked in
-all four. Two examples share Vellard and Lenčar. We also checked the
-reduced Lenčar example in the [desktop interface](../linkage/joint.md#do-these-examples-reach-the-application).
-Only the research replay could insert or remove reservations.
-
-Letting two people use Ellis restored a familiar name at the cost of
-making the two people indistinguishable by name in that file. That
-is why we used the intervention to explain the result and left it
-out of the app.
-
-## When combining a directory breaks a tie
-
-What happens if we group people without checking their pseudonyms
-first?
-
-Imagine a recipient with a staff directory and a message about a
-private incident. Each entry in the directory comes with a known
-identity and a scrubbed name. The recipient wants to know which
-operator the message refers to. This time our reader knows how to
-read the directory but has no template for the message. It looks for
-a displayed name anywhere in the message, bounded by word breaks.
-It picks an operator only if exactly one entry matches. On a tie,
-a missing match or an unreadable directory, it abstains.
-
-We took 128 operators with distinct final words and wrote a message
-about each in all 72 layouts. We [divided the operators](../linkage/joint-plan.md)
-into groups of 32 in 16 different ways. For each group we scrubbed the entries
-separately, then as one document, then as one document in reverse
-order. We kept each private message **byte for byte identical** across
-the three searches. We also knew which operator each directory entry
-represented after the reversal.
-
-Take a message about Corven that says Lora. When we processed the
-entries separately, both Corven and Serrovale appeared as Lora. The
-reader abstained. When we processed the directory together with
-Corven first in the pair, only Corven appeared as Lora. The reader
-chose correctly. Reverse the directory and only Serrovale appeared
-as Lora. The answer was now wrong. For a message about Serrovale
-that also said Lora, the same choices had the opposite consequences.
-
-### One pair accounted for every change
-
-On the first salt, 7,423 private messages with short references had
-the operator's name fully covered. Each had 16 directories containing
-the operator, one per partition. Every public name received an exact
-person edit. The resulting 118,768 decisions include many repetitions
-of the same names and messages.
-
-| How we scrubbed the directory | Correct | Wrong | Abstained |
-| ----------------------------- | ------: | ----: | --------: |
-| Each entry separately         |  97,167 |   117 |    21,484 |
-| All entries together          |  97,303 |   254 |    21,211 |
-| Together in reverse order     |  97,304 |   253 |    21,211 |
-
-Combining the entries changed 273 decisions. All had been abstentions.
-Of those, 136 became correct and 137 became wrong. Reversing the
-directory then changed **which person** the reader picked on all 273,
-even though the totals moved by just one.
-
-All 273 came from Corven and Serrovale. They appeared together in
-three directories. To check whether surrounding text could explain
-the result, we required the private name field itself to be readable
-and to equal the shared name after normalization. That left 78 messages
-from 44 layouts, each tried in those three directories. The reader
-went from abstaining to being right 117 times and wrong 117 times.
-That is [one collision observed repeatedly](../linkage/joint.md).
-
-### A new set of 1,024 surnames
-
-We [specified a second test](../linkage/transfer-plan.md) using
-1,024 surnames absent from the authored cases. We assigned each a
-different given name, put the operators into 32 disjoint groups of
-32 and used eight new salts. We chose the groups without looking at
-the replacements. Node produced five versions of each private record
-using JSON, object inspection, a console table, an error string and
-a URL-encoded form. These are synthetic combinations. The names come
-from the same library family that Leshy uses to generate replacements.
-
-On the first salt, combining the directory changed 30 of 5,093
-decisions with a covered short reference and the operator present.
-Seven different pairs across seven groups accounted for 29 ties
-that became choices. Thirteen became correct and sixteen became
-wrong. On each of the other seven salts we again saw both outcomes.
-
-The remaining change cost the reader a correct answer. Kathrada had
-become Douglas. Someone else in the directory was actually named
-Douglas. Leshy avoids using another original value as a replacement,
-so putting the names together made Kathrada become Hilda in either
-order. The private form still said Douglas. The reader abstained.
-
-We also found the [three-person effect](../linkage/transfer-owners.json)
-again during review. Yost and Osei each became Ora alone. Hahn became
-Nichole. With Yost first, Osei took Nichole and Hahn became Dawson.
-All five separate messages about Hahn still matched Nichole. In a
-reduced rules replay, removing either earlier operator restored
-Nichole to Hahn. We chose this case after seeing the outputs.
-
-The clearest limit was the spelling we tested. **With full names,
-grouping changed no public assignment and no choice in either
-directory study on any tested salt.** That leaves plenty of room
-for the reader to fail. On the first new salt the reader found no
-full-name matches in 1,023 covered forms. A space in a directory
-name could appear as a plus sign in the form. Parsing the very same
-outputs and searching just the operator field gave 280 correct
-answers. That check changed both the decoding and where we looked.
-[Results by format](../linkage/transfer.md)
+On 121 of the 240 questions the failure and reply concerned different
+people. Neither spelling produced a false link on the first salt.
+On the second, short references produced four false links, all
+variations of one pair in [one payroll layout](../../../scripts/studies/linkage/dispatch.json).
+The other six salts produced none.
 
 ## What if neither operator replied?
 
-The directory tests assume a particular way of reading names. A
-program can also make a persuasive-looking choice for reasons that
-have nothing to do with the name.
-
-We returned to the two-action tickets and let a third person send
-the follow-up. Here is one Desktop output with the failure line
-omitted. We asked which earlier action belonged to the reply author.
+So far the author of the follow-up always performed one of the two
+actions. We let a third person reply and asked the same question.
+Here is one Desktop output with the failure line omitted.
 
 ```text
 time=08:10 level=INFO msg="paused compaction" stream=orders actor="Lindsay Hickle"
@@ -335,8 +311,9 @@ time=08:12 level=INFO actor="Josefina Hand" msg="added broker" rack=west
 time=08:20 level=INFO msg="requested lag report" actor="Serena Hodkiewicz" scope=cluster
 ```
 
-We tried a reader that could work without field templates. It looked
-for adjacent words shared by the reply and one action, discarding
+We tried a program that knew which lines were actions and which was
+the reply but had no field templates. It looked for adjacent words
+shared by the reply and one action, discarding
 pairs that occurred in both actions. A two-word name could supply
 the match. So could **`INFO msg`**. Those words occur together in the
 reply and only the first action. The reader chose the person who
@@ -362,7 +339,7 @@ that touched them. A reader that knew the field templates answered
 only 220 of the same 358 questions correctly but made no choices on
 the unrelated replies.
 
-Without the coverage filter, the program still assigned 34 of 288
+Without the coverage filter, the word-pair program assigned 34 of 288
 unrelated replies to an operator. The two-operator test alone would
 have rewarded a program for using clues that also made it choose
 someone when the correct answer was nobody.
@@ -381,12 +358,11 @@ Log anonymizers also have a long history of checking for reuse.
 keeps a second table of addresses already assigned when it permutes
 IP addresses.
 
-Our example adds a complication across documents. The redactor
-successfully distinguishes two operators in the directory. That
-very distinction makes an earlier, ambiguous name look decisive.
-We can move the match from one operator to another while leaving the
-private message untouched. We can also reproduce a change to a third
-person by changing only which names the generator considers taken.
+[Sandnes](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0260569)
+describes a system for study participants that records collisions
+so it can resolve them during later lookups. Leshy starts each file
+afresh. Our question was what happens when two files agree on a
+name and disagree on who received it.
 
 There is a practical way to test for this. Alongside the annotations
 that say which mentions refer to the same person, such as those in
@@ -411,30 +387,27 @@ debugging tool, we would include four checks.
 
 ### Should Leshy change its default?
 
-We would keep using the same salt across Desktop sessions for now.
-Consider the
-[full-name ticket experiment](../linkage/README.md#what-changes-when-the-scope-changes).
-For the action question we required coverage of both action names
-and the reply author. With one salt throughout, the template reader
-correctly attributed 313 of 510 follow-ups. We separately gave it
-an earlier public record for the operator named on the failure line,
-then a control record for somebody else. With all three names covered,
-the reader linked 158 of 273 failures to the right person. It linked
-none to the control.
+We would keep Desktop's saved salt for now. That's a product
+judgment. We [simulated sharing boundaries](../linkage/README.md#what-changes-when-the-scope-changes)
+by setting salts ourselves. We knew which files belonged together.
 
-Giving just the public record a different salt removed all 158 links
-and kept all 313 answers. The ticket and follow-up had stayed
-identical by design. Giving the follow-up its own salt too took
-the 313 correct answers to zero. The reader abstained every time.
+With one salt throughout, the template reader correctly attributed
+313 of 510 full-name replies with both actions and the reply covered.
+In a separate test it linked 158 of 273 covered failures to a known
+operator in an earlier public record. No unrelated control record
+produced a link.
 
-A separate salt per incident sounds attractive if we assume the
-sender always knows which documents belong together. But what happens
-when two tickets turn out to describe one outage? And if a reply
-later becomes public, its author can provide exactly the clue that
-connected Lora to the failure. Our experiments used explicit salt
-overrides. We haven't measured how people group their exports, how
-often these collisions occur in real logs or what a mistaken
-attribution costs compared with a missed connection.
+Giving only the public record a different salt removed all 158 links
+and preserved all 313 correct answers. The incident and reply stayed
+identical by design. But if the reply itself became public and its
+author was known, the same grouping still linked 166 of 258 covered
+same-person replies to the failure. Giving the reply its own salt
+too made this reader abstain on all 510 covered action questions.
+
+Correct grouping removed public links without costing action answers. We haven't
+measured how often senders can choose it correctly, what happens
+when two tickets turn out to describe one outage, or the relative
+costs of a missed connection and a mistaken attribution.
 
 For the deployment ticket, we want someone to see that the person
 inspecting the cache also pinned the image. They can do that without

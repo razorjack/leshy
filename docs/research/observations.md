@@ -4899,3 +4899,21 @@ Those 234 choices share a single pair of names. Report distinct pairs,
 layouts and decisions separately. Run `python3 -B scripts/studies/linkage/verify.py`
 for the archived checks. The [reproduction steps](linkage/transfer.md#reproduction)
 include the generator intervention.
+
+## December 26 · Reversing a directory redirected 56 messages about one operator
+
+The [directory replay](linkage/joint.md#a-third-name-changes) connected
+the three-person assignment change to a reader's actual choices. On
+salt 6, group 16, reversing the directory switched 56 of 60 covered
+messages about Lenčar to Vellard. Four searches still abstained.
+The reader saw the same messages both times. This is one operator
+across many layouts. The messages give no estimate of the number of
+people affected in real deployments.
+
+Two other checks from manuscript review illustrate the same counting
+problem. In the [new vocabulary](linkage/transfer.md), seven tied pairs
+spanned six groups. A seventh group changed for a different reason.
+In the [spelling comparison](linkage/README.md#the-case-where-the-two-questions-diverge),
+the four false links on the second salt were four variations of one
+payroll example. Run `python3 -B scripts/studies/linkage/verify.py`
+to recover these results from the archived decisions.

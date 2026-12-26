@@ -135,28 +135,24 @@ repeated the ticket and directory tasks with another shipping pipeline.
 the same number of wrong short-form answers but almost never the same
 wrong choice on the same query.
 
-The [first draft](drafts/unique-pseudonym.md) is ready for manuscript
-review and remains unpublished. The December 25 evidence review and
+The [revised draft](drafts/unique-pseudonym.md) incorporates the December 26
+manuscript review and awaits a publication decision. The evidence review and
 [additional generator controls](linkage/transfer.md#a-third-operator-changes-without-sharing-the-original-collision)
 support the mechanism. Leave the product default unchanged.
 
-1. Review the distinction between what the recipient sees and what
-   the scorer knows, the denominators for selected cases and the scope
-   of the [prior work](literature/README.md). The remaining experiments
-   concern generalization and policy.
-2. Test an independently specified debugging task with an unknown
+1. Test an independently specified debugging task with an unknown
    number of actors and a reader who does not know the field positions.
    Keep the third-author control. Vary field order independently
    of the actors so that a reader cannot succeed by matching labels.
    Include shared names, mixed spellings and unrelated public context.
    Freeze the reader and prompts before opening the cases.
-3. Before proposing a product change, have the sender choose which
+2. Before proposing a product change, have the sender choose which
    records belong together under uncertainty. Measure debugging cost,
    wrong choices and which links survive an accidental merge or split
    and a newly public reply. For Keep, test standalone words inside
    longer protected values, labels and encoded records. Compare actual
    displayed text after deletion and undo with a fresh paste.
-4. Keep the [dictionary observer](help-observer/README.md) separate.
+3. Keep the [dictionary observer](help-observer/README.md) separate.
    Test whether an edit to public wording adds useful information
    beyond a labeled earlier release. Include same-spelling decoys and
    different owners. Record false associations as well as recoveries.

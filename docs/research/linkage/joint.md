@@ -45,7 +45,9 @@ display after normalization. The [offline check](../../../scripts/studies/linkag
 matches the [private fields](roster.csv) to the directory queries by
 layout and actor. This leaves 78 queries across 44 layouts, each
 repeated in three groups. Of the 234 abstentions, 117 became correct
-and 117 became wrong. All still come from Corven and Serrovale.
+and 117 became wrong. Each operator contributed 39 messages to each
+directory, so choosing the same operator for every message in a
+directory guarantees the even split.
 The effect survives excluding matches elsewhere in the log.
 
 With the operator absent there were 1,626 wrong selections in 356,304
@@ -65,7 +67,13 @@ majority is important.
 
 ## A third name changes
 
-In group 16, salt 6, reversing the input put Pădurilă before Vellard
+In group 16, salt 6, 60 covered private messages concerned Lenčar
+(actor 47). In the original order, 56 searches selected Lenčar.
+Reversal switched all 56 to Vellard (actor 59). The remaining four
+abstained in both orders. The [offline check](../../../scripts/studies/linkage/verify.py)
+reconstructs the choices from the directory and query tables.
+
+Reversing the input put Pădurilă before Vellard
 before Lenčar. In isolation the first two would both be Janie. The
 third would be Ellis. The [smaller replay](cascade.json) used just
 these three `last_name` fields in the shipping worker.

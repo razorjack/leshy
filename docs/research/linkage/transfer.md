@@ -38,8 +38,13 @@ queries with the operator present. Each row has up to 1,024 queries.
 
 Of 30 changed decisions, 29 resolved a tie between individually
 released displays. There were 13 new correct selections and 16 new
-wrong selections. Seven distinct tied pairs contributed across seven
-affected groups. The same changes occurred without filtering on private
+wrong selections. Seven distinct pairs contributed across **six**
+groups. Group 25 contributed two pairs. The seventh group with a
+changed decision, group 23, lost one correct answer without breaking
+a tie. The `groups` column counts all groups with changes. To count
+groups that broke ties across formats, the [verifier](../../../scripts/studies/linkage/verify.py)
+selects changed decisions with a collision and counts their distinct
+group IDs. The same changes occurred without filtering on private
 coverage. On the other seven salts, 14–40 covered decisions changed.
 Across all eight salts, 2–12 distinct tied pairs contributed per salt.
 We counted each raw form once and excluded the second form reader below.
@@ -57,7 +62,7 @@ The [audit](transfer-audit.json) checked all changes to public displays
 after combining the directories. Across the eight salts, 54 of 8,192
 short-form assignments changed when two independent cards shared a
 fake. Seven more changed because a fake was **another actor's
-original**. No full-name assignment changed.
+original**. No normalized full-name display changed.
 
 On salt 0 Kathrada alone became Douglas. An operator named Douglas
 was in the same group. Combining the cards made Kathrada become Hilda

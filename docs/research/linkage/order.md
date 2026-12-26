@@ -60,6 +60,15 @@ cases. Both actors changed display on reversal. Every paired negative
 control identified the right actor in both orders and neither actor's
 display changed. Control pairs can recur.
 
+The original order scorer checked field boundaries and reconstructed
+each output, but did not check entity type. On December 26 we added
+that assertion and replayed all eight saved worker captures. Across
+32,870 requests, the scorer verified 37,228 edits labeled `person`,
+one per field. The [receipts](order.json) include the edit counts.
+The [decision table](order.csv) was byte-identical. The offline
+verifier checks the counts against the number of fields. Checking
+the type labels again requires the worker captures.
+
 These results follow the [generator's assignment order](../../../src/core/engine.ts).
 The first whole identity can take an unused candidate. A different
 identity cannot take it again in that document. This behavior explains

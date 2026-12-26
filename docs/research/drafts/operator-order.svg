@@ -1,33 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="406" viewBox="0 0 780 406" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="364" viewBox="0 0 544 364" role="img" aria-labelledby="title description">
 <title id="title">Which line belongs to Wera?</title>
-<desc id="description">An earlier record for Wera reads Braxton. In each two-line export only the first line matches. After reversal that line belongs to Ines.</desc>
-<rect width="780" height="406" fill="white"/>
+<desc id="description">The program picks the only Braxton in each file. In the upper file it correctly finds Wera. In the lower file from the example it picks Ines. Source names and order are hidden from the program.</desc>
+<rect width="544" height="364" fill="white"/>
 <g font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#16293a">
-<text x="24" y="37" font-size="26" font-weight="bold">Which line belongs to Wera?</text>
-<text x="24" y="71">The reader knows one earlier record. Wera appeared as Braxton.</text>
-<text x="24" y="119" font-size="17" fill="#476071">Input order</text>
-<text x="213" y="119" font-size="17" fill="#476071">Source (hidden)</text>
-<text x="421" y="119" font-size="17" fill="#476071">Export</text>
-<text x="590" y="119" font-size="17" fill="#476071">Reader’s choice</text>
-<path d="M24 131h732" stroke="#bbc9cf"/>
-<text x="24" y="195" font-weight="bold">Wera first</text>
-<rect x="198" y="145" width="558" height="40" rx="5" fill="#d9eeea"/>
-<text x="590" y="172" fill="#005449" font-weight="bold">Correct</text>
-<text x="213" y="172">Wera</text>
-<path d="M354 165h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
-<text x="421" y="172" fill="#005449" font-weight="bold">Braxton</text>
-<text x="213" y="218">Ines</text>
-<path d="M354 211h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
-<text x="421" y="218">Salvador</text>
-<path d="M24 245h732" stroke="#bbc9cf"/>
-<text x="24" y="309" font-weight="bold">Ines first</text>
-<rect x="198" y="259" width="558" height="40" rx="5" fill="#f7e6df"/>
-<text x="590" y="286" fill="#823721" font-weight="bold">Wrong</text>
-<text x="213" y="286">Ines</text>
-<path d="M354 279h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
-<text x="421" y="286" fill="#823721" font-weight="bold">Braxton</text>
-<text x="213" y="332">Wera</text>
-<path d="M354 325h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
-<text x="421" y="332">Della</text>
-<text x="24" y="388" font-size="17" fill="#476071">Selected collision · Leshy Desktop 0.9.2 · Same salt throughout</text>
+<text x="24" y="36" font-size="25" font-weight="bold">Which line belongs to Wera?</text>
+<text x="24" y="68">Earlier record for Wera  →  Braxton</text>
+<text x="24" y="113" font-size="18" fill="#476071">Hidden input</text>
+<text x="224" y="113" font-size="18" fill="#476071">Export</text>
+<text x="410" y="113" font-size="18" fill="#476071">Score</text>
+<path d="M12 124h520" stroke="#bbc9cf"/>
+<rect x="12" y="138" width="520" height="41" rx="5" fill="#d9eeea"/>
+<text x="410" y="166" fill="#005449" font-weight="bold">Correct</text>
+<text x="24" y="166">Wera</text>
+<path d="M150 159h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
+<text x="224" y="166" fill="#005449" font-weight="bold">Braxton</text>
+<text x="24" y="213">Ines</text>
+<path d="M150 206h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
+<text x="224" y="213">Salvador</text>
+<path d="M12 240h520" stroke="#bbc9cf"/>
+<rect x="12" y="254" width="520" height="41" rx="5" fill="#f7e6df"/>
+<text x="410" y="282" fill="#823721" font-weight="bold">Wrong</text>
+<text x="24" y="282">Ines</text>
+<path d="M150 275h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
+<text x="224" y="282" fill="#823721" font-weight="bold">Braxton</text>
+<text x="24" y="329">Wera</text>
+<path d="M150 322h34m-8 -7l8 7 -8 7" fill="none" stroke="#627584" stroke-width="2"/>
+<text x="224" y="329">Della</text>
 </g></svg>
