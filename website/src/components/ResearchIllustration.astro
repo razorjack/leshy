@@ -7,6 +7,24 @@ const { slug } = Astro.props;
 ---
 
 <figure>
+  {slug === "unique-pseudonym" && (
+    <div class="comparison">
+      <div>
+        <p>Wera first</p>
+        <code>
+          Wera → <mark>Braxton</mark>
+        </code>
+        <code>Ines → Salvador</code>
+      </div>
+      <div>
+        <p>Same file, lines reversed</p>
+        <code>
+          Ines → <mark class="exposed">Braxton</mark>
+        </code>
+        <code>Wera → Della</code>
+      </div>
+    </div>
+  )}
   {slug === "false-positives" && (
     <div class="comparison">
       <div>

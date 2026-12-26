@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import DraftMeta from "../../components/DraftMeta.astro";
 import { studies, type Article } from "../../data/research.ts";
 import { LINKS } from "../../data/site.ts";
+import * as pseudonym from "../../../../docs/research/drafts/unique-pseudonym.md";
 import * as corrections from "../../../../docs/research/drafts/false-positives.md";
 import * as styling from "../../../../docs/research/drafts/terminal-styling.md";
 import * as ranking from "../../../../docs/research/drafts/model-ranking.md";
@@ -18,6 +19,7 @@ interface Props {
 const { article } = Astro.props;
 const { current } = article;
 const drafts = {
+  "unique-pseudonym": pseudonym,
   "false-positives": corrections,
   "terminal-styling": styling,
   "model-ranking": ranking,
@@ -26,6 +28,10 @@ const { getHeadings, compiledContent, rawContent } = drafts[article.slug];
 const headings = getHeadings();
 const sections = headings.filter((heading) => heading.depth === 2);
 const labels: Record<string, string> = {
+  "When combining a directory breaks a tie": "Breaking a tie",
+  "How a third person loses a name": "A third person loses a name",
+  "What does a repeated name buy us?": "Following a repeated name",
+  "What if neither operator replied?": "An unrelated reply",
   "One prediction can do two jobs": "One prediction, two jobs",
   "Does this happen beyond the first generator?": "Independent cases",
   "What happens when someone clicks Keep?": "Clicking Keep",

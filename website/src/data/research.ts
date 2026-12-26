@@ -50,6 +50,29 @@ const study = <const Slug extends string>(info: Study & { slug: Slug }) => {
 
 export const studies = [
   study({
+    slug: "unique-pseudonym",
+    title: "When a Unique Pseudonym Points to the Wrong Operator",
+    summary:
+      "Wera appeared as Braxton in an earlier log. In a second file, the only Braxton was Ines. We traced how reversing two lines can change who gets a name, even when Leshy replaces every name in the file.",
+    minutes: 13,
+    data: "linkage/guide.md",
+    reproduction: "#reproducing-the-results",
+    history: [
+      revision(
+        "4f3617d17774d3281be88e817ebfec29993abd53",
+        "0.2",
+        "2026-12-26",
+        "Corrects the number of groups with tied names, reports false links under a second salt and traces 56 changed choices to one operator.",
+      ),
+      revision(
+        "52b144446e5e359be891ded722d47a76ec604dce",
+        "0.1",
+        "2026-12-25",
+        "First draft examining how a recipient matches names across files and when a repeated name helps identify an earlier action.",
+      ),
+    ],
+  }),
+  study({
     slug: "false-positives",
     title: "When Removing a False Positive Exposes Sensitive Data",
     summary:

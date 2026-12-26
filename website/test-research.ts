@@ -66,6 +66,13 @@ try {
   };
 
   const expected = {
+    "unique-pseudonym": {
+      section: "how-a-third-person-loses-a-name",
+      tables: 3,
+      blocks: 4,
+      figures: 1,
+      alt: /Braxton.*Ines first, Wera appears as Della/,
+    },
     "false-positives": {
       section: "giving-the-evidence-back",
       tables: 3,
